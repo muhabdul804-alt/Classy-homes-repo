@@ -210,7 +210,8 @@ function ManagerContacts() {
 
   useEffect(() => {
     void load();
-    void checkCap('contact.create').then(setCanCreate);
+    void Promise.all([checkCap('contact.create'), checkCap('lead.create')])
+      .then(([contact, lead]) => setCanCreate(contact && lead));
   }, []);
 
   return (
@@ -226,7 +227,7 @@ function ManagerContacts() {
       {err && <p className="field-error mt-3">{err}</p>}
       {mode === 'add' && (
         <div className="mt-4 max-w-2xl">
-          <ManualRegistrationForm onDone={() => { void load(); setMode('list'); }} />
+          <ManualRegistrationForm onDone={() => { void load(); }} />
         </div>
       )}
       {mode === 'list' && (
