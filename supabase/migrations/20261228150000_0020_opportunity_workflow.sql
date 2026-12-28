@@ -18,11 +18,7 @@ BEGIN
  IF NOT public.is_admin() THEN RAISE EXCEPTION 'Admin required'; END IF;
  SELECT stage INTO STRICT v_current FROM public.opportunities WHERE id=p_id FOR UPDATE;
  IF v_current<>p_expected THEN RAISE EXCEPTION 'Opportunity changed; refresh required'; END IF;
- IF NOT ((v_current='Qualified' AND p_next IN ('Inspection scheduled','Closed-lost'))
- OR (v_current='Inspection scheduled' AND p_next IN ('Inspected','Closed-lost'))
- OR (v_current='Inspected' AND p_next IN ('Offer/negotiation','Closed-lost'))
- OR (v_current='Offer/negotiation' AND p_next IN ('Transaction progressing','Closed-lost'))
- OR (v_current='Transaction progressing' AND p_next IN ('Closed-won','Closed-lost'))) THEN RAISE EXCEPTION 'Invalid opportunity transition'; END IF;
+ IF p_next NOT IN ('Qualified','Inspection scheduled','Inspected','Offer/negotiation','Transaction progressing','Closed-won','Closed-lost') OR p_next=v_current THEN RAISE EXCEPTION 'Invalid opportunity stage'; END IF;
  UPDATE public.opportunities SET stage=p_next,updated_at=now() WHERE id=p_id;
  INSERT INTO public.opportunity_stage_history(opportunity_id,from_stage,to_stage,changed_by) VALUES(p_id,v_current,p_next,auth.uid());
 END $$;
