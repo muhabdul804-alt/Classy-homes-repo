@@ -106,3 +106,54 @@ END;
 $$;
 REVOKE ALL ON FUNCTION public.register_manual_lead_atomic(uuid,text,text,text,text,text,date,text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.register_manual_lead_atomic(uuid,text,text,text,text,text,date,text) TO authenticated;
+
+-- Preserve all three evidence classifications for new report entries. Historical
+-- false flags cannot distinguish observation from assessment; do not infer either.
+ALTER TABLE public.inspection_report_entries ADD COLUMN IF NOT EXISTS evidence_classification text;
+UPDATE public.inspection_report_entries SET evidence_classification='customer_statement'
+WHERE declared_by_visitor AND evidence_classification IS NULL;
+ALTER TABLE public.inspection_report_entries ADD CONSTRAINT report_entry_evidence_classification
+CHECK (evidence_classification IS NULL OR evidence_classification IN
+  ('customer_statement','manager_observation','manager_assessment'));
+CREATE UNIQUE INDEX IF NOT EXISTS inspection_report_version_unique
+ON public.inspection_reports(inspection_id,report_version);
+
+CREATE OR REPLACE FUNCTION public.submit_inspection_report(
+  p_inspection_id uuid, p_stage_entries jsonb, p_operational_outcome text, p_lead_note text DEFAULT NULL
+) RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=public,pg_temp AS $$
+DECLARE v_inspection public.inspections%ROWTYPE; v_report uuid; v_version integer;
+  v_entry jsonb; v_state text; v_class text; v_stage integer;
+BEGIN
+  IF NOT public.has_cap('inspection.report') THEN RAISE EXCEPTION 'Inspection report capability required'; END IF;
+  SELECT * INTO v_inspection FROM public.inspections WHERE id=p_inspection_id FOR UPDATE;
+  IF NOT FOUND OR v_inspection.scheduling_state <> 'confirmed' THEN
+    RAISE EXCEPTION 'Inspection is not available for reporting';
+  END IF;
+  IF jsonb_typeof(p_stage_entries) IS DISTINCT FROM 'array' OR jsonb_array_length(p_stage_entries)=0 THEN
+    RAISE EXCEPTION 'Report entries required';
+  END IF;
+  v_state := CASE p_operational_outcome WHEN 'completed' THEN 'completed'
+    WHEN 'customer_did_not_attend' THEN 'no_show' WHEN 'cancelled' THEN 'cancelled'
+    WHEN 'rescheduled' THEN 'requested' WHEN 'additional_information_requested' THEN 'requested' END;
+  IF v_state IS NULL THEN RAISE EXCEPTION 'Unknown operational outcome'; END IF;
+  SELECT COALESCE(max(report_version),0)+1 INTO v_version FROM public.inspection_reports WHERE inspection_id=p_inspection_id;
+  INSERT INTO public.inspection_reports(inspection_id,report_version,submitted_by)
+  VALUES(p_inspection_id,v_version,auth.uid()) RETURNING id INTO v_report;
+  FOR v_entry IN SELECT * FROM jsonb_array_elements(p_stage_entries) LOOP
+    v_class:=v_entry->>'classification'; v_stage:=(v_entry->>'stage')::integer;
+    IF v_class IS NULL OR v_class NOT IN ('customer_statement','manager_observation','manager_assessment')
+       OR v_stage IS NULL OR v_stage NOT BETWEEN 1 AND 7
+       OR nullif(trim(v_entry->>'field_key'),'') IS NULL THEN RAISE EXCEPTION 'Invalid report entry'; END IF;
+    INSERT INTO public.inspection_report_entries(report_id,stage,field_key,field_value,declared_by_visitor,evidence_classification)
+    VALUES(v_report,v_stage,v_entry->>'field_key',v_entry->>'field_value',v_class='customer_statement',v_class);
+  END LOOP;
+  UPDATE public.inspections SET scheduling_state=v_state,updated_at=now() WHERE id=p_inspection_id;
+  IF nullif(trim(p_lead_note),'') IS NOT NULL THEN
+    INSERT INTO public.interactions(contact_id,lead_id,interaction_type,summary,recorded_by)
+    SELECT l.contact_id,l.id,'inspection',p_lead_note,auth.uid() FROM public.leads l WHERE l.id=v_inspection.lead_id;
+  END IF;
+  RETURN jsonb_build_object('report_id',v_report,'report_version',v_version,'inspection_state',v_state);
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public.submit_inspection_report(uuid,jsonb,text,text) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.submit_inspection_report(uuid,jsonb,text,text) TO authenticated;
