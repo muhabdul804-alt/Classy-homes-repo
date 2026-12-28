@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import { supabase } from './auth';
 import { getJourneyKey, getOrCreateVisitorKey } from './tracking';
 
@@ -28,27 +28,25 @@ export interface LeadSubmissionResult {
   error?: string;
 }
 
-// Deduplication id for idempotent retries: visitor key + journey + date + time.
-function dedupeKey(): string {
-  const params = new URLSearchParams(window.location.search);
-  const src = params.get('src') ?? '';
-  return `${getOrCreateVisitorKey()}_${getJourneyKey()}_${src}`;
-}
-
 export function useLeadSubmission() {
   const [submitting, setSubmitting] = useState(false);
+  const attempt = useRef<{ payload: string; key: string } | null>(null);
   const [result, setResult] = useState<LeadSubmissionResult | null>(null);
 
   const submit = useCallback(
     async (lead: LeadSubmission): Promise<LeadSubmissionResult> => {
       setSubmitting(true);
+      const payload = JSON.stringify(lead);
+      if (!attempt.current || attempt.current.payload !== payload) {
+        attempt.current = { payload, key: crypto.randomUUID() };
+      }
       try {
         const { data, error } = await supabase.functions.invoke('submit-lead', {
           body: {
             ...lead,
             journey_key: getJourneyKey(),
             visitor_key: getOrCreateVisitorKey(),
-            dedupe_key: dedupeKey(),
+            dedupe_key: attempt.current.key,
           },
         });
         if (error) {
