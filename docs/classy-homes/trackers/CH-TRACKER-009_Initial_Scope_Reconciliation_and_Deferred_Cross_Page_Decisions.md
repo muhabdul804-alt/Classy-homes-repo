@@ -238,3 +238,10 @@ The follow-up workflow, candidate discovery, opportunity history and manual oppo
 The opportunity pipeline is approved as a distinct CRM data architecture (REQ-016). Transaction completion remains deferred under REQ-049/050; no transaction model, automatic transaction creation or transaction linkage is authorised by this reconciliation. Growth reporting remains limited to actual captured lead sources, lead status history and recorded events. Platform expenditure, creative attribution and full journey linkage require authoritative data sources and verified relationships; they are not represented as completed.
 
 Before live testing: inspect and correct all newly added migrations and interfaces, including staff role verification, opportunity history schema, navigation, and the coexistence of legacy follow_up_tasks and new lead_followups. Run TypeScript, lint, build and migration static checks before applying any migrations. Live testing must use an authorised non-production environment and approved accounts.
+
+
+## Batch 010 — Follow-up reconciliation
+
+Canonical follow_up_tasks already contains contact and lead linkage, task, due date, assignment and open/done/cancelled status. The parallel lead_followups table added in migration 0021 is replaced by migration 0022, which removes that untested table and redirects the new staff interface/RPCs to the existing canonical table. Historical canonical records are preserved, including contact-only and undated tasks. New interface-created tasks require a lead, authorised staff member and due date. Completion is an atomic open-to-done update. Server checks interaction.record and the authorised staff directory. Migration 0022 must run after 0021; no production deployment is assumed.
+
+Outstanding verification: migration sequencing and rollback, role-based create/complete access, existing task visibility, contact-only historical records, duplicate completion, and UI rendering. The original migration 0021 must not be independently deployed without 0022. Static and controlled live tests remain pending.
