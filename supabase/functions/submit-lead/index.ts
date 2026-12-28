@@ -85,49 +85,29 @@ Deno.serve(async (req: Request) => {
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
     );
 
-    // Duplicate protection on the same visitor journey + date + time.
-    // Atomic claim: INSERT ... ON CONFLICT DO NOTHING reserves the key; only
-    // the caller that reserved it may proceed. A stale claim (reserved but
-    // capture failed) is released so the visitor can retry cleanly.
-    const dedupeKey = isNonEmptyString(body.dedupe_key) ? body.dedupe_key : null;
-    let claimReserved = false;
-
-    if (dedupeKey) {
-      const { data: claim, error: claimErr } = await supabase
-        .from('lead_submission_claims')
-        .upsert({ dedupe_key: dedupeKey, lead_id: null }, { onConflict: 'dedupe_key', ignoreDuplicates: true })
-        .select('lead_id')
-        .maybeSingle();
-
-      if (!claim) {
-        const { data: existing } = await supabase
-          .from('lead_submission_claims')
-          .select('lead_id')
-          .eq('dedupe_key', dedupeKey)
-          .maybeSingle();
-        if (existing?.lead_id) {
-          const { data: dupLead } = await supabase
-            .from('leads')
-            .select('reference')
-            .eq('id', existing.lead_id)
-            .maybeSingle();
-          return json({ ok: true, duplicate: true, reference: dupLead?.reference ?? '' }, 200);
-        }
-        // Stale claim: release it and reserve again.
-        await supabase
-          .from('lead_submission_claims')
-          .delete()
-          .eq('dedupe_key', dedupeKey)
-          .filter('lead_id', 'is', null);
-        const { data: reclaim, error: reclaimErr } = await supabase
-          .from('lead_submission_claims')
-          .upsert({ dedupe_key: dedupeKey, lead_id: null }, { onConflict: 'dedupe_key', ignoreDuplicates: true })
-          .select('lead_id')
-          .maybeSingle();
-        claimReserved = !!reclaim;
-      } else {
-        claimReserved = true;
-      }
+    // A unique claim owns one capture attempt. Never delete or steal an
+    // incomplete claim: its owner may still be processing or may have committed
+    // the lead before losing the response. Uncertain attempts fail closed.
+    if (!isNonEmptyString(body.dedupe_key)) return json({ error: 'Missing submission key' }, 400);
+    const dedupeKey = body.dedupe_key;
+    const { data: claim, error: claimErr } = await supabase
+      .from('lead_submission_claims')
+      .upsert({ dedupe_key: dedupeKey, lead_id: null }, { onConflict: 'dedupe_key', ignoreDuplicates: true })
+      .select('lead_id')
+      .maybeSingle();
+    if (claimErr) {
+      console.error('submission claim failed:', claimErr.message);
+      return json({ error: 'Could not reserve submission' }, 503);
+    }
+    if (!claim) {
+      const { data: existing, error: existingErr } = await supabase
+        .from('lead_submission_claims').select('lead_id').eq('dedupe_key', dedupeKey).maybeSingle();
+      if (existingErr || !existing) return json({ error: 'Could not verify submission' }, 503);
+      if (!existing.lead_id) return json({ error: 'Submission is still being processed or needs review' }, 409);
+      const { data: dupLead, error: dupErr } = await supabase
+        .from('leads').select('reference').eq('id', existing.lead_id).maybeSingle();
+      if (dupErr || !dupLead?.reference) return json({ error: 'Could not verify previous submission' }, 503);
+      return json({ ok: true, duplicate: true, reference: dupLead.reference });
     }
 
     const { data, error } = await supabase.rpc('capture_lead', {
@@ -166,15 +146,16 @@ Deno.serve(async (req: Request) => {
     const reference = (data as { reference?: string })?.reference ?? '';
     const leadId = (data as { lead_id?: string })?.lead_id ?? null;
 
-    if (claimReserved && dedupeKey) {
-      if (leadId) {
-        await supabase
-          .from('lead_submission_claims')
-          .update({ lead_id: leadId })
-          .eq('dedupe_key', dedupeKey);
-      } else {
-        await supabase.from('lead_submission_claims').delete().eq('dedupe_key', dedupeKey);
-      }
+    if (!leadId || !reference) {
+      console.error('capture_lead returned no lead id or reference');
+      return json({ error: 'Submission could not be confirmed' }, 503);
+    }
+    const { error: finalizeError } = await supabase
+      .from('lead_submission_claims').update({ lead_id: leadId })
+      .eq('dedupe_key', dedupeKey).is('lead_id', null);
+    if (finalizeError) {
+      // The lead exists. Keep the claim rather than risk a second capture.
+      console.error('submission claim finalization failed:', finalizeError.message);
     }
 
     // Email queuing: visitor acknowledgement (approved subject; body pairing
