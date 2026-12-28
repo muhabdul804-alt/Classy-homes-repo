@@ -157,3 +157,44 @@ END;
 $$;
 REVOKE EXECUTE ON FUNCTION public.submit_inspection_report(uuid,jsonb,text,text) FROM PUBLIC,anon;
 GRANT EXECUTE ON FUNCTION public.submit_inspection_report(uuid,jsonb,text,text) TO authenticated;
+
+CREATE OR REPLACE FUNCTION public.amend_inspection_report(
+  p_report_id uuid, p_amendment_note text, p_entries jsonb DEFAULT NULL
+) RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=public,pg_temp AS $$
+DECLARE v_prior public.inspection_reports%ROWTYPE; v_new uuid; v_version integer; v_entry jsonb; v_class text; v_stage integer;
+BEGIN
+  IF NOT public.has_cap('inspection.review') THEN RAISE EXCEPTION 'Inspection review capability required'; END IF;
+  IF nullif(trim(p_amendment_note),'') IS NULL THEN RAISE EXCEPTION 'Amendment note required'; END IF;
+  SELECT * INTO v_prior FROM public.inspection_reports WHERE id=p_report_id FOR UPDATE;
+  IF NOT FOUND THEN RAISE EXCEPTION 'Report not found'; END IF;
+  PERFORM 1 FROM public.inspections WHERE id=v_prior.inspection_id FOR UPDATE;
+  IF v_prior.superseded OR EXISTS(SELECT 1 FROM public.inspection_reports
+    WHERE inspection_id=v_prior.inspection_id AND report_version>v_prior.report_version) THEN
+    RAISE EXCEPTION 'Report is no longer the latest version';
+  END IF;
+  v_version:=v_prior.report_version+1;
+  UPDATE public.inspection_reports SET superseded=true WHERE id=p_report_id;
+  INSERT INTO public.inspection_reports(inspection_id,report_version,submitted_by)
+  VALUES(v_prior.inspection_id,v_version,auth.uid()) RETURNING id INTO v_new;
+  IF p_entries IS NULL THEN
+    INSERT INTO public.inspection_report_entries(report_id,stage,field_key,field_value,declared_by_visitor,evidence_classification)
+    SELECT v_new,stage,field_key,field_value,declared_by_visitor,evidence_classification
+    FROM public.inspection_report_entries WHERE report_id=p_report_id;
+  ELSE
+    IF jsonb_typeof(p_entries) IS DISTINCT FROM 'array' THEN RAISE EXCEPTION 'Invalid entries'; END IF;
+    FOR v_entry IN SELECT * FROM jsonb_array_elements(p_entries) LOOP
+      v_class:=v_entry->>'classification'; v_stage:=(v_entry->>'stage')::integer;
+      IF v_class IS NULL OR v_class NOT IN ('customer_statement','manager_observation','manager_assessment')
+        OR v_stage IS NULL OR v_stage NOT BETWEEN 1 AND 7 OR nullif(trim(v_entry->>'field_key'),'') IS NULL
+      THEN RAISE EXCEPTION 'Invalid report entry'; END IF;
+      INSERT INTO public.inspection_report_entries(report_id,stage,field_key,field_value,declared_by_visitor,evidence_classification)
+      VALUES(v_new,v_stage,v_entry->>'field_key',v_entry->>'field_value',v_class='customer_statement',v_class);
+    END LOOP;
+  END IF;
+  INSERT INTO public.inspection_report_amendments(report_id,amended_by,amendment_note,prior_version,new_version)
+  VALUES(v_new,auth.uid(),p_amendment_note,v_prior.report_version,v_version);
+  RETURN jsonb_build_object('report_id',v_new,'report_version',v_version);
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public.amend_inspection_report(uuid,text,jsonb) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.amend_inspection_report(uuid,text,jsonb) TO authenticated;
