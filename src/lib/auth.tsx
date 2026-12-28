@@ -15,7 +15,7 @@ interface AuthState extends RoleState {
   session: Session | null;
   loading: boolean;
   isStaff: boolean;
-  refreshRole: () => Promise<void>;
+  refreshRole: () => Promise<RoleState>;
   signOut: () => Promise<void>;
 }
 
@@ -25,14 +25,19 @@ const AuthContext = createContext<AuthState | null>(null);
 // has_cap(), never from user-editable metadata.
 async function readRole(session: Session | null): Promise<RoleState> {
   if (!session) return { admin: false, manager: false };
-  const capabilities = ['user.manage', 'lead.close', 'attribution.view'];
   try {
-    const checks = await Promise.all(
-      capabilities.map((cap) => supabase.rpc('has_cap', { cap }))
-    );
-    const ok = checks.every((c) => c.data === true && !c.error);
-    if (!ok) return { admin: false, manager: false };
-    return { admin: true, manager: false };
+    const [staffCheck, adminCheck] = await Promise.all([
+      supabase.rpc('has_cap', { cap: 'contact.view' }),
+      supabase.rpc('has_cap', { cap: 'user.manage' }),
+    ]);
+    // The approved two-account model grants contact.view to both roles.
+    // Administrative capability distinguishes Admin from Manager; all
+    // operational permissions remain enforced independently by the database.
+    if (staffCheck.error || staffCheck.data !== true || adminCheck.error) {
+      return { admin: false, manager: false };
+    }
+    const admin = adminCheck.data === true;
+    return { admin, manager: !admin };
   } catch {
     return { admin: false, manager: false };
   }
@@ -47,7 +52,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { data } = await supabase.auth.getSession();
     const s = data.session;
     setSession(s);
-    setRole(await readRole(s));
+    const nextRole = await readRole(s);
+    setRole(nextRole);
+    return nextRole;
   };
 
   useEffect(() => {
