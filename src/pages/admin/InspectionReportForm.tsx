@@ -98,6 +98,7 @@ export default function InspectionReportForm({
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (busy) return;
     setBusy(true);
     setError(null);
     const result = await submitInspectionReportClient({
@@ -111,8 +112,11 @@ export default function InspectionReportForm({
       setError(`Submission failed: ${result.error}`);
       return;
     }
-    setDone({ report_version: result.report_version ?? 0 });
-    onSubmitted();
+    if (typeof result.report_version !== 'number') {
+      setError('Submission could not be confirmed.');
+      return;
+    }
+    setDone({ report_version: result.report_version });
   };
 
   return (
