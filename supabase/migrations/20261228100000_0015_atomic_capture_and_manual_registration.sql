@@ -77,10 +77,12 @@ BEGIN
      OR NOT public.has_cap('lead.create') THEN
     RAISE EXCEPTION 'Manual registration requires contact.create and lead.create';
   END IF;
-  IF p_request_id IS NULL OR length(trim(p_full_name)) < 2 OR nullif(trim(p_phone),'') IS NULL THEN
+  IF p_request_id IS NULL OR p_full_name IS NULL OR length(trim(p_full_name)) < 2
+     OR p_phone IS NULL OR nullif(trim(p_phone),'') IS NULL THEN
     RAISE EXCEPTION 'Valid name, phone and request ID required';
   END IF;
-  IF p_method NOT IN ('phone','whatsapp','email') OR (p_time IS NOT NULL AND p_date IS NULL) THEN
+  IF p_method IS NULL OR p_method NOT IN ('phone','whatsapp','email')
+     OR (p_time IS NOT NULL AND p_date IS NULL) THEN
     RAISE EXCEPTION 'Invalid contact method or inspection preference';
   END IF;
   PERFORM pg_advisory_xact_lock(hashtextextended(p_request_id::text, 0));
