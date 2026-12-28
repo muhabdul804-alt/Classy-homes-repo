@@ -204,3 +204,41 @@ END;
 $$;
 REVOKE EXECUTE ON FUNCTION public.amend_inspection_report(uuid,text,jsonb) FROM PUBLIC,anon;
 GRANT EXECUTE ON FUNCTION public.amend_inspection_report(uuid,text,jsonb) TO authenticated;
+
+-- D-015 / REQ-017: matching phone/email produces candidates only. Public capture
+-- cannot establish verified identity, so it always creates a distinct contact.
+CREATE OR REPLACE FUNCTION public.capture_lead(
+  p_full_name text,p_phone text,p_email text,p_preferred_contact_method text,p_message text,
+  p_preferred_date date,p_preferred_time text,p_attendee_count integer,p_additional_questions text,
+  p_interests jsonb DEFAULT '[]'::jsonb,p_journey_key text DEFAULT NULL,
+  p_source text DEFAULT 'Website inspection request'
+) RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path=public,pg_temp AS $$
+DECLARE v_contact uuid; v_lead uuid; v_enquiry uuid; v_reference text; v_candidates integer;
+BEGIN
+  IF p_full_name IS NULL OR length(trim(p_full_name))<2 THEN RAISE EXCEPTION 'Valid full name required'; END IF;
+  IF nullif(trim(p_phone),'') IS NULL AND nullif(trim(p_email),'') IS NULL THEN
+    RAISE EXCEPTION 'A phone number or email address is required';
+  END IF;
+  SELECT count(DISTINCT k.contact_id) INTO v_candidates FROM public.contact_identity_keys k
+  WHERE (nullif(trim(p_email),'') IS NOT NULL AND k.key_type='email' AND k.key_value=lower(trim(p_email)))
+     OR (nullif(trim(p_phone),'') IS NOT NULL AND k.key_type='phone'
+       AND k.key_value=regexp_replace(p_phone,'[^+0-9]','','g'));
+  INSERT INTO public.contacts(full_name,phone,email,preferred_contact_method,notes)
+  VALUES(trim(p_full_name),p_phone,p_email,p_preferred_contact_method,NULL) RETURNING id INTO v_contact;
+  INSERT INTO public.leads(contact_id,status,source,preferred_date,preferred_time,attendee_count,additional_questions)
+  VALUES(v_contact,'Request received',p_source,p_preferred_date,p_preferred_time,p_attendee_count,p_additional_questions)
+  RETURNING id,reference INTO v_lead,v_reference;
+  INSERT INTO public.enquiries(lead_id,channel,message)
+  VALUES(v_lead,CASE WHEN p_source='Manual registration' THEN 'manual' ELSE 'inspection_form' END,p_message)
+  RETURNING id INTO v_enquiry;
+  IF p_interests IS NOT NULL AND jsonb_array_length(p_interests)>0 THEN
+    INSERT INTO public.enquiry_interests(enquiry_id,interest)
+    SELECT v_enquiry,elem FROM jsonb_array_elements_text(p_interests) AS elem;
+  END IF;
+  INSERT INTO public.inspections(lead_id,scheduling_state,requested_date,requested_time)
+  VALUES(v_lead,'requested',p_preferred_date,p_preferred_time);
+  RETURN jsonb_build_object('lead_id',v_lead,'reference',v_reference,'contact_id',v_contact,'candidate_matches',v_candidates);
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public.capture_lead(text,text,text,text,text,date,text,integer,text,jsonb,text,text) FROM PUBLIC,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.capture_lead(text,text,text,text,text,date,text,integer,text,jsonb,text,text) TO service_role;
