@@ -146,12 +146,22 @@ export function useInteractionsForLead(leadId: string | null) {
   return rows;
 }
 
-export async function setLeadStatus(leadId: string, next: string): Promise<string | null> {
-  const { error } = await supabase
+export async function setLeadStatus(
+  leadId: string,
+  expectedStatus: string,
+  next: string
+): Promise<string | null> {
+  // Compare-and-set: do not overwrite a status changed by another staff member.
+  // The database still enforces the legal transition and capability rules.
+  const { data, error } = await supabase
     .from('leads')
     .update({ status: next })
-    .eq('id', leadId);
-  return error ? error.message : null;
+    .eq('id', leadId)
+    .eq('status', expectedStatus)
+    .select('id')
+    .maybeSingle();
+  if (error) return error.message;
+  return data ? null : 'The lead status changed or is no longer available. Refresh and try again.';
 }
 
 export async function confirmInspection(
