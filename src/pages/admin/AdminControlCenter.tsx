@@ -229,9 +229,8 @@ function AdminDashboard() {
                         onConfirm={async (date, time) => {
                           const { confirmInspection } = await import('@/lib/crm');
                           const err = await confirmInspection(i.id, date, time);
-                          if (err) return false;
                           reloadInspections();
-                          return true;
+                          return err;
                         }}
                       />
                     )}
@@ -321,10 +320,11 @@ function LeadTimeline({ leadId, contactId, reloadLead }: { leadId: string; conta
   );
 }
 
-function ConfirmInline({ onConfirm }: { onConfirm: (date: string, time: string) => Promise<boolean> }) {
+function ConfirmInline({ onConfirm }: { onConfirm: (date: string, time: string) => Promise<string | null> }) {
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   return (
     <div className="flex flex-wrap items-end gap-2">
       <label className="grid gap-1">
@@ -338,16 +338,23 @@ function ConfirmInline({ onConfirm }: { onConfirm: (date: string, time: string) 
       <button
         type="button"
         className="btn-primary text-[13px]"
-        disabled={busy || !date}
+        disabled={busy || !date || !time.trim()}
         onClick={async () => {
+          if (busy) return;
           setBusy(true);
-          const ok = await onConfirm(date, time);
-          setBusy(false);
-          if (!ok) alert('Could not confirm the inspection.');
+          setError(null);
+          try {
+            setError(await onConfirm(date, time.trim()));
+          } catch {
+            setError('Could not confirm the inspection.');
+          } finally {
+            setBusy(false);
+          }
         }}
       >
         {busy ? 'Confirming...' : 'Confirm inspection'}
       </button>
+      {error && <p className="field-error" role="alert">{error}</p>}
     </div>
   );
 }
