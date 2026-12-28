@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   LEAD_STATUSES,
   nextStatuses,
@@ -28,18 +28,25 @@ export default function LeadStatusControl({
 
   const options = nextStatuses(currentStatus as LeadStatus);
   const [closeCap, setCloseCap] = useState<boolean | null>(null);
-  if (closeCap === null && options.some((s) => requiresCloseCap(s, currentStatus as LeadStatus))) {
-    void checkCap('lead.close').then(setCloseCap);
-  }
+  const needsCloseCap = options.some((s) => requiresCloseCap(s, currentStatus as LeadStatus));
+  useEffect(() => {
+    if (!needsCloseCap) return;
+    let active = true;
+    void checkCap('lead.close').then((allowed) => {
+      if (active) setCloseCap(allowed);
+    });
+    return () => { active = false; };
+  }, [needsCloseCap]);
   const canClose = closeCap === true;
 
   const apply = async (next: LeadStatus) => {
     setBusy(true);
     setError(null);
-    const err = await setLeadStatus(leadId, next);
+    const err = await setLeadStatus(leadId, currentStatus, next);
     setBusy(false);
     if (err) {
-      setError('The change was rejected. You may not have permission for this transition.');
+      setError(err);
+      onChanged();
       return;
     }
     onChanged();
