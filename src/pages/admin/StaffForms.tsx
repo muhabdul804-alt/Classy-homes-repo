@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { registerManualLead, recordInteraction } from '@/lib/crm';
 
 // Two quick-action forms used by both workspaces: manual customer + lead
@@ -18,12 +18,19 @@ export function ManualRegistrationForm({ onDone }: { onDone: () => void }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [reference, setReference] = useState<string | null>(null);
+  const attempt = useRef<{ payload: string; key: string } | null>(null);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (busy) return;
     setBusy(true);
     setError(null);
+    const payload = JSON.stringify([fullName.trim(), phone.trim(), email.trim(), method, message.trim(), date, time]);
+    if (!attempt.current || attempt.current.payload !== payload) {
+      attempt.current = { payload, key: crypto.randomUUID() };
+    }
     const result = await registerManualLead({
+      requestId: attempt.current.key,
       fullName: fullName.trim(),
       phone: phone.trim(),
       email: email.trim() || null,
@@ -38,6 +45,14 @@ export function ManualRegistrationForm({ onDone }: { onDone: () => void }) {
       return;
     }
     setReference(result.reference ?? '');
+    setFullName('');
+    setPhone('');
+    setEmail('');
+    setMethod('phone');
+    setMessage('');
+    setDate('');
+    setTime('');
+    attempt.current = null;
     onDone();
   };
 
