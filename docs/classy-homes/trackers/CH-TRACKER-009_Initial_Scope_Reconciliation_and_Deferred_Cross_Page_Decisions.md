@@ -229,3 +229,12 @@ Commits: a6b31dd1de65fc3c65c74843e48300170b0397e4, b96ce48cb991fbf3f4ee5d3df6499
 - The opportunity transition rules are a conservative implementation interpretation of the approved stage list, not an explicitly documented transition matrix. Reconcile against source authority before adoption.
 - Remaining CRM work: manual assignment staff picker, automatic candidate discovery/review, follow-up task integration, opportunity stage history display, transaction linkage if separately authorised, complete Growth Intelligence hierarchy and journey linkage.
 - No static or live checks performed; migrations 0020 and prior branch migrations remain unapplied. Main unchanged.
+
+
+## Batch 009 — Pre-test reconciliation boundaries
+
+The follow-up workflow, candidate discovery, opportunity history and manual opportunity stage correction were added on the audit branch. The user explicitly authorised manual correction of opportunity stages, including reopening; this is separate from lead status permissions. Existing evidence establishes Manager lead-status permissions, not Manager opportunity permissions. Opportunity access therefore remains Admin-only pending authoritative role confirmation.
+
+The opportunity pipeline is approved as a distinct CRM data architecture (REQ-016). Transaction completion remains deferred under REQ-049/050; no transaction model, automatic transaction creation or transaction linkage is authorised by this reconciliation. Growth reporting remains limited to actual captured lead sources, lead status history and recorded events. Platform expenditure, creative attribution and full journey linkage require authoritative data sources and verified relationships; they are not represented as completed.
+
+Before live testing: inspect and correct all newly added migrations and interfaces, including staff role verification, opportunity history schema, navigation, and the coexistence of legacy follow_up_tasks and new lead_followups. Run TypeScript, lint, build and migration static checks before applying any migrations. Live testing must use an authorised non-production environment and approved accounts.
