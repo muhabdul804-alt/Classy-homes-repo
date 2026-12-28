@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase, useAuth } from '@/lib/auth';
 import RequireStaff from './RequireStaff';
-import { useLeadRows, useContactRows, useInspectionRows, type LeadRow } from '@/lib/crm';
+import { useLeadRows, useContactRows, useInspectionRows } from '@/lib/crm';
 import { useCapabilities, checkCap } from '@/lib/capabilities';
 import LeadStatusControl, { StatusBadge } from './LeadStatusControl';
 import LeadQualificationDetails from './LeadQualificationDetails';
@@ -32,7 +32,6 @@ function AdminDashboard() {
   const { contacts, error: contactErr, reload: reloadContacts } = useContactRows();
   const { inspections, error: inspErr, reload: reloadInspections } = useInspectionRows();
   const caps = useCapabilities(['user.manage', 'inspection.review', 'lead.close', 'attribution.view']);
-  const [selectedLead, setSelectedLead] = useState<LeadRow | null>(null);
   const [selectedInspection, setSelectedInspection] = useState<string | null>(null);
   const [health, setHealth] = useState<Array<{ component: string; status: string; detail: string | null; checked_at: string }>>([]);
 
@@ -176,11 +175,9 @@ function AdminDashboard() {
           <section className="max-w-6xl">
             {contactErr && <p className="field-error">{contactErr}</p>}
             <h2 className="text-2xl font-semibold text-ink">Contacts directory</h2>
-            {selectedLead === null && (
               <div className="mt-6 max-w-2xl">
                 <ManualRegistrationForm onDone={reloadContacts} />
               </div>
-            )}
             <div className="mt-6 overflow-x-auto bg-white border border-line rounded-sm">
               <table className="w-full text-left text-[15px]">
                 <thead>
