@@ -369,14 +369,14 @@ function ConfirmInline({ onConfirm }: { onConfirm: (date: string, time: string) 
 }
 
 function UsersPanel() {
-  const [rows, setRows] = useState<Array<{ email: string; role_id: string; active: boolean; created_at: string }> | null>(null);
+  const [rows, setRows] = useState<Array<{ email: string; role_id: string; provisioned_at: string | null; created_at: string }> | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
   useEffect(() => {
     (async () => {
       const { data, error: e } = await supabase
         .from('authorized_accounts')
-        .select('email, role_id, active, created_at')
+        .select('email, role_id, provisioned_at, created_at')
         .order('created_at', { ascending: false });
       if (e) setErr('The allowlist could not be read with this account.');
       else setRows(data ?? []);
@@ -407,7 +407,7 @@ function UsersPanel() {
                 <tr key={r.email} className="border-b border-line last:border-0">
                   <td className="px-4 py-3">{r.email}</td>
                   <td className="px-4 py-3">{r.role_id}</td>
-                  <td className="px-4 py-3">{r.active ? 'Yes' : 'No'}</td>
+                  <td className="px-4 py-3">{r.provisioned_at ? 'Yes' : 'No'}</td>
                   <td className="px-4 py-3">{new Date(r.created_at).toLocaleDateString()}</td>
                 </tr>
               ))}
