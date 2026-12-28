@@ -35,7 +35,7 @@ export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; 
   const [stage, setStage] = useState(1);
   const [form, setForm] = useState<FormState>(EMPTY);
   const [error, setError] = useState<string | null>(null);
-  const { submit } = useLeadSubmission();
+  const { submit, submitting } = useLeadSubmission();
 
   useEffect(() => {
     if (isOpen) trackEvent({ eventName: 'inspection_modal_opened' });
@@ -56,6 +56,7 @@ export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; 
   const validPhone = (v: string) => /^[+0-9][0-9\s\-()]{6,}$/.test(v);
 
   const continueStage = async () => {
+    if (submitting) return;
     setError(null);
     if (stage === 1) {
       if (!require(form.fullName.trim().length >= 2, FORM_NAV.validation.requiredField)) return;
@@ -97,7 +98,7 @@ export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; 
         ...form,
         email: form.email === '' ? null : form.email,
       });
-      if (result.ok) {
+      if (result.ok && result.reference) {
         trackEvent({ eventName: 'inspection_form_submitted' });
         if (result.reference) {
           try {
@@ -121,10 +122,8 @@ export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; 
 
   if (!isOpen) return null;
 
-  if (phase === 'done') {
-    return (
-      <ThankYouRedirect reference={submissionReference} />
-    );
+  if (phase === 'done' && submissionReference) {
+    return <ThankYouRedirect reference={submissionReference} />;
   }
 
   return (
@@ -291,7 +290,7 @@ export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; 
                     {FORM_NAV.back}
                   </button>
                 )}
-                <button type="button" className="btn-primary flex-1" onClick={continueStage}>
+                <button type="button" className="btn-primary flex-1" disabled={submitting} onClick={continueStage}>
                   {stage === 5 ? FORM_NAV.submit : FORM_NAV.continue}
                 </button>
               </div>
@@ -321,12 +320,10 @@ export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; 
   );
 }
 
-function ThankYouRedirect({ reference }: { reference: string | undefined }) {
+function ThankYouRedirect({ reference }: { reference: string }) {
   useEffect(() => {
-    const url = reference
-      ? `/gde/de-rawlings/thank-you?ref=${encodeURIComponent(reference)}`
-      : '/gde/de-rawlings/thank-you';
-    window.location.assign(url);
+    if (!reference) return;
+    window.location.assign(`/gde/de-rawlings/thank-you?ref=${encodeURIComponent(reference)}`);
   }, [reference]);
   return null;
 }
