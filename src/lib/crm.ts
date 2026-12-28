@@ -180,8 +180,12 @@ export async function confirmInspection(
       confirmed_at: new Date().toISOString(),
       confirmed_by: userId,
     })
-    .eq('id', inspectionId);
-  return error ? error.message : null;
+    .eq('id', inspectionId)
+    .eq('scheduling_state', 'requested')
+    .select('id')
+    .maybeSingle();
+  if (error) return error.message;
+  return data ? null : 'The inspection changed or is no longer available. Refresh and try again.';
 }
 
 export async function registerManualLead(input: {
