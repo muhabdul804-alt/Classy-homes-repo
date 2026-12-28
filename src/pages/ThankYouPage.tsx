@@ -14,7 +14,7 @@ export default function ThankYouPage() {
   usePageMeta({
     title: THANK_YOU.heading,
     description: THANK_YOU.intro[0] ?? '',
-    path: '/gde/thank-you',
+    path: '/gde/de-rawlings/thank-you',
     noindex: true,
   });
   const reference = params.get('ref') ?? '';
@@ -27,10 +27,12 @@ export default function ThankYouPage() {
     try {
       const raw = sessionStorage.getItem('ch_last_submission');
       if (raw) {
-        const parsed = JSON.parse(raw) as { preferred_date?: string; preferred_time?: string; attendee_count?: number | null };
-        setDate(parsed.preferred_date ?? '');
-        setTime(parsed.preferred_time ?? '');
-        setAttendees(parsed.attendee_count ? String(parsed.attendee_count) : '');
+        const parsed = JSON.parse(raw) as { reference?: string; preferred_date?: string; preferred_time?: string; attendee_count?: number | null };
+        if (reference && parsed.reference === reference) {
+          setDate(parsed.preferred_date ?? '');
+          setTime(parsed.preferred_time ?? '');
+          setAttendees(parsed.attendee_count ? String(parsed.attendee_count) : '');
+        }
       }
     } catch {
       /* ignore */
