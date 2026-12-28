@@ -24,6 +24,10 @@ export default function ThankYouPage() {
 
   useEffect(() => {
     trackEvent({ eventName: 'inspection_thankyou_viewed' });
+  }, []);
+
+  useEffect(() => {
+    setDate(''); setTime(''); setAttendees('');
     try {
       const raw = sessionStorage.getItem('ch_last_submission');
       if (raw) {
@@ -37,7 +41,7 @@ export default function ThankYouPage() {
     } catch {
       /* ignore */
     }
-  }, []);
+  }, [reference]);
 
   const followUp = WHATSAPP_MESSAGES.find((m) => m.context === 'Inspection Request Follow-up — Thank-you Page');
   const followUpHref = followUp
