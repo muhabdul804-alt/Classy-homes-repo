@@ -171,7 +171,7 @@ export async function confirmInspection(
 ): Promise<string | null> {
   const { data: sessionData } = await supabase.auth.getSession();
   const userId = sessionData.session?.user?.id ?? null;
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from('inspections')
     .update({
       scheduling_state: 'confirmed',
