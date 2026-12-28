@@ -68,3 +68,64 @@ No tests or live migrations are claimed by this register.
 These are branch corrections, not deployment approval. No live migration or test execution is claimed.
 
 | D-015 / REQ-017 identity conflict discovered during governing review | Replaced website capture's single-match contact reuse with candidate-only matching and a distinct new contact; no phone/email-based automatic merge | Shared-contact negative tests and authorised merge workflow audit remain required |
+
+
+## Batch 004 — governing reconciliation (static evidence only)
+
+### Source inventory and authority
+
+DOC-001 v1.2 §3 confirms **five original source files**, not thirteen separately archived documents. The original materials contain multiple prompt rounds, revisions and specifications. The repository has SRC-001–005 and governing DOC-001–005. This reconciliation uses DOC-003 v1.1 and DOC-004 v1.4 as controlling decision/requirements records, DOC-005 v1.3 as execution control, and original SRC-001–005 as historical evidence. The separate “13 original documents” description is not supported by the approved source manifest; do not invent missing files.
+
+### Requirement-to-code findings
+
+| Requirement | Static implementation evidence | Reconciliation outcome |
+|---|---|---|
+| REQ-001 first-release scope | App.tsx exposes GDE, De Rawlings, thank-you and staff routes only | Seller/Buyer public journeys remain absent; no dormant commercial workflow activation observed in route inventory |
+| REQ-002 canonical routes | App.tsx and ThankYouPage.tsx | Three public paths match; direct route and refresh require browser test |
+| REQ-003 optional GDE | GdePage.tsx skip and CTA both navigate to canonical property path | Static match; browser test pending |
+| REQ-004 fourteen sections | PropertyPage.tsx numbered sections 1–14 | Static order present; mobile/render test pending |
+| REQ-005 copy fidelity | src/content/gde.ts, property.ts, inspection-form.ts, thank-you.ts | Copy-bearing modules exist; complete DOC-002 Copy-ID/verbatim audit remains open. Do not infer compliance from comments |
+| REQ-006 six location categories | PropertyPage.tsx renders S.LOCATION.cards | Verify actual category labels and source Copy IDs in full content audit |
+| REQ-007 primary inspection CTA | PropertyPage.tsx opens InspectionModal from hero, inspection and final sections | Static wiring present; visual hierarchy and mobile verification pending |
+| REQ-008/046 distinct contact pathways and verified destinations | WhatsApp number null; phone destination in content; map placeholder | WhatsApp remains inactive; telephone and map require external verification before release. Do not treat source comments as current business confirmation |
+| REQ-009/010 mobile sticky and Speak to Perry | PropertyPage.tsx | No fixed bottom CTA observed; exact placement and label audit pending |
+| REQ-011 five-stage form | InspectionModal.tsx and inspection-form.ts | Five stages present; D-024 proposals not rendered; exact option baseline and full copy status remain to verify |
+| REQ-012–014 durable/idempotent capture | submit-lead and migrations 0014/0015 | Branch now uses atomic capture and fail-closed claims; migrations not applied or tested. Historical unresolved claims require evidence-based review; no blind deletion |
+| REQ-015 eight lead statuses | leadStatus.ts and database lifecycle migrations | Static status set and transition code present; server/client matrix and stale-update tests pending |
+| REQ-016 separate opportunity pipeline | AdminControlCenter.tsx | Opportunity module explicitly dormant; relationship detail remains pending; do not equate Opportunity progressing with opportunity stage |
+| REQ-017 contact identity | capture_lead replacement in 0015, identity-key trigger | Candidate-only website capture; merge workflow and shared-contact negative tests pending |
+| REQ-018 append-only histories | lifecycle/report migrations | Report amendment locking added; full status, interaction and merge auditability still requires schema/runtime review |
+| REQ-019 three-way data separation | tracking.ts, track-event, CRM tables | Separate modules and payload sanitisation exist; network/schema inspection required |
+| REQ-020/038 attribution continuity and campaign hierarchy | tracking.ts, track-event | Basic visitor/session/journey and attribution capture present; full hierarchy and immutable-first-touch runtime verification pending |
+| REQ-021/022/023 tracking governance | GdePage.tsx, PropertyPage.tsx, tracking.ts, track-event | Event names exist but PropertyPage currently emits some open/enquiry events on close and invokes WhatsApp click tracking during render. Consent handling and five-second handoff remain unverified. Defer corrections to final tracking reconsolidation; do not count clicks as handoffs |
+| REQ-024/025/026 staff access | auth.tsx, RequireStaff, role/capability migrations | Found critical defect: readRole rejected Manager unless all Admin-only capabilities passed. Corrected role resolution using shared contact.view and Admin user.manage; sign-in now routes Admin and Manager to their respective workspaces. Server-side permissions remain authoritative; signed-in tests pending |
+| REQ-027 public endpoint protection | submit-lead and track-event | Required-field checks exist; exact option allowlists, request limits, abuse controls and malformed-input tests remain open |
+| REQ-028/029 secrets/privacy | client env use and tracking consent | Static review does not prove deployed secrets, retention, legal wording or consent network behaviour; controlled environment and policy verification required |
+| REQ-030 inspection scheduling | crm.ts confirmInspection, staff pages | Compare-and-set confirmation and date/time requirements present; requested vs confirmed semantics and role tests pending |
+| REQ-031/032 email | submit-lead notification queue | Approved subjects/recipient in code; delivery intentionally suppressed pending Resend configuration. No email delivery claim |
+| REQ-033 analytics/ad readiness | tracking and SEO modules | No verified external advertising configuration; do not activate or claim readiness without credentials and consent review |
+| REQ-034/035 Control Center/CRM | AdminControlCenter, ManagerWorkspace, crm.ts | Initial CRM panels exist; OPERATE/ANALYSE structure, authoritative records, qualification display, full journey timelines and required navigation remain partial |
+| REQ-036 property/inventory | Existing database migrations and public content | Unit-level governance, verification metadata and publishable facts need deeper schema review; public facts remain release dependency |
+| REQ-037 Growth Intelligence | Admin Control Center comments and dormant views | Five-level dashboard not demonstrated; current tracker cannot substitute for implemented views |
+| REQ-039 SEO | seo.ts, public/admin pages | Canonical metadata engine exists; all routes remain noindex for review. Admin sign-in canonical was corrected from /admin/sign-in to /admin. Sitemap/robots/structured-data and launch indexability remain open |
+| REQ-040/041 accessibility and media | public/staff components | Dialog lacks demonstrated focus trap/restore and complete keyboard verification; authentic media still external dependency. WCAG and performance require actual tests |
+| REQ-042–045 recovery, monitoring, release/environment | migrations, trackers, GitHub branch | No backup/recovery, environment separation, deployment or migration execution claim. Historical tracker results do not validate branch corrections |
+| REQ-047/048 facts and resilience | property copy, atomic capture | Fact/legal verification remains external; transactional capture correction exists but outage, rollback and retry behaviour require live tests |
+| REQ-049/050 deferred workflows | route and Admin module inventory | No active referral commission, transaction completion or AI workflow observed; preserve explicit boundary |
+
+### Newly identified corrections and unresolved discrepancies
+
+1. **Manager authentication blocker — corrected.** Previous readRole required three Admin-only capabilities and always returned manager:false. Approved Manager accounts could never pass RequireStaff. Role classification now checks shared contact.view and Admin user.manage; sign-in routes each authorised role to its workspace. This is a static correction, not a signed-in pass.
+2. **Admin canonical metadata — corrected.** The actual authentication route is /admin, not /admin/sign-in.
+3. **Tracking defects — deferred to final tracking reconsolidation.** PropertyPage calls whatsappHrefFor during rendering, producing false click events; accordion close handlers reuse open/enquiry event names. Existing historical test register PASS entries cannot be treated as proof for this branch.
+4. **Review-only SEO posture — intentional.** Public pages remain noindex until launch authority. Do not silently enable indexing while fixing metadata.
+5. **Source inventory correction.** Five original source files are present per DOC-001. A “13 documents” count is not independently established by the source manifest.
+6. **Historical claims and migrations.** New migration 0015 and all branch changes remain unapplied/untested. Existing unresolved claim rows must be inspected against actual lead evidence during controlled database testing; migration application and rollback verification are also live-test gates.
+
+### Next validation order
+
+1. Finish source-to-code copy, inspection-option, CRM schema, role/RLS and dashboard reconciliation; correct independently authorised discrepancies.
+2. Run lint/typecheck/build and migration static checks.
+3. Apply migrations only in the authorised non-production environment; inspect historical claim rows without mutating them automatically.
+4. Execute concurrency, retry, rollback, identity, staff-role and browser tests.
+5. Record exact results against the current branch commit. Historical tests remain historical evidence only.
