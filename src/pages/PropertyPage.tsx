@@ -484,7 +484,7 @@ export default function PropertyPage() {
         </div>
       </section>
 
-      {modalOpen && <InspectionModal onClose={() => setModalOpen(false)} />}
+      <InspectionModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
     </main>
   );
 }
