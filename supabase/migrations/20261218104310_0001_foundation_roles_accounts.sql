@@ -26,6 +26,9 @@ accounts are provisioned only into the allowlist by an Admin.
 - No auto-provisioning trigger; provisioning is an explicit Admin action.
 */
 
+CREATE SCHEMA IF NOT EXISTS extensions;
+CREATE EXTENSION IF NOT EXISTS citext WITH SCHEMA extensions;
+
 CREATE TABLE IF NOT EXISTS roles (
   id text PRIMARY KEY,
   description text NOT NULL
