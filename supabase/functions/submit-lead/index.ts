@@ -79,6 +79,19 @@ Deno.serve(async (req: Request) => {
       return json({ error: 'Invalid phone' }, 400);
     }
     if (body.email && !validEmail(body.email)) return json({ error: 'Invalid email' }, 400);
+    if (!body.preferredContactMethod || !(body.preferredContactMethod in CONTACT_METHODS)) {
+      return json({ error: 'Invalid contact method' }, 400);
+    }
+    const requiredAnswers = [body.lookingFor, body.propertyPreference, body.purchaseTimeframe,
+      body.fundingPosition, body.priceComfort, body.decisionRole];
+    if (requiredAnswers.some((answer) => !isNonEmptyString(answer))) {
+      return json({ error: 'Missing required qualification answer' }, 400);
+    }
+    if (!isNonEmptyString(body.preferredDate) || !isNonEmptyString(body.preferredTime)
+      || !Number.isInteger(body.attendeeCount) || (body.attendeeCount ?? 0) < 1) {
+      return json({ error: 'Invalid inspection preferences' }, 400);
+    }
+
 
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL') ?? '',
