@@ -15,6 +15,6 @@ jobs:
         with:
           version: latest
       - name: Start isolated local Supabase
-        run: supabase start -x studio,imgproxy,inbucket,storage-api,edge-runtime,logflare,vector,supavisor
+        run: supabase start
       - name: Apply migration chain
         run: supabase db reset
