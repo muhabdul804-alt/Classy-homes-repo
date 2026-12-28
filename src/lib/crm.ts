@@ -197,8 +197,13 @@ export async function registerManualLead(input: {
   enquiryMessage: string | null;
   preferredDate: string | null;
   preferredTime: string | null;
+  details: {
+    whatsapp_number: string | null; source_channel: string; source_detail: string | null;
+    property_interest: string | null; unit_interest: string | null; requirements: string | null;
+    assigned_staff: string | null; next_action: string | null; follow_up_date: string | null; factual_notes: string | null;
+  };
 }): Promise<{ reference?: string; error?: string }> {
-  const { data, error } = await supabase.rpc('register_manual_lead_atomic', {
+  const { data, error } = await supabase.rpc('register_manual_lead_with_details', {
     p_request_id: input.requestId,
     p_full_name: input.fullName,
     p_phone: input.phone,
@@ -207,6 +212,7 @@ export async function registerManualLead(input: {
     p_message: input.enquiryMessage,
     p_date: input.preferredDate,
     p_time: input.preferredTime,
+    p_details: input.details,
   });
   if (error) return { error: error.message };
   return typeof data?.reference === 'string'
