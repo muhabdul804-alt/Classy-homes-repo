@@ -6,7 +6,7 @@ import { useLeadSubmission, type LeadSubmission } from '@/lib/leads';
 // Five-stage inspection modal. Pending refinements are not active.
 // State remains mounted when closed so an active request can be resumed.
 
-interface FormState extends LeadSubmission {}
+type FormState = LeadSubmission;
 
 const EMPTY: FormState = {
   fullName: '',
