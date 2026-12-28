@@ -199,3 +199,23 @@ Important: source occurrence is not publication approval. CE-002 requires exact 
 Source authority: original SRC-005 Manager capabilities; existing CRM lifecycle trigger and capability catalogue; DOC-004 REQ-015/017/024–026. The UI labels are internal staff labels sourced from the form content module; their use does not establish public copy approval. Commits: 72836696aee01e71fbce81f51ffb26da6288d4c6, 51789108bac39518215a38ae93a1d8a8862a6b0c, 2372f7f06280a75c481bca3b5398e9e48720e282, d263ee8b199e6d26bf8357d8f4b191f92f73c907, 1443c35346422a08174d4c3c2d5e9198b45287fd.
 
 No migration, static check, browser test or live test was run in this batch. Next implementation priority remains the authorised manual-registration field and provenance completion, followed by identity resolution and the remaining CRM/dashboard foundations.
+
+
+## Batch 007 — Manual provenance, identity, opportunities and Growth Intelligence
+
+### Implemented on audit branch
+- **Manual registration:** migration 0017 adds lead-linked offline enquiry provenance and operational details. The new authenticated RPC wraps the existing atomic registration, validates the approved manual source categories, records only manually supplied information, and preserves idempotent registration. Staff form now captures source, WhatsApp number, property/unit interest, requirements, assignment reference, next action, follow-up and factual notes. No website session or campaign attribution is invented.
+- **Identity:** migration 0018 adds an authorised evidence-recorded merge RPC. It locks both contacts, requires method, evidence reference and reason, preserves original records and prevents automatic or chained merges. Migration 0019 blocks direct authenticated modification of merge pointers and revokes direct manual-registration bypass.
+- **Opportunity foundation:** migration 0018 creates independent opportunities and stage history with the seven SRC-005 section 11.5 stages. Lead linkage is optional and unique; no automatic transaction, closure or commercial workflow is created. Only Admin reads are granted; opportunity writes and stage-transition workflow remain unimplemented.
+- **Growth Intelligence:** Admin-only read surface added for the five approved levels. Funnel event counts and lead records use existing authoritative data. Campaign metrics, creative attribution and lead-linked timelines explicitly remain unavailable rather than fabricated. Event sample is capped at the latest 1,000; it is not a complete reporting implementation.
+- **Manual-registration bypass:** old direct authenticated RPC execution revoked. The detailed wrapper is now the intended authenticated entry point.
+
+### Decisions and remaining gates
+- The assignment input currently accepts an account UUID rather than a verified staff picker; the database FK verifies account existence but not operational suitability. Replace with a role-appropriate staff selector before release.
+- Manual candidate search and staff candidate-review UI are not yet implemented. The merge RPC records staff-supplied evidence but does not independently verify its external truth; the authorised reviewer remains responsible. Historical identity records remain unmerged.
+- Opportunity creation, stage transition history writes, contact/lead relationship rules, CRM navigation and transaction linkage remain pending. The new tables are a foundation, not a completed opportunity workflow.
+- Growth Intelligence campaign/creative hierarchy, complete funnel aggregation, individual lead profiles and journey linkage remain pending. Current event counts are explicitly bounded and not conversion rates.
+- Existing contact merge records and old leads were not migrated or inferred. No production records were altered.
+- Migrations 0017–0019 have not been applied. No TypeScript, lint, build, SQL execution, RLS, signed-in role or browser tests were run. Main remains unchanged.
+
+Commits: a6b31dd1de65fc3c65c74843e48300170b0397e4, b96ce48cb991fbf3f4ee5d3df64998bc200346da, 9837591d313567ccd579ee40358f9994d03721bb, f1c7ec6d4bbc44407cc0a103d6092b9b47fb5ed7, a50d397181c0317ee9e26983c976298c6aba2432, fb8a53e14563f9632d8fbc3a88e1d5be5707a515, bac2b90c454eb462adeb1f97ececd44337920c44.
