@@ -6,6 +6,7 @@ import { useLeadRows, useContactRows, useInspectionRows, type LeadRow } from '@/
 import { useCapabilities, checkCap } from '@/lib/capabilities';
 import LeadStatusControl, { StatusBadge } from './LeadStatusControl';
 import LeadQualificationDetails from './LeadQualificationDetails';
+import LeadFollowups from './LeadFollowups';
 import GrowthIntelligence from './GrowthIntelligence';
 import OpportunityWorkflow from './OpportunityWorkflow';
 import ContactResolution from './ContactResolution';
@@ -217,6 +218,7 @@ function AdminDashboard() {
           </section>
         )}
 
+        {panel === 'leads' && <LeadFollowups leads={leads ?? []} />}
         {panel === 'inspections' && (
           <section className="max-w-6xl">
             {inspErr && <p className="field-error">{inspErr}</p>}
