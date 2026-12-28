@@ -1,0 +1,20 @@
+name: Database migration verification
+on:
+  push:
+    branches: [audit/initial-journey-corrections]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  migrations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Start isolated local Supabase
+        run: supabase start -x studio,imgproxy,inbucket,storage-api,edge-runtime,logflare,vector,supavisor
+      - name: Apply migration chain
+        run: supabase db reset
