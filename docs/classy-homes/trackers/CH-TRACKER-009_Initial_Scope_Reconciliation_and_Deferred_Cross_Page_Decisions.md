@@ -185,3 +185,17 @@ Important: source occurrence is not publication approval. CE-002 requires exact 
 - **Not completed by static review:** exact per-placement Copy-ID approval map; factual/property verification; role and database execution tests; migration application/rollback; browser/accessibility checks; integration configuration; final tracking reconsolidation.
 - **Implementation sequence after this register:** correct Manager non-closing status capability and staff UI; complete structured manual registration and qualification display; implement verified-evidence contact resolution foundation; complete approved opportunity/CRM and dashboard foundations; resolve source-authorised accessibility/SEO issues; then run lint, TypeScript, build and SQL/static migration checks before controlled live tests.
 - **Release posture:** audit branch only; main unchanged; no live deployment, migration or test pass is claimed.
+
+
+## Batch 006 — Manager progression and staff qualification visibility
+
+| Finding | Correction on audit branch | Remaining verification |
+|---|---|---|
+| SRC-005 permits Manager to update permitted lead statuses and lists Update Lead Outcome; the original seed omitted lead.advance | Migration 0016 grants Manager lead.advance only. Existing database transition trigger and lead.close restriction remain unchanged. | Apply in controlled environment; verify permitted Manager transitions succeed and closing/reopening fails. |
+| Authenticated leads UPDATE was table-wide | Migration 0016 restricts authenticated direct updates to the status column and requires advance or close capability in RLS. Service-role capture and existing server-side workflows are not changed. | Check all branch callers, migration ordering and database privileges; verify authorised status updates and rejected non-status updates. |
+| Staff status panel checked only lead.close | LeadStatusControl now checks both advance and close capabilities, enables only permitted actions, and leaves server-side transition validation authoritative. | TypeScript/build and signed-in Admin/Manager negative tests. |
+| Structured qualification answers were captured but invisible in staff CRM | Added a read-only, lazy-loaded qualification panel to Admin and Manager lead records. It reads the lead-linked schema-v1 record under lead.view RLS, uses inspection-form field labels, and does not reconstruct missing historical answers. | Verify schema-v1 rendering, no-record behaviour, RLS denial and staff access after migration 0015. |
+
+Source authority: original SRC-005 Manager capabilities; existing CRM lifecycle trigger and capability catalogue; DOC-004 REQ-015/017/024–026. The UI labels are internal staff labels sourced from the form content module; their use does not establish public copy approval. Commits: 72836696aee01e71fbce81f51ffb26da6288d4c6, 51789108bac39518215a38ae93a1d8a8862a6b0c, 2372f7f06280a75c481bca3b5398e9e48720e282, d263ee8b199e6d26bf8357d8f4b191f92f73c907, 1443c35346422a08174d4c3c2d5e9198b45287fd.
+
+No migration, static check, browser test or live test was run in this batch. Next implementation priority remains the authorised manual-registration field and provenance completion, followed by identity resolution and the remaining CRM/dashboard foundations.
