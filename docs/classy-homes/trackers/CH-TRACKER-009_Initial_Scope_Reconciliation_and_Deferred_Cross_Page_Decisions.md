@@ -43,7 +43,7 @@ Required record fields:
 
 ## Validation gates
 
-Before final initial-scope reconciliation: inspect the original 13 source documents and governing DOC-001–005, reconcile each relevant requirement against live code, and record discrepancies. Existing five governing documents and implementation trackers do not replace the original source audit.
+Before final initial-scope reconciliation: inspect the five original source files (including their historical prompts, copies and specifications) and governing DOC-001–005, reconcile each relevant requirement against branch code, and record discrepancies. Existing governing documents and implementation trackers do not replace the original source audit.
 
 After a substantial code batch: lint, typecheck and build. After journey implementation: browser tests. Before release: controlled Supabase migration and role tests, end-to-end verification, tracking reconciliation, operational dependencies and deployment approval.
 
@@ -74,7 +74,7 @@ These are branch corrections, not deployment approval. No live migration or test
 
 ### Source inventory and authority
 
-DOC-001 v1.2 §3 confirms **five original source files**, not thirteen separately archived documents. The original materials contain multiple prompt rounds, revisions and specifications. The repository has SRC-001–005 and governing DOC-001–005. This reconciliation uses DOC-003 v1.1 and DOC-004 v1.4 as controlling decision/requirements records, DOC-005 v1.3 as execution control, and original SRC-001–005 as historical evidence. The separate “13 original documents” description is not supported by the approved source manifest; do not invent missing files.
+DOC-001 v1.2 §3 confirms **five original source files**, not thirteen separately archived documents. The original materials contain multiple prompt rounds, revisions and specifications. The repository has SRC-001–005 and governing DOC-001–005. This reconciliation uses DOC-003 v1.1 and DOC-004 v1.4 as controlling decision/requirements records, DOC-005 v1.3 as execution control, and original SRC-001–005 as historical evidence. The earlier “13 original documents” wording referred to historical prompts, copies and specifications contained in the source material, not thirteen separately archived source files; no source files are inferred missing.
 
 ### Requirement-to-code findings
 
@@ -119,7 +119,7 @@ DOC-001 v1.2 §3 confirms **five original source files**, not thirteen separatel
 2. **Admin canonical metadata — corrected.** The actual authentication route is /admin, not /admin/sign-in.
 3. **Tracking defects — deferred to final tracking reconsolidation.** PropertyPage calls whatsappHrefFor during rendering, producing false click events; accordion close handlers reuse open/enquiry event names. Existing historical test register PASS entries cannot be treated as proof for this branch.
 4. **Review-only SEO posture — intentional.** Public pages remain noindex until launch authority. Do not silently enable indexing while fixing metadata.
-5. **Source inventory correction.** Five original source files are present per DOC-001. A “13 documents” count is not independently established by the source manifest.
+5. **Source inventory correction.** Five original source files are present per DOC-001. The approved source-file inventory is five; historical prompts and copies remain part of the review evidence.
 6. **Historical claims and migrations.** New migration 0015 and all branch changes remain unapplied/untested. Existing unresolved claim rows must be inspected against actual lead evidence during controlled database testing; migration application and rollback verification are also live-test gates.
 
 ### Next validation order
