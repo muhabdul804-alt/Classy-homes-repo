@@ -131,6 +131,7 @@ export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; 
     <div className="fixed inset-0 z-50 bg-ink/50 flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
       <div className="bg-white w-full sm:max-w-xl rounded-t-sm sm:rounded-sm max-h-[92vh] overflow-y-auto">
         <div className="p-6">
+          <button type="button" aria-label="Close inspection request" className="float-right text-ink" onClick={onClose}>×</button>
           {phase === 'intro' && (
             <>
               <h2 className="text-3xl font-semibold text-ink">{MODAL_INTRO.heading}</h2>
