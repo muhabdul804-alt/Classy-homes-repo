@@ -7,6 +7,7 @@ import { useCapabilities, checkCap } from '@/lib/capabilities';
 import LeadStatusControl, { StatusBadge } from './LeadStatusControl';
 import LeadQualificationDetails from './LeadQualificationDetails';
 import GrowthIntelligence from './GrowthIntelligence';
+import OpportunityWorkflow from './OpportunityWorkflow';
 import { ManualRegistrationForm, InteractionForm } from './StaffForms';
 import InspectionReportForm from './InspectionReportForm';
 import { usePageMeta } from '@/lib/seo';
@@ -18,7 +19,7 @@ import { usePageMeta } from '@/lib/seo';
 // email sending, full Campaign Intelligence) are not rendered as fake
 // dashboards — they appear in "Not yet operational" with the honest reason.
 
-type Panel = 'overview' | 'leads' | 'contacts' | 'inspections' | 'users' | 'health' | 'growth';
+type Panel = 'overview' | 'leads' | 'contacts' | 'inspections' | 'users' | 'health' | 'growth' | 'opportunities';
 
 function AdminDashboard() {
   const { session, signOut } = useAuth();
@@ -67,6 +68,7 @@ function AdminDashboard() {
     { id: 'overview', label: 'Overview' },
     { id: 'leads', label: 'Leads & Enquiries' },
     { id: 'contacts', label: 'Contacts' },
+    { id: 'opportunities', label: 'Opportunities' },
     { id: 'inspections', label: 'Inspections' },
     ...(caps['attribution.view'] === true ? [{ id: 'growth' as Panel, label: 'Growth Intelligence' }] : []),
     ...(caps['user.manage'] === true ? [{ id: 'users' as Panel, label: 'Users & Permissions' }] : []),
@@ -135,6 +137,7 @@ function AdminDashboard() {
           </div>
         )}
 
+        {panel === 'opportunities' && <OpportunityWorkflow contacts={contacts ?? []} leads={leads ?? []} />}
         {panel === 'growth' && caps['attribution.view'] === true && <GrowthIntelligence leads={leads ?? []} />}
         {panel === 'leads' && (
           <section className="max-w-6xl">
