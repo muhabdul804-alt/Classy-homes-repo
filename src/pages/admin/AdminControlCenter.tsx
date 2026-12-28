@@ -5,6 +5,7 @@ import RequireStaff from './RequireStaff';
 import { useLeadRows, useContactRows, useInspectionRows, type LeadRow } from '@/lib/crm';
 import { useCapabilities, checkCap } from '@/lib/capabilities';
 import LeadStatusControl, { StatusBadge } from './LeadStatusControl';
+import LeadQualificationDetails from './LeadQualificationDetails';
 import { ManualRegistrationForm, InteractionForm } from './StaffForms';
 import InspectionReportForm from './InspectionReportForm';
 import { usePageMeta } from '@/lib/seo';
@@ -152,6 +153,7 @@ function AdminDashboard() {
                   <div className="mt-3">
                     <LeadStatusControl leadId={l.id} currentStatus={l.status} onChanged={reloadLeads} />
                   </div>
+                  <LeadQualificationDetails leadId={l.id} />
                   <details className="mt-3">
                     <summary className="text-[13px] text-brand-blue cursor-pointer">Customer timeline</summary>
                     <LeadTimeline leadId={l.id} contactId={l.contact_id} reloadLead={reloadLeads} />
