@@ -129,3 +129,59 @@ DOC-001 v1.2 §3 confirms **five original source files**, not thirteen separatel
 3. Apply migrations only in the authorised non-production environment; inspect historical claim rows without mutating them automatically.
 4. Execute concurrency, retry, rollback, identity, staff-role and browser tests.
 5. Record exact results against the current branch commit. Historical tests remain historical evidence only.
+
+
+## Batch 005 — static reconciliation completion / implementation gap register
+
+### Inventory correction and review boundary
+
+The earlier “13 original source documents” wording was imprecise. The approved inventory is five original source files (SRC-001–005), containing the historical prompt/copy/specification material. DOC-001–005 are the five governing documents. This batch reconciles the initial authorised De Rawlings scope against that inventory and current branch code. It is **not** a claim that every historical prompt has been individually implemented, that every acceptance criterion passed, or that the broader website is release-ready.
+
+Authority reviewed: DOC-001 source manifest; DOC-002 v1.1 copy archive and CE-002; DOC-003 decisions D-001–031; DOC-004 requirements REQ-001–050, controlled exceptions and release gates; DOC-005 v1.3 phases and implementation boundaries; original SRC-001–005 relevant public journey, form, CRM, tracking, role and operating specifications.
+
+### Copy reconciliation — static lexical audit
+
+A source-scoped lexical comparison was run over quoted content literals longer than 12 characters in the four public content modules, normalising source Markdown emphasis, whitespace, typographic apostrophes/dashes and escaped Unicode. It is an evidence check, **not** a substitute for exact placement-to-ID selection or rendered DOM review.
+
+| Module | Governing source | Unique substantive literals checked | Source matches | Result |
+|---|---|---:|---:|---|
+| src/content/gde.ts | SRC-004 / DOC-002 | 50 | 50 | Wording found; GDE item status must still be selected per placement |
+| src/content/property.ts | SRC-003 / DOC-002 | 297 | 297 | Wording found; selected records carry “SUPPLIED COPY; EXACT WORDING APPROVAL STATUS NOT FULLY ESTABLISHED” |
+| src/content/inspection-form.ts | SRC-004 / DOC-002 | 86 | 86 | Wording found; archive classifies inspection/communication copy as proposed or pending confirmation |
+| src/content/thank-you.ts | SRC-004 / DOC-002 | 19 | 19 | Wording found; individual item approval remains a release gate |
+
+Important: source occurrence is not publication approval. CE-002 requires exact Copy ID per rendered placement and individual status verification. The property module header claiming CH-COPY-1001–1032 is not a valid complete mapping: those IDs cover only a small portion of SRC-003 and CH-COPY-1001 is inspection-form-related. The form module’s sequential ID labels are likewise not a verified placement map. Do not use these comments as evidence of REQ-005 compliance. A dedicated placement-to-ID register remains required before publication. Do not rewrite source wording to resolve factual uncertainty; hold unverified blocks for approval.
+
+### Form baseline reconciliation
+
+- D-024/CE-011 explicitly excludes the Stage 2 “Other” details field, Stage 4 proposed option refinements and close-confirmation interstitial from activation without separate approval.
+- Current modal renders five stages, Stage 2 choice list without the optional details field, Stage 3 additional question, Stage 4 four questions and Stage 5 preferred arrangements.
+- The current content literals match the SRC-004 recommended block, but that block contains proposals as well as baseline wording. Governing D-024 controls activation, not the presence of archived text.
+- Exact field/option publication approval and server-side allowlist enforcement remain separate. The Edge function checks presence but does not yet prove every submitted option belongs to the approved baseline. Do not mark REQ-011 or REQ-027 PASS.
+
+### CRM and database reconciliation — material discrepancies
+
+| Area | Static finding | Required treatment |
+|---|---|---|
+| Lead lifecycle | Eight approved statuses exist in database CHECK and client status module. Compare-and-set client update and server transition trigger exist. | Runtime transition/role tests required; do not infer transition approval beyond governing source. |
+| Manager lead updates | Original SRC-005 explicitly permits Manager to update permitted lead statuses and lists “Update Lead Outcome”. Existing seed grants Manager no lead.advance, while trigger requires lead.advance for non-closing transitions. Manager cannot perform this approved operational action. | Correct with a narrowly scoped server-authorised Manager capability for permitted non-closing transitions; retain Admin-only close/reopen. Granular unresolved permissions remain unapproved. |
+| Contact identity | Website capture replacement creates distinct contacts and returns candidate count; manual registration also creates distinct contacts. contact_merges table and merged_into exist, but no complete verified-evidence merge RPC/workflow was found. | Preserve candidate-only behaviour. Build authorised, auditable merge resolution only from approved D-015 requirements; no automatic merge. |
+| Qualification | Structured lead_qualification_answers added in branch migration 0015; existing CRM staff views do not display it. Legacy enquiry interests retained. | Implement read-only staff display with role-appropriate access and source labels; validate migration and data exposure. |
+| Manual registration | Atomic RPC and retry key exist, but approved original specification requires source/channel, property/unit interest, requirements, assignment, next action and follow-up. Current form/RPC captures only a subset. | Complete the authorised structured registration fields and provenance without fabricating attribution. |
+| Opportunity pipeline | No opportunities table or independent opportunity lifecycle was found. Admin labels opportunities “unapproved commercial workflows”, which conflates approved architecture with deferred commercial execution. | Correct classification: separate opportunity data architecture is approved direction (REQ-016); detailed relationship and commercial workflow activation remain gated. Implement only the approved foundation and preserve independent lead status. |
+| Follow-ups and activity | follow_up_tasks table exists; Manager navigation exposes an activity panel but full approved navigation and authoritative record linkage are incomplete. | Complete initial operational navigation and data-backed views, without adding Admin-only modules to Manager. |
+| Inspection reports | Branch migration adds evidence classification, report locking/versioning and stale-amendment rejection. Existing report workflow must be reconciled to approved seven-stage reporting source and original/ amendment preservation. | Complete static stage/field audit and runtime concurrency/role tests. |
+| Property inventory | Development/unit/verification tables exist, but seed migration assigns three five-bedroom units and six “available” units while public copy describes six four-bedroom duplexes and unit-level facts/availability remain unverified. | Do not treat seed values as verified. Quarantine/withhold unverified unit facts from publication and reconcile with business-approved evidence before any inventory exposure. No invented correction. |
+| Growth Intelligence | Tracking tables exist, but no complete five-level dashboard or campaign hierarchy was found. Admin overview exposes counts, not the approved five-level intelligence architecture. | Build approved read-only foundation after operational CRM reconciliation; keep external platform metrics and credentials gated. |
+| Role/access | Two-account allowlist and server capability helpers exist. Manager authentication routing was corrected. Role table grants and RLS require runtime negative tests. | Preserve Admin/Manager separation; no self-registration or extra account provisioning. Manager must not see Growth/Campaign Intelligence or administrative settings. |
+| Tracking | Event registry and zero-PII event endpoint exist; client event wiring contains known false click/open-close issues. | Defer event semantics and five-second handoff reconciliation until final tracking reconsolidation; preserve original eight GDE event names. |
+| SEO/accessibility | Metadata engine exists and review pages remain noindex. No proof of full sitemap, robots, structured-data validation, keyboard focus management or WCAG 2.2 AA. | Maintain noindex; correct source-authorised metadata/accessibility defects and validate in browser before release. |
+| External integrations | Email queue exists with delivery suppressed; WhatsApp destination and property map remain unverified; provider configuration not proven. | Keep inactive or explicitly blocked until verified. Do not claim delivery, destination or production readiness. |
+| Recovery/observability | Environment, backup objectives, recovery ownership and deployment capabilities are not evidenced. | Retain CE-001/004/005 and REQ-042–045 as blocked, not silently passed. |
+
+### Static reconciliation disposition
+
+- **Completed:** source inventory clarification; requirement/decision mapping; public route and section structure review; source-scoped copy wording occurrence audit; form baseline/proposal boundary; CRM schema, role, identity, qualification, inspection, tracking, inventory and dashboard gap classification.
+- **Not completed by static review:** exact per-placement Copy-ID approval map; factual/property verification; role and database execution tests; migration application/rollback; browser/accessibility checks; integration configuration; final tracking reconsolidation.
+- **Implementation sequence after this register:** correct Manager non-closing status capability and staff UI; complete structured manual registration and qualification display; implement verified-evidence contact resolution foundation; complete approved opportunity/CRM and dashboard foundations; resolve source-authorised accessibility/SEO issues; then run lint, TypeScript, build and SQL/static migration checks before controlled live tests.
+- **Release posture:** audit branch only; main unchanged; no live deployment, migration or test pass is claimed.
