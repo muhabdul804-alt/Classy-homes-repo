@@ -219,3 +219,13 @@ No migration, static check, browser test or live test was run in this batch. Nex
 - Migrations 0017–0019 have not been applied. No TypeScript, lint, build, SQL execution, RLS, signed-in role or browser tests were run. Main remains unchanged.
 
 Commits: a6b31dd1de65fc3c65c74843e48300170b0397e4, b96ce48cb991fbf3f4ee5d3df64998bc200346da, 9837591d313567ccd579ee40358f9994d03721bb, f1c7ec6d4bbc44407cc0a103d6092b9b47fb5ed7, a50d397181c0317ee9e26983c976298c6aba2432, fb8a53e14563f9632d8fbc3a88e1d5be5707a515, bac2b90c454eb462adeb1f97ececd44337920c44.
+
+
+## Batch 008 — CRM workflow continuation
+
+- Added Admin opportunity creation and progression RPCs, transactional stage history, expected-stage concurrency check, contact/lead relationship validation, and explicit closed-lost action. Added Admin interface and navigation.
+- Added Admin verified contact-resolution interface calling the existing evidence-required merge RPC; original contact records remain preserved.
+- No automatic opportunity creation, transaction creation or identity merge is introduced.
+- The opportunity transition rules are a conservative implementation interpretation of the approved stage list, not an explicitly documented transition matrix. Reconcile against source authority before adoption.
+- Remaining CRM work: manual assignment staff picker, automatic candidate discovery/review, follow-up task integration, opportunity stage history display, transaction linkage if separately authorised, complete Growth Intelligence hierarchy and journey linkage.
+- No static or live checks performed; migrations 0020 and prior branch migrations remain unapplied. Main unchanged.
