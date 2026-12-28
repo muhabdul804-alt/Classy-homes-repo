@@ -27,17 +27,18 @@ export default function LeadStatusControl({
   const [error, setError] = useState<string | null>(null);
 
   const options = nextStatuses(currentStatus as LeadStatus);
+  const [advanceCap, setAdvanceCap] = useState<boolean | null>(null);
   const [closeCap, setCloseCap] = useState<boolean | null>(null);
-  const needsCloseCap = options.some((s) => requiresCloseCap(s, currentStatus as LeadStatus));
   useEffect(() => {
-    if (!needsCloseCap) return;
     let active = true;
-    void checkCap('lead.close').then((allowed) => {
-      if (active) setCloseCap(allowed);
+    void Promise.all([checkCap('lead.advance'), checkCap('lead.close')]).then(([advance, close]) => {
+      if (active) {
+        setAdvanceCap(advance);
+        setCloseCap(close);
+      }
     });
     return () => { active = false; };
-  }, [needsCloseCap]);
-  const canClose = closeCap === true;
+  }, []);
 
   const apply = async (next: LeadStatus) => {
     setBusy(true);
@@ -61,7 +62,7 @@ export default function LeadStatusControl({
         <div className="mt-3 flex flex-wrap gap-2">
           {options.map((s) => {
             const needsClose = requiresCloseCap(s, currentStatus as LeadStatus);
-            const allowed = !needsClose || canClose;
+            const allowed = needsClose ? closeCap === true : advanceCap === true || closeCap === true;
             return (
               <button
                 key={s}
