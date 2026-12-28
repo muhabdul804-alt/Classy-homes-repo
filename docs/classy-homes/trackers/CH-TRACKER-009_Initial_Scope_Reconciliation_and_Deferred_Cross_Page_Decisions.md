@@ -66,3 +66,5 @@ No tests or live migrations are claimed by this register.
 | Server accepted missing qualification answers | Added required-field validation at Edge boundary | Exact source option-set audit remains |
 
 These are branch corrections, not deployment approval. No live migration or test execution is claimed.
+
+| D-015 / REQ-017 identity conflict discovered during governing review | Replaced website capture's single-match contact reuse with candidate-only matching and a distinct new contact; no phone/email-based automatic merge | Shared-contact negative tests and authorised merge workflow audit remain required |
