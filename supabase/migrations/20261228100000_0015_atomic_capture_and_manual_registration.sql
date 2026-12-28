@@ -14,12 +14,15 @@ GRANT SELECT, INSERT ON public.lead_qualification_answers TO service_role;
 CREATE POLICY "qualification staff view" ON public.lead_qualification_answers
   FOR SELECT TO authenticated USING (public.has_cap('lead.view'));
 
+ALTER TABLE public.lead_submission_claims ADD COLUMN IF NOT EXISTS request_fingerprint text;
+
 CREATE OR REPLACE FUNCTION public.capture_inspection_atomic(
   p_dedupe_key text, p_capture jsonb, p_answers jsonb
 ) RETURNS jsonb
 LANGUAGE plpgsql SECURITY DEFINER SET search_path = public, pg_temp
 AS $$
 DECLARE v_claim public.lead_submission_claims%ROWTYPE; v_result jsonb;
+  v_fingerprint text := md5((p_capture - 'journey_key')::text || p_answers::text);
 BEGIN
   IF p_dedupe_key IS NULL OR length(trim(p_dedupe_key)) < 16 THEN
     RAISE EXCEPTION 'Invalid submission key';
@@ -28,11 +31,14 @@ BEGIN
      OR jsonb_typeof(p_answers) IS DISTINCT FROM 'object' THEN
     RAISE EXCEPTION 'Invalid capture payload';
   END IF;
-  INSERT INTO public.lead_submission_claims(dedupe_key)
-  VALUES (p_dedupe_key) ON CONFLICT DO NOTHING;
+  INSERT INTO public.lead_submission_claims(dedupe_key,request_fingerprint)
+  VALUES (p_dedupe_key,v_fingerprint) ON CONFLICT DO NOTHING;
   IF NOT FOUND THEN
     SELECT * INTO v_claim FROM public.lead_submission_claims
     WHERE dedupe_key = p_dedupe_key;
+    IF v_claim.request_fingerprint IS NOT NULL AND v_claim.request_fingerprint <> v_fingerprint THEN
+      RAISE EXCEPTION 'Submission key does not match the original request';
+    END IF;
     IF v_claim.lead_id IS NULL THEN
       RETURN jsonb_build_object('pending', true);
     END IF;
