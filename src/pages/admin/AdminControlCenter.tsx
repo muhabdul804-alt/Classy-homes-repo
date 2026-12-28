@@ -8,6 +8,7 @@ import LeadStatusControl, { StatusBadge } from './LeadStatusControl';
 import LeadQualificationDetails from './LeadQualificationDetails';
 import GrowthIntelligence from './GrowthIntelligence';
 import OpportunityWorkflow from './OpportunityWorkflow';
+import ContactResolution from './ContactResolution';
 import { ManualRegistrationForm, InteractionForm } from './StaffForms';
 import InspectionReportForm from './InspectionReportForm';
 import { usePageMeta } from '@/lib/seo';
@@ -206,6 +207,7 @@ function AdminDashboard() {
                 <p className="px-4 py-4 text-ink-soft">No contacts yet.</p>
               )}
             </div>
+            {caps['contact.merge'] === true && <ContactResolution contacts={contacts ?? []} onDone={reloadContacts} />}
             {caps['contact.merge'] === true && (
               <p className="mt-3 text-[13px] text-ink-mute">
                 Identity merging is deliberately not offered as a one-click action: candidate matches are
