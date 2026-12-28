@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { registerManualLead, recordInteraction } from '@/lib/crm';
+import { supabase } from '@/lib/auth';
 
 // Two quick-action forms used by both workspaces: manual customer + lead
 // registration (approved enquiry sources and collection fields per the
@@ -23,6 +24,8 @@ export function ManualRegistrationForm({ onDone }: { onDone: () => void }) {
   const [unit, setUnit] = useState('');
   const [requirements, setRequirements] = useState('');
   const [assignedStaff, setAssignedStaff] = useState('');
+  const [staff, setStaff] = useState<{id:string;email:string}[]>([]);
+  useEffect(()=>{void supabase.rpc('assignable_staff').then(({data,error})=>{if(!error)setStaff(data??[]);});},[]);
   const [nextAction, setNextAction] = useState('');
   const [followUp, setFollowUp] = useState('');
   const [notes, setNotes] = useState('');
@@ -130,10 +133,11 @@ export function ManualRegistrationForm({ onDone }: { onDone: () => void }) {
         ['Property or development of interest', property, setProperty],
         ['Unit of interest, if known', unit, setUnit],
         ['Customer requirements', requirements, setRequirements],
-        ['Assigned staff account ID, if authorised and known', assignedStaff, setAssignedStaff],
+
         ['Next action', nextAction, setNextAction],
         ['Additional factual notes', notes, setNotes],
       ] as const).map(([label,value,set]) => <label className="grid gap-1" key={label}><span className="field-label">{label}</span><input className="field-input" value={value} onChange={e => set(e.target.value)} /></label>)}
+      <label>Assigned staff<select className="field-input" value={assignedStaff} onChange={e=>setAssignedStaff(e.target.value)}><option value="">Unassigned</option>{staff.map(v=><option key={v.id} value={v.id}>{v.email}</option>)}</select></label>
       <label className="grid gap-1"><span className="field-label">Follow-up date</span><input className="field-input" type="date" value={followUp} onChange={e => setFollowUp(e.target.value)} /></label>
       {error && <p className="field-error">{error}</p>}
       <button type="submit" className="btn-primary" disabled={busy}>
