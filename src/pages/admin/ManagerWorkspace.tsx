@@ -5,6 +5,7 @@ import RequireStaff from './RequireStaff';
 import { useLeadRows, useInspectionRows, type LeadRow } from '@/lib/crm';
 import { useCapabilities, checkCap } from '@/lib/capabilities';
 import LeadStatusControl, { StatusBadge } from './LeadStatusControl';
+import LeadQualificationDetails from './LeadQualificationDetails';
 import { ManualRegistrationForm, InteractionForm } from './StaffForms';
 import InspectionReportForm from './InspectionReportForm';
 import { usePageMeta } from '@/lib/seo';
@@ -124,6 +125,7 @@ function ManagerDashboard() {
                       <LeadStatusControl leadId={l.id} currentStatus={l.status} onChanged={reloadLeads} />
                     </div>
                   )}
+                  <LeadQualificationDetails leadId={l.id} />
                   <details className="mt-3">
                     <summary className="text-[13px] text-brand-blue cursor-pointer">Record interaction</summary>
                     <div className="mt-3">
