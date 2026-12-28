@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { MODAL_INTRO, STAGE_1, STAGE_2, STAGE_3, STAGE_4, STAGE_5, FORM_NAV } from '@/content/inspection-form';
 import { trackEvent } from '@/lib/tracking';
 import { useLeadSubmission, type LeadSubmission } from '@/lib/leads';
@@ -36,6 +36,10 @@ export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; 
   const [form, setForm] = useState<FormState>(EMPTY);
   const [error, setError] = useState<string | null>(null);
   const { submit, submitting } = useLeadSubmission();
+  const scrollRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (isOpen) scrollRef.current?.scrollTo({ top: 0, behavior: 'auto' });
+  }, [isOpen, phase, stage]);
 
   useEffect(() => {
     if (isOpen) trackEvent({ eventName: 'inspection_modal_opened' });
@@ -128,7 +132,7 @@ export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; 
 
   return (
     <div className="fixed inset-0 z-50 bg-ink/50 flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
-      <div className="bg-white w-full sm:max-w-xl rounded-t-sm sm:rounded-sm max-h-[92vh] overflow-y-auto">
+      <div ref={scrollRef} className="bg-white w-full sm:max-w-xl rounded-t-sm sm:rounded-sm max-h-[92vh] overflow-y-auto">
         <div className="p-6">
           <button type="button" aria-label="Close inspection request" className="float-right text-ink" onClick={onClose}>×</button>
           {phase === 'intro' && (
@@ -277,6 +281,19 @@ export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; 
                       <textarea className="field-input" placeholder={STAGE_5.fields.anythingElse.placeholder}
                         value={form.anythingElse ?? ''} onChange={(e) => set('anythingElse', e.target.value)} />
                     </label>
+                  </div>
+                  <div className="mt-6 grid gap-3">
+                    {[
+                      { stage: 1, label: STAGE_1.heading, values: [form.fullName, form.phone, form.email, form.preferredContactMethod] },
+                      { stage: 2, label: STAGE_2.heading, values: [form.lookingFor, form.lookingForOther] },
+                      { stage: 3, label: STAGE_3.heading, values: [form.propertyPreference, form.inspectionInterest] },
+                      { stage: 4, label: STAGE_4.heading, values: [form.purchaseTimeframe, form.fundingPosition, form.priceComfort, form.decisionRole] },
+                    ].map(item => (
+                      <div key={item.stage} className="rounded-sm border border-line p-4">
+                        <div className="flex items-center justify-between gap-3"><h3 className="font-semibold text-ink">{item.label}</h3><button type="button" className="btn-ghost" onClick={() => { trackEvent({ eventName: 'inspection_step_revisited', situationId: `stage-${item.stage}` }); setStage(item.stage); }}>Edit</button></div>
+                        <p className="mt-2 text-sm text-ink-soft whitespace-pre-wrap">{item.values.filter(value => value !== null && value !== '').join(' · ')}</p>
+                      </div>
+                    ))}
                   </div>
                   <p className="mt-4 text-[13px] text-ink-mute">{STAGE_5.supportingNote}</p>
                 </>
