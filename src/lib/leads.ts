@@ -30,11 +30,14 @@ export interface LeadSubmissionResult {
 
 export function useLeadSubmission() {
   const [submitting, setSubmitting] = useState(false);
+  const inFlight = useRef(false);
   const attempt = useRef<{ payload: string; key: string } | null>(null);
   const [result, setResult] = useState<LeadSubmissionResult | null>(null);
 
   const submit = useCallback(
     async (lead: LeadSubmission): Promise<LeadSubmissionResult> => {
+      if (inFlight.current) return { ok: false, error: 'Submission is already in progress' };
+      inFlight.current = true;
       setSubmitting(true);
       const payload = JSON.stringify(lead);
       if (!attempt.current || attempt.current.payload !== payload) {
@@ -67,6 +70,7 @@ export function useLeadSubmission() {
         setResult(r);
         return r;
       } finally {
+        inFlight.current = false;
         setSubmitting(false);
       }
     },
