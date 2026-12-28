@@ -1,0 +1,507 @@
+import { useEffect, useState } from 'react';
+import * as S from '@/content/property';
+import { AMENITIES } from '@/content/amenities';
+import { PERRY_PHONE, WHATSAPP_MESSAGES, whatsappHref, PERRY_PHONE_DISPLAY } from '@/content/whatsapp';
+import { trackEvent, persistAttribution } from '@/lib/tracking';
+import { usePageMeta } from '@/lib/seo';
+import InspectionModal from '@/components/InspectionModal';
+
+// The De Rawlings property page — all fourteen sections in locked order with
+// verbatim copy and the approved accordion arrangements:
+// - Section 2: single-open accordion group (4 cards), central message visible.
+// - Section 3: standalone progressive-text read-more expansion.
+// - Section 4: image-led feature cards, single-open group.
+// - Section 5: single-open group + map directly beneath.
+// - Section 9: TWO independent single-open groups (Part A, Part B).
+// - Section 12: nested FAQ accordion (topic -> question).
+
+function usePageView() {
+  useEffect(() => {
+    persistAttribution();
+    trackEvent({ eventName: 'property_page_viewed' });
+  }, []);
+}
+
+function AccordionItem({
+  headline,
+  children,
+  open,
+  onToggle,
+}: {
+  headline: string;
+  children: React.ReactNode;
+  open: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <div className="bg-white border border-line rounded-sm">
+      <button type="button" aria-expanded={open} onClick={onToggle}
+        className="w-full text-left px-5 py-4 font-semibold text-ink hover:bg-ivory/60 transition-colors">
+        {headline}
+        <span aria-hidden className="float-right text-ink-mute">{open ? '\u2212' : '+'}</span>
+      </button>
+      {open && <div className="px-5 pb-5">{children}</div>}
+    </div>
+  );
+}
+
+function AccordionGroup({
+  items,
+  groupKey,
+  eventNameOpen,
+  eventNameClose,
+}: {
+  items: readonly { visibleHeadline: string; expandable: readonly string[]; title: string }[];
+  groupKey: string;
+  eventNameOpen: string;
+  eventNameClose: string;
+}) {
+  const open = useSingleOpen();
+  return (
+    <div className="grid gap-3" data-group={groupKey}>
+      {items.map((item, i) => (
+        <AccordionItem
+          key={item.title}
+          headline={item.visibleHeadline}
+          open={open.value === i}
+          onToggle={() => {
+            if (open.value === i) {
+              trackEvent({ eventName: eventNameClose, situationId: `${groupKey}:${i}` });
+              open.close();
+            } else {
+              trackEvent({ eventName: eventNameOpen, situationId: `${groupKey}:${i}` });
+              open.open(i);
+            }
+          }}
+        >
+          {item.expandable.map((p, j) => (
+            <p key={j} className="mt-3 text-[15px] leading-relaxed text-ink-soft">{p}</p>
+          ))}
+        </AccordionItem>
+      ))}
+    </div>
+  );
+}
+
+function useSingleOpen() {
+  const [state, setState] = useState<number | null>(null);
+  return {
+    value: state,
+    open: (i: number) => setState(i),
+    close: () => setState(null),
+  };
+}
+
+export default function PropertyPage() {
+  usePageView();
+  const [modalOpen, setModalOpen] = useState(false);
+  const [overviewExpanded, setOverviewExpanded] = useState(false);
+
+  usePageMeta({
+    title: S.HERO.heading,
+    description: S.HERO.body[0],
+    path: '/gde/de-rawlings',
+    noindex: true,
+  });
+
+  const openModal = () => {
+    trackEvent({ eventName: 'inspection_modal_opened' });
+    setModalOpen(true);
+  };
+
+  const whatsappHrefFor = (context: string): string | undefined => {
+    const message = WHATSAPP_MESSAGES.find((m) => m.context === context)?.message ?? '';
+    trackEvent({ eventName: 'whatsapp_handoff_clicked', situationId: context });
+    return whatsappHref(message) ?? undefined;
+  };
+
+  return (
+    <main className="min-h-screen bg-ivory">
+      {/* 1. HERO — GUIDED PROPERTY TOUR */}
+      <header className="bg-ivory">
+        <div className="container-content section-pad">
+          <p className="eyebrow">{S.HERO.eyebrow}</p>
+          <h1 className="mt-4 text-4xl sm:text-5xl font-semibold text-ink max-w-3xl">{S.HERO.heading}</h1>
+          {S.HERO.body.map((p, i) => (
+            <p key={i} className="mt-4 text-lg text-ink-soft leading-relaxed max-w-2xl">{p}</p>
+          ))}
+          <div className="mt-8 flex flex-wrap gap-3">
+            <button type="button" className="btn-primary" onClick={openModal}>{S.HERO.primaryCta}</button>
+            {whatsappHrefFor('General Property Conversation') ? (
+              <a className="btn-whatsapp" href={whatsappHrefFor('General Property Conversation')} target="_blank" rel="noreferrer">
+                {S.HERO.secondaryCta}
+              </a>
+            ) : (
+              <button type="button" className="btn-whatsapp" disabled>{S.HERO.secondaryCta}</button>
+            )}
+            <a className="btn-outline-blue" href={`tel:${PERRY_PHONE}`}>{S.HERO.tertiaryCta}</a>
+          </div>
+          <ul className="mt-8 max-w-2xl list-disc pl-5 text-ink-soft space-y-1">
+            {S.HERO.facts.map((f) => <li key={f}>{f}</li>)}
+          </ul>
+          <p className="mt-6 text-[13px] text-ink-mute max-w-xl">{S.HERO.mediaNote}</p>
+        </div>
+      </header>
+
+      {/* 2. BUYER IDENTITY & ASPIRATION */}
+      <section className="section-pad border-t border-line">
+        <div className="container-content">
+          <p className="eyebrow">{S.BUYER_IDENTITY.eyebrow}</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink max-w-3xl">{S.BUYER_IDENTITY.heading}</h2>
+          {S.BUYER_IDENTITY.body.map((p, i) => (
+            <p key={i} className="mt-4 text-ink-soft leading-relaxed max-w-2xl">{p}</p>
+          ))}
+          <p className="mt-6 text-[13px] text-ink-mute">{S.BUYER_IDENTITY.instruction}</p>
+          <div className="mt-6 grid gap-3 max-w-4xl">
+            <AccordionGroup
+              items={S.BUYER_IDENTITY.cards}
+              groupKey="buyer-identity"
+              eventNameOpen="buyer_identity_card_opened"
+              eventNameClose="buyer_identity_card_opened"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* 3. PROPERTY OVERVIEW NARRATIVE — progressive text expansion */}
+      <section className="section-pad border-t border-line bg-white">
+        <div className="container-content max-w-3xl">
+          <p className="eyebrow">{S.OVERVIEW.eyebrow}</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink">{S.OVERVIEW.heading}</h2>
+          {S.OVERVIEW.visible.map((p, i) => (
+            <p key={i} className="mt-4 text-ink-soft leading-relaxed">{p}</p>
+          ))}
+          {overviewExpanded && S.OVERVIEW.expandable.map((p, i) => (
+            <p key={i} className="mt-4 text-ink-soft leading-relaxed">{p}</p>
+          ))}
+          {!overviewExpanded && (
+            <button type="button" className="mt-6 text-brand-blue underline underline-offset-4" onClick={() => {
+              trackEvent({ eventName: 'property_overview_expanded' });
+              setOverviewExpanded(true);
+            }}>
+              {S.OVERVIEW.readMoreControl}
+            </button>
+          )}
+        </div>
+      </section>
+
+      {/* 4. PROPERTY EXPERIENCE & FEATURES */}
+      <section className="section-pad border-t border-line">
+        <div className="container-content">
+          <p className="eyebrow">{S.FEATURES.eyebrow}</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink">{S.FEATURES.heading}</h2>
+          {S.FEATURES.body.map((p, i) => (
+            <p key={i} className="mt-4 text-ink-soft leading-relaxed max-w-2xl">{p}</p>
+          ))}
+          <p className="mt-6 text-[13px] text-ink-mute">{S.FEATURES.instruction}</p>
+          <div className="mt-6 grid gap-3 max-w-4xl">
+            <AccordionGroup
+              items={S.FEATURES.cards}
+              groupKey="features"
+              eventNameOpen="property_feature_opened"
+              eventNameClose="property_feature_closed"
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* 5. LOCATION & NEIGHBOURHOOD */}
+      <section className="section-pad border-t border-line bg-white">
+        <div className="container-content">
+          <p className="eyebrow">{S.LOCATION.eyebrow}</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink">{S.LOCATION.heading}</h2>
+          {S.LOCATION.body.map((p, i) => (
+            <p key={i} className="mt-4 text-ink-soft leading-relaxed max-w-2xl">{p}</p>
+          ))}
+          <p className="mt-6 text-[13px] text-ink-mute">{S.LOCATION.instruction}</p>
+          <div className="mt-6 grid gap-3 max-w-4xl">
+            <AccordionGroup
+              items={S.LOCATION.cards}
+              groupKey="location"
+              eventNameOpen="location_category_opened"
+              eventNameClose="location_category_opened"
+            />
+          </div>
+          <div className="mt-8 max-w-4xl">
+            <h3 className="text-2xl font-semibold text-ink">{S.LOCATION.mapHeading}</h3>
+            <p className="mt-2 text-ink-soft">{S.LOCATION.mapSupportingText}</p>
+            <div className="mt-4 h-64 bg-brand-blue/5 border border-line rounded-sm flex items-center justify-center text-ink-mute text-sm">
+              Map pin pending verification — coordinates not yet supplied.
+            </div>
+          </div>
+          <div className="mt-8 max-w-4xl grid gap-4 sm:grid-cols-2">
+            {AMENITIES.map((category) => (
+              <div key={category.category} className="border border-line rounded-sm p-4">
+                <p className="font-semibold text-ink">{category.category}</p>
+                <ul className="mt-2 list-disc pl-5 text-ink-soft text-[15px] space-y-0.5">
+                  {category.items.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. PROPERTY CONFIGURATIONS & CUSTOMISATION */}
+      <section className="section-pad border-t border-line">
+        <div className="container-content max-w-3xl">
+          <p className="eyebrow">{S.CONFIGURATIONS.eyebrow}</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink">{S.CONFIGURATIONS.heading}</h2>
+          {S.CONFIGURATIONS.body.map((p, i) => (
+            <p key={i} className="mt-4 text-ink-soft leading-relaxed">{p}</p>
+          ))}
+          {whatsappHrefFor('Discuss Available Configurations') ? (
+            <a className="btn-primary mt-6" href={whatsappHrefFor('Discuss Available Configurations')} target="_blank" rel="noreferrer"
+              onClick={() => trackEvent({ eventName: 'configuration_enquiry_clicked' })}>
+              {S.CONFIGURATIONS.cta}
+            </a>
+          ) : (
+            <button type="button" className="btn-primary mt-6" disabled onClick={() => trackEvent({ eventName: 'configuration_enquiry_clicked' })}>
+              {S.CONFIGURATIONS.cta}
+            </button>
+          )}
+          <p className="mt-3 text-[13px] text-ink-mute">{S.CONFIGURATIONS.supportingNote}</p>
+        </div>
+      </section>
+
+      {/* 7. PRICING & PURCHASE INFORMATION */}
+      <section className="section-pad border-t border-line bg-white">
+        <div className="container-content">
+          <p className="eyebrow">{S.PRICING.eyebrow}</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink">{S.PRICING.heading}</h2>
+          {S.PRICING.body.map((p, i) => (
+            <p key={i} className="mt-4 text-ink-soft leading-relaxed max-w-2xl">{p}</p>
+          ))}
+          <div className="mt-8 grid gap-6 md:grid-cols-2 max-w-4xl">
+            {S.PRICING.packages.map((pkg) => (
+              <div key={pkg.name} className="border border-line rounded-sm p-6 bg-ivory">
+                <h3 className="text-2xl font-semibold text-ink">{pkg.name}</h3>
+                <p className="mt-2 text-3xl font-semibold text-brand-red tabular-nums">{pkg.price}</p>
+                <p className="mt-3 text-ink-soft">{pkg.description}</p>
+                {'inclusions' in pkg && pkg.inclusions && (
+                  <ul className="mt-3 list-disc pl-5 text-ink-soft text-[15px] space-y-0.5">
+                    {pkg.inclusions.map((inc) => <li key={inc}>{inc}</li>)}
+                  </ul>
+                )}
+                {'afterInclusions' in pkg && pkg.afterInclusions && (
+                  <p className="mt-3 text-[13px] text-ink-mute">{pkg.afterInclusions}</p>
+                )}
+                {whatsappHrefFor(pkg.cta === 'Enquire About the Fully Fitted Package' ? 'Enquire About Fully Fitted' : 'Enquire About Fully Furnished') ? (
+                  <a className="btn-ghost mt-5" href={whatsappHrefFor(pkg.cta === 'Enquire About the Fully Fitted Package' ? 'Enquire About Fully Fitted' : 'Enquire About Fully Furnished')} target="_blank" rel="noreferrer"
+                    onClick={() => trackEvent({ eventName: 'pricing_package_enquiry_clicked', situationId: pkg.name })}>
+                    {pkg.cta}
+                  </a>
+                ) : (
+                  <button type="button" className="btn-ghost mt-5" disabled
+                    onClick={() => trackEvent({ eventName: 'pricing_package_enquiry_clicked', situationId: pkg.name })}>
+                    {pkg.cta}
+                  </button>
+                )}
+              </div>
+            ))}
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-2 max-w-4xl">
+            <div>
+              <h3 className="text-2xl font-semibold text-ink">{S.PRICING.payment.heading}</h3>
+              {S.PRICING.payment.body.map((p, i) => <p key={i} className="mt-3 text-ink-soft">{p}</p>)}
+            </div>
+            <div>
+              <h3 className="text-2xl font-semibold text-ink">{S.PRICING.maintenance.heading}</h3>
+              {S.PRICING.maintenance.body.map((p, i) => <p key={i} className="mt-3 text-ink-soft">{p}</p>)}
+            </div>
+          </div>
+          {whatsappHrefFor('Ask Classy Homes a Question') ? (
+            <a className="btn-outline-blue mt-8" href={whatsappHrefFor('Ask Classy Homes a Question')} target="_blank" rel="noreferrer"
+              onClick={() => trackEvent({ eventName: 'general_enquiry_clicked' })}>
+              {S.PRICING.supportingCta}
+            </a>
+          ) : (
+            <button type="button" className="btn-outline-blue mt-8" disabled onClick={() => trackEvent({ eventName: 'general_enquiry_clicked' })}>
+              {S.PRICING.supportingCta}
+            </button>
+          )}
+        </div>
+      </section>
+
+      {/* 8. INVESTMENT OPPORTUNITIES */}
+      <section className="section-pad border-t border-line">
+        <div className="container-content">
+          <p className="eyebrow">{S.INVESTMENT.eyebrow}</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink">{S.INVESTMENT.heading}</h2>
+          {S.INVESTMENT.body.map((p, i) => (
+            <p key={i} className="mt-4 text-ink-soft leading-relaxed max-w-2xl">{p}</p>
+          ))}
+          <p className="mt-6 text-[13px] text-ink-mute">{S.INVESTMENT.instruction}</p>
+          <div className="mt-6 grid gap-3 max-w-4xl">
+            <AccordionGroup
+              items={S.INVESTMENT.cards}
+              groupKey="investment"
+              eventNameOpen="investment_pathway_enquiry_clicked"
+              eventNameClose="investment_pathway_enquiry_clicked"
+            />
+          </div>
+          <div className="mt-8 max-w-3xl">
+            <h3 className="text-2xl font-semibold text-ink">{S.INVESTMENT.support.heading}</h3>
+            {S.INVESTMENT.support.body.map((p, i) => <p key={i} className="mt-3 text-ink-soft">{p}</p>)}
+            <p className="mt-6 text-ink">{S.INVESTMENT.closing}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. WHY CLASSY HOMES & TRANSACTION ASSURANCE */}
+      <section className="section-pad border-t border-line bg-white">
+        <div className="container-content">
+          <p className="eyebrow">{S.WHY_CLASSY_HOMES.eyebrow}</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink">{S.WHY_CLASSY_HOMES.heading}</h2>
+          {S.WHY_CLASSY_HOMES.body.map((p, i) => (
+            <p key={i} className="mt-4 text-ink-soft leading-relaxed max-w-2xl">{p}</p>
+          ))}
+          <div className="mt-10 grid gap-10 lg:grid-cols-2 max-w-5xl">
+            <div>
+              <h3 className="text-2xl font-semibold text-ink">{S.WHY_CLASSY_HOMES.partA.heading}</h3>
+              <p className="mt-2 text-ink-soft">{S.WHY_CLASSY_HOMES.partA.visibleHeadline}</p>
+              <div className="mt-4 grid gap-3">
+                <AccordionGroup
+                  items={S.WHY_CLASSY_HOMES.partA.cards}
+                  groupKey="why-part-a"
+                  eventNameOpen="general_enquiry_clicked"
+                  eventNameClose="general_enquiry_clicked"
+                />
+              </div>
+            </div>
+            <div>
+              <h3 className="text-2xl font-semibold text-ink">{S.WHY_CLASSY_HOMES.partB.heading}</h3>
+              <p className="mt-2 text-ink-soft">{S.WHY_CLASSY_HOMES.partB.visibleHeadline}</p>
+              {S.WHY_CLASSY_HOMES.partB.intro.map((p, i) => <p key={i} className="mt-2 text-ink-soft">{p}</p>)}
+              <div className="mt-4 grid gap-3">
+                <AccordionGroup
+                  items={S.WHY_CLASSY_HOMES.partB.processes}
+                  groupKey="why-part-b"
+                  eventNameOpen="general_enquiry_clicked"
+                  eventNameClose="general_enquiry_clicked"
+                />
+              </div>
+              <p className="mt-4 text-ink">{S.WHY_CLASSY_HOMES.partB.closing}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 10. GUIDED PROPERTY INSPECTION */}
+      <section className="section-pad border-t border-line">
+        <div className="container-content max-w-3xl">
+          <p className="eyebrow">{S.INSPECTION_SECTION.eyebrow}</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink">{S.INSPECTION_SECTION.heading}</h2>
+          {S.INSPECTION_SECTION.body.map((p, i) => (
+            <p key={i} className="mt-4 text-ink-soft leading-relaxed">{p}</p>
+          ))}
+          <button type="button" className="btn-primary mt-8" onClick={openModal}>{S.INSPECTION_SECTION.primaryCta}</button>
+          <p className="mt-3 text-[13px] text-ink-mute">{S.INSPECTION_SECTION.supportingText}</p>
+          {whatsappHrefFor('Ask Classy Homes a Question') ? (
+            <a className="btn-whatsapp mt-4" href={whatsappHrefFor('Ask Classy Homes a Question')} target="_blank" rel="noreferrer">
+              {S.INSPECTION_SECTION.secondaryCta}
+            </a>
+          ) : (
+            <button type="button" className="btn-whatsapp mt-4" disabled>{S.INSPECTION_SECTION.secondaryCta}</button>
+          )}
+        </div>
+      </section>
+
+      {/* 11. ACTIVE MARKETING & AVAILABILITY */}
+      <section className="section-pad border-t border-line bg-white">
+        <div className="container-content max-w-3xl">
+          <p className="eyebrow">{S.AVAILABILITY.eyebrow}</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink">{S.AVAILABILITY.heading}</h2>
+          {S.AVAILABILITY.body.map((p, i) => (
+            <p key={i} className="mt-4 text-ink-soft leading-relaxed">{p}</p>
+          ))}
+          <button type="button" className="btn-primary mt-8" onClick={openModal}>{S.AVAILABILITY.primaryCta}</button>
+          {whatsappHrefFor('Ask Classy Homes a Question') ? (
+            <a className="btn-whatsapp mt-4" href={whatsappHrefFor('Ask Classy Homes a Question')} target="_blank" rel="noreferrer">
+              {S.AVAILABILITY.secondaryCta}
+            </a>
+          ) : (
+            <button type="button" className="btn-whatsapp mt-4" disabled>{S.AVAILABILITY.secondaryCta}</button>
+          )}
+        </div>
+      </section>
+
+      {/* 12. FREQUENTLY ASKED QUESTIONS — nested accordion */}
+      <section className="section-pad border-t border-line">
+        <div className="container-content max-w-3xl">
+          <h2 className="text-3xl sm:text-4xl font-semibold text-ink">{S.FAQ_SECTION.heading}</h2>
+          <p className="mt-3 text-ink-soft">{S.FAQ_SECTION.supportingText}</p>
+          <div className="mt-8 grid gap-6">
+            {S.FAQ_SECTION.topics.map((topic) => (
+              <FaqTopic key={topic.topic} topic={topic.topic} faqs={topic.faqs} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 13. FINAL CONVERSION */}
+      <section className="section-pad border-t border-line bg-white">
+        <div className="container-content max-w-3xl">
+          <p className="eyebrow">{S.FINAL_CONVERSION.eyebrow}</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink">{S.FINAL_CONVERSION.heading}</h2>
+          {S.FINAL_CONVERSION.body.map((p, i) => (
+            <p key={i} className="mt-4 text-ink-soft leading-relaxed">{p}</p>
+          ))}
+          <button type="button" className="btn-primary mt-8" onClick={openModal}>{S.FINAL_CONVERSION.primaryCta}</button>
+          {whatsappHrefFor('General Property Conversation') ? (
+            <a className="btn-whatsapp mt-4" href={whatsappHrefFor('General Property Conversation')} target="_blank" rel="noreferrer">
+              {S.FINAL_CONVERSION.secondaryCta}
+            </a>
+          ) : (
+            <button type="button" className="btn-whatsapp mt-4" disabled>{S.FINAL_CONVERSION.secondaryCta}</button>
+          )}
+          <a className="btn-outline-blue mt-4" href={`tel:${PERRY_PHONE}`}>{S.FINAL_CONVERSION.tertiaryCta}</a>
+          <p className="mt-6 text-[13px] text-ink-mute">
+            {S.FINAL_CONVERSION.contactLabel} {PERRY_PHONE_DISPLAY}
+          </p>
+        </div>
+      </section>
+
+      {/* 14. REFERRAL PARTNER PROGRAMME */}
+      <section className="section-pad border-t border-line">
+        <div className="container-content max-w-3xl">
+          <p className="eyebrow">{S.REFERRAL.eyebrow}</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink">{S.REFERRAL.heading}</h2>
+          {S.REFERRAL.body.map((p, i) => (
+            <p key={i} className="mt-4 text-ink-soft leading-relaxed">{p}</p>
+          ))}
+          {whatsappHrefFor('Enquire About Referral Programme') ? (
+            <a className="btn-ghost mt-8" href={whatsappHrefFor('Enquire About Referral Programme')} target="_blank" rel="noreferrer"
+              onClick={() => trackEvent({ eventName: 'referral_enquiry_clicked' })}>
+              {S.REFERRAL.cta}
+            </a>
+          ) : (
+            <button type="button" className="btn-ghost mt-8" disabled onClick={() => trackEvent({ eventName: 'referral_enquiry_clicked' })}>
+              {S.REFERRAL.cta}
+            </button>
+          )}
+          <p className="mt-3 text-[13px] text-ink-mute">{S.REFERRAL.supportingText}</p>
+        </div>
+      </section>
+
+      {modalOpen && <InspectionModal onClose={() => setModalOpen(false)} />}
+    </main>
+  );
+}
+
+function FaqTopic({ topic, faqs }: { topic: string; faqs: readonly { q: string; a: string }[] }) {
+  const open = useSingleOpen();
+  return (
+    <div>
+      <h3 className="text-2xl font-semibold text-ink">{topic}</h3>
+      <div className="mt-3 grid gap-3">
+        {faqs.map((faq, i) => (
+          <AccordionItem key={faq.q} headline={faq.q} open={open.value === i}
+            onToggle={() => (open.value === i ? open.close() : open.open(i))}>
+            <p className="text-[15px] leading-relaxed text-ink-soft">{faq.a}</p>
+          </AccordionItem>
+        ))}
+      </div>
+    </div>
+  );
+}

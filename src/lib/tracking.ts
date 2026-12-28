@@ -1,0 +1,152 @@
+// Journey + attribution tracking client.
+// Sends zero-PII events to the track-event edge function. No names, phones,
+// emails or form answers ever enter this module (D-019 three-way separation).
+
+import { supabase } from './auth';
+
+const VISITOR_KEY_STORAGE = 'ch_visitor_key';
+const JOURNEY_KEY_STORAGE = 'ch_journey_key';
+const SESSION_KEY_STORAGE = 'ch_session_key';
+
+interface ConsentState {
+  analytics: boolean;
+}
+
+function readConsent(): ConsentState {
+  try {
+    const raw = localStorage.getItem('ch_consent');
+    if (raw) return JSON.parse(raw) as ConsentState;
+  } catch {
+    /* ignore */
+  }
+  return { analytics: false };
+}
+
+export function getConsent(): ConsentState {
+  return readConsent();
+}
+
+export function setConsent(state: ConsentState): void {
+  localStorage.setItem('ch_consent', JSON.stringify(state));
+}
+
+function uuid(): string {
+  if (crypto.randomUUID) return crypto.randomUUID();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0;
+    return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16);
+  });
+}
+
+export function getOrCreateVisitorKey(): string {
+  let key = localStorage.getItem(VISITOR_KEY_STORAGE);
+  if (!key) {
+    key = `v_${uuid()}`;
+    localStorage.setItem(VISITOR_KEY_STORAGE, key);
+  }
+  return key;
+}
+
+function getSessionKey(): string {
+  let key = sessionStorage.getItem(SESSION_KEY_STORAGE);
+  if (!key) {
+    key = `s_${uuid()}`;
+    sessionStorage.setItem(SESSION_KEY_STORAGE, key);
+  }
+  return key;
+}
+
+export interface Attribution {
+  src?: string;
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  utm_content?: string;
+  utm_term?: string;
+  gclid?: string;
+  fbclid?: string;
+  landing_page: string;
+  referrer: string;
+}
+
+export function readAttribution(): Attribution {
+  const params = new URLSearchParams(window.location.search);
+  const attr: Attribution = {
+    landing_page: window.location.pathname,
+    referrer: document.referrer || '',
+  };
+  for (const key of [
+    'src',
+    'utm_source',
+    'utm_medium',
+    'utm_campaign',
+    'utm_content',
+    'utm_term',
+    'gclid',
+    'fbclid',
+  ]) {
+    const value = params.get(key);
+    if (value) (attr as unknown as Record<string, string>)[key] = value;
+  }
+  return attr;
+}
+
+// First-touch / last-touch preservation: first-touch stored once per visitor,
+// last-touch refreshed on every landing.
+export function persistAttribution(): void {
+  const attr = readAttribution();
+  if (!localStorage.getItem('ch_first_touch')) {
+    localStorage.setItem('ch_first_touch', JSON.stringify(attr));
+  }
+  localStorage.setItem('ch_last_touch', JSON.stringify(attr));
+}
+
+export function getJourneyKey(): string {
+  let key = sessionStorage.getItem(JOURNEY_KEY_STORAGE);
+  if (!key) {
+    key = `j_${uuid()}`;
+    sessionStorage.setItem(JOURNEY_KEY_STORAGE, key);
+  }
+  return key;
+}
+
+export function newJourney(): void {
+  const key = `j_${uuid()}`;
+  sessionStorage.setItem(JOURNEY_KEY_STORAGE, key);
+}
+
+let sequence = 0;
+
+export interface TrackEventInput {
+  eventName: string;
+  situationId?: string;
+  previousSituationId?: string;
+  navigationSource?: string;
+}
+
+export async function trackEvent(input: TrackEventInput): Promise<void> {
+  const consent = readConsent();
+  sequence += 1;
+  const payload = {
+    event_name: input.eventName,
+    event_id: uuid(),
+    occurred_at: new Date().toISOString(),
+    visitor_key: getOrCreateVisitorKey(),
+    session_key: getSessionKey(),
+    journey_key: getJourneyKey(),
+    journey_type: 'de_rawlings_buyer',
+    property: 'DE-RAWLINGS',
+    situation_id: input.situationId ?? null,
+    previous_situation_id: input.previousSituationId ?? null,
+    interaction_sequence: sequence,
+    navigation_source: input.navigationSource ?? (document.referrer || null),
+    consent_state: consent,
+    attribution: consent.analytics ? readAttribution() : { landing_page: window.location.pathname, referrer: document.referrer || '' },
+  };
+  try {
+    await supabase.functions.invoke('track-event', { body: payload });
+  } catch {
+    // Event loss is acceptable over blocking the visitor experience; the
+    // architecture requires fallback handling, not user-facing errors.
+  }
+}

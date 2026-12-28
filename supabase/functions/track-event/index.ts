@@ -1,0 +1,234 @@
+// track-event — receives zero-PII behavioural events from the tracking client
+// and writes them to tracking_events with service_role (anon has no direct
+// Data API access to tracking tables per D-019). Validates event names against
+// the locked GDE taxonomy plus the approved property-page taxonomy, upserts
+// the visitor and journey, and records attribution touches (first/last).
+import { createClient } from 'npm:@supabase/supabase-js@2.57.4';
+
+const CORS_HEADERS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+};
+
+const GDE_EVENTS = new Set([
+  'gde_viewed',
+  'gde_situation_selected',
+  'gde_situation_changed',
+  'gde_situation_reopened',
+  'gde_situation_closed',
+  'gde_situation_cta_clicked',
+  'gde_skipped',
+  'gde_property_page_entered',
+]);
+
+const PROPERTY_EVENTS = new Set([
+  'property_page_viewed',
+  'property_video_started',
+  'property_video_progress',
+  'property_video_completed',
+  'buyer_identity_section_viewed',
+  'buyer_identity_card_opened',
+  'property_overview_expanded',
+  'property_feature_opened',
+  'property_feature_closed',
+  'location_category_opened',
+  'configuration_enquiry_clicked',
+  'pricing_package_enquiry_clicked',
+  'investment_pathway_enquiry_clicked',
+  'general_enquiry_clicked',
+  'referral_enquiry_clicked',
+  'inspection_modal_opened',
+  'inspection_step_completed',
+  'inspection_step_revisited',
+  'inspection_form_abandoned',
+  'inspection_form_submitted',
+  'inspection_thankyou_viewed',
+  'whatsapp_handoff_clicked',
+  'whatsapp_handoff_confirmed',
+  'phone_handoff_clicked',
+  'phone_handoff_confirmed',
+]);
+
+// Fields that must never appear in a tracking payload (PII guard).
+const PII_KEYS = ['full_name', 'fullname', 'name', 'phone', 'email', 'message', 'notes', 'answer'];
+
+function json(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
+  });
+}
+
+function sanitize(obj: unknown): unknown {
+  if (Array.isArray(obj)) return obj.map(sanitize);
+  if (obj && typeof obj === 'object') {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(obj as Record<string, unknown>)) {
+      if (PII_KEYS.includes(k.toLowerCase())) continue;
+      out[k] = sanitize(v);
+    }
+    return out;
+  }
+  return obj;
+}
+
+function nonEmpty(v: unknown): v is string {
+  return typeof v === 'string' && v.length > 0 && v.length <= 256;
+}
+
+interface EventBody {
+  event_name?: string;
+  event_id?: string;
+  occurred_at?: string;
+  visitor_key?: string;
+  session_key?: string;
+  journey_key?: string;
+  journey_type?: string;
+  property?: string;
+  situation_id?: string | null;
+  previous_situation_id?: string | null;
+  interaction_sequence?: number;
+  navigation_source?: string | null;
+  consent_state?: { analytics?: boolean };
+  attribution?: Record<string, unknown>;
+}
+
+Deno.serve(async (req: Request) => {
+  if (req.method === 'OPTIONS') {
+    return new Response('ok', { headers: CORS_HEADERS });
+  }
+  if (req.method !== 'POST') {
+    return json({ error: 'Method not allowed' }, 405);
+  }
+
+  try {
+    const body = (await req.json()) as EventBody;
+    const eventName = body.event_name ?? '';
+
+    if (!GDE_EVENTS.has(eventName) && !PROPERTY_EVENTS.has(eventName)) {
+      return json({ error: 'Unknown event' }, 400);
+    }
+    if (!nonEmpty(body.visitor_key) || !nonEmpty(body.journey_key)) {
+      return json({ error: 'Missing identifiers' }, 400);
+    }
+
+    const supabase = createClient(
+      Deno.env.get('SUPABASE_URL') ?? '',
+      Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
+    );
+
+    const consent = body.consent_state?.analytics === true;
+
+    // Visitor upsert by stable key.
+    const { data: visitor, error: visitorErr } = await supabase
+      .from('visitors')
+      .upsert(
+        {
+          visitor_key: body.visitor_key,
+          consent_state: consent ? 'granted' : 'denied',
+          last_seen_at: new Date().toISOString(),
+        },
+        { onConflict: 'visitor_key' }
+      )
+      .select('id')
+      .maybeSingle();
+    if (visitorErr || !visitor) {
+      console.error('visitor upsert failed:', visitorErr?.message);
+      return json({ error: 'Tracking unavailable', detail: visitorErr?.message ?? 'no row returned' }, 500);
+    }
+
+    // Journey upsert by stable key.
+    let { data: journey } = await supabase
+      .from('journeys')
+      .select('id')
+      .eq('journey_key', body.journey_key)
+      .maybeSingle();
+
+    if (!journey) {
+      const { data: created, error: jErr } = await supabase
+        .from('journeys')
+        .insert({
+          visitor_id: visitor.id,
+          journey_key: body.journey_key,
+          entry_path: eventName === 'gde_viewed' ? '/gde' : '/gde/de-rawlings',
+          gde_entry: GDE_EVENTS.has(eventName),
+        })
+        .select('id')
+        .maybeSingle();
+      if (jErr || !created) {
+        console.error('journey insert failed:', jErr?.message);
+        return json({ error: 'Tracking unavailable', detail: jErr?.message ?? 'no row returned' }, 500);
+      }
+      journey = created;
+    } else {
+      await supabase
+        .from('journeys')
+        .update({ last_activity_at: new Date().toISOString() })
+        .eq('id', journey.id);
+    }
+
+    // First-touch / last-touch attribution (only when consent granted).
+    if (consent && body.attribution && typeof body.attribution === 'object') {
+      const attr = sanitize(body.attribution) as Record<string, unknown>;
+      const touch = {
+        utm_source: typeof attr.utm_source === 'string' ? attr.utm_source : null,
+        utm_medium: typeof attr.utm_medium === 'string' ? attr.utm_medium : null,
+        utm_campaign: typeof attr.utm_campaign === 'string' ? attr.utm_campaign : null,
+        utm_content: typeof attr.utm_content === 'string' ? attr.utm_content : null,
+        utm_term: typeof attr.utm_term === 'string' ? attr.utm_term : null,
+        referrer: typeof attr.referrer === 'string' ? attr.referrer : null,
+        landing_path: typeof attr.landing_page === 'string' ? attr.landing_page : null,
+      };
+      const { data: existingTouch } = await supabase
+        .from('attribution_touches')
+        .select('id, touch_type')
+        .eq('journey_id', journey.id)
+        .order('captured_at', { ascending: true });
+      const hasFirst = (existingTouch ?? []).some((t) => t.touch_type === 'first');
+      const last = (existingTouch ?? []).filter((t) => t.touch_type === 'last').at(-1);
+      if (!hasFirst) {
+        await supabase.from('attribution_touches').insert({ journey_id: journey.id, touch_type: 'first', ...touch });
+      }
+      if (!last) {
+        await supabase.from('attribution_touches').insert({ journey_id: journey.id, touch_type: 'last', ...touch });
+      } else {
+        await supabase
+          .from('attribution_touches')
+          .update({ ...touch, captured_at: new Date().toISOString() })
+          .eq('id', last.id);
+      }
+    }
+
+    // Event record: no PII, chronological, never overwritten.
+    const eventData = sanitize({
+      event_id: body.event_id ?? null,
+      session_key: nonEmpty(body.session_key) ? body.session_key : null,
+      journey_type: nonEmpty(body.journey_type) ? body.journey_type : null,
+      property: nonEmpty(body.property) ? body.property : null,
+      situation_id: body.situation_id ?? null,
+      previous_situation_id: body.previous_situation_id ?? null,
+      interaction_sequence:
+        typeof body.interaction_sequence === 'number' ? body.interaction_sequence : null,
+      navigation_source: body.navigation_source ?? null,
+      consent_granted: consent,
+    });
+
+    const { error: eventErr } = await supabase.from('tracking_events').insert({
+      event_name: eventName,
+      visitor_id: visitor.id,
+      journey_id: journey.id,
+      event_data: eventData,
+      occurred_at: typeof body.occurred_at === 'string' ? body.occurred_at : new Date().toISOString(),
+    });
+    if (eventErr) {
+      console.error('event insert failed:', eventErr.message);
+      return json({ error: 'Tracking unavailable', detail: eventErr.message }, 500);
+    }
+
+    return json({ ok: true }, 200);
+  } catch (e) {
+    console.error('track-event error:', e instanceof Error ? e.message : 'unknown');
+    return json({ error: 'Unexpected error', detail: e instanceof Error ? e.message : 'unknown' }, 500);
+  }
+});

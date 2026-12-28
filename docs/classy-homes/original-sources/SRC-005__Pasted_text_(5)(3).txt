@@ -1,0 +1,3396 @@
+ADDITIONAL PROMPTS:
+
+
+
+CLASSY HOMES
+MASTER TECHNICAL ARCHITECTURE, SECURITY & FIRST DEPLOYMENT BLUEPRINT
+Project: Classy Homes Website, Admin Control Center & Growth Intelligence Operating System
+Primary Property: De Rawlings Smart Home, Port Harcourt, Nigeria
+Website: classyhomes.classygroups.com
+Admin Entry: classyhomes.classygroups.com/admin
+Control Center: classyhomes.classygroups.com/admin/control-center
+Document purpose: Complete technical architecture, backend design, security design, infrastructure design and implementation planning before the first development release.
+
+0. MANDATORY OPERATING INSTRUCTIONS
+This is a planning, architecture and technical feasibility exercise.
+You are NOT authorised to:
+Write or modify application code.
+Create database resources.
+Create or modify database tables.
+Install packages.
+Deploy serverless functions.
+Configure external integrations.
+Modify environment variables.
+Create secrets.
+Modify project files.
+Start frontend implementation.
+Start backend implementation.
+Deploy anything.
+You may inspect the existing project environment in read-only mode and produce the requested architecture and implementation blueprint.
+Do not assume that a dependency being installed means its corresponding service is configured, operational or available.
+Do not assume that an environment variable exists merely because the application contains code referencing it.
+Do not claim that a security mechanism is implemented simply because it appears in the proposed architecture.
+Clearly distinguish:
+Previously approved and locked requirements.
+Approved architectural direction.
+New recommendations requiring approval.
+Technical decisions requiring approval.
+External dependencies.
+Unresolved operational or legal decisions.
+Deferred functionality.
+Where a requirement is technically impossible or unsupported in the current environment, explain why and propose alternatives.
+Do not silently remove requirements to make implementation easier.
+Your task is to produce one technically realistic, dependency-aware master implementation blueprint that we can review and approve before authorising the first deployment.
+
+PART 1 — EXISTING PROJECT RECONCILIATION
+Begin by reconciling the entire existing Classy Homes project architecture.
+The previous planning documents establish:
+The De Rawlings Acquisition Journey.
+The Global Design System and UX specification.
+The Final Consolidated Implementation Blueprint.
+The nine-layer Classy Homes CRM and Growth Intelligence Operating System architecture.
+The Admin Control Center design.
+The Search and Discovery Foundation direction.
+The additional infrastructure, security and governance requirements.
+These documents form one connected project.
+The website and acquisition architecture must remain consistent with the wider operating-system architecture.
+1.1 Preserve existing approved requirements
+Do not redesign or casually alter the following:
+De Rawlings GDE.
+The 14-section De Rawlings property-page architecture.
+Approved section order and copy.
+Approved design system.
+Primary inspection conversion.
+Contextual WhatsApp and telephone actions.
+Five-stage inspection form.
+Thank-you experience.
+Three lead-profile states.
+Five-second browser-hidden CTA handoff confirmation rule.
+Attribution architecture.
+Three-way data separation.
+Append-only event and status histories.
+Resend transactional email selection.
+Consent architecture.
+Eight-status De Rawlings lead workflow.
+Five-level Growth Intelligence Dashboard.
+Multi-journey and reusable architecture.
+No-guess identity resolution.
+Seller journey exclusion from the current implementation scope.
+The De Rawlings workflow remains:
+Request received.
+Awaiting team confirmation.
+Inspection confirmed.
+Inspection completed.
+Follow-up required.
+Opportunity progressing.
+Closed-won.
+Closed-lost.
+Do not replace this workflow with the general opportunity pipeline.
+1.2 Preserve the wider operating-system direction
+The nine connected architectural layers are:
+Shared Data and Backend Foundation.
+Customer and Relationship Management.
+Acquisition and Pipeline Management.
+Property and Inventory Management.
+Inspection and Transaction Operations.
+Growth Intelligence Dashboard.
+Campaign and Attribution Intelligence.
+Journey and Website Integration.
+User, Team and Permission Management.
+The standalone nine-function minimal lead interface has been superseded by the full CRM. Those nine functions remain minimum CRM requirements.
+
+PART 2 — TECHNICAL ENVIRONMENT AUDIT
+Inspect the current project without modifying it.
+Report:
+Framework and version.
+Language and version.
+Build system.
+Styling framework.
+Existing component libraries.
+Routing implementation and available options.
+Existing database dependencies.
+Database connectivity and configuration status.
+Authentication dependencies.
+Server-side execution capabilities.
+Serverless or edge-function capabilities.
+Environment variable configuration.
+Existing API architecture.
+Existing hosting and deployment configuration.
+Existing analytics and tracking dependencies.
+Existing testing infrastructure.
+Existing error-monitoring capabilities.
+Existing file/media storage capabilities.
+For every finding, classify it as:
+Verified and operational.
+Installed but not configured.
+Configured but not tested.
+Missing.
+Unsupported.
+Requires external account or credential.
+Requires platform-level permission.
+Identify which capabilities are genuinely available in the current Bolt environment.
+Do not assume that Bolt Database, Supabase, serverless functions, authentication providers or deployment features are available without verifying them.
+2.1 Technical architecture recommendation
+Evaluate the most appropriate backend architecture for this project.
+The previous recommendation was a PostgreSQL-based backend with row-level security and server-side functions, potentially using the existing Bolt/Supabase ecosystem.
+Reassess that recommendation against the actual environment.
+Compare viable options where necessary, including:
+Bolt Database.
+Supabase.
+Another compatible PostgreSQL provider.
+Other technically suitable alternatives.
+Evaluate:
+Data integrity.
+Relational modelling.
+Authentication.
+Row-level security.
+Server-side functions.
+File storage.
+Backup and recovery.
+Operational reliability.
+Scalability.
+Maintainability.
+Integration compatibility.
+Cost and external dependencies.
+Recommend one primary architecture and explain why.
+Also identify the architecture's limitations and the conditions under which another option would be preferable.
+Do not select a technology simply because its dependency already exists in the project.
+
+PART 3 — COMPLETE DATA AND BACKEND ARCHITECTURE
+Design the shared backend as the authoritative foundation for the entire platform.
+The website must not maintain a separate, competing version of business records.
+3.1 Data ownership
+Define the entities, relationships and ownership boundaries for:
+Shared foundation
+Users.
+Roles.
+Permissions.
+Visitors.
+Sessions.
+Journeys.
+Behavioural events.
+Attribution records.
+Consent records.
+Campaign registry.
+Audit logs.
+CRM
+Contacts.
+Organisations.
+Relationship types.
+Leads.
+Enquiries.
+Property interests.
+Conversations.
+Activities.
+Notes.
+Documents.
+Pipeline
+Pipelines.
+Opportunities.
+Pipeline stages.
+Stage-transition histories.
+Offers.
+Negotiations.
+Property management
+Developments.
+Properties/units.
+Property features.
+Pricing records.
+Availability records.
+Occupancy.
+Verification records.
+Media assets.
+Operations
+Inspection requests.
+Inspections.
+Transaction records.
+Referral partners.
+Referral records.
+Campaign intelligence
+Campaigns.
+Ad sets/ad groups.
+Ads.
+Creatives.
+Motivations.
+Campaign links.
+Platform metrics.
+Communications
+Email delivery records.
+Notification records.
+Communication activity records.
+3.2 Data integrity
+Design:
+Primary identifiers.
+Foreign-key relationships.
+Unique constraints.
+Idempotency controls.
+UTC timestamps.
+Record creation and modification history.
+Append-only event storage.
+Append-only status history.
+Audit logging.
+Soft deletion or archival where appropriate.
+Data correction procedures.
+Duplicate detection and controlled merging.
+No contact identity should be merged based on an unverified assumption.
+A merge must preserve original records, the merge method, provenance and responsible user.
+3.3 Three-way data separation
+Preserve:
+Behavioural events without PII.
+PII-bearing CRM/contact information.
+Operational outcomes.
+Associate these records through identifiers and explicit provenance.
+Do not combine them into one oversized table.
+Never place sensitive form responses or contact PII inside advertising or general analytics payloads.
+3.4 Shared identity and attribution
+Preserve the common identifiers:
+visitor_id.
+session_id.
+journey_id.
+journey_type.
+property_id.
+lead_id, where applicable.
+contact_id, where applicable.
+Attribution must preserve:
+Immutable first-touch attribution.
+Refreshed last-touch attribution.
+Source.
+Medium.
+Campaign.
+Campaign ID.
+Ad set/ad group.
+Ad.
+Creative.
+Motivation.
+UTM values.
+Platform click IDs.
+Landing page.
+Referrer.
+Preserve attribution across GDE, property page, form, thank-you experience and subsequent CRM records.
+3.5 API architecture
+Define the API/service boundaries for:
+Authentication.
+Contacts.
+Leads and enquiries.
+Opportunities.
+Properties and units.
+Inspections.
+Referrals.
+Transactions.
+Events and tracking.
+Attribution.
+Consent.
+Notifications.
+Email.
+Campaign data.
+Dashboard reporting.
+User and permission management.
+For each service, specify:
+Purpose.
+Authorised callers.
+Required inputs.
+Validation.
+Expected outputs.
+Error conditions.
+Permission requirements.
+Idempotency requirements.
+Audit requirements.
+The public website must never have unrestricted direct access to administrative operations.
+All privileged operations must be performed through appropriately secured backend services.
+
+PART 4 — SECURITY ARCHITECTURE
+Design a complete security model for both the public website and the Admin Control Center.
+Security must be incorporated into the backend architecture before the frontend is implemented.
+4.1 Authentication
+The approved direction is email/password authentication.
+Admin entry:
+/admin
+Successful authentication:
+/admin/control-center
+Design:
+Secure account creation and invitation.
+Email/password authentication.
+Password hashing through the selected authentication provider.
+Password reset.
+Session creation and expiration.
+Sign-out.
+Account activation and deactivation.
+Login failure handling.
+Rate limiting.
+Protection against brute-force attempts.
+Secure session revocation.
+Password recovery abuse protection.
+Appropriate session renewal.
+Never implement password storage or authentication through frontend-only logic.
+Recommend whether authentication should be managed through the selected backend provider or a separate identity provider.
+Explain the trade-offs.
+4.2 Authorisation and access control
+Design role-based access control supported by capability-level permissions.
+Candidate roles:
+Owner/Administrator.
+Management.
+Sales/Lead Handling.
+Marketing.
+Read-only/Reporting.
+These are proposed roles, not confirmed appointments.
+Design permissions for:
+Viewing records.
+Creating records.
+Editing records.
+Changing statuses.
+Merging contacts.
+Accessing PII.
+Viewing attribution.
+Exporting records.
+Managing properties.
+Managing inspections.
+Managing transactions.
+Managing campaigns.
+Managing users.
+Changing system settings.
+Accessing audit logs.
+Managing retention and deletion.
+A user may have analytics access without access to personal contact information.
+Permissions must be enforced server-side.
+Hiding interface elements is not sufficient authorisation.
+4.3 Database security
+Design:
+Row-level security where supported.
+Least-privilege database access.
+Separate public and privileged operations.
+Secure server-side service credentials.
+Restricted database policies.
+Protection against unauthorised record access.
+Protection against insecure direct object references.
+Safe administrative operations.
+Database access auditing.
+The public website should only be able to perform explicitly permitted operations.
+For example, a visitor may submit an inspection request but must not be able to read another person's lead record or alter internal lead statuses.
+4.4 Input validation and application security
+Design protections against:
+SQL injection.
+Cross-site scripting.
+Cross-site request forgery, where relevant to the authentication/session architecture.
+Insecure direct object references.
+Malformed requests.
+Mass-assignment vulnerabilities.
+Unauthorised file uploads.
+Malicious file content.
+Excessive request sizes.
+Automated spam submissions.
+Abuse of public endpoints.
+All important validation must occur server-side.
+Frontend validation may improve usability but must never be treated as the security boundary.
+Specify appropriate validation for:
+Inspection forms.
+Contact forms.
+Authentication forms.
+File uploads.
+Administrative record updates.
+Search and filtering.
+API requests.
+4.5 Application and transport security
+Recommend appropriate:
+HTTPS enforcement.
+Secure cookies.
+HttpOnly cookies where applicable.
+SameSite cookie policies.
+Content Security Policy.
+CORS restrictions.
+Security headers.
+Request-size limits.
+Rate limiting.
+Safe error responses.
+Do not expose internal stack traces, database details or secrets to public users.
+4.6 Secrets management
+Identify every credential and secret the platform will require.
+Potential examples:
+Database credentials.
+Server-side service keys.
+Resend API key.
+Authentication secrets.
+Analytics credentials.
+Advertising platform credentials.
+Maps API keys.
+Webhook signing secrets.
+Classify each secret according to whether it may be exposed publicly or must remain server-side.
+Never place privileged secrets in frontend code, public environment variables or browser-accessible bundles.
+Define:
+Secret storage.
+Access permissions.
+Rotation.
+Revocation.
+Environment separation.
+Exposure response.
+4.7 Audit and security events
+Define audit records for:
+Successful login.
+Failed login.
+Password reset.
+Account activation/deactivation.
+Permission changes.
+Contact access where appropriate.
+Data exports.
+Record creation.
+Record modification.
+Record merging.
+Deletion requests.
+Retention changes.
+System configuration changes.
+Security-sensitive events must be recorded without unnecessarily logging passwords, tokens, sensitive personal information or secrets.
+4.8 Security incident response
+Design an operational procedure for:
+Suspected compromised accounts.
+Exposed credentials.
+Unauthorised access.
+Data leakage.
+Malicious submissions.
+Failed integrations involving sensitive data.
+Define containment, credential revocation, investigation, recovery and notification responsibilities.
+Do not invent a legal incident-notification deadline. Identify applicable obligations for legal review.
+
+PART 5 — PRIVACY AND DATA GOVERNANCE
+Design privacy and data governance as separate but connected systems.
+5.1 Consent architecture
+Preserve the existing consent direction.
+Define:
+Necessary storage and processing.
+Optional analytics.
+Advertising/marketing tracking.
+Consent capture.
+Consent records.
+Consent withdrawal.
+Preference updates.
+Consent-aware tracking behaviour.
+Consent timestamps and policy versions.
+The website must not load optional tracking mechanisms contrary to the user's consent choice.
+The implementation should support appropriate regional privacy requirements, including applicable Nigerian requirements, subject to legal review.
+Do not claim compliance merely because a consent banner exists.
+5.2 Data classification
+Establish categories such as:
+Public information.
+Internal business information.
+Personal information.
+Sensitive or restricted information.
+Authentication/security information.
+Specify how each category is stored, accessed, transmitted, logged and retained.
+5.3 Retention and deletion
+Design configurable retention policies for:
+Anonymous behavioural events.
+Visitor identifiers.
+Attribution records.
+Unconverted leads.
+Contact records.
+Inspection records.
+Transaction records.
+Email delivery logs.
+Audit logs.
+Authentication/security records.
+Do not invent retention periods.
+Identify which periods require legal or management approval.
+Design controlled deletion, anonymisation, archival and correction workflows.
+Where records must be retained for legitimate legal or operational reasons, the system should support documented exceptions.
+5.4 Data subject requests
+Design workflows for:
+Access requests.
+Correction requests.
+Deletion requests.
+Consent withdrawal.
+Relevant data export.
+Record the request, responsible user, actions taken and completion status.
+5.5 Data governance
+Define:
+Data ownership.
+Source of truth.
+Data provenance.
+Verification.
+Validation.
+Correction.
+Data quality checks.
+Duplicate handling.
+Lifecycle management.
+Archival.
+Deletion.
+Property claims, prices, availability and title information must have appropriate verification metadata.
+
+PART 6 — RELIABILITY, PERFORMANCE AND BACKUP ARCHITECTURE
+Design the operational standards needed to make the platform dependable.
+6.1 Reliability
+Define:
+Error handling.
+Retry policies.
+Idempotent operations.
+Duplicate submission protection.
+Queueing where appropriate.
+Timeout handling.
+Service health monitoring.
+Integration failure handling.
+Database availability monitoring.
+Graceful degradation.
+For critical operations, explain how the system behaves when a dependency fails.
+Examples:
+Inspection submission succeeds but email delivery fails.
+Email provider becomes temporarily unavailable.
+Analytics endpoint fails.
+Advertising platform API is unavailable.
+User loses connection during submission.
+A duplicate form submission occurs.
+A successful server-side lead submission must remain valid even if the email notification fails.
+6.2 Performance
+Define standards for:
+Image optimisation.
+Responsive images.
+Lazy loading.
+Appropriate image formats.
+Video delivery.
+Caching.
+Database query efficiency.
+Pagination.
+Indexing.
+Frontend bundle optimisation.
+Responsive loading.
+Mobile performance.
+Do not optimise by compromising image quality or accessibility.
+The property page must support authentic user-provided media.
+Until the user supplies property media, use clearly labelled placeholders.
+For the six location amenity categories, properly licensed illustrative stock images are permitted. These images must represent the category only and must not imply that they depict the named local businesses.
+6.3 Backup and recovery
+Design:
+Automated database backups.
+Backup frequency.
+Backup retention.
+Backup encryption.
+Recovery procedures.
+Point-in-time recovery where supported.
+Restore testing.
+Recovery responsibilities.
+Recommend realistic Recovery Point Objectives and Recovery Time Objectives based on the chosen infrastructure and project needs.
+Do not claim backups are operational until verified.
+Identify which backup features are included in the proposed provider and which require additional configuration or payment.
+6.4 Monitoring and observability
+Design monitoring for:
+Application errors.
+Backend errors.
+Database health.
+Failed form submissions.
+Failed emails.
+Authentication failures.
+Permission failures.
+Integration outages.
+Slow requests.
+Unusual request volumes.
+Distinguish monitoring logs from business activity records.
+Avoid logging secrets and unnecessary PII.
+
+PART 7 — ACCESSIBILITY ARCHITECTURE
+Establish accessibility requirements for both the public website and the Control Center.
+Use WCAG 2.2 AA as the target standard, subject to practical verification.
+Define requirements for:
+Semantic HTML.
+Keyboard navigation.
+Focus management.
+Visible focus indicators.
+Accessible forms.
+Labels and descriptions.
+Screen-reader compatibility.
+Contrast.
+Error messaging.
+Dialog accessibility.
+Accessible tables.
+Responsive text.
+Reduced-motion preferences.
+Accessible media controls.
+The inspection modal, GDE cards, accordions, login screen, CRM tables, dashboards and charts must all be considered.
+Do not rely on colour alone to communicate statuses.
+
+PART 8 — ANALYTICS AND EVENT GOVERNANCE
+Design a consistent event governance framework.
+Preserve the existing event architecture and three-way data separation.
+Define:
+Event naming conventions.
+Event categories.
+Required event properties.
+Identifier requirements.
+Event versioning.
+Event ownership.
+Consent requirements.
+Validation rules.
+Duplicate handling.
+Event storage.
+Event retention.
+Data quality monitoring.
+Distinguish:
+Behavioural observations.
+Self-declared information.
+Manually confirmed operational outcomes.
+Platform-reported advertising metrics.
+Never treat a click, form start, CTA handoff or preferred appointment time as proof of an offline business outcome.
+The approved five-second browser-hidden handoff confirmation rule must be preserved, including its limitations.
+Design the event architecture to support:
+GDE events.
+Property-page events.
+Form events.
+WhatsApp handoffs.
+Telephone handoffs.
+Inspection operations.
+CRM activity.
+Opportunity progression.
+Transactions.
+All event definitions should be documented in a reusable registry.
+
+PART 9 — INTEGRATION ARCHITECTURE
+Design secure integration boundaries for current and future external services.
+9.1 Resend
+Resend is the selected transactional email provider.
+Required functionality:
+Visitor acknowledgement emails.
+Internal lead notification emails.
+Server-side API integration.
+API key protection.
+Delivery records.
+Failure handling.
+Retry handling.
+Duplicate prevention.
+Bounce and suppression handling.
+Email status tracking.
+Internal recipient:
+classyroofing.co@gmail.com
+Approved subjects:
+Visitor:
+"We've Received Your De Rawlings Inspection Request"
+Internal:
+"New De Rawlings Inspection Request — {{lead_reference}}"
+The Resend API key is pending.
+SPF, DKIM and DMARC verification must be considered before production email activation.
+Email delivery failure must not invalidate a successful lead submission.
+9.2 Advertising and analytics
+Design integration readiness for:
+Meta Pixel.
+Meta Conversions API, if approved and appropriate.
+Google Analytics 4.
+Google Ads conversion tracking.
+Google Search Console.
+Advertising platform reporting.
+Do not assume that direct API integrations or credentials are currently available.
+Keep PII out of advertising payloads.
+9.3 Maps
+Support the approved property location map and future property-location integrations.
+Any map provider must be selected based on cost, functionality, API security and current availability.
+9.4 Integration standards
+All integrations should support:
+Server-side credential protection.
+Least-privilege access.
+Webhook verification where applicable.
+Input validation.
+Failure logging.
+Retries where safe.
+Idempotency.
+Rate-limit handling.
+Credential rotation.
+Clear ownership.
+
+PART 10 — DEPLOYMENT AND ENVIRONMENT MANAGEMENT
+Design the deployment architecture before implementation.
+10.1 Environment separation
+Recommend appropriate separation between:
+Development.
+Testing/staging.
+Production.
+Define how each environment handles:
+Database.
+Authentication.
+Environment variables.
+API keys.
+External integrations.
+Test records.
+Deployment configuration.
+Production data must not be casually copied into development environments.
+10.2 Secrets and configuration
+Define:
+Environment-specific secrets.
+Secure storage.
+Access restrictions.
+Rotation.
+Missing-secret handling.
+Production configuration validation.
+Never hardcode secrets into source code.
+10.3 Deployment and release management
+Design:
+Build and deployment sequence.
+Database migrations.
+Migration rollback strategy.
+Release validation.
+Production smoke tests.
+Rollback procedures.
+Domain and routing configuration.
+HTTPS.
+DNS dependencies.
+Identify which steps require user action or external provider access.
+10.4 Operational readiness
+Define a pre-launch checklist covering:
+Database availability.
+Authentication.
+Permissions.
+Email.
+Forms.
+Tracking.
+Consent.
+SEO.
+Backups.
+Monitoring.
+Security.
+Performance.
+Accessibility.
+Recovery.
+
+PART 11 — ADMIN CONTROL CENTER
+The complete Admin Control Center architecture must be incorporated into the technical design.
+11.1 Routes
+/admin — authentication.
+/admin/control-center — main administrative environment.
+Authenticated users may navigate between internal modules without repeatedly signing in, subject to session policies.
+Protected routes must be enforced server-side.
+11.2 Operating modes
+Two primary modes:
+OPERATE
+CRM and business operations.
+ANALYSE
+Growth Intelligence and campaign analysis.
+11.3 Main navigation
+Overview:
+Overview.
+Operate:
+Contacts.
+Leads & Enquiries.
+Opportunities.
+Properties.
+Inspections.
+Referrals.
+Transactions.
+Analyse:
+Growth Intelligence.
+Campaign Intelligence.
+Administration:
+Users & Permissions.
+System Settings.
+11.4 CRM
+Design and support:
+Contact directory.
+Contact profiles.
+Leads and enquiries.
+Property interests.
+Conversations and activities.
+Notes and documents.
+Acquisition attribution.
+Journey timelines.
+Audit history.
+One person should have one authoritative contact record, subject to verified identity resolution.
+11.5 Pipeline
+Preserve the De Rawlings eight-status workflow.
+Design the separate general opportunity pipeline:
+Qualified.
+Inspection scheduled.
+Inspected.
+Offer/negotiation.
+Transaction progressing.
+Closed-won.
+Closed-lost.
+The relationship between lead lifecycle and opportunity lifecycle must be explicitly designed.
+11.6 Property management
+Support:
+Multiple developments.
+Multiple units.
+Unit-level availability.
+Pricing.
+Occupancy.
+Verification.
+Media assets.
+Associated marketing pages.
+Associated journeys.
+11.7 Inspections
+Support:
+Requests.
+Preferred dates.
+Confirmed dates.
+Scheduling.
+Assignment.
+Completion.
+Attendance.
+Outcomes.
+Follow-up.
+Preferred dates must never be presented as confirmed appointments.
+11.8 Referrals
+Support:
+Referral partners.
+Referral records.
+Referring/referred contact relationships.
+Referral attribution.
+Status and outcomes.
+Referral reward and commission rules remain pending commercial approval.
+11.9 Transactions
+Support:
+Transaction records.
+Buyer.
+Property/unit.
+Opportunity association.
+Agreed value.
+Documentation.
+Payment milestones where approved.
+Transaction status.
+Do not imply legal transfer merely because an opportunity is marked closed-won.
+11.10 Growth Intelligence Dashboard
+Preserve all five levels:
+Campaign Performance.
+Motivation and Creative Performance.
+Funnel Progression.
+Individual Lead Profiles.
+Individual Journey Timeline.
+Dashboard reporting must read authoritative records rather than create duplicate CRM or operational records.
+Platform-reported metrics and internal outcomes must remain distinct.
+AI-generated recommendations and advanced marketing automation remain deferred.
+11.11 Campaign Intelligence
+Support:
+Meta:
+Campaign → Ad Set → Ad → Creative → Motivation.
+Google:
+Campaign → Ad Group → Ad/Asset → Keyword/Search Term → Click ID/Source, where available.
+Preserve campaign, creative and motivation attribution.
+11.12 Users and permissions
+Design capability-based permissions for the candidate roles:
+Owner/Administrator.
+Management.
+Sales/Lead Handling.
+Marketing.
+Read-only/Reporting.
+No team appointments or individual responsibilities should be invented.
+
+PART 12 — SEARCH AND DISCOVERY FOUNDATION: SEO, GEO AND LLM
+Design a reusable public website discovery architecture.
+The first implementation target is the De Rawlings property journey.
+12.1 Metadata engine
+Define reusable metadata fields:
+Page title.
+Meta description.
+Canonical URL.
+Robots directives.
+Open Graph title.
+Open Graph description.
+Open Graph image.
+Social sharing metadata.
+Language.
+Page-specific overrides.
+Support global defaults and individual page configuration.
+12.2 Structured data
+Design reusable JSON-LD templates using appropriate Schema.org types.
+Potential types include:
+Organization.
+WebSite.
+WebPage.
+BreadcrumbList.
+RealEstateAgent, where appropriate.
+Residence.
+Appropriate property-specific types.
+Offer, where applicable.
+FAQ structured data must only be used where appropriate under current search-engine eligibility rules.
+All structured data must accurately represent visible and verified page content.
+Do not fabricate ratings, reviews, availability, pricing or business claims.
+12.3 Technical SEO
+Design:
+XML sitemap.
+Robots.txt.
+Canonicalisation.
+Redirect handling.
+Indexability controls.
+Crawlability.
+URL conventions.
+Image optimisation.
+Internal linking.
+Heading hierarchy.
+Broken-link monitoring.
+Administrative and authentication routes must not be indexed.
+12.4 GEO
+Establish consistent entity information for:
+Classy Homes.
+Business identity.
+Business location.
+Property developments.
+Individual properties.
+Available services.
+Property features.
+Relationships between entities.
+Do not publish unsupported claims.
+12.5 LLM discoverability
+Support:
+Structured factual content.
+Clear page sections.
+Descriptive headings.
+Consistent entity naming.
+Useful FAQs.
+Accessible text content.
+Strong internal linking.
+Optional maintained llms.txt.
+Do not claim that llms.txt guarantees indexing or AI visibility.
+12.6 Measurement
+Support:
+Google Search Console.
+Search performance monitoring.
+Indexing diagnostics.
+Structured-data validation.
+Organic landing-page performance.
+Organic conversion attribution.
+The De Rawlings journey must inherit the complete foundation.
+
+PART 13 — PUBLIC WEBSITE AND DE RAWLINGS INTEGRATION
+The public website must remain the first acquisition producer connected to the operating system.
+Preserve:
+GDE.
+De Rawlings property page.
+Approved section order.
+Approved copy.
+Approved conversion hierarchy.
+Inspection form.
+Thank-you experience.
+Attribution.
+Tracking.
+Consent.
+Email requirements.
+Lead-profile creation.
+Five-second handoff rule.
+The website should write through secure backend services.
+The website must not have unrestricted access to internal CRM records or administrative operations.
+Media instructions
+The user will supply all authentic property media later.
+Until then:
+Use clearly labelled placeholders.
+Do not fabricate property photography.
+Do not present stock imagery as actual De Rawlings imagery.
+Properly licensed illustrative stock imagery is approved for the six location amenity categories only:
+Education.
+Healthcare.
+Shopping.
+Recreation.
+Hospitality.
+Connectivity.
+These images represent categories, not the named local businesses.
+Layout refinement
+Where introductory text precedes cards, lists or components:
+Centre introductory content where appropriate.
+Constrain text width.
+Maintain readable line lengths.
+Provide clear spacing.
+Maintain consistent alignment.
+Preserve mobile readability.
+Do not introduce mockup-review stages. The user will review actual screenshots after implementation.
+
+PART 14 — PERFORMANCE, ACCESSIBILITY AND QUALITY STANDARDS
+Define measurable implementation and testing standards.
+Performance
+Recommend suitable Core Web Vitals targets and image/media delivery practices.
+Accessibility
+Target WCAG 2.2 AA.
+Quality assurance
+Define testing for:
+Unit behaviour.
+API validation.
+Authentication.
+Authorisation.
+Database policies.
+Form submission.
+Duplicate prevention.
+Attribution preservation.
+Consent behaviour.
+Email failure.
+Tracking integrity.
+Responsive layouts.
+Accessibility.
+SEO metadata.
+Structured data.
+Deployment.
+Recovery.
+Include end-to-end tests covering the complete De Rawlings journey.
+
+PART 15 — IMPLEMENTATION DEPENDENCY AND SEQUENCING PLAN
+The user has clarified that backend architecture and foundational backend implementation must precede frontend implementation.
+Reflect that requirement in the implementation plan.
+Do not build frontend components against an undefined or unstable data architecture.
+The expected high-level sequence is:
+Phase 1 — Technical architecture approval
+Environment audit.
+Technology decisions.
+Database architecture.
+Data model.
+API contracts.
+Security architecture.
+Privacy and governance architecture.
+Deployment architecture.
+Integration architecture.
+Phase 2 — Backend foundation
+Database.
+Authentication.
+Authorisation.
+Shared identity.
+Attribution.
+Consent.
+Event storage.
+Audit machinery.
+Core API services.
+Property and inventory foundation.
+Security controls.
+Phase 3 — Backend operational modules
+CRM.
+Leads and enquiries.
+Opportunities.
+Inspection operations.
+Referrals.
+Transactions.
+Notification and email services.
+Reporting data services.
+Phase 4 — Public website and Admin Control Center frontend
+Global design system.
+GDE.
+De Rawlings property page.
+Admin sign-in.
+Control Center shell.
+CRM interfaces.
+Operational interfaces.
+Dashboard interfaces.
+Phase 5 — Integration and validation
+Connect public journey.
+Connect CRM.
+Connect inspection operations.
+Connect email.
+Connect attribution.
+Connect dashboard.
+Validate all workflows.
+Phase 6 — Production readiness
+Security testing.
+Privacy validation.
+Performance.
+Accessibility.
+SEO.
+Monitoring.
+Backups.
+Recovery testing.
+Deployment verification.
+End-to-end launch testing.
+You may recommend a more efficient sequence where dependencies justify it, but do not violate the requirement that backend contracts and required backend services exist before dependent frontend implementation begins.
+Explain which backend components must be operational before each frontend workstream can begin.
+
+PART 16 — FIRST DEPLOYMENT DEFINITION
+The first deployment should establish the initial Classy Homes website and operating system around De Rawlings.
+It should support:
+Public side
+Working GDE.
+Working De Rawlings property page.
+Secure inspection submissions.
+Lead creation.
+Confirmation experience.
+Email notifications.
+Attribution and tracking.
+Consent controls.
+SEO and structured data.
+Administrative side
+Secure administrator sign-in.
+Protected Control Center.
+Contact and lead management.
+De Rawlings status management.
+Lead histories.
+Manual activity and outcome recording.
+Property/unit management.
+Inspection management.
+Basic Growth Intelligence reporting.
+User permissions.
+Audit history.
+Advanced automation, AI-generated recommendations, Seller journeys and additional acquisition journeys remain deferred.
+The first release must be operationally useful and must not rely on fabricated data or fake dashboard metrics.
+
+PART 17 — FINAL REQUIRED OUTPUT
+Produce one comprehensive technical implementation blueprint with the following sections.
+A. Executive architecture summary
+Explain the complete Classy Homes platform and how all layers interact.
+B. Verified environment audit
+Report what exists, what works, what is missing and what is unsupported.
+C. Recommended technology architecture
+Recommend the backend, database, authentication, server-side execution, storage, monitoring and deployment technologies.
+Explain trade-offs and external dependencies.
+D. Complete data model
+Provide:
+Entity inventory.
+Entity relationships.
+Data ownership.
+Identifier strategy.
+Integrity rules.
+Provenance.
+Data separation.
+Event architecture.
+Where useful, provide relational diagrams or structured entity maps.
+E. Security architecture
+Document authentication, authorisation, database security, application security, validation, secrets, auditing and incident response.
+F. Privacy and data governance architecture
+Document consent, classification, retention, deletion, access, correction and provenance.
+G. Reliability and infrastructure architecture
+Document performance, monitoring, backups, recovery, error handling, retries and deployment.
+H. Accessibility and quality architecture
+Document accessibility standards, test strategy and quality requirements.
+I. Integration architecture
+Document each provider, required credentials, security model, dependencies and failure behaviour.
+J. Admin Control Center architecture
+Provide the full navigation, modules, record relationships, workflows, permissions and dashboard structure.
+K. Search and Discovery Foundation
+Document metadata templates, structured-data architecture, technical SEO, GEO, LLM discoverability and measurement.
+L. De Rawlings integration architecture
+Explain how the existing approved acquisition journey connects to the shared foundation.
+M. Implementation workstreams
+Provide the implementation sequence, dependencies, prerequisites and completion criteria for each phase.
+N. Risk register
+Identify technical, operational, security, privacy, integration and deployment risks.
+For each risk, include:
+Risk.
+Cause.
+Consequence.
+Mitigation.
+Dependency.
+Approval required.
+O. Decision register
+Separate:
+Previously approved requirements.
+Approved architectural direction.
+New recommendations requiring approval.
+Technical decisions requiring approval.
+Pending external dependencies.
+Pending operational/legal decisions.
+Deferred capabilities.
+P. First deployment readiness assessment
+Give a clear verdict:
+READY FOR IMPLEMENTATION.
+READY SUBJECT TO SPECIFIC APPROVALS.
+NOT READY — MATERIAL BLOCKERS REMAIN.
+Explain the verdict.
+Identify every blocker and distinguish genuine implementation blockers from dependencies that can be completed later.
+Provide a final checklist of everything we must approve or supply before authorising the first deployment.
+
+FINAL INSTRUCTION
+Be technically rigorous.
+Do not optimise for the shortest possible implementation if it compromises the architecture.
+Do not invent platform capabilities.
+Do not claim security, privacy, compliance, backups, monitoring or integrations are operational without evidence.
+Do not silently weaken any previously approved requirement.
+Where a better technical approach exists, explain it and classify it as a recommendation requiring approval.
+The desired outcome is a coherent, secure, maintainable and extensible Classy Homes operating system whose first deployment supports the complete De Rawlings acquisition journey.
+Do not implement anything. Produce the complete architecture and implementation blueprint for review and explicit approval.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+NEXT PROPMT:
+
+CLASSY HOMES
+Final Technical Specification & Architecture Validation
+1. YOUR ROLE AND OBJECTIVE
+Act as a senior software architect, database architect, security engineer, and technical systems designer.
+We have already completed substantial strategic, functional, UX, and architectural planning for the Classy Homes website and its internal operating platform, the Classy Homes Admin Control Center.
+You have previously produced:
+A technical environment audit.
+A proposed shared backend and data architecture.
+A security and permission architecture.
+A reliability, privacy, and integration architecture.
+An Admin Control Center architecture.
+A reusable SEO/GEO/LLM Search & Discovery Foundation.
+A proposed backend-first implementation sequence.
+A technical risk register and decision register.
+I have reviewed that blueprint. The overall direction is strong, but several areas require more detailed technical definition before implementation can be authorised.
+Your task now is to produce the final detailed technical specification that closes these gaps.
+This is an architecture and planning exercise only.
+
+2. CRITICAL OPERATING INSTRUCTIONS
+2.1 No implementation
+Remain in Plan mode.
+Do not:
+Write or modify application code.
+Create database tables or database resources.
+Deploy edge functions.
+Configure authentication.
+Install packages.
+Create integrations.
+Modify existing files.
+Change project configuration.
+Deploy anything.
+Perform any action that changes the application or its infrastructure.
+You may inspect the existing project and its current technical environment where necessary to establish accurate specifications.
+Do not interpret this prompt as authorisation to begin implementation.
+2.2 Preserve previous decisions
+Use the existing project blueprint, previous technical audit, approved requirements, and all subsequent corrections as the source of truth.
+Do not restart the architecture from scratch.
+Do not silently change approved functionality, copy, user journeys, conversion hierarchy, tracking requirements, CRM structure, Admin Control Center navigation, or design direction.
+Where a technical requirement creates a conflict with an approved functional requirement:
+Identify the conflict.
+Explain the implications.
+Recommend a resolution.
+Leave the decision pending approval.
+2.3 Distinguish decision status
+Throughout the specification, explicitly distinguish:
+APPROVED / LOCKED: Requirements already agreed and not open for reinterpretation.
+APPROVED ARCHITECTURAL DIRECTION: Direction agreed in principle, with implementation details still requiring specification.
+PROPOSED / PENDING APPROVAL: Recommendations or design choices not yet authorised.
+EXTERNAL DEPENDENCY: Credentials, information, decisions, or actions required from Perry or another external party.
+RECOMMENDATION: Your technical recommendation, which still requires approval where it changes architecture, scope, cost, or implementation behaviour.
+Never promote a proposal into an approved decision.
+2.4 Be technically specific
+Avoid vague statements such as:
+"Use secure authentication."
+"Apply proper database security."
+"Set up backups."
+"Use appropriate permissions."
+"Monitor system health."
+Instead, specify:
+What needs to exist.
+How it should work.
+Where enforcement occurs.
+What data it affects.
+What happens when something fails.
+How it will be tested.
+What decision or dependency remains outstanding.
+Where exact technical choices depend on provider capabilities, verify those capabilities against the current environment rather than assuming they are included.
+
+3. TECHNICAL ENVIRONMENT AND PLATFORM DECISION
+The previous environment audit identified:
+React 18.
+Vite 7.
+TypeScript 5.
+Tailwind CSS.
+Lucide React.
+Supabase JS dependency already present but not configured.
+Bolt Database environment variables present, but no database currently configured.
+No authentication implementation.
+No deployed edge functions.
+No configured Resend integration.
+No media storage architecture.
+No established test infrastructure.
+No production monitoring architecture.
+Hosting available, with production domain and DNS still external.
+The previous recommendation was to use the Bolt Database ecosystem, based on PostgreSQL, Row Level Security, authentication, and server-side/edge functionality.
+Your tasks
+Reassess this recommendation against the actual environment.
+Explain why the proposed platform is suitable or unsuitable.
+Identify its architectural advantages and limitations.
+Explain any relevant provider lock-in.
+Identify features that are included, optional, usage-based, or dependent on paid plans.
+Identify anything that would require an external service.
+Explain how development, staging, and production environments should be separated.
+Recommend the final platform architecture.
+Do not create the database.
+The platform recommendation remains subject to approval.
+
+4. COMPLETE DATABASE SCHEMA AND DATA DICTIONARY
+This is one of the most important deliverables.
+The previous blueprint identified the major entities and relationships, but the architecture now needs a complete relational specification.
+Produce a comprehensive database schema covering every first-release module.
+At minimum, address the following domains:
+A. Identity and organisation
+Users.
+Roles.
+Permissions/capabilities.
+Organisations.
+Contacts.
+Contact relationships.
+Contact merge history where applicable.
+B. CRM and acquisition
+Leads.
+Enquiries.
+Enquiry interests.
+Lead profiles.
+Lead status histories.
+Contact interactions.
+Notes.
+Follow-up records.
+Documents.
+Opportunities.
+Opportunity stage histories.
+Offers and negotiations where required.
+C. Property and inventory
+Property developments.
+Property units.
+Unit features.
+Unit configurations.
+Unit pricing history.
+Availability history.
+Occupancy records.
+Property verification records.
+Property media.
+Property-related documents.
+D. Operations
+Inspections.
+Inspection status histories.
+Inspection participants.
+Transactions.
+Transaction status histories.
+Payment records or payment milestones where approved.
+Referrals.
+Referral partners.
+Referral activity and reward records, subject to the pending commercial rules.
+E. Acquisition and marketing intelligence
+Visitors.
+Sessions.
+Journeys.
+Attribution records.
+Marketing platforms.
+Campaigns.
+Ad sets/ad groups.
+Ads/assets.
+Creatives.
+Motivations.
+Click identifiers.
+Website behavioural events.
+Consent records.
+F. System governance
+Audit events.
+Notification records.
+Email delivery records.
+Integration health records.
+Data retention/deletion records.
+Import/export records where required.
+You may recommend additional entities where they are genuinely necessary.
+For every table, provide:
+Requirement
+Specification
+Table name
+Exact proposed name
+Purpose
+What the table represents
+Fields
+Every proposed field
+Data types
+PostgreSQL-compatible types
+Requiredness
+Required, optional, or conditional
+Primary key
+Exact primary key
+Foreign keys
+Referenced table and field
+Constraints
+Unique, check, not-null, etc.
+Indexes
+Proposed indexes and why
+Relationships
+One-to-one, one-to-many, many-to-many
+Deletion behaviour
+Restrict, cascade, set null, or archival
+Audit behaviour
+What changes must be recorded
+Access
+Which roles/services can access it
+Sensitivity
+Public, internal, confidential, or restricted
+
+Do not provide only a list of table names.
+Additional schema requirements
+Specify:
+UUID strategy.
+Timestamp conventions, including UTC storage.
+Monetary data representation and currency handling.
+Status fields and permitted transitions.
+Foreign-key integrity.
+Duplicate detection and controlled contact merging.
+Idempotency for form submissions and external webhooks.
+Append-only event and status histories.
+Amendment and correction records.
+Archival and deletion behaviour.
+Data provenance and verification metadata.
+Unique constraints and concurrency protection.
+Important relationship rules
+Preserve the previously established relationship model:
+One contact may have multiple enquiries and relationships.
+One development contains multiple units.
+One unit may have multiple enquiries, inspections, opportunities, and transactions over time.
+A contact may have multiple leads and opportunities.
+A submitted website journey can be associated with a lead.
+A lead may have zero or one linked opportunity, subject to the approved business rules.
+An opportunity may have zero or one linked transaction.
+Campaign hierarchy must preserve the source platform's structure.
+Where a relationship requires clarification, identify it instead of silently choosing.
+Deliverable
+Provide:
+Complete ERD or Mermaid ER diagram.
+Full data dictionary.
+Relationship explanation.
+Constraint and indexing strategy.
+Data ownership and source-of-truth explanation.
+The schema must support both the De Rawlings journey and future Classy Homes properties without hardcoding De Rawlings-specific logic into the shared CRM.
+
+5. COMPLETE ROLE, PERMISSION AND ROW-LEVEL SECURITY MATRIX
+The previous blueprint recommended capability-based permissions and PostgreSQL RLS.
+Now define the actual permission architecture.
+Proposed user categories include:
+Owner/Admin.
+Management.
+Sales/Lead Handling.
+Marketing.
+Read-only/Reporting.
+These roles are proposed, not yet approved.
+Do not assume that every user in a role should automatically access all customer information.
+Your tasks
+Produce a complete permission matrix covering:
+View.
+Create.
+Edit.
+Delete/archive.
+Export.
+Assign.
+Reassign.
+Change status.
+Access financial information.
+Access documents.
+Access personal/contact information.
+View acquisition attribution.
+View individual journey histories.
+Manage users.
+Change system settings.
+View audit history.
+Manage integrations.
+Separate permissions by capability
+Do not rely exclusively on broad role names.
+For example, access to:
+A contact record.
+A lead record.
+A financial transaction.
+A customer document.
+A marketing attribution record.
+A system integration credential.
+should be independently controllable where appropriate.
+PII access
+Define a separate permission grant for sensitive personal information.
+Explain:
+Which fields are considered restricted.
+Which roles may access them.
+Whether access is masked by default.
+How authorised access is granted.
+Whether access is logged.
+How exports are controlled.
+How sensitive information is protected in search results and notifications.
+RLS specification
+For every major table category, define:
+Who can read it.
+Who can insert it.
+Who can update it.
+Who can delete/archive it.
+Which conditions determine record access.
+Whether access depends on assigned ownership, organisational scope, or a specific permission.
+Whether server-side service access is required.
+Explain which controls must be enforced by:
+Database RLS.
+Server-side application logic.
+Authentication middleware.
+Frontend presentation.
+The frontend must never be the sole enforcement mechanism.
+Permission testing
+Provide test cases for:
+Unauthenticated users.
+Authenticated users without the required permission.
+Users attempting to access another user's restricted record.
+Users attempting to escalate privileges.
+Users attempting direct API access.
+Users attempting unauthorised exports.
+Users attempting to access restricted documents.
+Deliver a complete role/capability matrix and RLS policy specification.
+
+6. THREAT MODEL AND SECURITY TEST PLAN
+The previous blueprint mentioned common security threats but did not yet provide a concrete threat model.
+Develop one for the public website, CRM, Admin Control Center, backend, integrations, and file storage.
+At minimum, evaluate:
+Unauthorised administrative access.
+Account takeover.
+Brute-force login attempts.
+Broken access control.
+IDOR.
+Privilege escalation.
+SQL injection.
+XSS.
+CSRF.
+Mass assignment.
+Session theft.
+Credential leakage.
+API abuse.
+Spam and automated form submissions.
+Malicious file uploads.
+Unauthorised document access.
+Webhook spoofing.
+Replay attacks.
+Duplicate submissions.
+Data exfiltration.
+Excessive data exposure through analytics.
+Sensitive information in logs.
+Third-party integration compromise.
+Misconfigured database permissions.
+For each threat, provide:
+Field
+Required detail
+Threat
+Specific attack or failure
+Asset affected
+Data or system affected
+Attack path
+How it could happen
+Impact
+Potential consequence
+Likelihood
+Estimated risk
+Preventive control
+How it is prevented
+Detection
+How it is detected
+Enforcement location
+Database, backend, auth, infrastructure
+Recovery
+What happens after an incident
+Test
+How to verify the protection
+
+Also provide a practical security test plan.
+Distinguish between controls that can be implemented in the first release and controls that can reasonably be deferred.
+Do not make unsupported claims of complete security or compliance.
+
+7. PRIVACY, EVENT HISTORY AND DATA RETENTION RECONCILIATION
+The previous blueprint recommends:
+Append-only event histories.
+Immutable first-touch attribution.
+Full chronological journey records.
+Configurable retention.
+Data subject access and deletion processes.
+These principles need to be reconciled.
+Append-only must not be interpreted as retaining personal information forever.
+Design a governance model that preserves the integrity of historical records while respecting approved retention and deletion requirements.
+Specify:
+Data categories and classification.
+Retention periods or configurable retention policies.
+Which records are retained, anonymised, pseudonymised, or deleted.
+How data subject deletion requests are processed.
+How legal or operational holds work.
+How event histories are treated when their associated PII is deleted.
+How immutable attribution is preserved without retaining unnecessary personal information.
+How consent is recorded.
+How consent withdrawal changes tracking behaviour.
+How anonymous analytics differs from identified CRM data.
+How retention jobs are executed and audited.
+How deletion is handled across backups and external processors.
+Do not invent legal retention periods.
+Where legal review or Perry's decision is needed, mark it as pending.
+Preserve the existing separation:
+Behavioural events / PII lead data / operational outcomes.
+These three data categories must not be collapsed into one unrestricted dataset.
+
+8. FILE STORAGE AND DOCUMENT ACCESS ARCHITECTURE
+The previous blueprint identified media and document management but did not define the storage architecture.
+Design the storage model for:
+Public property assets
+Property photographs.
+Property videos.
+Floor plans.
+Approved brochures.
+Public marketing documents.
+Private operational assets
+Customer identity documents.
+Transaction documents.
+Payment evidence.
+Private correspondence.
+Internal files.
+Other restricted customer documents.
+Specify:
+Public versus private storage buckets.
+Access permissions.
+Signed URL requirements and expiry.
+Upload restrictions.
+Allowed file types.
+File size limits.
+MIME-type verification.
+Malware scanning approach.
+File naming and metadata.
+Media optimisation and image variants.
+Video delivery strategy.
+Retention and deletion.
+Access logging.
+Storage cost considerations.
+Backup and recovery.
+Do not place private customer or transaction documents in publicly accessible property-media storage.
+Explain how the Admin Control Center will display and manage these files without exposing their storage credentials or unrestricted URLs.
+
+9. BACKUP, DISASTER RECOVERY AND BUSINESS CONTINUITY
+The previous blueprint recommended backups and restore testing but did not define measurable recovery objectives.
+Specify:
+A. Recovery objectives
+Recommend realistic:
+Recovery Point Objective (RPO).
+Recovery Time Objective (RTO).
+Explain the business implications of each recommendation.
+B. Backup strategy
+Define:
+Backup frequency.
+Backup type.
+Retention periods.
+Encryption.
+Storage location.
+Access permissions.
+Backup monitoring.
+Backup failure notifications.
+Restore testing frequency.
+Disaster recovery procedure.
+C. Provider limitations
+Identify which backup and recovery capabilities are:
+Included by default.
+Dependent on provider plans.
+Configurable by us.
+Dependent on an external service.
+Do not assume provider backups alone satisfy our recovery requirements.
+D. Recovery scenarios
+Explain how recovery would work for:
+Accidental data deletion.
+Database corruption.
+Failed migration.
+Compromised administrator account.
+Failed deployment.
+External provider outage.
+Loss of media/document storage.
+Provide a recommended disaster recovery runbook.
+
+10. MONITORING, ALERTING AND SYSTEM HEALTH
+Design the minimum monitoring architecture required for the first production release.
+The system must detect failures that affect business operations, not merely technical server errors.
+Monitor at least:
+Public website
+Availability.
+Server errors.
+Failed page rendering.
+Broken forms.
+Critical route failures.
+Database and backend
+Database connectivity.
+Failed writes.
+Failed reads.
+Slow queries.
+Connection/resource exhaustion.
+Edge-function errors.
+Authentication and permissions
+Failed sign-ins.
+Repeated authentication failures.
+Unauthorised access attempts.
+Permission failures.
+Unusual administrative activity.
+Conversion and lead operations
+Failed inspection submissions.
+Duplicate submissions.
+Missing lead references.
+Failed lead creation.
+Email delivery failures.
+WhatsApp/phone handoff tracking failures.
+Integrations
+Resend status.
+Meta integration status.
+Google integration status.
+Maps integration status.
+Webhook failures.
+System operations
+Last successful backup.
+Storage capacity.
+Recent critical errors.
+Deployment version.
+Environment information.
+Admin interface
+Specify a System Health area within Administration → System Settings.
+It should display:
+Database connectivity.
+Authentication status.
+Email integration status.
+Integration health.
+Last successful backup.
+Recent critical errors.
+Current application version.
+Environment status.
+Never expose API keys, passwords, tokens, or other secrets in this interface.
+Define:
+Alert severity levels.
+Alert recipients.
+Notification channels.
+Escalation rules.
+Logging policy.
+Monitoring retention.
+Minimum dashboards and reports.
+Internal operational alerts must remain distinct from visitor-facing transactional emails.
+
+11. DATABASE MIGRATIONS AND ENVIRONMENT MANAGEMENT
+Define how database and application changes will be managed safely over time.
+Specify:
+Version-controlled database migrations.
+Migration naming and ordering.
+Reproducible database setup.
+Schema and RLS policy versioning.
+Development, staging, and production separation.
+Migration validation.
+Rollback strategy.
+Handling migrations that cannot safely be reversed.
+Backward-compatible deployment strategy.
+Data migration and transformation procedures.
+How application releases remain compatible with database versions.
+How failed deployments are recovered.
+Explain how we avoid a situation where the production database schema, permissions, and application code drift apart.
+Do not perform any migration or environment change now.
+
+12. API AND BACKEND SERVICE CONTRACTS
+The previous blueprint recommended server-side APIs and edge functions.
+Now define the first-release service contracts.
+Cover the services required for:
+Authentication and user management.
+Contact management.
+Lead registration.
+Enquiry management.
+Opportunity management.
+Property and unit management.
+Inspection submission.
+Inspection scheduling and status management.
+Transaction management.
+Referral management.
+Website behavioural event ingestion.
+Attribution persistence.
+Email notification.
+File upload and retrieval.
+Audit logging.
+Admin notifications.
+System health reporting.
+For each service, specify:
+Purpose.
+Endpoint or function name.
+HTTP method where applicable.
+Authentication requirement.
+Permission requirement.
+Input schema.
+Output schema.
+Validation rules.
+Error responses.
+Idempotency requirements.
+Rate limits.
+Audit requirements.
+Whether it is public, authenticated, or server-only.
+Provide example request/response contracts where useful.
+Important functional rules
+Preserve these previously approved behaviours:
+Successful server-side inspection submission is authoritative.
+Email failure must not invalidate a successful lead submission.
+Analytics failure must never block the visitor journey.
+Duplicate submissions must be handled safely.
+A preferred inspection date/time is not a confirmed appointment.
+A WhatsApp click is not proof that a message was sent.
+A phone click is not proof that a call was completed.
+Lead status and inspection status are separate.
+An opportunity is separate from a lead.
+A closed-won opportunity is not automatically a completed transaction.
+Do not create APIs that blur these distinctions.
+
+13. SEO, GEO AND LLM SEARCH FOUNDATION: RENDERING ARCHITECTURE
+The public website is currently built on React and Vite, and the previous audit identified the client-rendered SPA architecture.
+The previous recommendation was static pre-rendering, but that recommendation has not been approved.
+Compare three options:
+Option A: Static pre-rendering
+Option B: Server-side rendering (SSR)
+Option C: Hybrid rendering
+Evaluate each against:
+Search engine crawlability.
+Indexing reliability.
+Initial page performance.
+Dynamic property information.
+Availability and pricing updates.
+Structured data accuracy.
+Maintenance complexity.
+Hosting compatibility.
+Development complexity.
+Cost.
+Future scalability.
+Integration with the existing React/Vite project.
+Recommend the most appropriate option and explain why.
+Critical requirements
+The architecture must support:
+Public SEO metadata.
+Canonical URLs.
+Open Graph and social metadata.
+Structured data/JSON-LD.
+XML sitemap.
+robots.txt.
+Breadcrumbs.
+Internal linking.
+Search Console integration.
+Search indexing diagnostics.
+Reusable page metadata.
+Reusable structured-data templates.
+GEO/entity consistency.
+Factual content suitable for AI/LLM discovery.
+Do not promise rankings or AI search visibility.
+Dynamic content integrity
+Property pricing, availability, occupancy, and features may change.
+Explain how rendered pages and structured data will avoid displaying stale or contradictory property information.
+Thank-you route
+The route /gde/de-rawlings/thank-you must not expose private or personalised confirmation information to search engines.
+Explain how to:
+Keep it out of the index.
+Prevent sensitive information from appearing in URLs.
+Validate confirmation access.
+Handle expired or invalid confirmation references.
+Avoid caching private confirmation content.
+Admin routes must also remain non-indexable.
+
+14. NOTIFICATION ARCHITECTURE
+Define the separation between:
+A. Transactional visitor emails
+Handled through Resend.
+Examples:
+Inspection request acknowledgement.
+Other approved visitor-facing notifications.
+B. Internal operational notifications
+Examples:
+New inspection request.
+Inspection awaiting confirmation.
+Upcoming inspection.
+Inspection overdue.
+Follow-up required.
+Opportunity requiring attention.
+Integration failure.
+Failed email delivery.
+Critical system error.
+Specify:
+Trigger conditions.
+Recipients.
+Delivery channels.
+Retry behaviour.
+Duplicate prevention.
+Notification history.
+Failure handling.
+User preferences.
+Permission controls.
+Do not assume every notification should be sent by email.
+Do not invent additional visitor-facing emails that have not been approved.
+
+15. IMPLEMENTATION SEQUENCING AND DEPENDENCY GATES
+The previous blueprint recommended backend-first implementation.
+Preserve that direction, but refine it into a dependency-aware implementation plan.
+The plan must prevent frontend development from depending on imaginary or unstable backend contracts.
+For every phase, specify:
+Objective.
+Dependencies.
+Work included.
+Work excluded.
+Deliverables.
+Acceptance criteria.
+Tests required.
+Approval gate.
+What must be completed before the next phase begins.
+The sequence should consider:
+Technical architecture approval.
+Environment and migration foundation.
+Database schema and security.
+Authentication and permissions.
+Core CRM and contact management.
+Property and inventory.
+Leads, enquiries, and opportunities.
+Inspection and transaction operations.
+Attribution and event infrastructure.
+File storage.
+Notification and email services.
+Public website integration.
+Admin Control Center frontend.
+Growth Intelligence and Campaign Intelligence.
+SEO/rendering foundation.
+Integration testing.
+Security and recovery testing.
+Production readiness.
+You may recommend a different ordering where technical dependencies justify it.
+Some frontend work may proceed in parallel with later backend work, but only when the relevant API contracts are stable, documented, and tested.
+Do not build a frontend module against an assumed backend.
+Do not implement any phase now.
+
+16. FIRST-RELEASE SCOPE AND DEFERRED FEATURES
+Review the entire architecture and classify functionality into:
+Required for first production release.
+Required before public launch.
+Required before internal CRM launch.
+Can be introduced after launch.
+Deferred/optional.
+Requires external approval or information.
+Preserve the distinction between a complete architecture and a minimum viable first release.
+Do not remove important architectural foundations simply because their user-facing functionality can be introduced later.
+In particular:
+Do not remove data provenance.
+Do not remove auditability.
+Do not remove security boundaries.
+Do not remove attribution integrity.
+Do not merge distinct business entities for convenience.
+Do not turn future capabilities into unnecessary first-release complexity.
+Explain the minimum viable system that can safely operate the Classy Homes website and Admin Control Center.
+
+17. FINAL TECHNICAL DECISION REGISTER
+Produce an updated decision register.
+For each decision, include:
+Field
+Description
+Decision
+What needs deciding
+Current status
+Approved, proposed, pending, external dependency
+Existing direction
+What has already been agreed
+Recommendation
+Your proposed resolution
+Reason
+Why
+Impact
+Technical, operational, cost, security, or scope impact
+Decision owner
+Who must approve
+Dependency
+What must happen first
+
+At minimum, include:
+Backend/database platform.
+Authentication approach.
+Final database schema.
+Permission model.
+MFA.
+File storage provider.
+Rendering strategy.
+Backup and recovery plan.
+Monitoring provider.
+Email integration.
+External marketing integrations.
+Privacy retention periods.
+Referral reward rules.
+User roles.
+Deployment environments.
+Production hosting and domain configuration.
+Do not mark pending decisions as approved.
+
+18. FINAL READINESS ASSESSMENT
+Conclude with a rigorous readiness assessment.
+Answer:
+Is the architecture now sufficiently specified for implementation approval?
+What technical risks remain?
+Which decisions still require my approval?
+Which decisions require Perry's input?
+Which external credentials or integrations are outstanding?
+What must be completed before backend implementation?
+What can safely be deferred?
+What is the recommended next implementation phase once approval is granted?
+Use one of these verdicts:
+NOT READY.
+READY SUBJECT TO SPECIFIC APPROVALS.
+READY FOR IMPLEMENTATION.
+Do not use "READY FOR IMPLEMENTATION" if critical architecture, security, schema, permission, or recovery decisions remain unresolved.
+
+19. FINAL INSTRUCTION
+This specification must be based on the complete Classy Homes project history and the previous technical architecture audit.
+Do not produce another generic software architecture document.
+Produce a technically detailed, internally consistent specification that can serve as the reference document for implementation.
+Where previous requirements are clear, preserve them.
+Where information is missing, identify the gap.
+Where a technical decision is necessary, recommend a solution and explain its implications.
+Where approval is required, leave it pending.
+Most importantly: remain in Plan mode. Do not implement, configure, create, install, deploy, or modify anything.
+
+
+
+
+The next Bolt prompt:
+
+CLASSY HOMES
+Final Architecture Corrections & Post-Build Operationalisation Plan
+1. OBJECTIVE
+We have reviewed your document:
+CLASSY HOMES — FINAL TECHNICAL SPECIFICATION & ARCHITECTURE VALIDATION
+The report is a substantial improvement and establishes a strong technical foundation.
+However, we have identified several areas requiring correction, clarification or further specification before architecture approval.
+Your task is to:
+Reconcile the technical specification with the previously approved Classy Homes requirements.
+Correct the identified technical and decision-governance issues.
+Complete the remaining architectural specifications.
+Produce an updated approval register.
+Prepare a comprehensive post-build operationalisation and handover plan.
+This is the final architecture clarification round.
+Remain in Plan mode.
+Do not create the database, write or modify code, install packages, configure integrations, deploy services or make any infrastructure changes.
+
+2. DECISION GOVERNANCE AND REQUIREMENT RECONCILIATION
+Review the entire existing project history and previous architecture documents.
+Correct any instance where a proposed requirement has been incorrectly classified as approved.
+Pay particular attention to:
+Opportunity pipeline stages.
+Inspection operational statuses.
+Transaction workflows.
+Referral statuses.
+User roles.
+Permission assignments.
+Readiness and inspection form option sets.
+Referral reward rules.
+The eight De Rawlings lead statuses are approved and must remain unchanged:
+Request received.
+Awaiting team confirmation.
+Inspection confirmed.
+Inspection completed.
+Follow-up required.
+Opportunity progressing.
+Closed-won.
+Closed-lost.
+Do not confuse this lead workflow with inspection, opportunity or transaction workflows.
+For every status list, identify its source and approval status.
+Do not label a status list approved unless it was explicitly approved previously.
+Produce a correction register containing:
+Existing report statement.
+Corrected interpretation.
+Source decision or requirement.
+Final approval status.
+Required action.
+Preserve every previously approved Classy Homes functional requirement and conversion behaviour.
+
+3. CONTACT IDENTITY AND DEDUPLICATION CORRECTION
+Reassess the proposed unique constraints on normalised phone numbers and email addresses.
+A telephone number or email address may legitimately be shared by different people, particularly family members.
+We need one authoritative contact per person, not one contact per phone number.
+Recommend a safer identity and deduplication architecture.
+It must:
+Normalise phone numbers and emails.
+Generate potential duplicate candidates.
+Support shared contact information.
+Avoid automatic merging based on a single matching field.
+Require authorised verification before merging.
+Preserve original records and merge history.
+Support multiple relationships and contact roles.
+Specify the actual database constraints and indexes you recommend.
+Explain how the system will distinguish a genuine duplicate from two different people sharing contact information.
+
+4. COMPLETE PERMISSION AND RLS SPECIFICATION
+Expand the existing permission architecture.
+The previous matrix is a useful starting point but does not yet fully specify record-level access.
+Define:
+Global capabilities.
+Record ownership.
+Assigned-record access.
+Team-level access.
+Management-level access.
+Restricted financial access.
+Private document access.
+PII access.
+Export permissions.
+Administrative privileges.
+Clarify whether Sales users can access all records or only assigned records.
+Clarify whether Management can access every record.
+Clarify how Marketing accesses individual journey information without automatically gaining unrestricted access to personal information.
+Technical clarification
+PostgreSQL RLS provides row-level security, not individual-column security.
+Specify precisely how masked views, restricted grants and server-side functions will implement the separate PII permission.
+Also define how database views will preserve RLS rather than accidentally bypassing it.
+Specify safe implementation requirements for security-definer functions, including ownership and search-path controls.
+Every sensitive PII access should have an appropriately defined audit policy.
+Produce:
+Complete role/capability matrix.
+Record-scope matrix.
+PII access matrix.
+RLS policies by table.
+Security tests for every major access boundary.
+Keep user roles and permissions pending approval.
+
+5. COMPLETE DATABASE AND API SPECIFICATION
+The previous report contains a strong data model but still abbreviates several table definitions and API contracts.
+Complete the specification.
+Database
+For every first-release table, provide:
+Exact fields.
+PostgreSQL data types.
+Requiredness.
+Defaults.
+Primary keys.
+Foreign keys.
+Constraints.
+Indexes.
+Relationships.
+Deletion/archival behaviour.
+Audit behaviour.
+Permissions.
+Sensitivity classification.
+Include all required supporting tables and join tables.
+Identify every required PostgreSQL extension and dependency.
+Define the full behavioural event catalogue for:
+GDE.
+De Rawlings property page.
+Inspection form.
+Thank-you page.
+WhatsApp handoff.
+Phone handoff.
+Consent.
+Admin operations where relevant.
+Specify each event's name, trigger, required identifiers, permitted payload and whether it is PII-free.
+Preserve immutable first-touch and refreshed last-touch attribution.
+API contracts
+For each first-release service, provide:
+Exact endpoint/function name.
+Method.
+Authentication.
+Permissions.
+Request schema.
+Response schema.
+Validation.
+Error responses.
+Idempotency.
+Rate limits.
+Audit requirements.
+Do not present a service name and a one-line description as a complete API contract.
+Clarify how anonymous events are sequenced where journey identifiers may be missing.
+Define how idempotency keys are generated, scoped, validated and retained.
+The successful inspection submission must remain authoritative. Email or analytics failure must not invalidate a successfully created lead.
+
+6. BACKUP AND RECOVERY REASSESSMENT
+Reassess the recommended database RPO of 24 hours and RTO of 8 hours.
+Explain the potential business consequences of losing a full day's worth of:
+Leads.
+Inspection requests.
+Customer interactions.
+Opportunity updates.
+Operational records.
+Compare at least:
+Daily backup recovery.
+Point-in-time recovery.
+More frequent recovery options where supported.
+Recommend an appropriate recovery strategy based on the importance of preserving new business enquiries and operational updates.
+Specify:
+RPO.
+RTO.
+Backup frequency.
+Retention.
+Encryption.
+Access.
+Restore procedure.
+Restore testing.
+Provider plan requirements.
+Additional cost implications.
+Distinguish database backup from object-storage replication.
+Do not assume replication provides independent recoverability.
+Verify which capabilities are actually available on the selected platform and plan.
+
+7. PUBLIC WEBSITE PUBLISHING AND RENDERING RELIABILITY
+We agree that static pre-rendering is a promising option for the current React/Vite environment.
+However, the previous report's claim that stale content becomes impossible after a publish-triggered rebuild is too absolute.
+Design a reliable publication workflow.
+It should include:
+Property information is changed in the Control Center.
+Required verification is completed.
+Publication is authorised.
+A new publication version is created.
+The public pages are rebuilt.
+Deployment success is verified.
+CDN/cache propagation is checked where applicable.
+The published version and timestamp are recorded.
+Failures trigger alerts.
+The system identifies when public content is stale.
+Explain how the website behaves if:
+A property update succeeds but the build fails.
+A build succeeds but deployment fails.
+CDN propagation is delayed.
+A user changes availability without completing publication.
+The previous publication is still being served.
+Verify whether the proposed Bolt hosting environment can support the required build/deployment workflow.
+Do not assume capabilities that have not been verified.
+Keep the rendering strategy pending approval.
+
+8. FINAL ARCHITECTURE APPROVAL REGISTER
+Produce a concise but complete register of all decisions still requiring approval.
+Separate:
+Decisions we must make.
+Decisions Perry must make.
+Decisions requiring legal or professional review.
+Provider/plan verification.
+External credentials and account access.
+Decisions that can safely be deferred.
+For every decision, provide your recommendation and the consequence of not deciding it.
+Do not begin implementation.
+
+9. POST-BUILD OPERATIONALISATION PLAN
+This is a new and important deliverable.
+We want to distinguish building the software from making the business engine operational.
+The objective is to build a system that can genuinely operate the Classy Homes acquisition, CRM, property, inspection and growth-management processes.
+After implementation, what must we provide, configure, connect, verify, approve and operationalise before the system becomes a functioning business engine?
+Do not give us a generic checklist.
+Produce a detailed operationalisation register.
+A. Business identity and operating information
+Identify all required information, including:
+Official company/brand details.
+Company address.
+Office contact information.
+Public telephone number.
+WhatsApp number.
+Business email addresses.
+Internal notification recipients.
+Team structure.
+Operating hours.
+Inspection operating procedures.
+Identify what we already know and what remains outstanding.
+B. Property and inventory information
+Identify every required property and unit record.
+Include:
+Development information.
+Unit references.
+Configuration.
+Completion status.
+Availability.
+Occupancy.
+Pricing.
+Package options.
+Maintenance charges.
+Payment arrangements.
+Features.
+Facilities.
+Title/ownership information.
+Verification evidence.
+Property documents.
+Explain how Perry or the responsible property manager should supply and verify the information.
+Do not assume existing property facts remain accurate indefinitely.
+C. Property media and content
+List all media and content required:
+Property photographs.
+Videos.
+Floor plans.
+Brochures.
+Logo.
+Approved brand assets.
+Property descriptions.
+Feature descriptions.
+Neighbourhood information.
+FAQs.
+Testimonials, only where genuine and authorised.
+Distinguish essential launch assets from optional future content.
+Remember that authentic property media will be supplied by us. Use placeholders until then.
+D. Team and user configuration
+Identify:
+Users to be created.
+Names and email addresses required.
+User roles.
+Permissions.
+Lead ownership.
+Follow-up responsibilities.
+Inspection responsibilities.
+Management responsibilities.
+Marketing responsibilities.
+Explain which assignments require Perry's approval.
+Do not invent team members.
+E. External integrations and credentials
+Produce a complete integration register.
+At minimum, evaluate:
+Resend.
+Sending-domain DNS authentication.
+Production domain and DNS.
+WhatsApp.
+Maps.
+Meta advertising.
+Google Ads.
+Google Analytics/measurement.
+Google Search Console.
+Other necessary integrations.
+For each integration, identify:
+Why it is needed.
+Required account.
+Required credential.
+Who must provide it.
+Configuration steps.
+Security considerations.
+Whether it is required before launch or can be deferred.
+How we test that it works.
+Never request that API secrets be pasted into public frontend code or exposed in the application.
+F. CRM and business operating procedures
+Identify the actual operating rules needed to use the CRM.
+Examples:
+How new leads are assigned.
+Who responds to enquiries.
+Expected response times.
+How follow-ups are scheduled.
+How qualification is recorded.
+How inspections are coordinated.
+Who confirms appointments.
+How inspection outcomes are recorded.
+How opportunities are created.
+How closed-won and closed-lost outcomes are handled.
+How referrals are registered.
+How customer records are corrected or merged.
+Separate decisions already established from operational policies still requiring Perry's approval.
+G. Marketing and attribution configuration
+Identify everything needed to make Growth Intelligence and Campaign Intelligence operational.
+Include:
+Advertising account access.
+Campaign identifiers.
+Tracking configuration.
+Meta Pixel/dataset.
+Google Ads conversion configuration.
+Google click identifiers.
+Campaign naming conventions.
+Ad set/ad group naming conventions.
+Creative and motivation registration.
+Landing-page URLs.
+UTM conventions.
+Conversion definitions.
+Offline outcome recording where applicable.
+Explain which dashboard levels can work immediately and which depend on actual campaign data.
+Never fabricate performance data.
+H. Privacy, legal and governance
+Identify:
+Privacy Policy.
+Terms.
+Consent wording.
+Cookie/analytics choices.
+Retention periods.
+Data deletion process.
+Legal review.
+Customer document handling.
+Staff access policies.
+Identify decisions requiring professional or legal review.
+I. Reporting and management configuration
+Identify the business metrics and definitions needed for meaningful reporting.
+Distinguish:
+Website activity.
+Leads.
+Enquiries.
+Qualified opportunities.
+Inspections.
+Completed inspections.
+Offers.
+Transactions.
+Revenue.
+Advertising spend.
+Attributed outcomes.
+Explain how each metric is calculated and what data source is authoritative.
+Do not equate a form submission with a qualified lead, an inspection request with a completed inspection, or a closed-won opportunity with collected revenue.
+J. Training and operational handover
+Specify the training and documentation required for:
+Perry.
+Management.
+Sales/lead handling.
+Marketing.
+Other authorised users.
+Include:
+User guides.
+Admin procedures.
+Lead-handling procedures.
+Inspection procedures.
+Property-update procedures.
+Reporting guides.
+Security and access guidance.
+Troubleshooting procedures.
+Explain how we verify that the team can operate the system independently.
+
+10. OPERATIONALISATION TIMELINE
+Classify every required input/action into the following stages:
+Before implementation: Information or decisions that genuinely block development.
+During implementation: Inputs needed as specific modules are being built.
+After implementation: Business information, accounts, content and operational rules needed to configure the completed system.
+Before public launch: Mandatory testing, verification, legal and infrastructure requirements.
+After launch: Ongoing management, maintenance, reporting, optimisation and governance.
+The distinction is critical.
+Do not present every outstanding external credential as a blocker to database development.
+Do not confuse implementation requirements with business-operationalisation requirements.
+
+11. FINAL DELIVERABLES
+Return:
+Corrected architecture specification.
+Requirement and decision correction register.
+Complete outstanding technical clarification list.
+Updated approval register.
+Post-build operationalisation register.
+Integration and credential checklist.
+Before/during/after implementation timeline.
+Public-launch readiness checklist.
+Ongoing operational responsibilities.
+Final implementation readiness verdict.
+For the readiness verdict, explicitly state whether the architecture is now sufficiently specified for approval.
+Do not implement anything.
+The purpose of this round is to close the architecture, understand the remaining decisions and prepare a complete path from software construction to a genuinely functioning Classy Homes business engine.
+
+
+
+
+
+Supporting Bolt prompt:
+
+SUPPORTING SPECIFICATION
+Classy Homes — Two-Account Access Model, CRM Permissions & Manager Operational Workflows
+1. PURPOSE
+This is a supporting addition to the main prompt:
+Classy Homes — Final Architecture Corrections & Post-Build Operationalisation Plan.
+Incorporate the following requirements into the existing Admin Control Center and CRM architecture.
+Do not treat this as a separate application.
+The purpose is to establish a tightly controlled internal operating environment with exactly two authorised accounts:
+Admin.
+Manager.
+The system must be designed so that each account has clearly defined responsibilities, permissions, interface access and operational capabilities.
+This specification is subject to technical review and approval.
+Remain in Plan mode. Do not implement anything.
+
+2. TWO-ACCOUNT ACCESS MODEL
+The intended first-release arrangement is exactly two named user accounts.
+Account 1 — Admin
+The Admin account belongs to the system owner and is assigned to the owner's designated email address.
+It has full administrative access.
+Account 2 — Manager
+The Manager account is assigned to the designated Manager email address.
+It has restricted operational access, primarily for CRM and property inspection reporting.
+Account restrictions
+The initial system must not allow:
+Public registration.
+Self-service account creation.
+Unrestricted invitations.
+Additional user accounts.
+Manager-created users.
+Manager permission changes.
+Unauthorised role elevation.
+Only the Admin can manage the two authorised accounts.
+The two authorised account identities should be established through an explicit initial provisioning process.
+If the platform supports account allowlisting, use it.
+If a database-backed user allowlist is more appropriate, specify how it is securely enforced.
+Do not rely on hiding registration buttons in the frontend.
+All account restrictions must be enforced server-side and at the database/security layer where applicable.
+Credential security
+Each account must have separate credentials.
+Do not implement shared credentials.
+Do not store plaintext passwords.
+Use provider-managed password authentication, secure password-reset procedures and appropriate session protection.
+The Admin must retain exclusive control of the Admin account.
+The Manager receives only the Manager account credentials.
+Do not expose passwords to other users through the Control Center.
+Recommend MFA for the Admin account and explain provider support and implementation requirements.
+MFA remains subject to approval.
+
+3. ADMIN ROLE AND PERMISSIONS
+The Admin has unrestricted authorised access to the Classy Homes Admin Control Center.
+The Admin can:
+View and manage all CRM contacts.
+Create and edit customer records.
+Register and manage leads.
+Manage enquiries.
+Manage opportunities.
+Review inspection records.
+Review and amend operational records with audit history.
+Review inspection reports.
+Manage property and unit records.
+Manage property verification.
+Manage transactions.
+Manage referrals.
+View Growth Intelligence.
+View Campaign Intelligence.
+Review individual customer journeys.
+View attribution records.
+Manage users and permissions.
+Manage integrations.
+Manage system settings.
+View audit history.
+Manage business configuration.
+Review System Health.
+Perform all permitted Manager operations.
+The Admin must have full visibility into CRM and business operations.
+Important technical boundary
+Administrative access through the Control Center does not mean arbitrary modification of production code, database schema or infrastructure through the application interface.
+Database migrations, source-code changes and infrastructure changes remain controlled development operations with appropriate approval and audit procedures.
+
+4. MANAGER ROLE AND PERMISSIONS
+The Manager has operational access only.
+The Manager's primary responsibility is maintaining accurate CRM records and reporting real-world customer interactions, inspections and outcomes.
+Manager capabilities
+The Manager may:
+View operational customer records.
+Search contacts.
+Search leads.
+View relevant enquiry histories.
+Add new customers manually.
+Register new leads manually.
+Record inbound and outbound interactions.
+Submit inspection reports.
+Update permitted inspection outcomes.
+Record customer feedback.
+Update permitted lead statuses.
+Record follow-up requirements.
+Create permitted follow-up tasks.
+Record whether a prospect remains interested.
+Record a reported conversion outcome.
+Add factual operational notes.
+Review their submitted reports and activity history.
+Manager restrictions
+The Manager cannot:
+Create or delete user accounts.
+Change roles or permissions.
+Change system settings.
+Change database or application architecture.
+Modify integrations.
+View or modify Campaign Intelligence.
+View Growth Intelligence dashboards.
+Modify campaign attribution.
+Change historical first-touch attribution.
+Delete contacts, leads, inspection reports or audit history.
+Permanently erase records.
+Modify property verification rules.
+Change system-wide property pricing or inventory configuration.
+Access restricted financial information unless explicitly authorised later.
+Export unrestricted CRM data.
+Access private documents without a specifically granted capability.
+Record editing principles
+The Manager may edit permitted operational fields but must not silently overwrite historical information.
+Important changes must generate audit records.
+Inspection reports, interaction records and historical outcomes must remain preserved.
+Where a correction is necessary, use an amendment process.
+The Manager must not be able to change an original website attribution record or rewrite a customer's historical journey.
+
+5. MANAGER INTERFACE AND NAVIGATION
+Design a simplified Manager interface within the existing Admin Control Center.
+Do not show inaccessible administrative modules as if they were part of the Manager's workflow.
+Recommended navigation:
+Overview
+New leads.
+Leads requiring follow-up.
+Upcoming inspections.
+Inspections awaiting reports.
+Recently completed inspections.
+Recently updated customer records.
+CRM
+Contacts.
+Leads & Enquiries.
+Inspection Records.
+Follow-ups.
+Activity History.
+Quick Actions
+Add Customer.
+Register Lead.
+Record Interaction.
+Submit Inspection Report.
+Update Lead Outcome.
+The Manager must not see:
+Growth Intelligence.
+Campaign Intelligence.
+User Management.
+System Settings.
+Integration Management.
+Administrative configuration.
+All navigation and direct route access must be permission-checked server-side.
+Design the Manager experience to be straightforward and efficient for someone whose primary work involves customers, inspections and operational reporting.
+
+6. MANUAL CUSTOMER AND LEAD REGISTRATION
+Create a structured workflow for registering people who contact Classy Homes outside the website.
+Supported enquiry sources should include:
+Walk-in.
+Phone.
+WhatsApp.
+Referral.
+Direct introduction.
+Other manually identified sources.
+The registration process must collect:
+Customer identity
+Full name.
+Primary telephone number.
+WhatsApp number, if different.
+Email, if available.
+Preferred communication channel.
+Enquiry information
+Source/channel.
+Property or development of interest.
+Unit of interest, if known.
+Customer's stated reason for enquiring.
+Customer's requirements.
+Initial enquiry details.
+Operational information
+Assigned staff member.
+Initial approved lead status.
+Next action.
+Follow-up date.
+Additional factual notes.
+Duplicate protection
+Before creating a contact, search for potential matches using normalised phone numbers, email addresses and other available identity information.
+Shared telephone numbers or email addresses must not automatically cause separate people to be merged.
+Present potential matches for authorised review.
+Never automatically merge contacts.
+Provenance
+Manually registered customers must be identified as manually registered.
+Do not fabricate website sessions, digital attribution, campaign information or advertising sources for offline enquiries.
+
+7. STRUCTURED INSPECTION REPORTING WORKFLOW
+This is a core Manager capability.
+The Manager must be able to select an existing inspection and submit a structured report after conducting it.
+The report must be linked to:
+The inspection.
+The lead.
+The contact.
+The relevant property development.
+The relevant unit, where applicable.
+If the customer is not yet in the CRM, the Manager must be able to register the customer through an authorised flow.
+Stage 1 — Inspection identification
+Automatically retrieve existing information where available:
+Inspection reference.
+Customer name.
+Contact details.
+Lead reference.
+Property.
+Unit.
+Preferred inspection date/time.
+Confirmed inspection date/time.
+Relevant enquiry history.
+Allow the Manager to confirm or correct permitted information without silently overwriting the original request.
+Stage 2 — Inspection occurrence
+Collect:
+Actual inspection date.
+Actual inspection time.
+Property/unit inspected.
+Manager or staff member conducting the inspection.
+Customer attendance.
+Other participants.
+Whether the inspection was completed.
+Support operational outcomes such as:
+Completed.
+Customer did not attend.
+Customer requested rescheduling.
+Cancelled.
+Additional information requested.
+These are proposed operational report options and must be reconciled with the existing inspection status architecture.
+Stage 3 — Customer response and feedback
+Collect structured information:
+Overall customer reaction.
+Features that attracted attention.
+Features the customer liked.
+Concerns or objections.
+Requirements not satisfied.
+Questions asked.
+Pricing/package response.
+Additional information requested.
+Provide a separate narrative field for additional context.
+Stage 4 — Evidence classification
+Every report must distinguish:
+Customer statements.
+Manager observations.
+Manager assessments or recommendations.
+Do not automatically convert subjective assessments into verified customer facts.
+Where possible, store the author and timestamp of each report entry.
+Stage 5 — Purchase progress
+Collect:
+Whether the customer remains interested.
+Package under consideration.
+Purchase timing as stated by the customer.
+Pricing or payment questions.
+Whether a revised offer was requested.
+Whether another decision-maker is involved.
+Whether the customer indicated they had chosen another property.
+Other relevant stated information.
+Avoid inventing financial qualification or readiness scores.
+Stage 6 — Next action
+Provide selectable next actions:
+Follow up with customer.
+Send additional property information.
+Arrange another inspection.
+Discuss pricing or payment.
+Escalate to Perry/Admin.
+Await customer decision.
+No further action required.
+Collect:
+Responsible person.
+Follow-up date.
+Notes.
+Escalation reason, where applicable.
+Stage 7 — Submission and record handling
+On submission:
+Save the report server-side.
+Link it to the relevant inspection, lead and contact.
+Record the submitting user.
+Record submission timestamp.
+Update the appropriate inspection operational record.
+Update permitted lead status where justified.
+Create a follow-up task where requested.
+Append an event to the customer timeline.
+Preserve the original inspection request and previous records.
+Make the report available to the Admin.
+Do not automatically mark an inspection confirmed simply because a Manager submits a report.
+Do not automatically mark a lead closed-won merely because the Manager records positive interest.
+A reported conversion must follow a defined, auditable workflow.
+
+8. CONVERSION AND LEAD OUTCOME REPORTING
+The Manager should be able to report whether a lead has progressed or converted.
+However, distinguish:
+Customer remains interested.
+Follow-up required.
+Opportunity progressing.
+Customer accepted an offer.
+Closed-won.
+Closed-lost.
+Transaction completed.
+Revenue/payment received.
+These are not interchangeable.
+Preserve the eight approved De Rawlings lead statuses.
+Specify which transitions the Manager can initiate and which require Admin authority.
+A Manager-reported conversion should be recorded as an operational outcome with its source, timestamp and responsible user.
+It must not automatically create a completed transaction or recognised revenue record.
+
+9. ADMIN OVERSIGHT AND AUDIT
+The Admin must have full visibility into Manager activity.
+Provide an audit view that shows:
+User.
+Action.
+Record affected.
+Previous value, where applicable.
+New value.
+Timestamp.
+Reason or notes, where applicable.
+The Admin should be able to review:
+Manually registered leads.
+New customers.
+Submitted inspection reports.
+Inspection outcomes.
+Follow-up tasks.
+Lead status changes.
+Customer feedback.
+Report amendments.
+Manager activity history.
+The Admin must be able to correct operational records through controlled, auditable actions.
+The original report and its amendment history must remain preserved.
+
+10. REQUIRED TECHNICAL AND UX DELIVERABLES
+Incorporate this specification into the main technical architecture and produce:
+Updated two-account authentication design.
+Account provisioning and allowlist design.
+Complete Admin permission matrix.
+Complete Manager permission matrix.
+Database changes required for the two-account model.
+Updated RLS policies.
+Manager interface navigation and screen architecture.
+Manual customer-registration workflow.
+Manual lead-registration workflow.
+Structured inspection-report form and data model.
+Lead outcome and conversion-reporting workflow.
+Admin oversight and audit interface.
+Permission and workflow test cases.
+Post-build account provisioning and handover requirements.
+For each element, distinguish:
+Approved requirement.
+Proposed implementation.
+Outstanding decision.
+External information needed.
+Final instruction
+This specification must be integrated into the main Classy Homes architecture rather than implemented as a separate CRM.
+Do not create additional user accounts.
+Do not permit self-registration.
+Do not implement anything at this stage.
+Explain any technical limitation or recommended alternative before making assumptions.
+The goal is a tightly controlled two-account business operating environment where the Manager maintains accurate operational CRM records and the Admin retains complete oversight and administrative authority.
+
+
+Final implementation prompt for Bolt:
+
+CLASSY HOMES
+FULL FIRST-RELEASE IMPLEMENTATION AUTHORISATION
+1. AUTHORISATION AND OBJECTIVE
+We have completed the following architecture and planning rounds:
+Classy Homes website and De Rawlings customer journey.
+Admin Control Center and CRM architecture.
+Technical environment audit.
+Final technical specification and database architecture.
+Architecture corrections and post-build operationalisation plan.
+Two-account Admin/Manager access model.
+Manager CRM operations and structured inspection reporting.
+The specifications and decisions from these rounds collectively define the first-release architecture.
+You are now authorised to begin implementation of the complete approved first-release system.
+Do not stop after implementing the backend foundation.
+Execute the complete implementation in dependency order, continuing through the approved frontend, CRM, website, tracking, integration and validation phases.
+The objective is to deliver a working, reviewable Classy Homes platform comprising:
+A functional public De Rawlings customer journey.
+A functioning GDE experience.
+A connected inspection submission and lead-capture system.
+A fully functional CRM.
+The two-account Admin/Manager access model.
+A functional Admin Control Center.
+A simplified Manager operational workspace.
+Structured inspection reporting.
+Growth Intelligence foundations.
+Campaign and attribution foundations.
+Property and inventory management foundations.
+Security, auditability, monitoring and operational controls.
+SEO and public-page publishing foundations.
+The result must be a live implementation that we can inspect and test.
+
+2. IMPLEMENTATION RULES
+2.1 Use the complete project history
+Use all previously approved project requirements, corrections, specifications, supporting prompts and decision records.
+The latest technical specification does not replace earlier functional decisions.
+Preserve:
+Approved website copy.
+Approved page structure.
+Approved UX behaviour.
+Approved conversion hierarchy.
+Approved GDE experience.
+Approved De Rawlings property-page architecture.
+Approved tracking semantics.
+Approved attribution model.
+Approved CRM data distinctions.
+Approved security and privacy principles.
+Approved design system.
+Do not simplify or silently omit requirements.
+2.2 Dependency-aware implementation
+You may reorganise the technical sequence where dependencies justify it.
+However, implement the entire approved first-release scope in one continuous implementation programme.
+Do not pause for approval between every phase when the relevant decision has already been made.
+Where an external credential, business fact or genuinely unresolved decision blocks a specific component:
+Continue with all independent work.
+Use an explicitly labelled placeholder where appropriate.
+Keep the blocked integration or workflow isolated.
+Record the missing dependency.
+Continue to the next independent implementation task.
+Do not allow one missing external credential to block the entire system.
+2.3 No fabricated functionality
+A screen is not complete merely because it renders.
+A module is functional only when:
+Its backend exists.
+Its data persists correctly.
+Its permissions work.
+Its business rules work.
+Its failure states are handled.
+Its relevant tests pass.
+Never substitute mock data for real functionality without clearly identifying it as test or demonstration data.
+Never invent customers, inspections, conversions, property facts, campaign performance or revenue.
+2.4 Decision boundaries
+Implement:
+Explicitly approved requirements.
+The approved architectural direction.
+Necessary technical implementation details that do not change business behaviour.
+For proposed business workflows that remain unapproved:
+Implement reusable architecture where appropriate.
+Keep the workflow configurable or inactive.
+Do not activate unapproved transitions.
+Do not invent commercial rules.
+For external dependencies:
+Implement the integration boundary.
+Provide configuration fields and setup guidance.
+Keep the integration marked as pending until credentials are supplied and verified.
+2.5 Preserve the existing application
+Inspect the existing project before making changes.
+Reuse the current React/Vite/TypeScript environment where appropriate.
+Do not introduce unnecessary framework migrations or packages.
+Make changes through controlled, maintainable implementation.
+Maintain a clear distinction between development and production environments.
+
+3. PRE-IMPLEMENTATION RECONCILIATION
+Before writing code, perform a final consistency check across the existing specifications.
+Do not produce another lengthy planning report.
+Resolve the following known points directly:
+A. Tracking taxonomy
+Preserve all previously approved event names.
+The eight approved GDE events are:
+gde_viewed
+gde_situation_selected
+gde_situation_changed
+gde_situation_reopened
+gde_situation_closed
+gde_situation_cta_clicked
+gde_skipped
+gde_property_page_entered
+The newer granular event catalogue may be added to this taxonomy but must not replace these events.
+Preserve the complete previously approved De Rawlings property-page event requirements, lead-profile events, WhatsApp/phone handoff semantics and attribution hierarchy.
+No event should be silently renamed or removed.
+B. CRM permissions
+Implement the exact two-account model.
+Admin:
+Full Control Center access.
+Full CRM access.
+Property and inventory administration.
+Growth Intelligence.
+Campaign Intelligence.
+User and system administration.
+Audit and reporting.
+All permitted Manager functions.
+Manager:
+Operational CRM access.
+Manual contact and lead registration.
+Interaction recording.
+Inspection reporting.
+Permitted inspection outcomes.
+Follow-up management.
+Permitted lead-status updates.
+Own report amendments.
+Operational activity history.
+The Manager cannot create users, change permissions, access administrative settings, modify attribution, delete historical records, manage transactions or create opportunities.
+The Manager may assign follow-up tasks to the Admin.
+The Manager records operational outcomes. The Admin controls the progression of leads into the commercial opportunity pipeline.
+Implement an explicit transition permission matrix rather than assuming that every status transition is available to both accounts.
+C. Inspection reports
+Preserve the seven-stage structured inspection-report design.
+Keep separate:
+Customer statements.
+Manager observations.
+Manager assessments.
+Reports must be historically preserved.
+Corrections must create amendments rather than overwrite the original report.
+Inspection reporting must update the relevant operational records and customer timeline without automatically converting interest into a closed-won sale or completed transaction.
+D. Contact deduplication
+Preserve non-unique phone/email identifiers.
+Use candidate matching and authorised human verification.
+Never automatically merge contacts.
+Do not delay website lead submission while duplicate candidates are reviewed.
+E. Authentication bootstrap
+Implement a secure initial Admin provisioning process.
+Public sign-up must remain disabled.
+The initial Admin account must be created through an explicitly controlled first-run provisioning process.
+The Manager account must then be provisioned by the authorised Admin.
+Only the two approved email identities may authenticate.
+No Manager-created users or self-service registration.
+Do not store plaintext passwords.
+F. Database and API completeness
+Before implementing each module, ensure its schema and backend contract are sufficiently defined.
+Do not build frontend functionality against assumed endpoints.
+Where the previous specification abbreviates an entity or service, reconcile it with the full project requirements and implement the necessary complete structure.
+
+4. IMPLEMENTATION PHASES
+Execute the following programme in dependency order.
+PHASE 1 — Environment and backend foundation
+Verify the current environment.
+Establish the approved Bolt Database/PostgreSQL environment.
+Create the migration system.
+Create version-controlled schema migrations.
+Configure development environment.
+Establish the required database extensions.
+Establish server-side function structure.
+Establish server-side secret handling.
+Establish error logging and health-check foundations.
+Verify the database can be recreated from the migration chain.
+PHASE 2 — Database schema and security
+Implement the complete approved schema.
+Include:
+Identity and authorised accounts.
+Contacts and contact identity keys.
+Duplicate candidates and merge history.
+Leads and enquiries.
+Interactions, notes and follow-ups.
+Opportunities.
+Developments and units.
+Property features, pricing and availability histories.
+Verification records.
+Inspections and inspection reports.
+Transactions and referrals foundations.
+Visitors, sessions and journeys.
+Attribution and behavioural events.
+Consent records.
+Audit events.
+Notifications.
+Email delivery records.
+Publication versions.
+Retention and deletion governance.
+Implement:
+Foreign keys.
+Constraints.
+Indexes.
+Status validation.
+Append-only history.
+Archival rules.
+Idempotency.
+RLS.
+Capability functions.
+Restricted database grants.
+Security-definer safeguards.
+Do not enable unapproved commercial workflows.
+PHASE 3 — Authentication and two-account permissions
+Implement:
+Admin sign-in.
+Manager sign-in.
+Password reset.
+Show/hide password.
+Session protection.
+Session expiry.
+Protected routes.
+Server-side permission enforcement.
+Two-account allowlisting.
+Secure initial Admin provisioning.
+Admin-controlled Manager provisioning.
+Implement MFA for Admin if the verified provider capability supports it and the required configuration can be completed without an unresolved external dependency. Otherwise, report the remaining step.
+No third account must be able to authenticate.
+PHASE 4 — Core CRM backend
+Implement complete backend services for:
+Contacts.
+Duplicate detection.
+Manual contact registration.
+Manual lead registration.
+Website lead registration.
+Enquiries.
+Interactions.
+Notes.
+Activities and follow-ups.
+Lead status histories.
+Customer timelines.
+Opportunity foundations.
+Preserve the eight approved De Rawlings lead statuses.
+Ensure the website and Manager use the same authoritative contact and lead records.
+PHASE 5 — Property and inventory backend
+Implement:
+Developments.
+Units.
+Unit features.
+Configurations.
+Pricing history.
+Availability history.
+Occupancy.
+Completion status.
+Verification records.
+Media metadata.
+Property documents.
+Public verified property views.
+Support multiple developments and units.
+Do not hardcode De Rawlings as the only possible development.
+PHASE 6 — Inspection and operational reporting
+Implement:
+Inspection records.
+Inspection scheduling foundations.
+Inspection status history.
+Structured seven-stage inspection reports.
+Evidence classification.
+Report amendments.
+Customer feedback.
+Follow-up tasks.
+Escalations.
+Lead timeline updates.
+Manager activity history.
+Admin report review.
+Preserve the distinction between inspection requests, preferred dates, confirmed appointments and completed inspections.
+Implement only approved status transitions.
+PHASE 7 — Attribution and Growth Intelligence foundation
+Implement:
+Visitor identity.
+Session identity.
+Journey identity.
+First-touch attribution.
+Last-touch attribution.
+Campaign metadata.
+Click identifiers.
+Behavioural event ingestion.
+Consent-aware tracking.
+Server-side event sequencing.
+PII-free event validation.
+Handoff confirmation logic.
+Customer journey timelines.
+Preserve the original approved event taxonomy and add granular events without replacing it.
+Build Growth Intelligence levels 3, 4 and 5 using real data.
+Build the foundations for levels 1 and 2, with truthful empty states until real campaign data is connected.
+PHASE 8 — File storage
+Implement:
+Public-media storage.
+Private-documents storage.
+Access permissions.
+Upload validation.
+Signed private document access.
+Media metadata.
+Image optimisation.
+Audit logging.
+Preserve the separation between authentic property media and approved illustrative amenity imagery.
+PHASE 9 — Email, notifications and System Health
+Integrate Resend when the API key and sending-domain configuration are available.
+Implement:
+Visitor acknowledgement email.
+Internal inspection notification.
+Delivery records.
+Retry handling.
+Bounce/suppression handling.
+Internal notification centre.
+Operational notifications.
+Critical system alerts.
+System Health interface.
+Email failure must not invalidate successful lead creation.
+Keep visitor-facing transactional messages distinct from internal operational alerts.
+PHASE 10 — Public website and De Rawlings journey
+Implement the complete approved public experience:
+GDE at /gde.
+De Rawlings property page at /de-rawlings.
+Five-stage inspection form.
+Server-side submission.
+Lead creation.
+Confirmation token.
+Thank-you page.
+Consent management.
+Approved conversion hierarchy.
+WhatsApp and phone handoffs.
+Tracking.
+Attribution persistence.
+Responsive design.
+Accessibility.
+Approved placeholders for missing media.
+Preserve all previously approved copy and section order.
+Do not invent property facts.
+Do not activate unapproved form options.
+PHASE 11 — Admin Control Center and Manager workspace
+Build the actual working internal interface.
+Admin workspace
+Include:
+Overview.
+Contacts.
+Leads & Enquiries.
+Opportunities.
+Properties.
+Inspections.
+Referrals.
+Transactions.
+Growth Intelligence.
+Campaign Intelligence.
+Users & Permissions.
+System Settings.
+System Health.
+Audit History.
+Only activate modules whose underlying workflows and permissions are ready.
+Manager workspace
+Include:
+Overview.
+Contacts.
+Leads & Enquiries.
+Inspection Records.
+Follow-ups.
+Activity History.
+Include the approved quick actions:
+Add Customer.
+Register Lead.
+Record Interaction.
+Submit Inspection Report.
+Update Lead Outcome.
+The Manager must not see administrative or marketing intelligence modules.
+Implement the structured inspection-report form and its complete backend workflow.
+Do not use disabled decorative screens to imply that unavailable functionality is operational.
+PHASE 12 — SEO and publishing foundation
+Implement the approved SEO foundation.
+Evaluate and implement the approved static pre-rendering direction if the verified hosting environment supports the required workflow.
+Include:
+Page metadata.
+Canonical URLs.
+Structured data.
+XML sitemap.
+robots.txt.
+Search indexing controls.
+Admin noindex protection.
+Thank-you privacy protections.
+Publication versioning.
+Build/deployment status.
+Failure notifications.
+Staleness detection.
+Safe previous-publication fallback.
+If automated build triggering cannot be verified, implement the documented manual Publish action using the same versioned workflow.
+PHASE 13 — Integration and end-to-end testing
+Test the complete customer journey.
+At minimum:
+Visitor enters GDE.
+Visitor selects a situation or skips.
+Visitor enters De Rawlings.
+Visitor explores property sections.
+Visitor opens inspection form.
+Visitor completes the five stages.
+Server validates and creates the lead.
+Contact and enquiry records are correctly created or associated.
+Attribution is preserved.
+Visitor receives the correct confirmation experience.
+Visitor email is dispatched where Resend is configured.
+Admin receives the internal notification where configured.
+Admin can locate the lead.
+Manager can access permitted operational records.
+Manager can register a manually sourced customer.
+Manager can record an interaction.
+Manager can submit an inspection report.
+The report updates the appropriate records and timeline.
+Admin can review the report and history.
+Admin can inspect the relevant Growth Intelligence records.
+Test duplicate submissions, failed emails, expired tokens, permission violations and incomplete workflows.
+PHASE 14 — Security, backup and recovery validation
+Execute:
+RLS tests.
+Role access tests.
+Account allowlist tests.
+Authentication tests.
+Privilege escalation tests.
+Private document access tests.
+Idempotency tests.
+PII leakage tests.
+API abuse tests.
+Audit tests.
+Backup configuration verification.
+Restore drill, where provider capability and access permit.
+Do not claim a test passed unless it was actually executed.
+Do not claim PITR is active until provider configuration is verified.
+PHASE 15 — Live review readiness
+Deploy a reviewable version to the available hosting environment.
+Where production credentials or DNS are not yet supplied, use the available preview/development deployment.
+Provide a working review route.
+The system must allow us to inspect:
+Public GDE.
+De Rawlings property page.
+Inspection form.
+Thank-you experience.
+Admin sign-in.
+Manager sign-in.
+Admin Control Center.
+Manager CRM workspace.
+Manual lead registration.
+Inspection reporting.
+Customer timelines.
+Growth Intelligence.
+System Health.
+Do not expose private customer information in a public preview.
+Use clearly labelled test records where necessary.
+Never represent test records as real customers or real business outcomes.
+
+5. EXTERNAL DEPENDENCIES AND BLOCKERS
+Do not stop the entire implementation because a dependency is missing.
+Create a dependency register and continue independent work.
+Known outstanding items include:
+Admin email identity.
+Manager email identity.
+Secure password provisioning.
+Resend API key.
+Sending-domain DNS authentication.
+Production domain DNS.
+WhatsApp number.
+Maps provider/key and verified location pin.
+Classy Homes logo.
+Authentic property photographs and video.
+Property and unit verification.
+Legal policies and retention periods.
+Meta and Google advertising account access.
+Perry's outstanding operational decisions.
+For each, identify the implementation phase it affects.
+Do not request secrets in public frontend fields or commit them to source code.
+Use server-side secret configuration.
+
+6. REPORT THE REMAINING ORIGINAL WEBSITE SCOPE
+The current implementation covers the approved first-release scope.
+However, the original broader website direction may contain additional pages and journeys.
+After implementation, compare the completed application against the original website direction and provide a separate remaining-scope register.
+Explicitly assess:
+Main homepage.
+Buyer pages/journey.
+Seller pages/journey.
+Additional property pages.
+Additional acquisition journeys.
+Website-wide navigation.
+Website-wide tracking.
+Shared SEO and structured-data implementation.
+Other previously planned public pages and features.
+Do not automatically implement an excluded or unapproved Seller journey.
+Identify what is:
+Completed.
+Partially completed.
+Not started.
+Blocked by external information.
+Awaiting approval.
+Recommended for the next release.
+Do not declare the original website complete merely because De Rawlings is live.
+
+7. REQUIRED FINAL IMPLEMENTATION REPORT
+When implementation is complete, produce a detailed report.
+Do not merely say "completed successfully."
+A. Implementation summary
+List every phase and what was actually built.
+B. Database and backend
+Report:
+Database created.
+Migrations applied.
+Tables and relationships.
+Functions deployed.
+RLS policies.
+Authentication.
+API services.
+Storage.
+Notifications.
+Integrations.
+C. Admin and Manager
+Confirm:
+Exactly two account identities are authorised.
+Which account provisioning steps were completed.
+Admin permissions tested.
+Manager restrictions tested.
+Manual registration works.
+Inspection reporting works.
+Audit history works.
+No unauthorised account creation is possible.
+D. Public website
+Report which routes are live and functional.
+Include the customer journey test results.
+E. Growth Intelligence and tracking
+Report:
+Events implemented.
+Attribution functionality.
+Dashboard levels operational.
+Data sources connected.
+Features waiting for real campaign data.
+F. Test results
+For every critical test, report:
+Test name.
+Expected result.
+Actual result.
+Pass/fail.
+Any remaining issue.
+G. Deployment and live access
+Provide:
+Review URL.
+Available routes.
+Deployment status.
+Environment type.
+Any security restrictions.
+H. Outstanding work
+Separate:
+Code/implementation still required.
+Credentials and external configuration required.
+Business information we must provide.
+Property verification required.
+Legal/professional review required.
+Operational decisions required.
+Original website scope still unbuilt.
+I. Post-build operationalisation checklist
+Use the previously supplied operationalisation register.
+For each item, show:
+Requirement.
+Responsible person.
+Current status.
+Why it is required.
+Whether it blocks testing, internal operation or public launch.
+How to complete it.
+J. Launch readiness
+Give separate verdicts for:
+Backend readiness.
+CRM readiness.
+Admin readiness.
+Manager readiness.
+De Rawlings journey readiness.
+Tracking readiness.
+Email readiness.
+SEO readiness.
+Security readiness.
+Public launch readiness.
+Complete business-engine operational readiness.
+Use evidence, not assumptions.
+
+8. FINAL EXECUTION INSTRUCTION
+You are authorised to implement the complete approved first-release Classy Homes system.
+Sequence the work based on actual dependencies.
+Continue through all independent phases.
+Do not stop after the backend.
+Do not stop after the CRM interface.
+Do not stop after the public website.
+Deliver the complete connected system as a reviewable live implementation.
+If a dependency prevents one component from being activated, isolate it, report it and continue with the remaining work.
+Preserve all approved decisions and never invent business information or operational outcomes.
+The intended result is a fully functional or integration-ready Classy Homes website journey, Admin Control Center and two-account CRM—not another architecture proposal or a collection of frontend mockups.
+
+
+
+FINAL PROMPT:
+
+The roadmap is approved in principle. Before implementation begins, incorporate the following final safeguards into the execution plan:
+Build the complete Admin and Manager provisioning infrastructure, but do not invent account emails or credentials. Clearly distinguish between a completed authentication system and accounts that have actually been provisioned and tested.
+Enforce the previously defined Manager permission boundary at the database and server levels. The Manager must not create or advance opportunities, edit attribution, merge contacts, delete records, manage transactions or independently mark leads Closed-won.
+Reconcile the five Manager quick actions with the seven previously approved global Admin quick-create actions. Explicitly identify the Manager's permitted subset without removing Admin functionality.
+Protect preview deployments. Test data must be clearly labelled and isolated; private CRM information must never be publicly accessible; Admin routes must remain protected; and preview environments must not be indexed. Do not publish unverified property or business claims.
+In the remaining website-scope register, explicitly report the status of the root homepage, Buyer journey, Seller journey, additional property pages and wider website architecture. Seller implementation remains excluded from this release.
+Preserve all previously approved specifications verbatim, including the original eight GDE events, eight lead statuses, five-stage inspection request form, seven-stage operational inspection-report structure, 14 De Rawlings sections and CTA hierarchy. Keep unapproved commercial workflows dormant.
+Do not restart architectural planning. Incorporate these safeguards, then proceed with the authorised, dependency-ordered implementation. Continue independent work when external dependencies are missing, and report honestly what is implemented, provisioned, deployed and tested.
+
+
+

@@ -1,0 +1,76 @@
+// SEO metadata engine. All copy here is either taken verbatim from the
+// approved content files or is descriptive/neutral. No unverified property
+// facts are introduced. Canonical URLs are computed from the deployment
+// origin at runtime. Everything stays noindex until launch authorisation —
+// the <meta name="robots"> directive in index.html plus per-route handling
+// here controls that.
+
+import { useEffect } from 'react';
+
+const SITE_NAME = 'Classy Homes';
+
+function setMeta(attr: 'name' | 'property', key: string, content: string): void {
+  let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
+  if (!el) {
+    el = document.createElement('meta');
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.setAttribute('content', content);
+}
+
+function setCanonical(path: string): void {
+  let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!link) {
+    link = document.createElement('link');
+    link.setAttribute('rel', 'canonical');
+    document.head.appendChild(link);
+  }
+  link.setAttribute('href', `${window.location.origin}${path}`);
+}
+
+export interface PageMeta {
+  title: string;
+  description: string;
+  path: string;
+  /** When true the route stays out of search engines (thank-you, admin). */
+  noindex: boolean;
+  /** Optional JSON-LD structured data object (RealEstateListings etc.). */
+  structuredData?: Record<string, unknown>;
+}
+
+export function usePageMeta(meta: PageMeta): void {
+  useEffect(() => {
+    document.title = `${meta.title} — ${SITE_NAME}`;
+    setMeta('name', 'description', meta.description);
+    setMeta('name', 'robots', meta.noindex ? 'noindex, nofollow' : 'noindex');
+    setCanonical(meta.path);
+
+    setMeta('property', 'og:title', `${meta.title} — ${SITE_NAME}`);
+    setMeta('property', 'og:description', meta.description);
+    setMeta('property', 'og:type', 'website');
+    setMeta('property', 'og:url', `${window.location.origin}${meta.path}`);
+
+    const existingLd = document.getElementById('ch-json-ld');
+    if (existingLd) existingLd.remove();
+    if (meta.structuredData) {
+      const script = document.createElement('script');
+      script.id = 'ch-json-ld';
+      script.type = 'application/ld+json';
+      script.textContent = JSON.stringify(meta.structuredData);
+      document.head.appendChild(script);
+    }
+  }, [meta.title, meta.description, meta.path, meta.noindex, meta.structuredData]);
+}
+
+// Neutral site-level structured data: organisation identity only. Property
+// facts (counts, prices, claims) are NOT placed here — they are unverified
+// until launch review, and structured data must never publish them early.
+export function organisationSchema(): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'RealEstateAgent',
+    name: SITE_NAME,
+    telephone: '+2348036005330',
+  };
+}

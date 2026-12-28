@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-ivory text-ink font-sans;
+  }
+  h1, h2, h3 {
+    @apply font-serif;
+    line-height: 1.2;
+  }
+  ::selection {
+    @apply bg-brand-red/15 text-ink;
+  }
+}
+
+@layer components {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+  .container-content {
+    @apply mx-auto w-full max-w-content px-5 sm:px-8;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm font-sans font-semibold
+           transition-colors duration-200 focus:outline-none focus-visible:ring-2
+           focus-visible:ring-offset-2 focus-visible:ring-brand-red disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-brand-red text-white hover:bg-brand-red-dark px-6 py-3;
+  }
+  .btn-whatsapp {
+    @apply btn bg-brand-green text-white hover:bg-brand-green-dark px-6 py-3;
+  }
+  .btn-outline-blue {
+    @apply btn border border-brand-blue text-brand-blue hover:bg-brand-blue/5 px-6 py-3;
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-white text-ink hover:border-ink/40 px-6 py-3;
+  }
+  .field-label {
+    @apply block text-[13px] font-semibold text-ink-soft mb-1.5;
+  }
+  .field-input {
+    @apply w-full rounded-sm border border-line bg-white px-3.5 py-2.5 text-[15px] text-ink
+           placeholder:text-ink-mute focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink/20
+           transition-colors;
+  }
+  .field-input--error {
+    @apply border-brand-red focus:border-brand-red focus:ring-brand-red/20;
+  }
+  .field-error {
+    @apply mt-1.5 text-[13px] text-brand-red;
+  }
+  .eyebrow {
+    @apply text-[11px] font-sans font-bold uppercase tracking-[0.18em] text-ink-mute;
+  }
+  .section-pad {
+    @apply py-16 sm:py-24;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}

@@ -1,0 +1,22 @@
+import { Routes, Route } from 'react-router-dom';
+import GdePage from '@/pages/GdePage';
+import PropertyPage from '@/pages/PropertyPage';
+import ThankYouPage from '@/pages/ThankYouPage';
+import AdminAuthPage from '@/pages/admin/AdminAuthPage';
+import AdminControlCenter from '@/pages/admin/AdminControlCenter';
+import ManagerWorkspace from '@/pages/admin/ManagerWorkspace';
+import NotFoundPage from '@/pages/NotFoundPage';
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/gde" element={<GdePage />} />
+      <Route path="/gde/de-rawlings" element={<PropertyPage />} />
+      <Route path="/gde/de-rawlings/thank-you" element={<ThankYouPage />} />
+      <Route path="/admin" element={<AdminAuthPage />} />
+      <Route path="/admin/control-center" element={<AdminControlCenter />} />
+      <Route path="/admin/manager" element={<ManagerWorkspace />} />
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+  );
+}
