@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
-import { MODAL_INTRO, STAGE_1, STAGE_2, STAGE_3, STAGE_4, STAGE_5, FORM_NAV, MODAL_CLOSE } from '@/content/inspection-form';
+import { MODAL_INTRO, STAGE_1, STAGE_2, STAGE_3, STAGE_4, STAGE_5, FORM_NAV } from '@/content/inspection-form';
 import { trackEvent } from '@/lib/tracking';
 import { useLeadSubmission, type LeadSubmission } from '@/lib/leads';
 
-// Five-stage inspection modal — verbatim approved copy only. No extra fields,
-// no extra stages. Progress preserved on close (state kept while mounted).
+// Five-stage inspection modal. Pending refinements are not active.
+// State remains mounted when closed so an active request can be resumed.
 
 interface FormState extends LeadSubmission {}
 
@@ -29,18 +29,17 @@ const EMPTY: FormState = {
 
 type Phase = 'intro' | 'stage' | 'submitting' | 'done' | 'error';
 
-export default function InspectionModal({ onClose }: { onClose: () => void }) {
+export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const [phase, setPhase] = useState<Phase>('intro');
   const [submissionReference, setSubmissionReference] = useState<string>();
   const [stage, setStage] = useState(1);
   const [form, setForm] = useState<FormState>(EMPTY);
   const [error, setError] = useState<string | null>(null);
-  const [showCloseConfirm, setShowCloseConfirm] = useState(false);
   const { submit } = useLeadSubmission();
 
   useEffect(() => {
-    if (phase === 'intro') trackEvent({ eventName: 'inspection_modal_opened' });
-  }, [phase]);
+    if (isOpen) trackEvent({ eventName: 'inspection_modal_opened' });
+  }, [isOpen]);
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
@@ -120,9 +119,7 @@ export default function InspectionModal({ onClose }: { onClose: () => void }) {
     }
   };
 
-  const requestClose = () => {
-    setShowCloseConfirm(true);
-  };
+  if (!isOpen) return null;
 
   if (phase === 'done') {
     return (
@@ -198,13 +195,6 @@ export default function InspectionModal({ onClose }: { onClose: () => void }) {
                       </label>
                     ))}
                   </div>
-                  {form.lookingFor === 'Something Else' && (
-                    <label className="block mt-4">
-                      <span className="field-label">{STAGE_2.somethingElse.optionalField}</span>
-                      <textarea className="field-input" placeholder={STAGE_2.somethingElse.placeholder}
-                        value={form.lookingForOther ?? ''} onChange={(e) => set('lookingForOther', e.target.value)} />
-                    </label>
-                  )}
                 </>
               )}
 
@@ -326,20 +316,6 @@ export default function InspectionModal({ onClose }: { onClose: () => void }) {
         </div>
       </div>
 
-      {showCloseConfirm && (
-        <div className="fixed inset-0 z-[60] bg-ink/50 flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-md rounded-sm p-6">
-            <h3 className="text-2xl font-semibold text-ink">{MODAL_CLOSE.heading}</h3>
-            <p className="mt-3 text-ink-soft">{MODAL_CLOSE.supportingText}</p>
-            <div className="mt-6 flex gap-3">
-              <button type="button" className="btn-primary flex-1" onClick={() => setShowCloseConfirm(false)}>
-                {MODAL_CLOSE.buttons.continueRequest}
-              </button>
-              <button type="button" className="btn-ghost" onClick={onClose}>{MODAL_CLOSE.buttons.close}</button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
