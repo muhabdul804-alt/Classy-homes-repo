@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as S from '@/content/property';
 import { AMENITIES } from '@/content/amenities';
 import { PERRY_PHONE, WHATSAPP_MESSAGES, whatsappHref, PERRY_PHONE_DISPLAY } from '@/content/whatsapp';
@@ -57,8 +57,23 @@ function AccordionGroup({
   eventNameClose: string;
 }) {
   const open = useSingleOpen();
+  const groupRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = groupRef.current;
+    if (!node || !items.length || !('IntersectionObserver' in window)) return;
+    let activated = false;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !activated) {
+        activated = true;
+        open.open(0);
+        observer.disconnect();
+      }
+    }, { threshold: 0.15 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [items.length]);
   return (
-    <div className="grid gap-3" data-group={groupKey}>
+    <div ref={groupRef} className="grid gap-3" data-group={groupKey}>
       {items.map((item, i) => (
         <AccordionItem
           key={item.title}
@@ -484,7 +499,7 @@ export default function PropertyPage() {
         </div>
       </section>
 
-      {modalOpen && <InspectionModal onClose={() => setModalOpen(false)} />}
+      <InspectionModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
     </main>
   );
 }

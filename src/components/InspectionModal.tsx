@@ -1,12 +1,12 @@
-import { useEffect, useState } from 'react';
-import { MODAL_INTRO, STAGE_1, STAGE_2, STAGE_3, STAGE_4, STAGE_5, FORM_NAV, MODAL_CLOSE } from '@/content/inspection-form';
+import { useEffect, useRef, useState } from 'react';
+import { MODAL_INTRO, STAGE_1, STAGE_2, STAGE_3, STAGE_4, STAGE_5, FORM_NAV } from '@/content/inspection-form';
 import { trackEvent } from '@/lib/tracking';
 import { useLeadSubmission, type LeadSubmission } from '@/lib/leads';
 
-// Five-stage inspection modal — verbatim approved copy only. No extra fields,
-// no extra stages. Progress preserved on close (state kept while mounted).
+// Five-stage inspection modal. Pending refinements are not active.
+// State remains mounted when closed so an active request can be resumed.
 
-interface FormState extends LeadSubmission {}
+type FormState = LeadSubmission;
 
 const EMPTY: FormState = {
   fullName: '',
@@ -29,17 +29,21 @@ const EMPTY: FormState = {
 
 type Phase = 'intro' | 'stage' | 'submitting' | 'done' | 'error';
 
-export default function InspectionModal({ onClose }: { onClose: () => void }) {
+export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const [phase, setPhase] = useState<Phase>('intro');
+  const [submissionReference, setSubmissionReference] = useState<string>();
   const [stage, setStage] = useState(1);
   const [form, setForm] = useState<FormState>(EMPTY);
   const [error, setError] = useState<string | null>(null);
-  const [showCloseConfirm, setShowCloseConfirm] = useState(false);
-  const { submit } = useLeadSubmission();
+  const { submit, submitting } = useLeadSubmission();
+  const scrollRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (isOpen) scrollRef.current?.scrollTo({ top: 0, behavior: 'auto' });
+  }, [isOpen, phase, stage]);
 
   useEffect(() => {
-    if (phase === 'intro') trackEvent({ eventName: 'inspection_modal_opened' });
-  }, [phase]);
+    if (isOpen) trackEvent({ eventName: 'inspection_modal_opened' });
+  }, [isOpen]);
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
@@ -56,6 +60,7 @@ export default function InspectionModal({ onClose }: { onClose: () => void }) {
   const validPhone = (v: string) => /^[+0-9][0-9\s\-()]{6,}$/.test(v);
 
   const continueStage = async () => {
+    if (submitting) return;
     setError(null);
     if (stage === 1) {
       if (!require(form.fullName.trim().length >= 2, FORM_NAV.validation.requiredField)) return;
@@ -97,9 +102,21 @@ export default function InspectionModal({ onClose }: { onClose: () => void }) {
         ...form,
         email: form.email === '' ? null : form.email,
       });
-      if (result.ok) {
+      if (result.ok && result.reference) {
         trackEvent({ eventName: 'inspection_form_submitted' });
-        trackEvent({ eventName: 'inspection_thankyou_viewed' });
+        if (result.reference) {
+          try {
+            sessionStorage.setItem('ch_last_submission', JSON.stringify({
+              reference: result.reference,
+              preferred_date: form.preferredDate,
+              preferred_time: form.preferredTime,
+              attendee_count: form.attendeeCount,
+            }));
+          } catch {
+            // Confirmation remains available even when session storage is unavailable.
+          }
+        }
+        setSubmissionReference(result.reference);
         setPhase('done');
       } else {
         setPhase('error');
@@ -107,20 +124,17 @@ export default function InspectionModal({ onClose }: { onClose: () => void }) {
     }
   };
 
-  const requestClose = () => {
-    setShowCloseConfirm(true);
-  };
+  if (!isOpen) return null;
 
-  if (phase === 'done') {
-    return (
-      <ThankYouRedirect reference={undefined} />
-    );
+  if (phase === 'done' && submissionReference) {
+    return <ThankYouRedirect reference={submissionReference} />;
   }
 
   return (
     <div className="fixed inset-0 z-50 bg-ink/50 flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
-      <div className="bg-white w-full sm:max-w-xl rounded-t-sm sm:rounded-sm max-h-[92vh] overflow-y-auto">
+      <div ref={scrollRef} className="bg-white w-full sm:max-w-xl rounded-t-sm sm:rounded-sm max-h-[92vh] overflow-y-auto">
         <div className="p-6">
+          <button type="button" aria-label="Close inspection request" className="float-right text-ink" onClick={onClose}>×</button>
           {phase === 'intro' && (
             <>
               <h2 className="text-3xl font-semibold text-ink">{MODAL_INTRO.heading}</h2>
@@ -185,13 +199,6 @@ export default function InspectionModal({ onClose }: { onClose: () => void }) {
                       </label>
                     ))}
                   </div>
-                  {form.lookingFor === 'Something Else' && (
-                    <label className="block mt-4">
-                      <span className="field-label">{STAGE_2.somethingElse.optionalField}</span>
-                      <textarea className="field-input" placeholder={STAGE_2.somethingElse.placeholder}
-                        value={form.lookingForOther ?? ''} onChange={(e) => set('lookingForOther', e.target.value)} />
-                    </label>
-                  )}
                 </>
               )}
 
@@ -275,6 +282,19 @@ export default function InspectionModal({ onClose }: { onClose: () => void }) {
                         value={form.anythingElse ?? ''} onChange={(e) => set('anythingElse', e.target.value)} />
                     </label>
                   </div>
+                  <div className="mt-6 grid gap-3">
+                    {[
+                      { stage: 1, label: STAGE_1.heading, values: [form.fullName, form.phone, form.email, form.preferredContactMethod] },
+                      { stage: 2, label: STAGE_2.heading, values: [form.lookingFor, form.lookingForOther] },
+                      { stage: 3, label: STAGE_3.heading, values: [form.propertyPreference, form.inspectionInterest] },
+                      { stage: 4, label: STAGE_4.heading, values: [form.purchaseTimeframe, form.fundingPosition, form.priceComfort, form.decisionRole] },
+                    ].map(item => (
+                      <div key={item.stage} className="rounded-sm border border-line p-4">
+                        <div className="flex items-center justify-between gap-3"><h3 className="font-semibold text-ink">{item.label}</h3><button type="button" className="btn-ghost" onClick={() => { trackEvent({ eventName: 'inspection_step_revisited', situationId: `stage-${item.stage}` }); setStage(item.stage); }}>Edit</button></div>
+                        <p className="mt-2 text-sm text-ink-soft whitespace-pre-wrap">{item.values.filter(value => value !== null && value !== '').join(' · ')}</p>
+                      </div>
+                    ))}
+                  </div>
                   <p className="mt-4 text-[13px] text-ink-mute">{STAGE_5.supportingNote}</p>
                 </>
               )}
@@ -287,7 +307,7 @@ export default function InspectionModal({ onClose }: { onClose: () => void }) {
                     {FORM_NAV.back}
                   </button>
                 )}
-                <button type="button" className="btn-primary flex-1" onClick={continueStage}>
+                <button type="button" className="btn-primary flex-1" disabled={submitting} onClick={continueStage}>
                   {stage === 5 ? FORM_NAV.submit : FORM_NAV.continue}
                 </button>
               </div>
@@ -313,30 +333,14 @@ export default function InspectionModal({ onClose }: { onClose: () => void }) {
         </div>
       </div>
 
-      {showCloseConfirm && (
-        <div className="fixed inset-0 z-[60] bg-ink/50 flex items-center justify-center p-4">
-          <div className="bg-white w-full max-w-md rounded-sm p-6">
-            <h3 className="text-2xl font-semibold text-ink">{MODAL_CLOSE.heading}</h3>
-            <p className="mt-3 text-ink-soft">{MODAL_CLOSE.supportingText}</p>
-            <div className="mt-6 flex gap-3">
-              <button type="button" className="btn-primary flex-1" onClick={() => setShowCloseConfirm(false)}>
-                {MODAL_CLOSE.buttons.continueRequest}
-              </button>
-              <button type="button" className="btn-ghost" onClick={onClose}>{MODAL_CLOSE.buttons.close}</button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
 
-function ThankYouRedirect({ reference }: { reference: string | undefined }) {
+function ThankYouRedirect({ reference }: { reference: string }) {
   useEffect(() => {
-    const url = reference
-      ? `/gde/de-rawlings/thank-you?ref=${encodeURIComponent(reference)}`
-      : '/gde/de-rawlings/thank-you';
-    window.location.assign(url);
+    if (!reference) return;
+    window.location.assign(`/gde/de-rawlings/thank-you?ref=${encodeURIComponent(reference)}`);
   }, [reference]);
   return null;
 }

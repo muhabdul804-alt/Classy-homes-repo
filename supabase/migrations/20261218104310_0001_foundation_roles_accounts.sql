@@ -26,6 +26,9 @@ accounts are provisioned only into the allowlist by an Admin.
 - No auto-provisioning trigger; provisioning is an explicit Admin action.
 */
 
+CREATE SCHEMA IF NOT EXISTS extensions;
+CREATE EXTENSION IF NOT EXISTS citext WITH SCHEMA extensions;
+
 CREATE TABLE IF NOT EXISTS roles (
   id text PRIMARY KEY,
   description text NOT NULL
@@ -44,7 +47,7 @@ CREATE TABLE IF NOT EXISTS role_capabilities (
 
 CREATE TABLE IF NOT EXISTS authorized_accounts (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  email citext NOT NULL UNIQUE,
+  email extensions.citext NOT NULL UNIQUE,
   role_id text NOT NULL REFERENCES roles(id),
   provisioned_at timestamptz,
   provisioned_by uuid REFERENCES auth.users(id),

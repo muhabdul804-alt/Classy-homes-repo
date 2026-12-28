@@ -79,73 +79,46 @@ Deno.serve(async (req: Request) => {
       return json({ error: 'Invalid phone' }, 400);
     }
     if (body.email && !validEmail(body.email)) return json({ error: 'Invalid email' }, 400);
+    if (!body.preferredContactMethod || !(body.preferredContactMethod in CONTACT_METHODS)) {
+      return json({ error: 'Invalid contact method' }, 400);
+    }
+    const requiredAnswers = [body.lookingFor, body.propertyPreference, body.purchaseTimeframe,
+      body.fundingPosition, body.priceComfort, body.decisionRole];
+    if (requiredAnswers.some((answer) => !isNonEmptyString(answer))) {
+      return json({ error: 'Missing required qualification answer' }, 400);
+    }
+    if (!isNonEmptyString(body.preferredDate) || !isNonEmptyString(body.preferredTime)
+      || !Number.isInteger(body.attendeeCount) || (body.attendeeCount ?? 0) < 1) {
+      return json({ error: 'Invalid inspection preferences' }, 400);
+    }
+
 
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL') ?? '',
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
     );
 
-    // Duplicate protection on the same visitor journey + date + time.
-    // Atomic claim: INSERT ... ON CONFLICT DO NOTHING reserves the key; only
-    // the caller that reserved it may proceed. A stale claim (reserved but
-    // capture failed) is released so the visitor can retry cleanly.
-    const dedupeKey = isNonEmptyString(body.dedupe_key) ? body.dedupe_key : null;
-    let claimReserved = false;
-
-    if (dedupeKey) {
-      const { data: claim, error: claimErr } = await supabase
-        .from('lead_submission_claims')
-        .upsert({ dedupe_key: dedupeKey, lead_id: null }, { onConflict: 'dedupe_key', ignoreDuplicates: true })
-        .select('lead_id')
-        .maybeSingle();
-
-      if (!claim) {
-        const { data: existing } = await supabase
-          .from('lead_submission_claims')
-          .select('lead_id')
-          .eq('dedupe_key', dedupeKey)
-          .maybeSingle();
-        if (existing?.lead_id) {
-          const { data: dupLead } = await supabase
-            .from('leads')
-            .select('reference')
-            .eq('id', existing.lead_id)
-            .maybeSingle();
-          return json({ ok: true, duplicate: true, reference: dupLead?.reference ?? '' }, 200);
-        }
-        // Stale claim: release it and reserve again.
-        await supabase
-          .from('lead_submission_claims')
-          .delete()
-          .eq('dedupe_key', dedupeKey)
-          .filter('lead_id', 'is', null);
-        const { data: reclaim, error: reclaimErr } = await supabase
-          .from('lead_submission_claims')
-          .upsert({ dedupe_key: dedupeKey, lead_id: null }, { onConflict: 'dedupe_key', ignoreDuplicates: true })
-          .select('lead_id')
-          .maybeSingle();
-        claimReserved = !!reclaim;
-      } else {
-        claimReserved = true;
-      }
-    }
-
-    const { data, error } = await supabase.rpc('capture_lead', {
-      p_full_name: body.fullName.trim(),
-      p_phone: body.phone.trim(),
-      p_email: body.email ?? null,
-      p_preferred_contact_method: body.preferredContactMethod
-        ? (CONTACT_METHODS[body.preferredContactMethod] ?? null)
-        : null,
-      p_message: [
-        body.inspectionInterest ? `Inspection interest: ${body.inspectionInterest}` : null,
-        body.anythingElse ? `Additional notes: ${body.anythingElse}` : null,
-      ].filter(Boolean).join('\n') || null,
-      p_preferred_date: body.preferredDate ?? null,
-      p_preferred_time: body.preferredTime ?? null,
-      p_attendee_count: body.attendeeCount ?? null,
-      p_additional_questions: null,
-      p_interests: [
+    // The claim, CRM capture, qualification answers and claim finalization are
+    // committed together. A failed RPC rolls back the entire new attempt.
+    if (!isNonEmptyString(body.dedupe_key)) return json({ error: 'Missing submission key' }, 400);
+    const dedupeKey = body.dedupe_key;
+    const { data, error } = await supabase.rpc('capture_inspection_atomic', {
+      p_dedupe_key: dedupeKey,
+      p_capture: {
+        full_name: body.fullName.trim(),
+        phone: body.phone.trim(),
+        email: body.email ?? null,
+        preferred_contact_method: body.preferredContactMethod
+          ? (CONTACT_METHODS[body.preferredContactMethod] ?? null) : null,
+        message: [
+          body.inspectionInterest ? `Inspection interest: ${body.inspectionInterest}` : null,
+          body.anythingElse ? `Additional notes: ${body.anythingElse}` : null,
+        ].filter(Boolean).join('\\n') || null,
+        preferred_date: body.preferredDate ?? null,
+        preferred_time: body.preferredTime ?? null,
+        attendee_count: body.attendeeCount ?? null,
+        additional_questions: null,
+        interests: [
           body.lookingFor ? `Looking for: ${body.lookingFor}` : null,
           body.lookingForOther ? `More detail: ${body.lookingForOther}` : null,
           body.propertyPreference ? `Property preference: ${body.propertyPreference}` : null,
@@ -154,28 +127,28 @@ Deno.serve(async (req: Request) => {
           body.priceComfort ? `Price comfort: ${body.priceComfort}` : null,
           body.decisionRole ? `Role: ${body.decisionRole}` : null,
         ].filter((s): s is string => s !== null),
-      p_journey_key: isNonEmptyString(body.journey_key) ? body.journey_key : null,
-      p_source: 'Website inspection request',
+        journey_key: isNonEmptyString(body.journey_key) ? body.journey_key : null,
+      },
+      p_answers: {
+        looking_for: body.lookingFor ?? null,
+        looking_for_other: body.lookingForOther ?? null,
+        property_preference: body.propertyPreference ?? null,
+        inspection_interest: body.inspectionInterest ?? null,
+        purchase_timeframe: body.purchaseTimeframe ?? null,
+        funding_position: body.fundingPosition ?? null,
+        price_comfort: body.priceComfort ?? null,
+        decision_role: body.decisionRole ?? null,
+      },
     });
-
     if (error) {
-      console.error('capture_lead failed:', error.message, JSON.stringify(error));
-      return json({ error: 'Submission failed', detail: error.message }, 500);
+      console.error('atomic capture failed:', error.message);
+      return json({ error: 'Submission failed' }, 500);
     }
-
-    const reference = (data as { reference?: string })?.reference ?? '';
-    const leadId = (data as { lead_id?: string })?.lead_id ?? null;
-
-    if (claimReserved && dedupeKey) {
-      if (leadId) {
-        await supabase
-          .from('lead_submission_claims')
-          .update({ lead_id: leadId })
-          .eq('dedupe_key', dedupeKey);
-      } else {
-        await supabase.from('lead_submission_claims').delete().eq('dedupe_key', dedupeKey);
-      }
-    }
+    if (data?.pending) return json({ error: 'Submission needs review' }, 409);
+    const reference = data?.reference;
+    const leadId = data?.lead_id;
+    if (!reference || !leadId) return json({ error: 'Submission could not be confirmed' }, 503);
+    if (data?.duplicate) return json({ ok: true, duplicate: true, reference });
 
     // Email queuing: visitor acknowledgement (approved subject; body pairing
     // pending confirmation — record created but not sent), internal

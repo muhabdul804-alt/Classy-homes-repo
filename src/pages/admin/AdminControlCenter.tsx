@@ -2,9 +2,14 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase, useAuth } from '@/lib/auth';
 import RequireStaff from './RequireStaff';
-import { useLeadRows, useContactRows, useInspectionRows, type LeadRow } from '@/lib/crm';
+import { useLeadRows, useContactRows, useInspectionRows } from '@/lib/crm';
 import { useCapabilities, checkCap } from '@/lib/capabilities';
 import LeadStatusControl, { StatusBadge } from './LeadStatusControl';
+import LeadQualificationDetails from './LeadQualificationDetails';
+import LeadFollowups from './LeadFollowups';
+import GrowthIntelligence from './GrowthIntelligence';
+import OpportunityWorkflow from './OpportunityWorkflow';
+import ContactResolution from './ContactResolution';
 import { ManualRegistrationForm, InteractionForm } from './StaffForms';
 import InspectionReportForm from './InspectionReportForm';
 import { usePageMeta } from '@/lib/seo';
@@ -16,7 +21,7 @@ import { usePageMeta } from '@/lib/seo';
 // email sending, full Campaign Intelligence) are not rendered as fake
 // dashboards — they appear in "Not yet operational" with the honest reason.
 
-type Panel = 'overview' | 'leads' | 'contacts' | 'inspections' | 'users' | 'health';
+type Panel = 'overview' | 'leads' | 'contacts' | 'inspections' | 'users' | 'health' | 'growth' | 'opportunities';
 
 function AdminDashboard() {
   const { session, signOut } = useAuth();
@@ -27,7 +32,6 @@ function AdminDashboard() {
   const { contacts, error: contactErr, reload: reloadContacts } = useContactRows();
   const { inspections, error: inspErr, reload: reloadInspections } = useInspectionRows();
   const caps = useCapabilities(['user.manage', 'inspection.review', 'lead.close', 'attribution.view']);
-  const [selectedLead, setSelectedLead] = useState<LeadRow | null>(null);
   const [selectedInspection, setSelectedInspection] = useState<string | null>(null);
   const [health, setHealth] = useState<Array<{ component: string; status: string; detail: string | null; checked_at: string }>>([]);
 
@@ -65,7 +69,9 @@ function AdminDashboard() {
     { id: 'overview', label: 'Overview' },
     { id: 'leads', label: 'Leads & Enquiries' },
     { id: 'contacts', label: 'Contacts' },
+    { id: 'opportunities', label: 'Opportunities' },
     { id: 'inspections', label: 'Inspections' },
+    ...(caps['attribution.view'] === true ? [{ id: 'growth' as Panel, label: 'Growth Intelligence' }] : []),
     ...(caps['user.manage'] === true ? [{ id: 'users' as Panel, label: 'Users & Permissions' }] : []),
     { id: 'health', label: 'System Health' },
   ];
@@ -132,6 +138,8 @@ function AdminDashboard() {
           </div>
         )}
 
+        {panel === 'opportunities' && <OpportunityWorkflow contacts={contacts ?? []} leads={leads ?? []} />}
+        {panel === 'growth' && caps['attribution.view'] === true && <GrowthIntelligence leads={leads ?? []} />}
         {panel === 'leads' && (
           <section className="max-w-6xl">
             {leadErr && <p className="field-error">{leadErr}</p>}
@@ -152,6 +160,7 @@ function AdminDashboard() {
                   <div className="mt-3">
                     <LeadStatusControl leadId={l.id} currentStatus={l.status} onChanged={reloadLeads} />
                   </div>
+                  <LeadQualificationDetails leadId={l.id} />
                   <details className="mt-3">
                     <summary className="text-[13px] text-brand-blue cursor-pointer">Customer timeline</summary>
                     <LeadTimeline leadId={l.id} contactId={l.contact_id} reloadLead={reloadLeads} />
@@ -166,11 +175,9 @@ function AdminDashboard() {
           <section className="max-w-6xl">
             {contactErr && <p className="field-error">{contactErr}</p>}
             <h2 className="text-2xl font-semibold text-ink">Contacts directory</h2>
-            {selectedLead === null && (
               <div className="mt-6 max-w-2xl">
                 <ManualRegistrationForm onDone={reloadContacts} />
               </div>
-            )}
             <div className="mt-6 overflow-x-auto bg-white border border-line rounded-sm">
               <table className="w-full text-left text-[15px]">
                 <thead>
@@ -198,6 +205,7 @@ function AdminDashboard() {
                 <p className="px-4 py-4 text-ink-soft">No contacts yet.</p>
               )}
             </div>
+            {caps['contact.merge'] === true && <ContactResolution contacts={contacts ?? []} onDone={reloadContacts} />}
             {caps['contact.merge'] === true && (
               <p className="mt-3 text-[13px] text-ink-mute">
                 Identity merging is deliberately not offered as a one-click action: candidate matches are
@@ -207,6 +215,7 @@ function AdminDashboard() {
           </section>
         )}
 
+        {panel === 'leads' && <LeadFollowups leads={leads ?? []} />}
         {panel === 'inspections' && (
           <section className="max-w-6xl">
             {inspErr && <p className="field-error">{inspErr}</p>}
@@ -229,9 +238,8 @@ function AdminDashboard() {
                         onConfirm={async (date, time) => {
                           const { confirmInspection } = await import('@/lib/crm');
                           const err = await confirmInspection(i.id, date, time);
-                          if (err) return false;
                           reloadInspections();
-                          return true;
+                          return err;
                         }}
                       />
                     )}
@@ -321,10 +329,11 @@ function LeadTimeline({ leadId, contactId, reloadLead }: { leadId: string; conta
   );
 }
 
-function ConfirmInline({ onConfirm }: { onConfirm: (date: string, time: string) => Promise<boolean> }) {
+function ConfirmInline({ onConfirm }: { onConfirm: (date: string, time: string) => Promise<string | null> }) {
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');
   const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   return (
     <div className="flex flex-wrap items-end gap-2">
       <label className="grid gap-1">
@@ -338,16 +347,23 @@ function ConfirmInline({ onConfirm }: { onConfirm: (date: string, time: string) 
       <button
         type="button"
         className="btn-primary text-[13px]"
-        disabled={busy || !date}
+        disabled={busy || !date || !time.trim()}
         onClick={async () => {
+          if (busy) return;
           setBusy(true);
-          const ok = await onConfirm(date, time);
-          setBusy(false);
-          if (!ok) alert('Could not confirm the inspection.');
+          setError(null);
+          try {
+            setError(await onConfirm(date, time.trim()));
+          } catch {
+            setError('Could not confirm the inspection.');
+          } finally {
+            setBusy(false);
+          }
         }}
       >
         {busy ? 'Confirming...' : 'Confirm inspection'}
       </button>
+      {error && <p className="field-error" role="alert">{error}</p>}
     </div>
   );
 }

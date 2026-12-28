@@ -12,7 +12,7 @@ export default function AdminAuthPage() {
   usePageMeta({
     title: 'Staff sign in',
     description: 'Classy Homes staff sign-in. Access is restricted to authorised accounts.',
-    path: '/admin/sign-in',
+    path: '/admin',
     noindex: true,
   });
   const [email, setEmail] = useState('');
@@ -33,8 +33,13 @@ export default function AdminAuthPage() {
         setError('Sign-in failed. Check your email and password.');
         return;
       }
-      await refreshRole();
-      navigate('/admin/control-center');
+      const role = await refreshRole();
+      if (!role.admin && !role.manager) {
+        await supabase.auth.signOut();
+        setError('This account is not authorised for the Classy Homes workspace.');
+        return;
+      }
+      navigate(role.admin ? '/admin/control-center' : '/admin/manager', { replace: true });
     } finally {
       setBusy(false);
     }

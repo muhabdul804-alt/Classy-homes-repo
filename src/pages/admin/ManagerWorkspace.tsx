@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/lib/auth';
 import RequireStaff from './RequireStaff';
-import { useLeadRows, useInspectionRows, type LeadRow } from '@/lib/crm';
-import { useCapabilities, checkCap } from '@/lib/capabilities';
+import { useLeadRows, useInspectionRows } from '@/lib/crm';
+import { checkCap } from '@/lib/capabilities';
 import LeadStatusControl, { StatusBadge } from './LeadStatusControl';
+import LeadQualificationDetails from './LeadQualificationDetails';
+import LeadFollowups from './LeadFollowups';
 import { ManualRegistrationForm, InteractionForm } from './StaffForms';
 import InspectionReportForm from './InspectionReportForm';
 import { usePageMeta } from '@/lib/seo';
@@ -124,6 +126,7 @@ function ManagerDashboard() {
                       <LeadStatusControl leadId={l.id} currentStatus={l.status} onChanged={reloadLeads} />
                     </div>
                   )}
+                  <LeadQualificationDetails leadId={l.id} />
                   <details className="mt-3">
                     <summary className="text-[13px] text-brand-blue cursor-pointer">Record interaction</summary>
                     <div className="mt-3">
@@ -176,6 +179,7 @@ function ManagerDashboard() {
           </section>
         )}
 
+        {panel === 'leads' && <LeadFollowups leads={leads ?? []} />}
         {panel === 'activity' && <ManagerActivity />}
       </div>
     </main>
@@ -210,7 +214,8 @@ function ManagerContacts() {
 
   useEffect(() => {
     void load();
-    void checkCap('contact.create').then(setCanCreate);
+    void Promise.all([checkCap('contact.create'), checkCap('lead.create')])
+      .then(([contact, lead]) => setCanCreate(contact && lead));
   }, []);
 
   return (
@@ -226,7 +231,7 @@ function ManagerContacts() {
       {err && <p className="field-error mt-3">{err}</p>}
       {mode === 'add' && (
         <div className="mt-4 max-w-2xl">
-          <ManualRegistrationForm onDone={() => { void load(); setMode('list'); }} />
+          <ManualRegistrationForm onDone={() => { void load(); }} />
         </div>
       )}
       {mode === 'list' && (

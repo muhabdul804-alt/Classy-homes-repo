@@ -146,12 +146,22 @@ export function useInteractionsForLead(leadId: string | null) {
   return rows;
 }
 
-export async function setLeadStatus(leadId: string, next: string): Promise<string | null> {
-  const { error } = await supabase
+export async function setLeadStatus(
+  leadId: string,
+  expectedStatus: string,
+  next: string
+): Promise<string | null> {
+  // Compare-and-set: do not overwrite a status changed by another staff member.
+  // The database still enforces the legal transition and capability rules.
+  const { data, error } = await supabase
     .from('leads')
     .update({ status: next })
-    .eq('id', leadId);
-  return error ? error.message : null;
+    .eq('id', leadId)
+    .eq('status', expectedStatus)
+    .select('id')
+    .maybeSingle();
+  if (error) return error.message;
+  return data ? null : 'The lead status changed or is no longer available. Refresh and try again.';
 }
 
 export async function confirmInspection(
@@ -161,7 +171,7 @@ export async function confirmInspection(
 ): Promise<string | null> {
   const { data: sessionData } = await supabase.auth.getSession();
   const userId = sessionData.session?.user?.id ?? null;
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from('inspections')
     .update({
       scheduling_state: 'confirmed',
@@ -170,11 +180,16 @@ export async function confirmInspection(
       confirmed_at: new Date().toISOString(),
       confirmed_by: userId,
     })
-    .eq('id', inspectionId);
-  return error ? error.message : null;
+    .eq('id', inspectionId)
+    .eq('scheduling_state', 'requested')
+    .select('id')
+    .maybeSingle();
+  if (error) return error.message;
+  return data ? null : 'The inspection changed or is no longer available. Refresh and try again.';
 }
 
 export async function registerManualLead(input: {
+  requestId: string;
   fullName: string;
   phone: string;
   email: string | null;
@@ -182,58 +197,27 @@ export async function registerManualLead(input: {
   enquiryMessage: string | null;
   preferredDate: string | null;
   preferredTime: string | null;
+  details: {
+    whatsapp_number: string | null; source_channel: string; source_detail: string | null;
+    property_interest: string | null; unit_interest: string | null; requirements: string | null;
+    assigned_staff: string | null; next_action: string | null; follow_up_date: string | null; factual_notes: string | null;
+  };
 }): Promise<{ reference?: string; error?: string }> {
-  const { data: sessionData } = await supabase.auth.getSession();
-  const userId = sessionData.session?.user?.id ?? null;
-
-  // Staff path: contact + lead + enquiry + inspection created directly under
-  // the staff member's own capabilities (RLS-enforced). Contact first, then
-  // the lead with source 'Manual registration'.
-  const { data: contact, error: contactErr } = await supabase
-    .from('contacts')
-    .insert({
-      full_name: input.fullName,
-      phone: input.phone,
-      email: input.email,
-      preferred_contact_method: input.preferredContactMethod,
-      notes: null,
-      created_by: userId,
-    })
-    .select('id')
-    .maybeSingle();
-  if (contactErr || !contact) return { error: contactErr?.message ?? 'Could not create contact' };
-
-  const { data: lead, error: leadErr } = await supabase
-    .from('leads')
-    .insert({
-      contact_id: contact.id,
-      source: 'Manual registration',
-      preferred_date: input.preferredDate,
-      preferred_time: input.preferredTime,
-      created_by: userId,
-    })
-    .select('id, reference')
-    .maybeSingle();
-  if (leadErr || !lead) return { error: leadErr?.message ?? 'Could not create lead' };
-
-  const { error: enquiryErr } = await supabase.from('enquiries').insert({
-    lead_id: lead.id,
-    channel: 'manual',
-    message: input.enquiryMessage,
+  const { data, error } = await supabase.rpc('register_manual_lead_with_details', {
+    p_request_id: input.requestId,
+    p_full_name: input.fullName,
+    p_phone: input.phone,
+    p_email: input.email,
+    p_method: input.preferredContactMethod,
+    p_message: input.enquiryMessage,
+    p_date: input.preferredDate,
+    p_time: input.preferredTime,
+    p_details: input.details,
   });
-  if (enquiryErr) return { error: enquiryErr.message };
-
-  if (input.preferredDate) {
-    const { error: inspErr } = await supabase.from('inspections').insert({
-      lead_id: lead.id,
-      scheduling_state: 'requested',
-      requested_date: input.preferredDate,
-      requested_time: input.preferredTime,
-    });
-    if (inspErr) return { error: inspErr.message };
-  }
-
-  return { reference: lead.reference };
+  if (error) return { error: error.message };
+  return typeof data?.reference === 'string'
+    ? { reference: data.reference }
+    : { error: 'Registration could not be confirmed' };
 }
 
 export async function recordInteraction(input: {

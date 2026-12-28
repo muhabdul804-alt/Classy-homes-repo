@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   LEAD_STATUSES,
   nextStatuses,
@@ -27,19 +27,27 @@ export default function LeadStatusControl({
   const [error, setError] = useState<string | null>(null);
 
   const options = nextStatuses(currentStatus as LeadStatus);
+  const [advanceCap, setAdvanceCap] = useState<boolean | null>(null);
   const [closeCap, setCloseCap] = useState<boolean | null>(null);
-  if (closeCap === null && options.some((s) => requiresCloseCap(s, currentStatus as LeadStatus))) {
-    void checkCap('lead.close').then(setCloseCap);
-  }
-  const canClose = closeCap === true;
+  useEffect(() => {
+    let active = true;
+    void Promise.all([checkCap('lead.advance'), checkCap('lead.close')]).then(([advance, close]) => {
+      if (active) {
+        setAdvanceCap(advance);
+        setCloseCap(close);
+      }
+    });
+    return () => { active = false; };
+  }, []);
 
   const apply = async (next: LeadStatus) => {
     setBusy(true);
     setError(null);
-    const err = await setLeadStatus(leadId, next);
+    const err = await setLeadStatus(leadId, currentStatus, next);
     setBusy(false);
     if (err) {
-      setError('The change was rejected. You may not have permission for this transition.');
+      setError(err);
+      onChanged();
       return;
     }
     onChanged();
@@ -54,7 +62,7 @@ export default function LeadStatusControl({
         <div className="mt-3 flex flex-wrap gap-2">
           {options.map((s) => {
             const needsClose = requiresCloseCap(s, currentStatus as LeadStatus);
-            const allowed = !needsClose || canClose;
+            const allowed = needsClose ? closeCap === true : advanceCap === true || closeCap === true;
             return (
               <button
                 key={s}
