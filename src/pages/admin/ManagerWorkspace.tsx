@@ -6,6 +6,7 @@ import { useLeadRows, useInspectionRows, type LeadRow } from '@/lib/crm';
 import { useCapabilities, checkCap } from '@/lib/capabilities';
 import LeadStatusControl, { StatusBadge } from './LeadStatusControl';
 import LeadQualificationDetails from './LeadQualificationDetails';
+import LeadFollowups from './LeadFollowups';
 import { ManualRegistrationForm, InteractionForm } from './StaffForms';
 import InspectionReportForm from './InspectionReportForm';
 import { usePageMeta } from '@/lib/seo';
@@ -178,6 +179,7 @@ function ManagerDashboard() {
           </section>
         )}
 
+        {panel === 'leads' && <LeadFollowups leads={leads ?? []} />}
         {panel === 'activity' && <ManagerActivity />}
       </div>
     </main>
