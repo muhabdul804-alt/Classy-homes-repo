@@ -31,6 +31,7 @@ type Phase = 'intro' | 'stage' | 'submitting' | 'done' | 'error';
 
 export default function InspectionModal({ onClose }: { onClose: () => void }) {
   const [phase, setPhase] = useState<Phase>('intro');
+  const [submissionReference, setSubmissionReference] = useState<string>();
   const [stage, setStage] = useState(1);
   const [form, setForm] = useState<FormState>(EMPTY);
   const [error, setError] = useState<string | null>(null);
@@ -99,7 +100,19 @@ export default function InspectionModal({ onClose }: { onClose: () => void }) {
       });
       if (result.ok) {
         trackEvent({ eventName: 'inspection_form_submitted' });
-        trackEvent({ eventName: 'inspection_thankyou_viewed' });
+        if (result.reference) {
+          try {
+            sessionStorage.setItem('ch_last_submission', JSON.stringify({
+              reference: result.reference,
+              preferred_date: form.preferredDate,
+              preferred_time: form.preferredTime,
+              attendee_count: form.attendeeCount,
+            }));
+          } catch {
+            // Confirmation remains available even when session storage is unavailable.
+          }
+        }
+        setSubmissionReference(result.reference);
         setPhase('done');
       } else {
         setPhase('error');
@@ -113,7 +126,7 @@ export default function InspectionModal({ onClose }: { onClose: () => void }) {
 
   if (phase === 'done') {
     return (
-      <ThankYouRedirect reference={undefined} />
+      <ThankYouRedirect reference={submissionReference} />
     );
   }
 
