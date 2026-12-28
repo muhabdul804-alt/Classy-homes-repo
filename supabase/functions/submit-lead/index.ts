@@ -85,47 +85,27 @@ Deno.serve(async (req: Request) => {
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
     );
 
-    // A unique claim owns one capture attempt. Never delete or steal an
-    // incomplete claim: its owner may still be processing or may have committed
-    // the lead before losing the response. Uncertain attempts fail closed.
+    // The claim, CRM capture, qualification answers and claim finalization are
+    // committed together. A failed RPC rolls back the entire new attempt.
     if (!isNonEmptyString(body.dedupe_key)) return json({ error: 'Missing submission key' }, 400);
     const dedupeKey = body.dedupe_key;
-    const { data: claim, error: claimErr } = await supabase
-      .from('lead_submission_claims')
-      .upsert({ dedupe_key: dedupeKey, lead_id: null }, { onConflict: 'dedupe_key', ignoreDuplicates: true })
-      .select('lead_id')
-      .maybeSingle();
-    if (claimErr) {
-      console.error('submission claim failed:', claimErr.message);
-      return json({ error: 'Could not reserve submission' }, 503);
-    }
-    if (!claim) {
-      const { data: existing, error: existingErr } = await supabase
-        .from('lead_submission_claims').select('lead_id').eq('dedupe_key', dedupeKey).maybeSingle();
-      if (existingErr || !existing) return json({ error: 'Could not verify submission' }, 503);
-      if (!existing.lead_id) return json({ error: 'Submission is still being processed or needs review' }, 409);
-      const { data: dupLead, error: dupErr } = await supabase
-        .from('leads').select('reference').eq('id', existing.lead_id).maybeSingle();
-      if (dupErr || !dupLead?.reference) return json({ error: 'Could not verify previous submission' }, 503);
-      return json({ ok: true, duplicate: true, reference: dupLead.reference });
-    }
-
-    const { data, error } = await supabase.rpc('capture_lead', {
-      p_full_name: body.fullName.trim(),
-      p_phone: body.phone.trim(),
-      p_email: body.email ?? null,
-      p_preferred_contact_method: body.preferredContactMethod
-        ? (CONTACT_METHODS[body.preferredContactMethod] ?? null)
-        : null,
-      p_message: [
-        body.inspectionInterest ? `Inspection interest: ${body.inspectionInterest}` : null,
-        body.anythingElse ? `Additional notes: ${body.anythingElse}` : null,
-      ].filter(Boolean).join('\n') || null,
-      p_preferred_date: body.preferredDate ?? null,
-      p_preferred_time: body.preferredTime ?? null,
-      p_attendee_count: body.attendeeCount ?? null,
-      p_additional_questions: null,
-      p_interests: [
+    const { data, error } = await supabase.rpc('capture_inspection_atomic', {
+      p_dedupe_key: dedupeKey,
+      p_capture: {
+        full_name: body.fullName.trim(),
+        phone: body.phone.trim(),
+        email: body.email ?? null,
+        preferred_contact_method: body.preferredContactMethod
+          ? (CONTACT_METHODS[body.preferredContactMethod] ?? null) : null,
+        message: [
+          body.inspectionInterest ? `Inspection interest: ${body.inspectionInterest}` : null,
+          body.anythingElse ? `Additional notes: ${body.anythingElse}` : null,
+        ].filter(Boolean).join('\\n') || null,
+        preferred_date: body.preferredDate ?? null,
+        preferred_time: body.preferredTime ?? null,
+        attendee_count: body.attendeeCount ?? null,
+        additional_questions: null,
+        interests: [
           body.lookingFor ? `Looking for: ${body.lookingFor}` : null,
           body.lookingForOther ? `More detail: ${body.lookingForOther}` : null,
           body.propertyPreference ? `Property preference: ${body.propertyPreference}` : null,
@@ -134,29 +114,28 @@ Deno.serve(async (req: Request) => {
           body.priceComfort ? `Price comfort: ${body.priceComfort}` : null,
           body.decisionRole ? `Role: ${body.decisionRole}` : null,
         ].filter((s): s is string => s !== null),
-      p_journey_key: isNonEmptyString(body.journey_key) ? body.journey_key : null,
-      p_source: 'Website inspection request',
+        journey_key: isNonEmptyString(body.journey_key) ? body.journey_key : null,
+      },
+      p_answers: {
+        looking_for: body.lookingFor ?? null,
+        looking_for_other: body.lookingForOther ?? null,
+        property_preference: body.propertyPreference ?? null,
+        inspection_interest: body.inspectionInterest ?? null,
+        purchase_timeframe: body.purchaseTimeframe ?? null,
+        funding_position: body.fundingPosition ?? null,
+        price_comfort: body.priceComfort ?? null,
+        decision_role: body.decisionRole ?? null,
+      },
     });
-
     if (error) {
-      console.error('capture_lead failed:', error.message, JSON.stringify(error));
-      return json({ error: 'Submission failed', detail: error.message }, 500);
+      console.error('atomic capture failed:', error.message);
+      return json({ error: 'Submission failed' }, 500);
     }
-
-    const reference = (data as { reference?: string })?.reference ?? '';
-    const leadId = (data as { lead_id?: string })?.lead_id ?? null;
-
-    if (!leadId || !reference) {
-      console.error('capture_lead returned no lead id or reference');
-      return json({ error: 'Submission could not be confirmed' }, 503);
-    }
-    const { error: finalizeError } = await supabase
-      .from('lead_submission_claims').update({ lead_id: leadId })
-      .eq('dedupe_key', dedupeKey).is('lead_id', null);
-    if (finalizeError) {
-      // The lead exists. Keep the claim rather than risk a second capture.
-      console.error('submission claim finalization failed:', finalizeError.message);
-    }
+    if (data?.pending) return json({ error: 'Submission needs review' }, 409);
+    const reference = data?.reference;
+    const leadId = data?.lead_id;
+    if (!reference || !leadId) return json({ error: 'Submission could not be confirmed' }, 503);
+    if (data?.duplicate) return json({ ok: true, duplicate: true, reference });
 
     // Email queuing: visitor acknowledgement (approved subject; body pairing
     // pending confirmation — record created but not sent), internal
