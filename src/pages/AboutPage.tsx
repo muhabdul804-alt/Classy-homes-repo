@@ -1,24 +1,62 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ABOUT } from '@/content/about';
 import { persistAttribution } from '@/lib/tracking';
 import { usePageMeta } from '@/lib/seo';
 
-const headings = ['The Property Experience You Deserve','What Feeling of Royalty Means','Who We Are','Part of Something Bigger','The Royal Treatment Experience','A More Transparent Property Experience','A Vision for Better Living','Your Next Chapter Starts Here'];
-const schema = {'@context':'https://schema.org','@graph':[{'@type':'Organization','@id':'https://classyhomes.classygroups.com/#organization',name:'Classy Homes',parentOrganization:{'@type':'Organization',name:'Classy Group'}},{'@type':'WebPage','@id':'https://classyhomes.classygroups.com/about',url:'https://classyhomes.classygroups.com/about',about:{'@id':'https://classyhomes.classygroups.com/#organization'}}]};
-function Copy({lines}:{lines:readonly string[]}) { return <div className="space-y-4 text-ink-soft leading-relaxed">{lines.map((p,i)=><p key={i}>{p}</p>)}</div>; }
-export default function AboutPage(){
- const [active,setActive]=useState<number|null>(null);
- useEffect(()=>{persistAttribution()},[]);
- usePageMeta({title:'About Classy Homes',description:ABOUT.sections[0][1],path:'/about',noindex:true,structuredData:schema});
- return <main className="min-h-screen bg-ivory">
- {ABOUT.sections.map((section,index)=><section key={index} id={'about-section-'+(index+1)} className={`section-pad border-b border-line ${index%2?'bg-white':''}`}><div className="container-content">
- {index===0?<h1 className="text-4xl sm:text-5xl font-semibold mb-8">{section[0]}</h1>:<><p className="eyebrow">{headings[index]}</p><h2 className="mt-3 mb-8 text-3xl sm:text-4xl font-semibold max-w-3xl">{section[0]}</h2></>}
- <div className="max-w-3xl"><Copy lines={section.slice(1)}/></div>
- {index===0&&<a className="btn-primary inline-block mt-8" href="/gde">Explore Properties</a>}
- {index===2&&<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-8">{ABOUT.services.map(([title,description])=><article key={title} className="bg-white border border-line p-6"><h3 className="font-semibold text-xl mb-3">{title}</h3><p className="text-ink-soft">{description}</p></article>)}</div>}
- {index===4&&<><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-8">{ABOUT.principles.map(([title,description])=><article key={title} className="bg-white border border-line p-6"><h3 className="font-semibold text-xl mb-3">{title}</h3><p className="text-ink-soft">{description}</p></article>)}</div><aside className="mt-10 border border-line bg-ivory p-6"><h3 className="text-2xl font-semibold mb-4">A Customer's Experience</h3><Copy lines={ABOUT.testimonial}/></aside></>}
- {index===5&&<><div className="grid gap-4 lg:grid-cols-5 mt-8">{ABOUT.stages.map(([title,summary,...details],i)=><article key={title} className="border border-line bg-white p-4"><h3 className="font-semibold mb-3">{String(i+1).padStart(2,'0')}. {title}</h3><p className="text-ink-soft mb-4">{summary}</p><button type="button" aria-expanded={active===i} aria-controls={'about-stage-'+i} onClick={()=>setActive(active===i?null:i)} className="text-brand-blue underline underline-offset-4 focus-visible:outline-2">{active===i?'−':'+'}</button>{active===i&&<div id={'about-stage-'+i} className="mt-4"><Copy lines={details}/></div>}</article>)}</div><h3 className="text-xl font-semibold mt-8 mb-4">Why This Matters</h3><div className="max-w-3xl"><Copy lines={ABOUT.why}/></div></>}
- {index===7&&<><a className="btn-primary inline-block mt-8" href="/gde">Explore Properties</a><p className="mt-8 font-semibold">{ABOUT.closing}</p></>}
- </div></section>)}
- </main>;
+const origin = 'https://classyhomes.classygroups.com';
+const description = 'Discover Classy Homes, its real estate services, customer-first philosophy and approach to helping people find, develop, manage and invest in property.';
+const title = 'About Classy Homes | Our Story, Services & Property Experience';
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': `${origin}/#organization`, name: 'Classy Homes', parentOrganization: { '@type': 'Organization', name: 'Classy Group' } },
+    { '@type': 'WebPage', '@id': `${origin}/about#webpage`, url: `${origin}/about`, name: title, description, about: { '@id': `${origin}/#organization` } },
+  ],
+};
+const sectionIds = ['about_hero', 'about_philosophy', 'about_services', 'about_group', 'about_royal_treatment', 'about_transaction_assurance', 'about_future_vision', 'about_final_cta'];
+const stageIds = ['independent_legal_representation', 'property_ownership_verification', 'documented_agreements_obligations', 'controlled_payment_transfer', 'documented_handover'];
+
+function Copy({ lines }: { lines: readonly string[] }) {
+  return <div className="space-y-4 text-ink-soft leading-relaxed">{lines.map((p, i) => <p key={i}>{p}</p>)}</div>;
+}
+
+export default function AboutPage() {
+  const [active, setActive] = useState<number | null>(null);
+  useEffect(() => { persistAttribution(); }, []);
+  usePageMeta({ title, description, path: '/about', noindex: true, structuredData: schema, exactTitle: true, canonicalOrigin: origin });
+
+  return <main className="min-h-screen bg-ivory">
+    {ABOUT.sections.map((section, index) => {
+      const before = index === 2 ? section.slice(1, 3) : index === 4 ? section.slice(1, 4) : section.slice(1);
+      const after = index === 2 ? section.slice(3) : index === 4 ? section.slice(4) : [];
+      return <section key={sectionIds[index]} id={sectionIds[index]} className={`section-pad border-b border-line ${index % 2 ? 'bg-white' : ''}`}>
+        <div className="container-content">
+          {index === 0 ? <h1 className="text-4xl sm:text-5xl font-semibold mb-8">{section[0]}</h1> : <h2 className="mb-8 text-3xl sm:text-4xl font-semibold max-w-3xl">{section[0]}</h2>}
+          <div className="max-w-3xl"><Copy lines={before}/></div>
+          {index === 0 && <Link className="btn-primary inline-block mt-8" to="/gde">Explore Properties</Link>}
+          {index === 2 && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-8">{ABOUT.services.map(([name, text]) => <article key={name} className="bg-white border border-line p-6"><h3 className="font-semibold text-xl mb-3">{name}</h3><p className="text-ink-soft">{text}</p></article>)}</div>}
+          {index === 4 && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-8">{ABOUT.principles.map(([name, text]) => <article key={name} className="bg-white border border-line p-6"><h3 className="font-semibold text-xl mb-3">{name}</h3><p className="text-ink-soft">{text}</p></article>)}</div>}
+          {after.length > 0 && <div className="max-w-3xl mt-8"><Copy lines={after}/></div>}
+          {index === 4 && <aside className="mt-10 border border-line bg-ivory p-6"><h3 className="text-2xl font-semibold mb-4">A Customer's Experience</h3><Copy lines={ABOUT.testimonial}/></aside>}
+          {index === 5 && <>
+            <div className="grid gap-4 lg:grid-cols-5 mt-8">
+              {ABOUT.stages.map(([name, summary, ...details], i) => {
+                const open = active === i;
+                const panelId = `about-stage-${stageIds[i]}`;
+                return <article key={name} className="border border-line bg-white p-4">
+                  <h3 className="font-semibold mb-3">{String(i + 1).padStart(2, '0')}. {name}</h3>
+                  <p className="text-ink-soft mb-4">{summary}</p>
+                  <button type="button" aria-label={`${open ? 'Collapse' : 'Expand'} ${name}`} aria-expanded={open} aria-controls={panelId} onClick={() => setActive(open ? null : i)} className="text-brand-blue underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">{open ? '−' : '+'}</button>
+                  <div id={panelId} hidden={!open} className="mt-4"><Copy lines={details}/></div>
+                </article>;
+              })}
+            </div>
+            <h3 className="text-xl font-semibold mt-8 mb-4">Why This Matters</h3><div className="max-w-3xl"><Copy lines={ABOUT.why}/></div>
+          </>}
+          {index === 7 && <><Link className="btn-primary inline-block mt-8" to="/gde">Explore Properties</Link><p className="mt-8 font-semibold">{ABOUT.closing}</p></>}
+        </div>
+      </section>;
+    })}
+  </main>;
 }
