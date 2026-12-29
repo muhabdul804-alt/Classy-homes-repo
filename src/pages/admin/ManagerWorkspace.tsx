@@ -4,6 +4,7 @@ import { useAuth } from '@/lib/auth';
 import RequireStaff from './RequireStaff';
 import { useLeadRows, useInspectionRows } from '@/lib/crm';
 import { checkCap } from '@/lib/capabilities';
+import BuyerAssessmentQueue from './BuyerAssessmentQueue';
 import LeadStatusControl, { StatusBadge } from './LeadStatusControl';
 import LeadQualificationDetails from './LeadQualificationDetails';
 import LeadFollowups from './LeadFollowups';
@@ -17,7 +18,7 @@ import { usePageMeta } from '@/lib/seo';
 // hidden, not disabled. Every capability is re-checked server-side; this UI
 // simply mirrors what the database will enforce.
 
-type Panel = 'overview' | 'contacts' | 'leads' | 'inspections' | 'activity';
+type Panel = 'overview' | 'contacts' | 'leads' | 'inspections' | 'activity' | 'buyer-assessments';
 
 function ManagerDashboard() {
   const { session, signOut } = useAuth();
@@ -46,6 +47,7 @@ function ManagerDashboard() {
     { id: 'overview', label: 'Overview' },
     { id: 'contacts', label: 'Contacts' },
     { id: 'leads', label: 'Leads & Enquiries' },
+    { id: 'buyer-assessments', label: 'Buyer Assessments' },
     { id: 'inspections', label: 'Inspection Records' },
     { id: 'activity', label: 'Activity History' },
   ];
@@ -105,6 +107,7 @@ function ManagerDashboard() {
           </section>
         )}
 
+        {panel === 'buyer-assessments' && <BuyerAssessmentQueue />}
         {panel === 'contacts' && <ManagerContacts />}
 
         {panel === 'leads' && (
