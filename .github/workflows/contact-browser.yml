@@ -1,0 +1,23 @@
+name: Contact browser regression
+on:
+  push:
+    branches: [implementation/remaining-website-pages]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  contact-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm install --no-save --package-lock=false playwright wait-on
+      - run: npx playwright install --with-deps chromium
+      - run: npm run preview -- --host 127.0.0.1 > /tmp/contact-preview.log 2>&1 &
+      - run: npx wait-on http://127.0.0.1:4173/contact --timeout 30000
+      - run: node scripts/contact-browser-regression.mjs
