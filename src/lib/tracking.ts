@@ -8,8 +8,11 @@ const VISITOR_KEY_STORAGE = 'ch_visitor_key';
 const JOURNEY_KEY_STORAGE = 'ch_journey_key';
 const SESSION_KEY_STORAGE = 'ch_session_key';
 
-interface ConsentState {
+export interface ConsentState {
   analytics: boolean;
+  marketing?: boolean;
+  version?: string;
+  decidedAt?: string;
 }
 
 function readConsent(): ConsentState {
@@ -19,7 +22,7 @@ function readConsent(): ConsentState {
   } catch {
     /* ignore */
   }
-  return { analytics: false };
+  return { analytics: false, marketing: false, decidedAt: '' };
 }
 
 export function getConsent(): ConsentState {
