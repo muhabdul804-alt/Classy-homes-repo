@@ -1,0 +1,36 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch();
+const paths=['property_buying','property_selling','distress_property_buying','distress_property_selling','property_development','smart_homes','facility_management','land_banking','investment_consultancy','property_letting','real_estate_consultancy'];
+for(const viewport of [{width:390,height:844},{width:1280,height:800}]){
+ const page=await browser.newPage({viewport});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:4173/contact');
+ await page.getByRole('link',{name:'Start Your Enquiry'}).click();
+ assert.equal(new URL(page.url()).pathname,'/contact/assessment');
+ await page.getByRole('button',{name:'Continue'}).click();
+ assert.match(await page.getByRole('alert').innerText(),/Select a service/);
+ for(const service of paths){
+  await page.goto('http://127.0.0.1:4173/contact/assessment?service='+service);
+  assert.match(await page.locator('h1').innerText(),/Your situation/);
+  for(let step=2;step<=4;step++){
+   const fields=page.locator('select,textarea');const count=await fields.count();
+   for(let i=0;i<count;i++){const field=fields.nth(i);if(!await field.isVisible())continue;
+    if(await field.evaluate(e=>e.tagName)==='SELECT')await field.selectOption({index:1});
+    else if(!await field.getAttribute('aria-label'))await field.fill('Test property context');
+   }
+   await page.getByRole('button',{name:'Continue'}).click();
+  }
+  assert.match(await page.locator('h1').innerText(),/Your details and review/);
+  assert.equal(await page.getByRole('button',{name:'Submit enquiry'}).isDisabled(),true);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ }
+ await page.goto('http://127.0.0.1:4173/contact/assessment?service=real_estate_consultancy');
+ await page.getByLabel('Is this connected to a particular property or location?').selectOption('Yes');
+ assert.equal(await page.getByLabel('If yes, what is the property type and location?').isVisible(),true);
+ await page.getByLabel('Is this connected to a particular property or location?').selectOption('No');
+ assert.equal(await page.getByLabel('If yes, what is the property type and location?').count(),0);
+ await page.goto('http://127.0.0.1:4173/contact/assessment/thank-you');
+ assert.doesNotMatch(await page.locator('main').innerText(),/successfully submitted/i);
+ assert.deepEqual(errors,[]);await page.close();
+}
+await browser.close();console.log('Contact browser regression passed.');
