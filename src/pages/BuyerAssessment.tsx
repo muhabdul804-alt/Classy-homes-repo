@@ -1,4 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
+import type {BuyerAcquisition} from '../lib/buyer-attribution';
 type Value=string|boolean|string[];
 type Answers=Record<string,Value>;
 type Field=[id:string,label:string,kind?:string,required?:boolean,options?:string[]];
@@ -14,7 +15,7 @@ const active=(f:Field,a:Answers,path:string)=>{
  if(['min','max','currency','flex'].includes(f[0])&&a.budgetUnknown)return false;if(['price','priceCurrency'].includes(f[0])&&a.priceUnknown)return false;
  return true;
 };
-export default function BuyerAssessment({distressIntent=false,entryKey=0,sourceContext={page:'/services/buyer-page',cta:'',acquisition:''}}:{distressIntent?:boolean;entryKey?:number;sourceContext?:{page:string;cta:string;acquisition:string}}){
+export default function BuyerAssessment({distressIntent=false,entryKey=0,sourceContext={page:'/services/buyer-page',cta:'',acquisition:{}}}:{distressIntent?:boolean;entryKey?:number;sourceContext?:{page:string;cta:string;acquisition:BuyerAcquisition}}){
  const [step,setStep]=useState(0),[path,setPath]=useState('normal'),[a,setA]=useState<Answers>({}),[errors,setErrors]=useState<string[]>([]);
  const heading=useRef<HTMLHeadingElement>(null);
  useEffect(()=>{heading.current?.focus()},[step]);
@@ -34,7 +35,7 @@ export default function BuyerAssessment({distressIntent=false,entryKey=0,sourceC
   if(check)return <div key={f[0]}><input id={id} type="checkbox" checked={Boolean(value)} onChange={e=>set(e.target.checked)}/><label htmlFor={id}>{f[1]}</label></div>;
   return <div key={f[0]}><label className="block" htmlFor={id}>{f[1]}{f[3]?' *':''}</label>{f[4]?<select id={id} aria-required={f[3]} className="w-full p-3 border" value={String(value)} onChange={e=>set(e.target.value)}><option value="">Select</option>{f[4].map(o=><option key={o}>{o}</option>)}</select>:<input id={id} aria-required={f[3]} className="w-full p-3 border" type={f[2]==='number'?'number':f[2]==='email'?'email':f[2]==='tel'?'tel':'text'} min={f[2]==='number'?0:undefined} maxLength={f[2]==='number'?undefined:1000} value={String(value)} onChange={e=>set(e.target.value)}/>}</div>;
  };
- return <section id="buyer-assessment" data-source-page={sourceContext.page} data-source-cta={sourceContext.cta} data-source-acquisition={sourceContext.acquisition} className="section-pad"><div className="container-content max-w-3xl space-y-5"><h2 ref={heading} tabIndex={-1}>{step<stages.length?stages[step][0]:'Review and Submit'}</h2>
+ return <section id="buyer-assessment" data-source-page={sourceContext.page} data-source-cta={sourceContext.cta} data-source-acquisition={sourceContext.acquisition.source||''} className="section-pad"><div className="container-content max-w-3xl space-y-5"><h2 ref={heading} tabIndex={-1}>{step<stages.length?stages[step][0]:'Review and Submit'}</h2>
  {step===0&&<label>What best describes the property purchase you're considering?<select value={path} onChange={e=>setPath(e.target.value)}><option value="normal">General property purchase</option><option value="distress">Distress or urgent-sale property purchase</option></select></label>}
  {step<stages.length?visible.map(field):<><p>Buyer pathway: {path}</p>{all.map(f=><p key={f[0]}><strong>{f[1]}</strong> {Array.isArray(selectedAnswers[f[0]])?(selectedAnswers[f[0]] as string[]).join(', '):String(selectedAnswers[f[0]]??'Not provided')}</p>)}<p>Review your answers. Use Back to correct them. Submitting is not booking an inspection or committing to a purchase.</p><p>Submission remains unavailable until approved privacy and backend controls are ready.</p><button type="button" disabled>Submit Buyer Assessment</button></>}
  {errors.length>0&&<div role="alert"><p>Please correct the following:</p><ul>{errors.map(e=><li key={e}>{e}</li>)}</ul></div>}
