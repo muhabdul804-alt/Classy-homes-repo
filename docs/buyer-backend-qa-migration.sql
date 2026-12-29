@@ -1,0 +1,7 @@
+-- Applied to Classy Homes QA only, 2026-12-29. No public write policy or endpoint.
+create table public.buyer_assessments (id uuid primary key default gen_random_uuid(), submission_key uuid not null unique, created_at timestamptz not null default now(), schema_version text not null, pathway text not null check(pathway in ('normal','distress')), source_context jsonb not null default '{}'::jsonb, answers jsonb not null, consent_notice_version text not null, marketing_consent boolean not null default false);
+alter table public.buyer_assessments enable row level security;
+revoke all on public.buyer_assessments from anon, authenticated;
+create table public.buyer_notification_outbox (id uuid primary key default gen_random_uuid(), assessment_id uuid not null references public.buyer_assessments(id), notification_kind text not null check(notification_kind in ('internal','buyer')), status text not null default 'pending' check(status in ('pending','processing','sent','failed')), attempts integer not null default 0, created_at timestamptz not null default now(), unique(assessment_id,notification_kind));
+alter table public.buyer_notification_outbox enable row level security;
+revoke all on public.buyer_notification_outbox from anon, authenticated;
