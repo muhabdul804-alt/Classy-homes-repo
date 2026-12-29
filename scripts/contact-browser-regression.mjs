@@ -25,6 +25,9 @@ for(const viewport of [{width:390,height:844},{width:1280,height:800}]){
   }
   assert.match(await page.locator('h1').innerText(),/Your details and review/);
   assert.equal(await page.locator('h1').evaluate(e=>document.activeElement===e),true,'step heading should receive focus');
+  assert.equal(await page.getByRole('textbox',{name:'Your name'}).count(),1);
+  assert.equal(await page.getByRole('textbox',{name:'One usable contact detail'}).count(),1);
+  const reviewButtons=page.getByRole('button',{name:/^Edit /});assert.ok(await reviewButtons.count()>0);for(const button of await reviewButtons.all()){assert.ok((await button.getAttribute('aria-label')).length>8);}
   assert.equal(await page.getByRole('button',{name:'Submit enquiry'}).isDisabled(),true);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  }
