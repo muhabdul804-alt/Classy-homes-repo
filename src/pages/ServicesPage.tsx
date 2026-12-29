@@ -249,7 +249,7 @@ export default function ServicesPage() {
       <div className="space-y-8">{c.services.map(i=>{const item=services[i];return <article key={item.name} className="border border-line p-6">
         <p className="eyebrow">{item.name}</p><h1 className="text-2xl sm:text-3xl font-semibold mt-3 mb-6">{item.q}</h1>
         <div className="grid gap-6 lg:grid-cols-2"><p className="text-ink-soft">{item.body}</p><div><p className="font-semibold mb-3">Considerations:</p><ul className="list-disc pl-5 space-y-2 text-ink-soft">{item.bullets.map(b=><li key={b}>{b}</li>)}</ul></div></div>
-        <Link className="btn-primary mt-6" to={`/contact/assessment?service=${serviceIds[i]}&origin=services&section=${c.id}&cta=service-${serviceIds[i]}`}>{item.cta}</Link>
+        <Link className="btn-primary mt-6" to={i===0?"/services/buyer-page":`/contact/assessment?service=${serviceIds[i]}&origin=services&section=${c.id}&cta=service-${serviceIds[i]}`}>{item.cta}</Link>
         {i===9&&<div className="mt-8"><h3 className="text-xl font-semibold mb-3">Interested in leasing De Rawlings?</h3><p className="text-ink-soft">{leasing}</p><Link className="btn-secondary mt-4" to="/contact/assessment?service=property_letting&origin=services&section=property-letting&cta=de-rawlings-leasing&property=de_rawlings">{item.cta}</Link></div>}
       </article>;})}</div>
     </div></section>)}
