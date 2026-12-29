@@ -26,12 +26,12 @@ for(const viewport of [{width:390,height:844},{width:1280,height:800}]){
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  }
  await page.goto('http://127.0.0.1:4173/contact/assessment?service=real_estate_consultancy');
- const connection=page.getByLabel('Is this connected to a particular property or location?',{exact:true});
+ const connection=page.getByLabel(/^Is this connected to a particular property or location\?/);
  await connection.selectOption({label:'Yes'});
  assert.equal(await connection.inputValue(),'Yes','consultancy selection did not persist');
  const conditional=page.getByLabel('If yes, what is the property type and location?',{exact:true});
  try{await conditional.waitFor({state:'visible',timeout:5000});}catch(e){console.error('Conditional state:',await page.locator('main').innerText(),await page.locator('select').allTextContents(),errors);throw e;}
- await page.getByLabel('Is this connected to a particular property or location?').selectOption('No');
+ await page.getByLabel(/^Is this connected to a particular property or location\?/).selectOption('No');
  await conditional.waitFor({state:'detached',timeout:5000});
  await page.goto('http://127.0.0.1:4173/contact/assessment/thank-you');
  assert.doesNotMatch(await page.locator('main').innerText(),/successfully submitted/i);
