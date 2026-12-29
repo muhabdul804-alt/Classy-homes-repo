@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 
 const fields = new Set('purpose reason location acceptable types features essentials budgetUnknown min max currency flex payment financial timeline readiness inspection constraints country availability normalState propertyDetails propertyContext multipleProperties support search uncertain distressState hasProperty dLocation dSearch dUnknown listing price priceCurrency priceUnknown sale authority obligations obligationsDetail interest concerns name email phone residence channel additional marketing'.split(' '));
-const required = ['purpose','location','payment','timeline','readiness','name','email','phone','channel'];
+const required = ['purpose','payment','timeline','readiness','name','email','phone','channel'];
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const json=(statusCode,body)=>({statusCode,headers:{'content-type':'application/json','cache-control':'no-store'},body:JSON.stringify(body)});
 const validSource=s=>{
