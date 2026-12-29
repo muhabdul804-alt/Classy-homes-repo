@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const browser=await chromium.launch();
 const page=await browser.newPage();
 let calls=[],attempt=0;
-await page.route('https://challenges.cloudflare.com/turnstile/**',route=>route.fulfill({contentType:'application/javascript',body:`window.turnstile={render:(el,o)=>{o.callback('mock-challenge');return 'mock-widget'},reset:()=>{},remove:()=>{}};`}));
+await page.route('https://challenges.cloudflare.com/turnstile/**',route=>route.fulfill({contentType:'application/javascript',body:`let callback;window.turnstile={render:(el,o)=>{callback=o.callback;callback('mock-challenge');return 'mock-widget'},reset:()=>setTimeout(()=>callback('mock-challenge'),0),remove:()=>{}};`}));
 await page.route('http://127.0.0.1:4174/mock-contact-intake',async route=>{
  const body=route.request().postDataJSON();calls.push(body);attempt++;
  if(attempt===1)return route.fulfill({status:503,json:{error:'Unavailable'}});
