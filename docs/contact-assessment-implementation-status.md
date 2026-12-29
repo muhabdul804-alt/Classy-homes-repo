@@ -36,3 +36,7 @@ Contact package v1.1 FINAL APPROVED — LOCKED, CONV-CONTACT-001, COPY-CONTACT-0
 - Added desktop/mobile screenshot capture and CI artifact retention for later visual review. Added automated question-label checks and stale supplementary-answer regression. Latest CI remains pending.
 - Fixed stale supplementary text when changing a structured choice; old explanations are discarded rather than carried into a different answer.
 - The locked Contact source reserves canonical CRM, consent, privacy, retention and provider decisions for the later cross-page integration session and requires direct review of the original thirteen Dashboard/CRM documents. No provisional mapping is treated as approved.
+
+## Visual evidence review
+- Downloaded and inspected all six desktop/mobile screenshots from successful browser run `52492137454` (artifact `18133295656`). No obvious horizontal clipping or missing content was observed at 390px and 1280px in the captured states. This is a static screenshot review, not assistive-technology testing.
+- Found crowded review answers and insufficient normal-text contrast in the original primary red (#E52B32, 4.45:1 against white). Updated Contact primary actions to the existing darker brand red (#C41E24, approximately 5.90:1 against white), strengthened eyebrow text, and separated review questions, answers and edit controls. Added a browser contrast assertion. Re-run and fresh screenshots are required before marking these changes verified.
