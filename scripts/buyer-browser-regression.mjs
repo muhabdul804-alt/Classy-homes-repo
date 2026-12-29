@@ -4,11 +4,13 @@ const browser=await chromium.launch({headless:true});
 try{
  const page=await browser.newPage();
  const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error('PAGE ERROR:',e.message);});
- await page.goto('http://127.0.0.1:4173/services/buyer-page');
+ await page.goto('http://127.0.0.1:4173/services/buyer-page?utm_source=google&utm_medium=cpc&utm_campaign=buyer-test&utm_term=private');
  const section=page.locator('#buyer-assessment');
  try{await section.waitFor({state:'visible',timeout:10000});}catch(e){console.error('URL:',page.url(),'BODY:',(await page.locator('body').innerText()).slice(0,2000));throw e;}
  await page.getByRole('link',{name:'Start Your Buyer Assessment',exact:true}).first().click();
  assert.equal(await section.getAttribute('data-source-cta'),'hero');
+ assert.equal(await section.getAttribute('data-source-acquisition'),'google');
+ const attribution=JSON.parse(await page.evaluate(()=>sessionStorage.getItem('ch_buyer_acquisition_v1')));assert.equal(attribution.campaign,'buyer-test');assert.equal(attribution.term,undefined);assert.equal(attribution.landing,'/services/buyer-page');
  await page.getByLabel('What are you looking to achieve through this property purchase?',{exact:false}).selectOption({index:1});
  await page.getByRole('button',{name:'Continue'}).click();
  await page.getByLabel('Where would you ideally like to buy?').fill('Port Harcourt');
