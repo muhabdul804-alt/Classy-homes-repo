@@ -14,3 +14,12 @@
 - The current server summary is a conservative placeholder, not the full approved evidence-linked qualification interpretation. Complete hypothesis evidence/confidence/limitations and advisory recommendation rules before internal email activation.
 - Verify canonical CRM purpose/category IDs, privacy acknowledgement, data retention/access/deletion, rate limiting, verified contact channels and FAQ/office facts.
 - Execute browser/mobile/accessibility, functional, duplicate/retry, email and tracking QA against the locked package. Passing CI is not end-to-end acceptance.
+
+## QA deployment update — 2026-12-29
+- Contact intake, outbox, category-on-insert, trigger privilege and rate-limit migrations applied to the dedicated Classy Homes QA project.
+- Transactional SQL tests passed for idempotency, conflicting retries, email/phone notification eligibility, conversion outbox, De Rawlings leasing attribution, category mapping, rate-limit rejection and reset. Test records rolled back; no leads or outbox records remained.
+- Contact tables have RLS enabled and deny public table access; intake RPC is service-role only. Trigger functions cannot be invoked by public roles.
+- QA edge function deployed with JWT verification disabled intentionally for anonymous intake; application-level origin, Turnstile, fail-closed configuration and atomic rate limiting remain mandatory. Submissions remain disabled pending QA secrets and explicit activation. Rate limit is five requests per client per ten minutes, keyed by a peppered network identifier; raw identifiers are not stored.
+- The rate-limit bucket cleanup/retention job is not configured. Do not claim full operational privacy completion.
+- Browser-level HTTP verification remains outstanding; local execution environment could not resolve the QA endpoint. CI, responsive, accessibility and functional acceptance remain outstanding.
+- Email delivery, approved qualification interpretation, canonical CRM reconciliation, analytics dispatch, privacy/retention review and verified contact content remain outstanding.
