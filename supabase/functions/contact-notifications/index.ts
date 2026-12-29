@@ -2,7 +2,8 @@ import {createClient} from 'npm:@supabase/supabase-js@2.57.4';
 const labels:Record<string,string>={property_buying:'Property Buying',property_selling:'Property Selling',distress_property_buying:'Distress Property Buying',distress_property_selling:'Distress Property Selling',property_development:'Property Development',smart_homes:'Smart Homes',facility_management:'Facility Management',land_banking:'Land Banking',investment_consultancy:'Investment Consultancy',property_letting:'Property Letting',real_estate_consultancy:'Real Estate Consultancy',unsure:"I'm not sure"};
 const clean=(v:unknown)=>String(v??'').replace(/[\r\n\t]+/g,' ').trim();
 const lines=(v:unknown)=>Array.isArray(v)?v.map(clean).join('\n'):'';
-export function message(row:Record<string,any>,type:string,replyEnabled:boolean){
+const record=(v:unknown):Record<string,unknown>=>v&&typeof v==='object'&&!Array.isArray(v)?v as Record<string,unknown>:{};
+export function message(row:Record<string,unknown>,type:string,replyEnabled:boolean){
  const name=clean(row.contact_name),service=labels[row.service];if(!service)throw Error('invalid_service');
  if(type==='prospect_confirmation'){
   const greeting=name.split(/\s+/)[0];
@@ -15,13 +16,13 @@ export function message(row:Record<string,any>,type:string,replyEnabled:boolean)
  }
  if(type!=='internal_review')throw Error('invalid_type');
  const s=row.qualification_summary??{},source=row.source_context??{};
- const hypotheses=Array.isArray(s.hypotheses)?s.hypotheses.map((h:any)=>[clean(h.hypothesis),'Evidence: '+(h.evidence??[]).map((e:any)=>clean(e.question)+': '+clean(e.answer)).join('; '),'Confidence: '+clean(h.confidence),'Limitations: '+lines(h.limitations)].join('\n')).join('\n\n'):'';
+ const hypotheses=Array.isArray(s.hypotheses)?s.hypotheses.map((item:unknown)=>{const h=record(item);const evidence=Array.isArray(h.evidence)?h.evidence:[];return [clean(h.hypothesis),'Evidence: '+evidence.map((entry:unknown)=>{const e=record(entry);return clean(e.question)+': '+clean(e.answer)}).join('; '),'Confidence: '+clean(h.confidence),'Limitations: '+lines(h.limitations)].join('\n')}).join('\n\n'):'';
  return {subject:'New '+service+' enquiry — '+name+' — '+row.id,text:[
   'A new enquiry has been successfully created through the Classy Homes assessment.',
   'PROSPECT & ENQUIRY DETAILS',
   ['Name: '+name,'Contact: '+clean(row.contact_detail),'Service: '+service,'Category: '+clean(row.service_category),'Lead ID: '+row.id,'Submitted: '+row.created_at,'Source: '+JSON.stringify(source),'Property/project context: '+clean(row.property_context),'Subtype: '+clean(row.lead_subtype)].join('\n'),
   'WHAT THE PROSPECT TOLD US',
-  [lines(s.evidence?.map((e:any)=>clean(e.question)+': '+clean(e.answer))),'Key submitted answers:',Object.entries(row.answers??{}).map(([k,v])=>clean(k)+': '+clean(v)).join('\n')].join('\n\n'),
+  [lines((Array.isArray(s.evidence)?s.evidence:[]).map((item:unknown)=>{const e=record(item);return clean(e.question)+': '+clean(e.answer)})),'Key submitted answers:',Object.entries(row.answers??{}).map(([k,v])=>clean(k)+': '+clean(v)).join('\n')].join('\n\n'),
   'WORKING HYPOTHESES — NOT CONFIRMED FACTS',hypotheses||'No approved automated hypothesis matched.',
   'WHAT WE STILL NEED TO ESTABLISH',lines(s.unresolved_questions)||'Review the submitted enquiry for missing context.',
   'RECOMMENDED NEXT MOVE',clean(s.recommended_next_move)+'\n\nWhy this is suggested: '+clean(s.recommendation_basis),
@@ -49,7 +50,7 @@ if(import.meta.main)Deno.serve(async req=>{
    const m=message(row,job.message_type,replyEnabled);
    const response=await fetch('https://api.resend.com/emails',{signal:AbortSignal.timeout(15000),method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json','Idempotency-Key':'contact-'+job.id},body:JSON.stringify({from:sender,to:[to],subject:m.subject,text:m.text,...(replyEnabled?{reply_to:reply}:{}),tags:[{name:'contact_message_type',value:job.message_type}]})});
    ok=response.ok;code=response.status===429?'provider_rate_limited':response.status>=400&&response.status<500?'provider_rejected':'provider_unavailable';
-  }catch{}
+  }catch{/* notification delivery failure is recorded below */}
   const finish=await db.rpc('contact_finish_notification',{p_id:job.id,p_lease:job.lease_token,p_sent:ok,p_error_code:ok?null:code});
   if(finish.error||finish.data!==true){failed++;continue;}if(ok)sent++;else failed++;
  }
