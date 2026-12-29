@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 const browser=await chromium.launch({headless:true});
 try{
  const page=await browser.newPage();
- const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ const errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error('PAGE ERROR:',e.message);});
  await page.goto('http://127.0.0.1:4173/services/buyer-page');
  const section=page.locator('#buyer-assessment');
+ try{await section.waitFor({state:'visible',timeout:10000});}catch(e){console.error('URL:',page.url(),'BODY:',(await page.locator('body').innerText()).slice(0,2000));throw e;}
  await page.getByRole('link',{name:'Start Your Buyer Assessment',exact:true}).first().click();
  assert.equal(await section.getAttribute('data-source-cta'),'hero');
  await page.getByLabel('What are you looking to achieve through this property purchase?',{exact:false}).selectOption({index:1});
