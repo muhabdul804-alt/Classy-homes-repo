@@ -431,3 +431,109 @@ The source inventory identifies controlled exceptions CE-001–CE-005 in DOC-004
 6. Continue page ownership, form/conversion, attribution, consent, CRM, Control Center and implementation crosswalks against source evidence.
 7. Keep CH-DEC-001 in draft status until the conflicts, missing decisions and source comparisons are complete and the owner approves the integrated register.
 
+
+
+---
+
+## 14. Reconciliation pass 3 — page-package comparison and cross-page interfaces
+
+**Pass date:** 29 December 2026  
+**Repository baseline:** `9f34f2e21498e77ab32016c9085dd8bcfa15553a`  
+**Source set reviewed:** Homepage v1.6; About v2.0; Services v1.0; Buyer v1.0; Seller v1.0; Contact v1.1 cumulative packages in the project Library.  
+**Disposition:** Package-level interfaces and documentary inconsistencies identified. This is not yet a paragraph-by-paragraph standalone-file equivalence certification. Each cumulative package contains substantial historical/revision material; exact source-file byte/content comparison and per-placement copy mapping remain separate work.
+
+### 14.1 Package authority and documentary approval boundary
+
+| Page | Current package baseline found | Package-level status evidenced | Important boundary |
+|---|---|---|---|
+| Homepage | v1.6 | Active; seven listed source specifications marked approved | Implementation and verification are explicitly separate. |
+| About | v2.0 | Package status control says the current source specifications are approved; QA v1.0 retained as superseded history and QA v1.1 identified as current | Package contains inconsistent QA v1.1 status wording; see CON-018. |
+| Services | v1.0 | Final approved and locked | Route is still described as proposed/pending route confirmation in package control; do not treat `/services` as independently settled by that field alone. |
+| Buyer | v1.0 | Approved and locked documentation baseline | Explicitly not implementation authority. Nine source documents are included; CH-OPS-001 remains a proposal, and EMAIL-BUYER-001 is documentation-approved, not implementation-approved. |
+| Seller | v1.0 | Owner-approved documentary master / approved locked package | Locks the control specification and documentary baseline; does not imply operational adoption, implementation, staging/integration execution or completed audit. |
+| Contact | v1.1 | Final approved and locked; package approval record identifies QA-CONTACT-001 v0.2 as approved | Open operational/global dependencies remain open and are not silently completed by package lock. |
+
+### 14.2 Homepage interfaces
+
+The Homepage v1.6 package identifies seven approved source specifications: PAGE-HOME-001 v1.0, COPY-HOME-001 v1.2, UX-HOME-001 v1.0, CONV-HOME-001 v1.0, TRACK-HOME-001 v1.1, SEO-HOME-001 v1.0 and QA-HOME-001 v1.0.
+
+Cross-page implications to preserve:
+- Homepage is the broad company-level entry and routes visitors into the relevant service/customer journey; it does not own Buyer, Seller or property-specific assessments.
+- Homepage's service presentation must be reconciled with the Services package's six-category taxonomy. The earlier five-category presentation is a source-revision issue, not permission to silently change the approved Homepage copy.
+- Homepage property-discovery references depend on a functioning, verified destination. Properties is currently deferred by owner instruction; this creates a destination conflict requiring a controlled decision (CON-019).
+- The De Rawlings Homepage card must retain the approved GDE/property journey relationship and must not imply that the deferred general Properties page is the parent route.
+- Homepage conversion and tracking specifications must be integrated with Contact and the global systems session; approval of Homepage TRACK-HOME-001 does not establish a global event dictionary or CRM implementation.
+
+### 14.3 About interfaces and QA status conflict
+
+About v2.0 records PAGE-001 v1.0, COPY-001 v1.0, PAGE-UX-001 v1.0, CONV-001 v1.0, TRACK-001 v1.0, SEO-001 v1.0 and QA-001 v1.1 as approved for the package. QA-001 v1.0 is retained as a superseded historical baseline.
+
+However, the package text is internally inconsistent: the document register/status control describes QA-001 v1.1 as approved/current, while the contents list and the QA-001 v1.1 section heading describe it as “pending approval.” Record **CON-018 — About QA-001 v1.1 status inconsistency**. Do not reopen the approved About package or infer that QA v1.1 is unapproved solely from the stale section heading; locate the standalone approval record or controlled correction and reconcile the package text before final lock of CH-DEC-001.
+
+About conversion boundaries:
+- About is an identity/philosophy/customer-experience explanation page, not a replacement for Buyer, Seller, property or Contact journeys.
+- Downstream destination journeys own their forms, validation, consent, CRM creation and follow-up.
+- About must not create its own enquiry queue or unassigned notification recipient.
+- Its Transaction Assurance Framework presentation remains distinct from Royal Treatment; website presentation does not establish operational adoption.
+- Review/testimonial use must rely on authentic, verified and properly attributed evidence; automated Google review syncing is conditional on reliable integration and permission.
+
+### 14.4 Services interfaces
+
+Services v1.0 is final approved and locked as a documentation package. Its route field still says `/services` pending route confirmation; therefore route ownership and final route confirmation must be verified against the global route source and implementation, not inferred from the package's proposed route field.
+
+The Services package owns the central service explanation/routing layer. It does not absorb:
+- Buyer Assessment;
+- Seller Assessment;
+- Contact shared-service qualification;
+- De Rawlings inspection qualification.
+
+Its approved cross-page requirements include separate normal/distress Buyer and Seller service distinctions; De Rawlings sales and leasing context; GDE rent/lease situation recognition; inspection qualification capable of recognising purchase, leasing or both; Homepage/About links to Services anchors or approved specialist journeys; direct Buyer/Seller paths; and Property Letting routing to De Rawlings where the visitor needs property-specific leasing information.
+
+The six-category Services taxonomy must be reconciled against Homepage's earlier five-category presentation through controlled copy/source revision. Do not silently change either package.
+
+### 14.5 Buyer interfaces and Properties conflict
+
+Buyer v1.0 is the controlling approved Buyer documentation baseline. It confirms:
+- Buyer owns its own assessment and journey; it is distinct from Contact, Seller and De Rawlings.
+- Successful Buyer Assessment submission is the sole primary conversion; thank-you views and booking/email milestones are supporting events.
+- Exactly two Classy Homes-authored submission emails are specified; no additional automated Buyer follow-up sequence is authorised.
+- Calendly is the initial provider; the native booking route is future/proposed; provider callbacks and CRM transitions are not assumed.
+- CH-OPS-001 paid Property Discovery remains proposed pending business validation; it is not an adopted public promise.
+- Buyer tracking must preserve separate acquisition source, page/CTA origin and buyer-intent dimensions, with no PII/sensitive assessment details in analytics. Shared event dictionary, consent, retention, CRM and Dashboard integration remain cross-page dependencies.
+
+**CON-019 — Buyer / Homepage property-discovery destination versus Properties deferral:** Buyer UX references property opportunities and a verified `/properties` destination, and the Homepage package gives property discovery an important role. The owner has explicitly deferred the Properties page. The documents do not establish whether the relevant links should be hidden, retained as a dormant destination, replaced with another approved destination or otherwise handled. No copy, CTA or route change is authorised by this reconciliation. Record the exact affected placements and obtain a controlled owner decision.
+
+### 14.6 Seller interfaces and operating-model separation
+
+Seller v1.0 is a separate approved documentary master. It requires that Buyer be used only as a methodological comparator; Buyer facts, workflows, email architecture, Calendly and commercial model must not be copied into Seller.
+
+Seller-specific journey, assessment, normal/distress pathways, proof, communication, privacy, operating model and route remain Seller-owned. The Seller canonical route and thank-you/form destination must be reconciled with the global route map and code. Seller package approval does not itself adopt proposed Seller operating capabilities or prove CH-OPS validation.
+
+The Seller package also makes CH-OPS mandatory for Seller service-model review and separates documentary acceptance from staging/integration execution. Preserve this as a dependency; do not treat a page-package approval as operational adoption.
+
+### 14.7 Contact interfaces and global integration boundary
+
+Contact v1.1 is the locked source baseline. It owns the shared general-service qualification mechanism and preserves origin context. Homepage general CTAs and About general CTAs may enter this shared mechanism; Services specific CTAs may preselect a service; Buyer and Seller assessments remain separate; De Rawlings inspection remains property-specific, with leasing interest represented through the approved Property Letting context/subtype.
+
+Contact v1.1 explicitly leaves open: production domain and final Contact URL confirmation; direct-entry behaviour for the thank-you route; accessibility target and performance measurement protocol; verified business contact details and notification recipients; CRM purpose-ID mapping; privacy/consent/retention/provider decisions; OG image; and the deferred cross-page Tracking, Dashboard and CRM Integration Design Session.
+
+### 14.8 New discrepancy and decision register
+
+| ID | Finding | Status | Required treatment |
+|---|---|---|---|
+| CON-018 | About QA-001 v1.1 is described as approved/current in the register/status control but “pending approval” in the contents and section heading. | Documentary inconsistency | Verify standalone approval evidence and issue controlled correction if needed; preserve v1.0 as superseded history. |
+| CON-019 | Homepage/Buyer property-discovery references depend on `/properties`, while the Properties page is explicitly deferred. | Owner decision required | Inventory exact placements; do not remove, rewrite, disable or redirect without controlled approval. |
+| CON-020 | Services package route is marked proposed/pending confirmation, while implementation and other documents may treat `/services` as canonical. | Route authority verification required | Compare standalone PAGE/SEO/UX/CONV docs, global route map and code; do not infer from package title. |
+| CON-021 | Buyer package contains full historical source text and approved controlled revisions; exact standalone-versus-cumulative comparison and copy placement mapping remain incomplete. | Reconciliation incomplete | Compare the exact controlling standalone versions and approved change records against package sections; do not rely on source occurrence or stale embedded status paragraphs. |
+| CON-022 | Seller package's route remains subject to route reconciliation, and operational adoption is separate from documentary approval. | Dependency / route verification | Verify canonical Seller route, anchor, form and thank-you destination from controlling source; keep operating-model dependencies separate. |
+| CON-023 | Homepage's seven source specifications are package-approved, but this does not establish a globally approved analytics/CRM taxonomy or implementation completion. | Integration dependency | Reconcile each page's event and attribution requirements in the shared integration pass. |
+
+### 14.9 Remaining work before CH-DEC-001 can be called final
+
+1. Obtain/verify the standalone About QA-001 v1.1 approval evidence and resolve the internal status wording discrepancy.
+2. Build a route and destination crosswalk from all standalone PAGE, UX, CONV and SEO specifications, DOC-003, the approved later owner route clarification and current `src/App.tsx`; resolve route conflicts through controlled authority, not code convenience.
+3. Inventory every Homepage and Buyer `/properties` CTA placement and obtain a specific owner decision for the deferred destination.
+4. Complete standalone-versus-cumulative package comparison for all six page packages, including exact versions, full paragraph/table order, change records and status labels.
+5. Map every cross-page requirement to its source IDs and to WCD/CPD records; add any missing package-derived decisions without duplicating page-specific rules.
+6. Complete shared form/conversion, attribution/event, consent/privacy, CRM/Control Center, notification and operational ownership matrices.
+7. Preserve all remaining source conflicts, missing evidence and implementation discrepancies; no item becomes approved merely through consolidation.
