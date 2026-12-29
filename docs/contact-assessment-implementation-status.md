@@ -6,7 +6,7 @@
 - QA Edge Function deployed (anonymous endpoint, application-level origin and Turnstile controls); public submission remains disabled until required configuration is present.
 - Contact-specific attribution and analytics are consent-gated. Withdrawal clears stored attribution and identifiers; no Contact conversion is sent to the De Rawlings tracking endpoint.
 - Server summary stores bounded prospect-reported evidence and the approved buyer hypothesis example only. Other paths remain manual-review, not scored or inferred.
-- Browser regression suite added for general entry, all service paths, consultancy conditional, mobile/desktop layout and direct thank-you guard. This suite is not a live submission test.
+- Contact browser regression passed on commit `e536c862ed69e765b46a792fbfdaeb4e3f41b862` (run `52487219644`), covering general entry, all eleven service paths, consultancy conditional visibility/removal, mobile/desktop layout, review and direct thank-you guard. Website Quality also passed (run `52487221429`), including TypeScript and production build. Keyboard validation and step-focus regression coverage was added subsequently and requires its own CI result. These tests are not a live submission test.
 - Verified-safe public copy remains implemented; unverified contact channels, office details, FAQs and WhatsApp are withheld.
 
 ## Final acceptance remains open
