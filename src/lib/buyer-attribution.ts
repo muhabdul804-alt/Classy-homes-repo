@@ -1,6 +1,6 @@
 const key='ch_buyer_acquisition_v1';
 export type BuyerAcquisition={source?:string;medium?:string;campaign?:string;content?:string;referrer?:string;landing?:string;capturedAt?:string};
-const clean=(value:string|null,max=100)=>value&&/^[\p{L}\p{N} ._~%+@:-]+$/u.test(value)?value.slice(0,max):undefined;
+const clean=(value:string|null,max=100)=>value&&/^[\p{L}\p{N} ._~%+:-]+$/u.test(value)?value.slice(0,max):undefined;
 export function captureBuyerAcquisition(url=window.location.href,referrer=document.referrer):BuyerAcquisition{
  try{
   const prior=sessionStorage.getItem(key);
