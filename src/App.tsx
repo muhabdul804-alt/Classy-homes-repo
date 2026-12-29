@@ -24,6 +24,7 @@ export default function App() {
   const location = useLocation();
   const publicRoute = !location.pathname.startsWith('/admin');
   return (
+    <>
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/about" element={<AboutPage />} />
@@ -46,5 +47,6 @@ export default function App() {
     </Routes>
     {publicRoute && <SiteFooter />}
     {publicRoute && <ConsentManager />}
+    </>
   );
 }
