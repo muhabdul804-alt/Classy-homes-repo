@@ -26,7 +26,7 @@ export default function AboutPage() {
   useEffect(() => { persistAttribution(); }, []);
   usePageMeta({ title, description, path: '/about', noindex: true, structuredData: schema, exactTitle: true, canonicalOrigin: origin });
 
-  return <main className="min-h-screen bg-ivory">
+  return <main className="min-h-screen bg-ivory" data-page-id="about" data-page-version="COPY-001-v1.0">
     {ABOUT.sections.map((section, index) => {
       const before = index === 2 ? section.slice(1, 3) : index === 4 ? section.slice(1, 4) : section.slice(1);
       const after = index === 2 ? section.slice(3) : index === 4 ? section.slice(4) : [];
@@ -34,8 +34,8 @@ export default function AboutPage() {
         <div className="container-content">
           {index === 0 ? <h1 className="text-4xl sm:text-5xl font-semibold mb-8">{section[0]}</h1> : <h2 className="mb-8 text-3xl sm:text-4xl font-semibold max-w-3xl">{section[0]}</h2>}
           <div className="max-w-3xl"><Copy lines={before}/></div>
-          {index === 0 && <Link className="btn-primary inline-block mt-8" to="/gde">Explore Properties</Link>}
-          {index === 2 && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-8">{ABOUT.services.map(([name, text]) => <article key={name} className="bg-white border border-line p-6"><h3 className="font-semibold text-xl mb-3">{name}</h3><p className="text-ink-soft">{text}</p></article>)}</div>}
+          {index === 0 && <Link className="btn-primary inline-block mt-8" data-cta-id={index === 0 ? "about_hero_explore_properties" : "about_final_primary"} to="/gde">Explore Properties</Link>}
+          {index === 2 && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-8">{ABOUT.services.map(([name, text]) => <article key={name} data-service-id={name} className="bg-white border border-line p-6"><h3 className="font-semibold text-xl mb-3">{name}</h3><p className="text-ink-soft">{text}</p></article>)}</div>}
           {index === 4 && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-8">{ABOUT.principles.map(([name, text]) => <article key={name} className="bg-white border border-line p-6"><h3 className="font-semibold text-xl mb-3">{name}</h3><p className="text-ink-soft">{text}</p></article>)}</div>}
           {after.length > 0 && <div className="max-w-3xl mt-8"><Copy lines={after}/></div>}
           {index === 4 && <aside className="mt-10 border border-line bg-ivory p-6"><h3 className="text-2xl font-semibold mb-4">A Customer's Experience</h3><Copy lines={ABOUT.testimonial}/></aside>}
@@ -47,7 +47,7 @@ export default function AboutPage() {
                 return <article key={name} className="border border-line bg-white p-4">
                   <h3 className="font-semibold mb-3">{String(i + 1).padStart(2, '0')}. {name}</h3>
                   <p className="text-ink-soft mb-4">{summary}</p>
-                  <button type="button" aria-label={`${open ? 'Collapse' : 'Expand'} ${name}`} aria-expanded={open} aria-controls={panelId} onClick={() => setActive(open ? null : i)} className="text-brand-blue underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">{open ? '−' : '+'}</button>
+                  <button type="button" data-stage-id={stageIds[i]} aria-label={`${open ? 'Collapse' : 'Expand'} ${name}`} aria-expanded={open} aria-controls={panelId} onClick={() => setActive(open ? null : i)} className="text-brand-blue underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4">{open ? '−' : '+'}</button>
                   <div id={panelId} hidden={!open} className="mt-4"><Copy lines={details}/></div>
                 </article>;
               })}
