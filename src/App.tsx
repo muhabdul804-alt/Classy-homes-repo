@@ -15,12 +15,18 @@ import AdminAuthPage from '@/pages/admin/AdminAuthPage';
 import AdminControlCenter from '@/pages/admin/AdminControlCenter';
 import ManagerWorkspace from '@/pages/admin/ManagerWorkspace';
 import NotFoundPage from '@/pages/NotFoundPage';
+import PrivacyPolicyPage from '@/pages/PrivacyPolicyPage';
+import TermsOfUsePage from '@/pages/TermsOfUsePage';
+import SiteFooter from '@/components/SiteFooter';
+import ConsentManager from '@/components/ConsentManager';
 
 export default function App() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/about" element={<AboutPage />} />
+      <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+      <Route path="/terms-of-use" element={<TermsOfUsePage />} />
       <Route path="/services" element={<ServicesPage />} />
       <Route path="/services/buyer-page" element={<BuyerPage />} />
       <Route path="/services/seller-page" element={<SellerPage />} />
@@ -36,5 +42,7 @@ export default function App() {
       <Route path="/admin/manager" element={<ManagerWorkspace />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
+    <SiteFooter />
+    <ConsentManager />
   );
 }
