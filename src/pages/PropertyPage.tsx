@@ -441,7 +441,29 @@ export default function PropertyPage() {
         </div>
       </section>
 
-      {/* 12. FREQUENTLY ASKED QUESTIONS — nested accordion */}
+      {/* 12. REFERRAL PARTNER PROGRAMME */}
+      <section className="section-pad border-t border-line">
+        <div className="container-content max-w-3xl">
+          <p className="eyebrow">{S.REFERRAL.eyebrow}</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink">{S.REFERRAL.heading}</h2>
+          {S.REFERRAL.body.map((p, i) => (
+            <p key={i} className="mt-4 text-ink-soft leading-relaxed">{p}</p>
+          ))}
+          {whatsappHrefFor('Enquire About Referral Programme') ? (
+            <a className="btn-ghost mt-8" href={whatsappHrefFor('Enquire About Referral Programme')} target="_blank" rel="noreferrer"
+              onClick={() => trackEvent({ eventName: 'referral_enquiry_clicked' })}>
+              {S.REFERRAL.cta}
+            </a>
+          ) : (
+            <button type="button" className="btn-ghost mt-8" disabled onClick={() => trackEvent({ eventName: 'referral_enquiry_clicked' })}>
+              {S.REFERRAL.cta}
+            </button>
+          )}
+          <p className="mt-3 text-[13px] text-ink-mute">{S.REFERRAL.supportingText}</p>
+        </div>
+      </section>
+
+      {/* 13. FREQUENTLY ASKED QUESTIONS — nested accordion */}
       <section className="section-pad border-t border-line">
         <div className="container-content max-w-3xl">
           <h2 className="text-3xl sm:text-4xl font-semibold text-ink">{S.FAQ_SECTION.heading}</h2>
@@ -454,7 +476,7 @@ export default function PropertyPage() {
         </div>
       </section>
 
-      {/* 13. FINAL CONVERSION */}
+      {/* 14. FINAL CONVERSION */}
       <section className="section-pad border-t border-line bg-white">
         <div className="container-content max-w-3xl">
           <p className="eyebrow">{S.FINAL_CONVERSION.eyebrow}</p>
@@ -474,28 +496,6 @@ export default function PropertyPage() {
           <p className="mt-6 text-[13px] text-ink-mute">
             {S.FINAL_CONVERSION.contactLabel} {PERRY_PHONE_DISPLAY}
           </p>
-        </div>
-      </section>
-
-      {/* 14. REFERRAL PARTNER PROGRAMME */}
-      <section className="section-pad border-t border-line">
-        <div className="container-content max-w-3xl">
-          <p className="eyebrow">{S.REFERRAL.eyebrow}</p>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink">{S.REFERRAL.heading}</h2>
-          {S.REFERRAL.body.map((p, i) => (
-            <p key={i} className="mt-4 text-ink-soft leading-relaxed">{p}</p>
-          ))}
-          {whatsappHrefFor('Enquire About Referral Programme') ? (
-            <a className="btn-ghost mt-8" href={whatsappHrefFor('Enquire About Referral Programme')} target="_blank" rel="noreferrer"
-              onClick={() => trackEvent({ eventName: 'referral_enquiry_clicked' })}>
-              {S.REFERRAL.cta}
-            </a>
-          ) : (
-            <button type="button" className="btn-ghost mt-8" disabled onClick={() => trackEvent({ eventName: 'referral_enquiry_clicked' })}>
-              {S.REFERRAL.cta}
-            </button>
-          )}
-          <p className="mt-3 text-[13px] text-ink-mute">{S.REFERRAL.supportingText}</p>
         </div>
       </section>
 
