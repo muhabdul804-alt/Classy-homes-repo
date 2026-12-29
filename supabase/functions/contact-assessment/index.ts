@@ -37,13 +37,15 @@ Deno.serve(async req=>{
   for(const [q,v] of entries){const options=questionChoices[q];if(!options)continue;const answer=v as string;const selected=options.find(option=>answer===option||answer.startsWith(option+': '));if(!selected||(!selected.startsWith('Other')&&answer!==selected)||(selected.startsWith('Other')&&answer===selected))return respond(400,{error:'Invalid answer option'});}
   const answers=Object.fromEntries(entries.sort(([a],[b])=>a.localeCompare(b)));
   // CONV-CONTACT-001 §6: only the approved buyer example is encoded as a hypothesis.
-  const evidence=entries.filter(([,v])=>typeof v==='string'&&v.trim()).slice(0,20).map(([question,answer])=>({question,answer:(answer as string).slice(0,180),source:'prospect_reported'}));
+  const evidence=Object.entries(answers).filter(([,v])=>typeof v==='string'&&v.trim()).slice(0,20).map(([question,answer])=>({question,answer:(answer as string).slice(0,180),source:'prospect_reported'}));
   const buyerStage=answers['What stage are you at?'];
   const buyerPriority=answers['What matters most in your decision?'];
   const buyerLocation=answers['Where are you looking?'];
   const buyerExample=b.service==='property_buying'&&buyerStage==='Ready to inspect/discuss a specific property'&&buyerPriority==='Documentation/ownership confidence'&&typeof buyerLocation==='string'&&buyerLocation.trim().length>0;
   const summary={evidence,hypotheses:buyerExample?[{hypothesis:'Stated readiness to discuss a specific property, with documentation confidence as a priority.',evidence:[{question:'What stage are you at?',answer:buyerStage},{question:'What matters most in your decision?',answer:buyerPriority},{question:'Where are you looking?',answer:buyerLocation.slice(0,180)}],confidence:'moderate',confidence_basis:'Multiple relevant self-reported answers support the stated pattern.',limitations:['Self-reported; location and property availability are not verified.','Readiness is not proof of ability to transact.']}]:[],limitations:['Prospect-reported; no independent verification.',...(!buyerExample?['No approved automated hypothesis matched; absence is not negative evidence.']:[])],unresolved_questions:buyerExample?['Documentation and property context still require human verification.']:[],recommended_next_move:buyerExample?'Review suitable property context and arrange a human conversation if operationally available.':'Review the stated enquiry and determine the appropriate next step.',recommendation_basis:buyerExample?'The prospect stated readiness to discuss a specific property and prioritised documentation confidence.':'Manual review required; no suitability or readiness inference.'};
-  const canonical=JSON.stringify({service:b.service,name:b.name.trim(),contact:b.contact.trim(),answers,source,summary});
+  const {attribution:_attribution,...stableSource}=source;
+  const canonical=JSON.stringify({service:b.service,name:b.name.trim(),contact:b.contact.trim(),answers,source:stableSource});
+  if(new TextEncoder().encode(JSON.stringify(answers)).length>15000||new TextEncoder().encode(JSON.stringify(summary)).length>5500)return respond(400,{error:'Enquiry details too large'});
   const hash=await digestHex(canonical);
   const {data,error}=await db.rpc('submit_contact_assessment',{p_request_id:b.requestId,p_hash:hash,p_service:b.service,p_name:b.name.trim(),p_contact:b.contact.trim(),p_answers:answers,p_source:source,p_summary:summary});
   if(error?.code==='23505')return respond(409,{error:'Conflicting retry'});
