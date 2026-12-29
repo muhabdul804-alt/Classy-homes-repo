@@ -41,7 +41,7 @@ export default function ConsentManager() {
       <label className="flex items-start justify-between gap-4"><span><strong>Advertising and marketing</strong><span className="block text-ink-soft">Allows optional advertising measurement or marketing technologies if they are introduced.</span></span><input type="checkbox" checked={preferences.marketing} onChange={e => setPreferences(p => ({...p,marketing:e.target.checked}))} /></label>
     </div>}
     <div className="mt-4 flex flex-wrap gap-2">
-      <button type="button" className="btn-primary" onClick={() => save({...preferences,analytics:true,marketing:true})}>Accept optional</button>
+      <button type="button" className="btn bg-[#991b1b] text-white hover:bg-[#7f1d1d] px-6 py-3" onClick={() => save({...preferences,analytics:true,marketing:true})}>Accept optional</button>
       <button type="button" className="btn border border-[#374151] bg-white text-[#111827] hover:bg-[#f3f4f6] px-6 py-3" onClick={() => save({...preferences,analytics:false,marketing:false})}>Reject optional</button>
       {!showPreferences && <button type="button" className="btn border border-[#374151] bg-white text-[#111827] hover:bg-[#f3f4f6] px-6 py-3" onClick={() => setShowPreferences(true)}>Manage preferences</button>}
       {showPreferences && <button type="button" className="btn border border-[#374151] bg-white text-[#111827] hover:bg-[#f3f4f6] px-6 py-3" onClick={() => save(preferences)}>Save choices</button>}
