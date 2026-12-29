@@ -2,6 +2,8 @@ import { Routes, Route } from 'react-router-dom';
 import HomePage from '@/pages/HomePage';
 import AboutPage from '@/pages/AboutPage';
 import ServicesPage from '@/pages/ServicesPage';
+import ContactPage from '@/pages/ContactPage';
+import ContactAssessmentPage from '@/pages/ContactAssessmentPage';
 import GdePage from '@/pages/GdePage';
 import PropertyPage from '@/pages/PropertyPage';
 import ThankYouPage from '@/pages/ThankYouPage';
@@ -16,6 +18,8 @@ export default function App() {
       <Route path="/" element={<HomePage />} />
       <Route path="/about" element={<AboutPage />} />
       <Route path="/services" element={<ServicesPage />} />
+      <Route path="/contact" element={<ContactPage />} />
+      <Route path="/contact/assessment" element={<ContactAssessmentPage />} />
       <Route path="/gde" element={<GdePage />} />
       <Route path="/gde/de-rawlings" element={<PropertyPage />} />
       <Route path="/gde/de-rawlings/thank-you" element={<ThankYouPage />} />
