@@ -28,6 +28,10 @@ export function getConsent(): ConsentState {
 
 export function setConsent(state: ConsentState): void {
   localStorage.setItem('ch_consent', JSON.stringify(state));
+  if (!state.analytics) {
+    for (const key of ['ch_first_touch', 'ch_last_touch', VISITOR_KEY_STORAGE]) localStorage.removeItem(key);
+    for (const key of [JOURNEY_KEY_STORAGE, SESSION_KEY_STORAGE]) sessionStorage.removeItem(key);
+  }
 }
 
 function uuid(): string {
@@ -94,6 +98,7 @@ export function readAttribution(): Attribution {
 // First-touch / last-touch preservation: first-touch stored once per visitor,
 // last-touch refreshed on every landing.
 export function persistAttribution(): void {
+  if (!readConsent().analytics) return;
   const attr = readAttribution();
   if (!localStorage.getItem('ch_first_touch')) {
     localStorage.setItem('ch_first_touch', JSON.stringify(attr));
@@ -126,6 +131,7 @@ export interface TrackEventInput {
 
 export async function trackEvent(input: TrackEventInput): Promise<void> {
   const consent = readConsent();
+  if (!consent.analytics) return;
   sequence += 1;
   const payload = {
     event_name: input.eventName,
