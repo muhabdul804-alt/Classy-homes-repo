@@ -71,3 +71,10 @@ Implemented: /contact static verified-safe copy and Services link; preliminary f
 2. At page completion, add exact source version, implemented elements, omissions and reasons.
 3. Once all pages and shared mechanisms are active, reopen the current source packages, resolve route/anchor conflicts, wire all dependent CTAs in one pass, and run route, keyboard, responsive, conversion, analytics and SEO tests.
 4. For each closed dependency, record date, commit, affected files, test evidence and any remaining exception. Do not mark launch-ready until every required item is closed or formally accepted by the project owner.
+
+
+## Buyer implementation draft — 2026-12-29
+
+Routes registered on `implementation/remaining-website-pages`: `/services/buyer-page` and `/services/buyer-page/thank-you`. Source baseline: Buyer package v1.0, COPY v1.1, UX v1.1, CONV v1.1, TRACK v1.1. The assessment draft supports general property-led, shortlist, search-led and not-yet-defined branches, plus distress search-led, property-led and incomplete-information branches. Submission remains disabled: no authoritative record, email, Calendly, CRM or tracking implementation is claimed. The confirmation route is guarded and does not create a lead.
+
+Open before publication: approved privacy notice/version and processing controls; final assessment mapping, secure record storage, idempotency, notification recipient/sender and secure record link; actual Calendly URL; service-area and sourcing capability validation; operational owners; verified reviews and contact alternatives; canonical `/properties` route and live inventory; cross-page event dictionary and consent. Reconcile verbatim copy and accessibility before release. No launch or production deployment authorised by this draft.
