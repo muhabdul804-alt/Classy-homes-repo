@@ -19,7 +19,7 @@ export default function BuyerAssessment({distressIntent=false,entryKey=0,sourceC
  const heading=useRef<HTMLHeadingElement>(null);
  useEffect(()=>{heading.current?.focus()},[step]);
  useEffect(()=>{if(entryKey){setPath(distressIntent?'distress':'normal');setStep(0)}},[entryKey,distressIntent]);
- const visible=stages[step][1].filter(f=>active(f,a,path));
+ const visible=(stages[step]?.[1]??[]).filter(f=>active(f,a,path));
  const all=stages.flatMap(s=>s[1]).filter(f=>active(f,a,path));
  const selectedAnswers=Object.fromEntries(all.filter(f=>a[f[0]]!==undefined).map(f=>[f[0],a[f[0]]]));
  const validate=(fs:Field[])=>{const e=fs.filter(f=>f[3]&&(typeof a[f[0]]!=='string'||!String(a[f[0]]).trim())).map(f=>f[1]);if(fs.some(f=>f[0]==='max')&&((a.min&&Number(a.min)<0)||(a.max&&Number(a.max)<0)))e.push('Budget amounts cannot be negative.');if(fs.some(f=>f[0]==='email')&&a.email&&!/^\S+@\S+\.\S+$/.test(String(a.email)))e.push('Enter a valid email address.');if(fs.some(f=>f[0]==='max')&&a.min&&a.max&&Number(a.min)>Number(a.max))e.push('Maximum budget must not be less than minimum budget.');if(fs.some(f=>f[0]==='max')&&!a.budgetUnknown&&!a.min&&!a.max)e.push('Enter a budget range or select that you have not established a definite budget.');if(fs.some(f=>f[0]==='max')&&(a.min||a.max)&&!String(a.currency||'').trim())e.push('Enter the currency for your budget.');return e;};
