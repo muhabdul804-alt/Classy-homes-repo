@@ -30,3 +30,9 @@ Contact package v1.1 FINAL APPROVED — LOCKED, CONV-CONTACT-001, COPY-CONTACT-0
 - Client rechecks current consent at submission instead of using page-load attribution after withdrawal. Review edit buttons have distinct accessible names; stale supplementary Other text is not shown for changed selections.
 - QA database consent gate tested in a rolled-back transaction. Live analytics dispatch remains unverified.
 - Privacy/retention decisions remain owner/legal review: no invented retention period, acknowledgement wording, or deletion policy. No new public privacy copy was introduced.
+
+## Subsequent independent verification
+- All three CI workflows passed on `ff6284135be218a76dbca37c4836e3ada557f563`: browser `52490996527`, Website Quality `52490996589`, notification tests `52490996518`.
+- Added desktop/mobile screenshot capture and CI artifact retention for later visual review. Added automated question-label checks and stale supplementary-answer regression. Latest CI remains pending.
+- Fixed stale supplementary text when changing a structured choice; old explanations are discarded rather than carried into a different answer.
+- The locked Contact source reserves canonical CRM, consent, privacy, retention and provider decisions for the later cross-page integration session and requires direct review of the original thirteen Dashboard/CRM documents. No provisional mapping is treated as approved.
