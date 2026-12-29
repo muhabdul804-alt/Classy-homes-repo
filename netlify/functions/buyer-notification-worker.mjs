@@ -11,7 +11,7 @@ export function renderNotification(job,c){
  const origin=a.sourceContext||{},submitted=a.createdAt;
  const format=v=>Array.isArray(v)?v.join(', '):String(v??'Not provided');
  const values={name:answers.name,assessment_id:a.id,email:format(answers.email),phone:format(answers.phone),pathway:a.pathway==='distress'?'Distress Buyer':'General Buyer',purpose:format(answers.purpose),requirements:[answers.types,answers.features,answers.essentials].filter(Boolean).map(format).join('; ')||'Not provided',location:[answers.location,answers.acceptable].filter(Boolean).map(format).join('; ')||'Not provided',budget:answers.budgetUnknown?'Not established':[answers.min,answers.max,answers.currency].filter(Boolean).map(format).join(' ')||'Not provided',timeline:format(answers.timeline),additional:format(answers.additional),submitted:format(submitted),origin_page:format(origin.page),origin_cta:format(origin.cta),calendly_url:calendlyUrl(c.calendly),assessment_json:JSON.stringify(a,null,2)};
- if(k==='internal'){const u=new URL(c.recordUrl);if(u.protocol!=='https:'||u.username||u.password||u.hash)return fail();values.record_url=u.href.replace('{assessment_id}',encodeURIComponent(a.id));}
+ if(k==='internal'){if(!c.recordUrl.includes('{assessment_id}'))return fail();const u=new URL(c.recordUrl.replace('{assessment_id}',encodeURIComponent(a.id)));if(u.protocol!=='https:'||u.username||u.password||u.hash)return fail();values.record_url=u.href;}
  const allowed=k==='buyer'?['name','assessment_id','calendly_url']:Object.keys(values);
  const subject=template(buyerEmailTemplates[k+'Subject'],values,allowed);
  return {from:c.sender,to,subject,text:template(buyerEmailTemplates[k+'Body'],values,allowed)};
