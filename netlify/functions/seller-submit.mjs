@@ -3,6 +3,7 @@ const json=(statusCode,body)=>({statusCode,headers:{'content-type':'application/
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const fields=new Set('role roleOther location propertyType description condition saleStage timing flexibility support authority otherOwners existingBuyer concerns deadline deadlineDate constraint name email phone channel'.split(' '));
 const present=x=>typeof x==='string'&&x.trim().length>0;
+const validPhone=x=>!present(x)||(/^[+()\\d .-]+$/.test(x)&&x.replace(/\\D/g,'').length>=7&&x.replace(/\\D/g,'').length<=15);
 export async function handler(event){
  if(process.env.SELLER_SUBMISSION_ENABLED!=='true')return json(503,{message:'Submission unavailable'});
  if(event.httpMethod!=='POST')return json(405,{message:'Method not allowed'});
