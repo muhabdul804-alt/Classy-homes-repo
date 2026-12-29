@@ -4,6 +4,11 @@ const fields = new Set('purpose reason location acceptable types features essent
 const required = ['purpose','location','payment','timeline','readiness','name','email','phone','residence','channel'];
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const json=(statusCode,body)=>({statusCode,headers:{'content-type':'application/json','cache-control':'no-store'},body:JSON.stringify(body)});
+const validSource=s=>{
+ if(typeof s.page!=='string'||s.page!=='/services/buyer-page'||typeof s.cta!=='string'||!['','hero','distress','closing'].includes(s.cta))return false;
+ const a=s.acquisition;if(!a||typeof a!=='object'||Array.isArray(a)||Object.keys(a).some(k=>!['source','medium','campaign','content','referrer','landing','capturedAt'].includes(k)))return false;
+ return Object.entries(a).every(([k,v])=>typeof v==='string'&&v.length<=200&&(k==='landing'?v.startsWith('/')&&!v.includes('?')&&!v.includes('#'):k==='capturedAt'?Number.isFinite(Date.parse(v)):/^[\p{L}\p{N} ._~%+@:-]+$/u.test(v)));
+};
 const present=v=>typeof v==='string'&&v.trim().length>0;
 export async function handler(event){
  if(process.env.BUYER_SUBMISSION_ENABLED!=='true')return json(503,{error:'Submission unavailable'});
@@ -16,7 +21,7 @@ export async function handler(event){
  let body;try{body=JSON.parse(event.body||'')}catch{return json(400,{error:'Invalid request'})}
  if(!body||typeof body!=='object'||Array.isArray(body)||Object.keys(body).some(k=>!['pathway','answers','sourceContext','noticeVersion','botToken'].includes(k)))return json(400,{error:'Invalid request'});
  const {pathway,answers,sourceContext,noticeVersion,botToken}=body;
- if(!['normal','distress'].includes(pathway)||!answers||typeof answers!=='object'||Array.isArray(answers)||Object.keys(answers).some(k=>!fields.has(k))||!sourceContext||typeof sourceContext!=='object'||Array.isArray(sourceContext)||Object.keys(sourceContext).some(k=>!['page','cta','acquisition'].includes(k))||Object.values(sourceContext).some(v=>typeof v!=='string'||v.length>200)||noticeVersion!==process.env.BUYER_PRIVACY_VERSION||!present(botToken))return json(400,{error:'Invalid request'});
+ if(!['normal','distress'].includes(pathway)||!answers||typeof answers!=='object'||Array.isArray(answers)||Object.keys(answers).some(k=>!fields.has(k))||!sourceContext||typeof sourceContext!=='object'||Array.isArray(sourceContext)||Object.keys(sourceContext).some(k=>!['page','cta','acquisition'].includes(k))||!validSource(sourceContext)||noticeVersion!==process.env.BUYER_PRIVACY_VERSION||!present(botToken))return json(400,{error:'Invalid request'});
  if(required.some(k=>!present(answers[k]))||!/^\S+@\S+\.\S+$/.test(answers.email)||!['Phone call','WhatsApp','Email'].includes(answers.channel))return json(400,{error:'Invalid assessment'});
  if(pathway==='normal'&&!['I have a specific property in mind','I have a shortlist of properties','I want help finding suitable properties','I am still defining what I need / not sure yet'].includes(answers.normalState))return json(400,{error:'Invalid pathway'});
  if(pathway==='distress'&&(!present(answers.distressState)||!['Yes',"No, I'm looking for opportunities."].includes(answers.hasProperty)))return json(400,{error:'Invalid pathway'});
