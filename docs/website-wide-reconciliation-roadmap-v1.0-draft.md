@@ -74,7 +74,7 @@ Ensure pages do not absorb each other's roles. Seller must not inherit Buyer inv
 ### Phase 3 — Canonical routes and customer journeys
 Create a route register with canonical path, owner, source authority, entry/destination, redirects, canonical/noindex state, analytics identity and conversion owner. Trace each journey from entry through CTA, form stages, review/edit, submission, confirmation and staff follow-up. Test direct entry, refresh, back/forward, internal links, redirects and parameter/origin preservation.
 
-Resolve the Properties proposal `/properties/gde`, `/properties/gde/de-rawlings`, `/properties/gde/de-rawlings/thank-you` against the previously approved `/gde` → `/gde/de-rawlings` → `/thank-you`. WCD-060–067 do not themselves authorise a route change.
+The user has reconfirmed that the approved GDE route architecture remains `/gde` → `/gde/de-rawlings` → `/thank-you`. The proposed `/properties` route and Properties page work are deferred; do not implement `/properties` or move GDE/De Rawlings beneath it. WCD-060–067 do not authorise a route change. Reconcile the current implementation's `/gde/de-rawlings/thank-you` route against the approved `/thank-you` destination and record any required correction before changing it.
 
 **Outputs:** canonical route register; journey maps; redirect decision record; route/conversion ownership matrix.
 
