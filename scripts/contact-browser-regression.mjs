@@ -27,9 +27,10 @@ for(const viewport of [{width:390,height:844},{width:1280,height:800}]){
  }
  await page.goto('http://127.0.0.1:4173/contact/assessment?service=real_estate_consultancy');
  await page.getByLabel('Is this connected to a particular property or location?').selectOption('Yes');
- assert.equal(await page.getByLabel('If yes, what is the property type and location?').isVisible(),true);
+ const conditional=page.getByLabel('If yes, what is the property type and location?',{exact:true});
+ try{await conditional.waitFor({state:'visible',timeout:5000});}catch(e){console.error('Conditional state:',await page.locator('main').innerText(),await page.locator('select').allTextContents(),errors);throw e;}
  await page.getByLabel('Is this connected to a particular property or location?').selectOption('No');
- assert.equal(await page.getByLabel('If yes, what is the property type and location?').count(),0);
+ await conditional.waitFor({state:'detached',timeout:5000});
  await page.goto('http://127.0.0.1:4173/contact/assessment/thank-you');
  assert.doesNotMatch(await page.locator('main').innerText(),/successfully submitted/i);
  assert.deepEqual(errors,[]);await page.close();
