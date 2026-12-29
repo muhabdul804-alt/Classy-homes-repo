@@ -5,6 +5,7 @@ const paths=['property_buying','property_selling','distress_property_buying','di
 for(const viewport of [{width:390,height:844},{width:1280,height:800}]){
  const page=await browser.newPage({viewport});const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto('http://127.0.0.1:4173/contact');
+ try{await page.locator('h1').waitFor({timeout:10000});}catch(e){console.error('Contact failed to render:',await page.locator('body').innerText(),errors);throw e;}
  await page.getByRole('link',{name:'Start Your Enquiry'}).click();
  assert.equal(new URL(page.url()).pathname,'/contact/assessment');
  await page.getByRole('button',{name:'Continue'}).click();
