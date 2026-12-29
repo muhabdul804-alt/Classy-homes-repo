@@ -7,3 +7,8 @@ test('distress choices match the two approved property-state options',()=>{asser
 test('distress questions preserve unknowns and structured concern choices',()=>{for(const phrase of ['I don\'t know the reason.','I have been told the documentation is available.','The relevant matters have been examined by a professional.','No known concerns.','Not yet established.'])assert.ok(ui.includes(phrase),phrase);assert.match(ui,/priceUnknown/);assert.match(ui,/propertyMulti/);});
 test('new fields are accepted by server and unknown budget is consistent',()=>{for(const key of ['priceCurrency','priceUnknown','obligationsDetail'])assert.ok(endpoint.includes(key));assert.match(endpoint,/Conflicting budget/);assert.match(endpoint,/Conflicting price/);});
 test('submission remains disabled until controls are configured',()=>{assert.match(ui,/disabled>Submit Buyer Assessment/);assert.match(endpoint,/BUYER_SUBMISSION_ENABLED/);});
+
+const page=readFileSync(new URL('../src/pages/BuyerPage.tsx',import.meta.url),'utf8');
+test('entry CTA attribution is retained separately from selectable pathway',()=>{for(const cta of ['hero','distress','closing'])assert.ok(page.includes("'"+cta+"'"));assert.match(page,/sourceContext=\{\{page:/);assert.match(ui,/data-source-cta/);assert.match(ui,/setPath\(distressIntent\?'distress':'normal'\)/);assert.match(ui,/onChange=\{e=>setPath\(e.target.value\)\}/);});
+test('unknown price and budget clear stale values and hide controls',()=>{assert.match(ui,/delete next\[k\]/);assert.match(ui,/a\.priceUnknown\)return false/);assert.match(ui,/a\.budgetUnknown\)return false/);});
+test('general property-led assessment retains voluntary source context',()=>{assert.match(ui,/Seller, agent or developer contact or source, if voluntarily available/);});
