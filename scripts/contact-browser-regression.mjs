@@ -26,9 +26,11 @@ for(const viewport of [{width:390,height:844},{width:1280,height:800}]){
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  }
  await page.goto('http://127.0.0.1:4173/contact/assessment?service=real_estate_consultancy');
+ await page.getByLabel(/^What property-related decision or question would you like guidance on\?/).selectOption({label:'Buying/selling decision'});
  const connection=page.getByLabel(/^Is this connected to a particular property or location\?/);
  await connection.selectOption({label:'Yes'});
  assert.equal(await connection.inputValue(),'Yes','consultancy selection did not persist');
+ assert.equal(await page.getByLabel(/^What property-related decision or question/).inputValue(),'Buying/selling decision');
  const conditional=page.getByRole('textbox',{name:/^If yes, what is the property type and location\?/});
  try{await conditional.waitFor({state:'visible',timeout:5000});}catch(e){console.error('Conditional state:',await page.locator('main').innerText(),await page.locator('select').allTextContents(),errors);throw e;}
  await page.getByLabel(/^Is this connected to a particular property or location\?/).selectOption('No');
