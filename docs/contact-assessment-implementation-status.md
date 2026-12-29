@@ -1,25 +1,21 @@
-# Contact implementation status and verification boundary
+# Contact implementation and acceptance status
 
-## Implemented in repository
-- Dedicated enquiry intake schema and service-only idempotent RPC, transactional notification and conversion outboxes.
-- Staged edge endpoint with origin check, Turnstile verification, payload limits, service validation through SQL and duplicate conflict handling.
-- Assessment client with retry-preserving state, challenge reset, review editing, optional budget fields, usable contact validation, and confirmed-only thank-you navigation.
-- Direct thank-you entry displays no success; same-session refresh retains confirmed state without creating another lead.
-- Server conversion outbox is generated once on insertion, never by thank-you page view.
+## Implemented and verified in isolated QA
+- Shared five-step assessment, eleven service paths, service preselection, retry-preserving client, confirmed-only success route and direct-entry guard.
+- QA migrations for intake, idempotency, notification/conversion outboxes, category mapping, restricted RPCs and atomic rate limiting. Rollback tests verified duplicate, conflict, notification eligibility, conversion, De Rawlings mapping and rate-limit reset. No test leads retained.
+- QA Edge Function deployed (anonymous endpoint, application-level origin and Turnstile controls); public submission remains disabled until required configuration is present.
+- Contact-specific attribution and analytics are consent-gated. Withdrawal clears stored attribution and identifiers; no Contact conversion is sent to the De Rawlings tracking endpoint.
+- Server summary stores bounded prospect-reported evidence and the approved buyer hypothesis example only. Other paths remain manual-review, not scored or inferred.
+- Browser regression suite added for general entry, all service paths, consultancy conditional, mobile/desktop layout and direct thank-you guard. This suite is not a live submission test.
+- Verified-safe public copy remains implemented; unverified contact channels, office details, FAQs and WhatsApp are withheld.
 
-## Still blocked
-- No migration has been applied, no edge function deployed, no endpoint or challenge key activated. Verify SQL and edge code in isolated QA before enabling.
-- The existing tracking endpoint is explicitly De Rawlings/property-specific. Do not send Contact events through it unchanged. Reconcile event schema, consent and attribution in the cross-page integration session. No analytics dispatch is enabled.
-- Notification outbox is not a delivery worker. Configure verified sender, monitored reply-to, internal recipient, provider, retry/bounce/suppression and delivery status before claiming email functionality.
-- The current server summary is a conservative placeholder, not the full approved evidence-linked qualification interpretation. Complete hypothesis evidence/confidence/limitations and advisory recommendation rules before internal email activation.
-- Verify canonical CRM purpose/category IDs, privacy acknowledgement, data retention/access/deletion, rate limiting, verified contact channels and FAQ/office facts.
-- Execute browser/mobile/accessibility, functional, duplicate/retry, email and tracking QA against the locked package. Passing CI is not end-to-end acceptance.
+## Final acceptance remains open
+1. Run and inspect the browser CI result; execute keyboard, screen-reader and visual checks. Run a controlled QA end-to-end submission with approved Turnstile/origin/endpoint configuration, duplicate/retry and failure tests. Do not activate production from this checklist.
+2. Notification outbox has no configured delivery worker. Provider, verified sender, monitored reply-to and internal recipient require operational confirmation. Verify actual delivery, retries, suppression and failure visibility.
+3. CRM canonical mapping, full hypothesis coverage and global analytics/consent/retention rules belong to the deferred cross-page integration design. Contact does not claim these are complete. Preserve no-PII analytics and confirmed-lead-only conversion semantics.
+4. Legal/privacy review must establish acknowledgement wording, lawful basis, retention/deletion/access and operational ownership. Do not invent wording or retention periods.
+5. Homepage/About handoffs and global navigation/footer remain cross-page dependencies; wire only source-authorised CTAs after the shared journey is verified. Verified business facts and FAQ answers require owner evidence before publication.
+6. Final acceptance requires evidence for the full Contact page, assessment, CRM/notification workflow, tracking and SEO. Static build or QA deployment alone is not completion.
 
-## QA deployment update — 2026-12-29
-- Contact intake, outbox, category-on-insert, trigger privilege and rate-limit migrations applied to the dedicated Classy Homes QA project.
-- Transactional SQL tests passed for idempotency, conflicting retries, email/phone notification eligibility, conversion outbox, De Rawlings leasing attribution, category mapping, rate-limit rejection and reset. Test records rolled back; no leads or outbox records remained.
-- Contact tables have RLS enabled and deny public table access; intake RPC is service-role only. Trigger functions cannot be invoked by public roles.
-- QA edge function deployed with JWT verification disabled intentionally for anonymous intake; application-level origin, Turnstile, fail-closed configuration and atomic rate limiting remain mandatory. Submissions remain disabled pending QA secrets and explicit activation. Rate limit is five requests per client per ten minutes, keyed by a peppered network identifier; raw identifiers are not stored.
-- The rate-limit bucket cleanup/retention job is not configured. Do not claim full operational privacy completion.
-- Browser-level HTTP verification remains outstanding; local execution environment could not resolve the QA endpoint. CI, responsive, accessibility and functional acceptance remain outstanding.
-- Email delivery, approved qualification interpretation, canonical CRM reconciliation, analytics dispatch, privacy/retention review and verified contact content remain outstanding.
+## Source authority
+Contact package v1.1 FINAL APPROVED — LOCKED, CONV-CONTACT-001, COPY-CONTACT-002, TRACK-CONTACT-001 and QA-CONTACT-001. Package approval is not operational, publication or launch approval.
