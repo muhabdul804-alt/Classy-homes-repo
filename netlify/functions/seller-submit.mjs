@@ -1,0 +1,30 @@
+import {createHash} from 'node:crypto';
+const json=(statusCode,body)=>({statusCode,headers:{'content-type':'application/json','cache-control':'no-store'},body:JSON.stringify(body)});
+const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const fields=new Set('role roleOther location propertyType description condition saleStage timing flexibility support authority otherOwners existingBuyer concerns deadline deadlineDate constraint name email phone channel'.split(' '));
+const present=x=>typeof x==='string'&&x.trim().length>0;
+export async function handler(event){
+ if(process.env.SELLER_SUBMISSION_ENABLED!=='true')return json(503,{message:'Submission unavailable'});
+ if(event.httpMethod!=='POST')return json(405,{message:'Method not allowed'});
+ const origin=event.headers.origin||event.headers.Origin;
+ if(!origin||!process.env.SELLER_ALLOWED_ORIGINS?.split(',').includes(origin))return json(403,{message:'Forbidden'});
+ if(Buffer.byteLength(event.body||'')>32768)return json(413,{message:'Request too large'});
+ const key=event.headers['idempotency-key'];if(!uuid.test(key||''))return json(400,{message:'Invalid request'});
+ let body;try{body=JSON.parse(event.body||'')}catch{return json(400,{message:'Invalid request'})}
+ if(!body||Object.keys(body).some(k=>!['context','answers','botToken','privacyVersion'].includes(k))||!['ordinary','distress'].includes(body.context)||!body.answers||typeof body.answers!=='object'||Array.isArray(body.answers)||Object.keys(body.answers).some(k=>!fields.has(k)))return json(400,{message:'Invalid request'});
+ const a=body.answers;
+ if(Object.values(a).some(v=>typeof v!=='string'||v.length>1000)||!['Owner','Authorised representative','Joint owner/representative','Developer/business representative','Other'].includes(a.role)||!present(a.location)||!['Planning a sale','Preparing property/information','Already marketed','Enquiries received','Buyer interested','Offer received','Agreement in progress','Other/not sure'].includes(a.saleStage)||!present(a.name)||(!present(a.email)&&!present(a.phone))||(a.email&&!/^\S+@\S+\.\S+$/.test(a.email))||(a.role==='Other'&&!present(a.roleOther))||(a.channel==='Email'&&!present(a.email))||(a.channel==='Phone'&&!present(a.phone)))return json(400,{message:'Please check the required assessment details.'});
+ if(body.context==='ordinary'&&['deadline','deadlineDate','constraint'].some(k=>k in a)||body.context==='distress'&&(!['Yes','No','Not sure'].includes(a.deadline)||!present(a.constraint)||a.deadline==='Yes'&&!present(a.deadlineDate)||a.deadline!=='Yes'&&'deadlineDate'in a))return json(400,{message:'Please check the selling context.'});
+ const cfg=['SUPABASE_URL','SUPABASE_SERVICE_ROLE_KEY','TURNSTILE_SECRET_KEY','SELLER_RATE_LIMIT_URL','SELLER_RATE_LIMIT_TOKEN','SELLER_PRIVACY_VERSION'];if(cfg.some(k=>!process.env[k])||body.privacyVersion!==process.env.SELLER_PRIVACY_VERSION||!present(body.botToken))return json(503,{message:'Submission unavailable'});
+ try{
+ const ip=event.headers['x-nf-client-connection-ip'];if(!ip)return json(403,{message:'Forbidden'});
+ const bucket=Math.floor(Date.now()/60000),rateKey=createHash('sha256').update(ip+':'+bucket).digest('hex');
+ const rate=await fetch(process.env.SELLER_RATE_LIMIT_URL+'/incr/'+rateKey,{headers:{Authorization:'Bearer '+process.env.SELLER_RATE_LIMIT_TOKEN}});const count=await rate.json();if(!rate.ok||typeof count.result!=='number')return json(503,{message:'Submission unavailable'});
+ if(count.result===1){const expiry=await fetch(process.env.SELLER_RATE_LIMIT_URL+'/expire/'+rateKey+'/120',{headers:{Authorization:'Bearer '+process.env.SELLER_RATE_LIMIT_TOKEN}});if(!expiry.ok)return json(503,{message:'Submission unavailable'});}if(count.result>5)return json(429,{message:'Too many requests'});
+ const verification=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({secret:process.env.TURNSTILE_SECRET_KEY,response:body.botToken,remoteip:ip})});const proof=await verification.json();if(!verification.ok||proof.success!==true||proof.hostname!==new URL(origin).hostname)return json(403,{message:'Verification failed'});
+ const answers=Object.fromEntries(Object.entries(a).sort(([x],[y])=>x.localeCompare(y)));const hash=createHash('sha256').update(JSON.stringify({context:body.context,answers,privacyVersion:body.privacyVersion})).digest('hex');
+ const db=await fetch(process.env.SUPABASE_URL+'/rest/v1/rpc/submit_seller_assessment',{method:'POST',headers:{apikey:process.env.SUPABASE_SERVICE_ROLE_KEY,Authorization:'Bearer '+process.env.SUPABASE_SERVICE_ROLE_KEY,'content-type':'application/json'},body:JSON.stringify({p_key:key,p_hash:hash,p_context:body.context,p_answers:answers,p_privacy_version:body.privacyVersion})});
+ if(!db.ok)return json(db.status===409?409:503,{message:db.status===409?'Submission conflict':'Submission unavailable'});
+ const reference=await db.json();if(typeof reference!=='string')return json(503,{message:'Submission unavailable'});return json(200,{reference});
+ }catch{return json(503,{message:'Submission unavailable'});}
+}
