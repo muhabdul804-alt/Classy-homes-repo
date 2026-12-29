@@ -13,3 +13,4 @@ test('entry CTA attribution is retained separately from selectable pathway',()=>
 test('unknown price and budget clear stale values and hide controls',()=>{assert.match(ui,/delete next\[k\]/);assert.match(ui,/a\.priceUnknown\)return false/);assert.match(ui,/a\.budgetUnknown\)return false/);});
 test('general property-led assessment retains voluntary source context',()=>{assert.match(ui,/Seller, agent or developer contact or source, if voluntarily available/);});
 test('review and submission model exclude inactive pathway values',()=>{assert.match(ui,/const selectedAnswers=Object\.fromEntries\(all\.filter/);assert.match(ui,/selectedAnswers\[f\[0\]\]/);});
+test('assessment controls have explicit labels and grouped multi-selects',()=>{assert.match(ui,/htmlFor=\{id\}/);assert.match(ui,/<fieldset/);assert.match(ui,/<legend>/);assert.match(ui,/aria-required/);});
