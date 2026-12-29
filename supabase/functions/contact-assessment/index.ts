@@ -12,7 +12,7 @@ Deno.serve(async req=>{
   if(Number(req.headers.get('content-length')??0)>24000)return respond(413,{error:'Too large'});
   const raw=await req.text();if(raw.length>24000)return respond(413,{error:'Too large'});
   const b=JSON.parse(raw);
-  if(typeof b.requestId!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(b.requestId)||typeof b.challenge!=='string'||b.challenge.length>4096||typeof b.name!=='string'||typeof b.contact!=='string'||b.name.trim().length<1||b.name.length>200||b.contact.length>320||!(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.contact)||/^\+?[\d ()-]{7,24}$/.test(b.contact))||!b.answers||Array.isArray(b.answers)||typeof b.answers!=='object'||!b.source||typeof b.source!=='object')return respond(400,{error:'Invalid enquiry'});
+  if(typeof b.requestId!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(b.requestId)||typeof b.challenge!=='string'||b.challenge.length>4096||typeof b.name!=='string'||typeof b.contact!=='string'||b.name.trim().length<1||b.name.length>200||b.contact.length>320||!(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.contact)||(/^\+?[\d ()-]{7,24}$/.test(b.contact)&&b.contact.replace(/\D/g,'').length>=7))||!b.answers||Array.isArray(b.answers)||typeof b.answers!=='object'||!b.source||typeof b.source!=='object')return respond(400,{error:'Invalid enquiry'});
   const verify=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body:new URLSearchParams({secret:Deno.env.get('TURNSTILE_SECRET_KEY')!,response:b.challenge})});
   const verification=await verify.json();
   if(!verification.success||verification.hostname!==new URL(origin).hostname)return respond(403,{error:'Verification failed'});
