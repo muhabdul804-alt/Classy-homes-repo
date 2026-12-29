@@ -35,7 +35,11 @@ for(const viewport of [{width:390,height:844},{width:1280,height:800}]){
  assert.match(await page.locator('h1').innerText(),/What are you trying to achieve/);
  const conditional=page.locator('[data-question="If yes, what is the property type and location?"] textarea');
  try{await conditional.waitFor({state:'visible',timeout:5000});}catch(e){console.error('Conditional state:',await page.locator('main').innerText(),await page.locator('select').evaluateAll(es=>es.map(e=>({value:e.value,html:e.outerHTML.slice(0,350)}))),await page.locator('[data-question]').evaluateAll(es=>es.map(e=>e.getAttribute('data-question'))),errors);throw e;}
+ await page.getByRole('button',{name:'Back'}).click();
+ assert.match(await page.locator('h1').innerText(),/Your situation/);
  await page.getByLabel(/^Is this connected to a particular property or location\?/).selectOption('No');
+ await page.getByRole('button',{name:'Continue'}).click();
+ assert.match(await page.locator('h1').innerText(),/What are you trying to achieve/);
  await conditional.waitFor({state:'detached',timeout:5000});
  await page.goto('http://127.0.0.1:4173/contact/assessment/thank-you');
  assert.doesNotMatch(await page.locator('main').innerText(),/successfully submitted/i);
