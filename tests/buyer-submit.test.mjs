@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {handler} from '../netlify/functions/buyer-submit.mjs';
+const base={httpMethod:'POST',headers:{origin:'https://qa.example.com','idempotency-key':'00000000-0000-4000-8000-000000000001'},body:'{}'};
+test('disabled endpoint fails closed',async()=>{delete process.env.BUYER_SUBMISSION_ENABLED;assert.equal((await handler(base)).statusCode,503)});
+test('rejects wrong method',async()=>{process.env.BUYER_SUBMISSION_ENABLED='true';assert.equal((await handler({...base,httpMethod:'GET'})).statusCode,405)});
+test('rejects unauthorized origin',async()=>{process.env.BUYER_ALLOWED_ORIGINS='https://qa.example.com';assert.equal((await handler({...base,headers:{...base.headers,origin:'https://attacker.example'}})).statusCode,403)});
+test('rejects malformed idempotency key',async()=>{assert.equal((await handler({...base,headers:{...base.headers,'idempotency-key':'bad'}})).statusCode,400)});
+test('rejects oversized request',async()=>{assert.equal((await handler({...base,body:'x'.repeat(33000)})).statusCode,413)});
+test('rejects malformed JSON',async()=>{assert.equal((await handler({...base,body:'{'})).statusCode,400)});
+test('rejects unknown top-level field',async()=>{assert.equal((await handler({...base,body:JSON.stringify({unknown:true})})).statusCode,400)});
+test('rejects invalid payload',async()=>{assert.equal((await handler(base)).statusCode,400)});
