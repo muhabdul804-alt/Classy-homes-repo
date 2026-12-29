@@ -26,7 +26,7 @@ begin
  return v_id;
 end $$;
 revoke all on function public.submit_seller_assessment(uuid,text,text,jsonb,text,text) from public,anon,authenticated;
-grant execute on function public.submit_seller_assessment(uuid,text,text,jsonb,text) to service_role;
+grant execute on function public.submit_seller_assessment(uuid,text,text,jsonb,text,text) to service_role;
 
 create table public.seller_notification_outbox (
  id uuid primary key default gen_random_uuid(),
