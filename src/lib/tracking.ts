@@ -7,6 +7,7 @@ import { supabase } from './auth';
 const VISITOR_KEY_STORAGE = 'ch_visitor_key';
 const JOURNEY_KEY_STORAGE = 'ch_journey_key';
 const SESSION_KEY_STORAGE = 'ch_session_key';
+const CONSENT_VERSION = 'CH-PRIVACY-001-v1.0-draft';
 
 export interface ConsentState {
   analytics: boolean;
@@ -18,7 +19,12 @@ export interface ConsentState {
 function readConsent(): ConsentState {
   try {
     const raw = localStorage.getItem('ch_consent');
-    if (raw) return JSON.parse(raw) as ConsentState;
+    if (raw) {
+      const value = JSON.parse(raw) as Partial<ConsentState>;
+      if (value.version === CONSENT_VERSION && typeof value.decidedAt === 'string' && value.decidedAt) {
+        return { analytics: value.analytics === true, marketing: value.marketing === true, version: CONSENT_VERSION, decidedAt: value.decidedAt };
+      }
+    }
   } catch {
     /* ignore */
   }
@@ -30,9 +36,10 @@ export function getConsent(): ConsentState {
 }
 
 export function setConsent(state: ConsentState): void {
-  localStorage.setItem('ch_consent', JSON.stringify(state));
-  if (state.analytics) persistAttribution();
-  if (!state.analytics) {
+  const value: ConsentState = { analytics: state.analytics === true, marketing: state.marketing === true, version: CONSENT_VERSION, decidedAt: state.decidedAt || '' };
+  localStorage.setItem('ch_consent', JSON.stringify(value));
+  if (value.analytics) persistAttribution();
+  if (!value.analytics) {
     for (const key of ['ch_first_touch', 'ch_last_touch', VISITOR_KEY_STORAGE, 'ch_buyer_acquisition_v1']) localStorage.removeItem(key);
     sessionStorage.removeItem('ch_seller_acquisition');
     for (const key of [JOURNEY_KEY_STORAGE, SESSION_KEY_STORAGE]) sessionStorage.removeItem(key);
