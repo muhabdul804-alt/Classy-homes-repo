@@ -14,7 +14,7 @@ const active=(f:Field,a:Answers,path:string)=>{
  if(['min','max','currency','flex'].includes(f[0])&&a.budgetUnknown)return false;if(['price','priceCurrency'].includes(f[0])&&a.priceUnknown)return false;
  return true;
 };
-export default function BuyerAssessment({distressIntent=false,entryKey='',sourceContext={page:'/services/buyer-page',cta:'',acquisition:''}}:{distressIntent?:boolean;entryKey?:string;sourceContext?:{page:string;cta:string;acquisition:string}}){
+export default function BuyerAssessment({distressIntent=false,entryKey=0,sourceContext={page:'/services/buyer-page',cta:'',acquisition:''}}:{distressIntent?:boolean;entryKey?:number;sourceContext?:{page:string;cta:string;acquisition:string}}){
  const [step,setStep]=useState(0),[path,setPath]=useState('normal'),[a,setA]=useState<Answers>({}),[errors,setErrors]=useState<string[]>([]);
  const heading=useRef<HTMLHeadingElement>(null);
  useEffect(()=>{heading.current?.focus()},[step]);
