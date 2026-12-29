@@ -1,5 +1,8 @@
 import {useEffect,useRef,useState} from 'react';
 import type {BuyerAcquisition} from '../lib/buyer-attribution';
+import {useNavigate} from 'react-router-dom';
+import BuyerVerification from '../components/BuyerVerification';
+import {buyerSubmissionReady,buyerPublicConfig,submitBuyer} from '../lib/buyer-submission';
 type Value=string|boolean|string[];
 type Answers=Record<string,Value>;
 type Field=[id:string,label:string,kind?:string,required?:boolean,options?:string[]];
@@ -17,7 +20,7 @@ const active=(f:Field,a:Answers,path:string)=>{
 };
 export default function BuyerAssessment({distressIntent=false,entryKey=0,sourceContext={page:'/services/buyer-page',cta:'',acquisition:{}}}:{distressIntent?:boolean;entryKey?:number;sourceContext?:{page:string;cta:string;acquisition:BuyerAcquisition}}){
  const [step,setStep]=useState(0),[path,setPath]=useState('normal'),[a,setA]=useState<Answers>({}),[errors,setErrors]=useState<string[]>([]);
- const heading=useRef<HTMLHeadingElement>(null);
+ const heading=useRef<HTMLHeadingElement>(null),request=useRef<{fingerprint:string;key:string}|null>(null);const navigate=useNavigate();const [token,setToken]=useState(''),[privacyAccepted,setPrivacyAccepted]=useState(false),[submitting,setSubmitting]=useState(false),[submitError,setSubmitError]=useState(''),[verificationAttempt,setVerificationAttempt]=useState(0);
  useEffect(()=>{heading.current?.focus()},[step]);
  useEffect(()=>{if(entryKey){setPath(distressIntent?'distress':'normal');setStep(0)}},[entryKey,distressIntent]);
  const visible=(stages[step]?.[1]??[]).filter(f=>active(f,a,path));
@@ -25,6 +28,7 @@ export default function BuyerAssessment({distressIntent=false,entryKey=0,sourceC
  const selectedAnswers=Object.fromEntries(all.filter(f=>a[f[0]]!==undefined).map(f=>[f[0],a[f[0]]]));
  const validate=(fs:Field[])=>{const e=fs.filter(f=>f[3]&&(typeof a[f[0]]!=='string'||!String(a[f[0]]).trim())).map(f=>f[1]);if(fs.some(f=>f[0]==='max')&&((a.min&&Number(a.min)<0)||(a.max&&Number(a.max)<0)))e.push('Budget amounts cannot be negative.');if(fs.some(f=>f[0]==='email')&&a.email&&!/^\S+@\S+\.\S+$/.test(String(a.email)))e.push('Enter a valid email address.');if(fs.some(f=>f[0]==='max')&&a.min&&a.max&&Number(a.min)>Number(a.max))e.push('Maximum budget must not be less than minimum budget.');if(fs.some(f=>f[0]==='max')&&!a.budgetUnknown&&!a.min&&!a.max)e.push('Enter a budget range or select that you have not established a definite budget.');if(fs.some(f=>f[0]==='max')&&(a.min||a.max)&&!String(a.currency||'').trim())e.push('Enter the currency for your budget.');return e;};
  const go=(n:number)=>{const e=validate(step===stages.length-1?all:visible);if(e.length){setErrors(e);return}setErrors([]);setStep(n)};
+ const send=async()=>{if(submitting||!buyerSubmissionReady||!token||!privacyAccepted)return;const payload={pathway:path,answers:selectedAnswers,sourceContext};const fingerprint=JSON.stringify(payload);if(!request.current||request.current.fingerprint!==fingerprint)request.current={fingerprint,key:crypto.randomUUID()};setSubmitting(true);setSubmitError('');try{await submitBuyer(payload,token,request.current.key);try{sessionStorage.setItem('ch_buyer_confirmation','1');}catch{}navigate('/services/buyer-page/thank-you');}catch(e){setSubmitError(e instanceof Error?e.message:'Submission could not be completed.');setToken('');setVerificationAttempt(x=>x+1);}finally{setSubmitting(false);}};
  const field=(f:Field)=>{
   const set=(v:Value)=>setA(x=>{const next={...x,[f[0]]:v};if(f[0]==='budgetUnknown'&&v===true)for(const k of ['min','max','currency','flex'])delete next[k];if(f[0]==='priceUnknown'&&v===true)for(const k of ['price','priceCurrency'])delete next[k];return next;});
   const multi=['multi','propertyMulti'].includes(f[2]||'');
@@ -37,7 +41,7 @@ export default function BuyerAssessment({distressIntent=false,entryKey=0,sourceC
  };
  return <section id="buyer-assessment" data-source-page={sourceContext.page} data-source-cta={sourceContext.cta} data-source-acquisition={sourceContext.acquisition.source||''} className="section-pad"><div className="container-content max-w-3xl space-y-5"><h2 ref={heading} tabIndex={-1}>{step<stages.length?stages[step][0]:'Review and Submit'}</h2>
  {step===0&&<label>What best describes the property purchase you're considering?<select value={path} onChange={e=>setPath(e.target.value)}><option value="normal">General property purchase</option><option value="distress">Distress or urgent-sale property purchase</option></select></label>}
- {step<stages.length?visible.map(field):<><p>Buyer pathway: {path}</p>{all.map(f=><p key={f[0]}><strong>{f[1]}</strong> {Array.isArray(selectedAnswers[f[0]])?(selectedAnswers[f[0]] as string[]).join(', '):String(selectedAnswers[f[0]]??'Not provided')}</p>)}<p>Review your answers. Use Back to correct them. Submitting is not booking an inspection or committing to a purchase.</p><p>Submission remains unavailable until approved privacy and backend controls are ready.</p><button type="button" disabled>Submit Buyer Assessment</button></>}
+ {step<stages.length?visible.map(field):<><p>Buyer pathway: {path}</p>{all.map(f=><p key={f[0]}><strong>{f[1]}</strong> {Array.isArray(selectedAnswers[f[0]])?(selectedAnswers[f[0]] as string[]).join(', '):String(selectedAnswers[f[0]]??'Not provided')}</p>)}<p>Review your answers. Use Back to correct them. Submitting is not booking an inspection or committing to a purchase.</p>{buyerSubmissionReady?<><p><a href={buyerPublicConfig.noticeUrl} target="_blank" rel="noreferrer">Read the privacy notice</a></p><label><input type="checkbox" checked={privacyAccepted} onChange={e=>setPrivacyAccepted(e.target.checked)}/>{buyerPublicConfig.noticeAcknowledgement}</label><BuyerVerification key={verificationAttempt} siteKey={buyerPublicConfig.siteKey} onToken={setToken}/>{submitError&&<p role="alert">{submitError}</p>}</>:<p>Submission remains unavailable until approved privacy and backend controls are ready.</p>}<button type="button" disabled={!buyerSubmissionReady||!privacyAccepted||!token||submitting} onClick={send}>{submitting?'Submitting…':'Submit Buyer Assessment'}</button></>}
  {errors.length>0&&<div role="alert"><p>Please correct the following:</p><ul>{errors.map(e=><li key={e}>{e}</li>)}</ul></div>}
  <div className="flex gap-4"><button type="button" disabled={step===0} onClick={()=>{setErrors([]);setStep(s=>s-1)}}>Back</button>{step<stages.length&&<button type="button" onClick={()=>go(step+1)}>Continue</button>}</div></div></section>;
 }
