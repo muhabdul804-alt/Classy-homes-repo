@@ -3,7 +3,7 @@ import {usePageMeta} from '@/lib/seo';
 import {sellerAcquisition,sellerEvent} from '@/lib/seller-tracking';
 import BuyerVerification from '@/components/BuyerVerification';
 const privacyVersion=import.meta.env.VITE_SELLER_PRIVACY_VERSION as string|undefined;
-const privacyUrl=import.meta.env.VITE_SELLER_PRIVACY_URL as string|undefined;
+const privacyUrl=(import.meta.env.VITE_SELLER_PRIVACY_URL as string|undefined)||'https://classyhomes.classygroups.com/privacy-policy';
 const noticeText=import.meta.env.VITE_SELLER_PRIVACY_ACKNOWLEDGEMENT as string|undefined;
 const siteKey=import.meta.env.VITE_SELLER_TURNSTILE_SITE_KEY as string|undefined;
 const reviewUrl=import.meta.env.VITE_CLASSY_GOOGLE_REVIEWS_URL as string|undefined;
