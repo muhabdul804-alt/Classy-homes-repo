@@ -40,3 +40,7 @@ Contact package v1.1 FINAL APPROVED — LOCKED, CONV-CONTACT-001, COPY-CONTACT-0
 ## Visual evidence review
 - Downloaded and inspected all six desktop/mobile screenshots from successful browser run `52492137454` (artifact `18133295656`). No obvious horizontal clipping or missing content was observed at 390px and 1280px in the captured states. This is a static screenshot review, not assistive-technology testing.
 - Found crowded review answers and insufficient normal-text contrast in the original primary red (#E52B32, 4.45:1 against white). Updated Contact primary actions to the existing darker brand red (#C41E24, approximately 5.90:1 against white), strengthened eyebrow text, and separated review questions, answers and edit controls. Added a browser contrast assertion. Re-run and fresh screenshots are required before marking these changes verified.
+
+## Automated accessibility follow-up
+- Browser runs `52492784593` and `52492760697` failed in the newly added contrast assertion, not the Contact UI: the RGB parser contained an over-escaped digit regex. Fixed in `d0f92a0983bfcec183af0a12013674204c26b742`; rerun pending at the time of this entry.
+- Added pinned axe-core WCAG A/AA checks for desktop and mobile Contact landing and assessment review states, with JSON reports retained alongside screenshots. These checks do not replace manual screen-reader testing; fresh CI results are required before acceptance.
