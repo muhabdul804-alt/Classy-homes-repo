@@ -1,6 +1,10 @@
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
-import {mkdir} from 'node:fs/promises';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+const axeSource=require.resolve('axe-core/axe.min.js');
+async function audit(page,label){await page.addScriptTag({path:axeSource});const result=await page.evaluate(async()=>window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));await writeFile(`artifacts/contact-browser/axe-${label}.json`,JSON.stringify(result,null,2));assert.deepEqual(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[],`axe violations on ${label}`);}
 await mkdir('artifacts/contact-browser',{recursive:true});
 const browser=await chromium.launch();
 const paths=['property_buying','property_selling','distress_property_buying','distress_property_selling','property_development','smart_homes','facility_management','land_banking','investment_consultancy','property_letting','real_estate_consultancy'];
@@ -12,7 +16,7 @@ for(const viewport of [{width:390,height:844},{width:1280,height:800}]){
  assert.equal(new URL(page.url()).pathname,'/contact/assessment');
  await page.goto('http://127.0.0.1:4173/contact');
  for(const el of await page.locator('a.btn-primary').all()){const contrast=await el.evaluate(e=>{const rgb=s=>s.match(/\d+/g).slice(0,3).map(Number);const lum=a=>a.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);const s=getComputedStyle(e),a=lum(rgb(s.color)),b=lum(rgb(s.backgroundColor));return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);});assert.ok(contrast>=4.5,`Primary Contact CTA contrast ${contrast}`);}
- await page.screenshot({path:`artifacts/contact-browser/contact-${viewport.width}.png`,fullPage:true});await page.goto('http://127.0.0.1:4173/contact/assessment');
+ await page.screenshot({path:`artifacts/contact-browser/contact-${viewport.width}.png`,fullPage:true});await audit(page,`contact-${viewport.width}`);await page.goto('http://127.0.0.1:4173/contact/assessment');
  await page.getByRole('button',{name:'Continue'}).focus();
  await page.screenshot({path:`artifacts/contact-browser/assessment-${viewport.width}.png`,fullPage:true});
  await page.keyboard.press('Enter');
@@ -32,7 +36,7 @@ for(const viewport of [{width:390,height:844},{width:1280,height:800}]){
   }
   assert.match(await page.locator('h1').innerText(),/Your details and review/);
   assert.equal(await page.locator('h1').evaluate(e=>document.activeElement===e),true,'step heading should receive focus');
-  if(service==='real_estate_consultancy')await page.screenshot({path:`artifacts/contact-browser/review-${viewport.width}.png`,fullPage:true});
+  if(service==='real_estate_consultancy'){await page.screenshot({path:`artifacts/contact-browser/review-${viewport.width}.png`,fullPage:true});await audit(page,`review-${viewport.width}`);}
   assert.equal(await page.getByRole('textbox',{name:'Your name'}).count(),1);
   assert.equal(await page.getByRole('textbox',{name:'One usable contact detail'}).count(),1);
   const reviewButtons=page.getByRole('button',{name:/^Edit /});assert.ok(await reviewButtons.count()>0);for(const button of await reviewButtons.all()){assert.ok((await button.getAttribute('aria-label')).length>8);}
