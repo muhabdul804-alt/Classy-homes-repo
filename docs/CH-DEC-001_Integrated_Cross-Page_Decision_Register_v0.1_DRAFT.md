@@ -362,3 +362,72 @@ The confirmed GDE route direction is retained as stated in §6. Properties remai
 | DOC-001–DOC-005 and SRC-001–SRC-005 | Present in repository; authority/status to be reconciled directly | Governing authority and original-source evidence; not yet fully crosswalked in this draft. |
 
 **End of CH-DEC-001 v0.1 — consolidated reconciliation draft.**
+
+
+---
+
+## 13. Reconciliation pass 2 — governing authority and project-control baseline
+
+**Pass date:** 29 December 2026  
+**Baseline commit reviewed:** `324407810090ea4cc96b526c134c02ac1f1601f9`  
+**Disposition:** Material source-authority and scope corrections identified. This pass does not approve or lock CH-DEC-001.
+
+### 13.1 Governing source inventory confirmed in the repository
+
+The repository contains the five canonical governing documents and five original source files:
+
+- DOC-001 v1.2 — original prompt archive; historical evidence, not current decision authority.
+- DOC-002 v1.1 — exact copy wording and copy-item status; does not itself authorise implementation.
+- DOC-003 v1.1 — decision, correction and supersession authority, including D-001–D-031.
+- DOC-004 v1.4 — implementation obligations and acceptance criteria, REQ-001–REQ-050 and controlled exceptions.
+- DOC-005 v1.3 — master execution-control prompt; governs the fifteen-phase execution sequence, gates, escalation, evidence and reporting.
+- SRC-001–SRC-005 — original evidence files; all five are present in the repository.
+
+The repository DOCUMENT_INDEX records all five governing documents and all five source files as preserved and SHA-256 verified, alongside the QA report, handoff manifest and checksum record. The original-source ZIP named in the manifest is not present as a ZIP; the five individual member files are present and recorded as hash-verified. This is an inventory fact, not a reason to reconstruct or replace the files.
+
+**Authority correction to §2:** the previous simplified hierarchy must not imply that DOC-002 or a page package outranks DOC-003 on decision status or DOC-004 on implementation requirements. Apply the subject-specific hierarchy in DOC-005 §2 and the explicit authority rules in DOC-003: DOC-003 resolves decision/correction/supersession questions; DOC-002 governs exact copy wording/status subject to DOC-003; DOC-004 governs implementation obligations and acceptance; DOC-005 governs execution control and cannot silently amend the other authorities. Page packages govern their approved page scope only and remain subordinate to applicable project governing decisions and requirements.
+
+### 13.2 Material route conflict — De Rawlings thank-you destination
+
+DOC-003 D-003 records the approved first-release route set as:
+- `/gde`
+- `/gde/de-rawlings`
+- `/gde/de-rawlings/thank-you`
+
+The later owner clarification preserved in the current project handoff states the approved journey as `/gde` → `/gde/de-rawlings` → `/thank-you`. These are materially different thank-you destinations. The route must not be silently normalised in this register or code. Record **CON-016 — BLOCKED / owner clarification requires controlled incorporation into governing route authority**. The owner’s explicit later instruction is evidence of intended correction, but the conflict-resolution protocol requires it to be captured through the governing decision/change process. Until that is done, implementation and this register must preserve both positions and identify the controlling approval record.
+
+### 13.3 Material scope conflict — Seller page versus De Rawlings first-release Seller exclusion
+
+DOC-003 D-007 expressly excludes the Seller journey from the current De Rawlings first-release implementation. The approved Seller Page Source Document Package v1.0 is a separate website workstream and does not, by itself, amend the De Rawlings first-release exclusion. CH-DEC-001 must distinguish:
+1. the separate Classy Homes Seller page/workstream; and
+2. the Seller journey inside the De Rawlings first-release GDE/property system.
+
+Do not interpret D-007 as cancelling the separate Seller page package, and do not interpret the Seller package as authorising a De Rawlings Seller journey. Add this as a scope boundary, not a contradiction, unless a source explicitly claims otherwise.
+
+### 13.4 Corrected source-count statement
+
+CH-TRACKER-009 Batch 005 explicitly corrects earlier imprecise wording: the approved historical source inventory is **five original source files (SRC-001–SRC-005)**, not thirteen original source documents. DOC-001–DOC-005 are the five governing documents. References in WCD-050 and package materials to “the original thirteen Dashboard/CRM source documents” therefore require separate provenance verification; they must not be conflated with the five SRC files. Record **CON-017 — source-set identity unresolved** until the thirteen-item Dashboard/CRM set is identified by exact document IDs, versions, locations and authority status. Do not assert that the thirteen items are present or missing solely from the five-source inventory.
+
+### 13.5 DOC-004 and tracker evidence are not blanket completion approval
+
+DOC-004 v1.4 is the implementation requirements authority, and CH-TRACKER-009 records a sequence of implementation reconciliation batches. Its Batch 005 explicitly distinguishes static reconciliation from runtime tests, exact per-placement Copy-ID approval, property-fact verification, role/database tests, migration execution, browser/accessibility checks, integration configuration and final tracking reconciliation. Batches 006–010 describe branch changes and remaining verification; they do not establish that migrations were applied or live tests passed. CH-DEC-001 must classify each such item as implementation evidence, completed static work, pending verification or blocked dependency—not as a new business decision.
+
+### 13.6 Controlled exceptions and pending decisions to carry forward
+
+The source inventory identifies controlled exceptions CE-001–CE-005 in DOC-004 and DOC-003 decision boundaries. CH-DEC-001 must preserve the exact status and scope of each exception when the relevant sections are reconciled; it must not collapse them into generic “pending” notes. In particular:
+- CE-002 copy governance requires exact Copy ID per rendered placement and individual copy-item status verification; lexical source matches alone do not prove publication approval.
+- DOC-003 D-017 leaves granular role/capability permissions pending where not expressly settled.
+- DOC-003 D-024/CE-011 restricts activation of specified inspection-form proposals without separate approval.
+- Opportunity architecture and workflow activation must remain distinct; CH-TRACKER-009 Batch 008 notes that its opportunity transition rules were a conservative implementation interpretation, not an explicitly documented transition matrix.
+- Transaction completion and related workflows remain deferred under DOC-004 REQ-049/050 and the reconciliation tracker.
+
+### 13.7 Required follow-through before final CH-DEC-001
+
+1. Complete source-by-source comparison of each page package against its standalone approved documents and relevant DOC-002 copy records; preserve complete content and differences.
+2. Extract and map DOC-003 D-001–D-031, DOC-004 REQ-001–REQ-050 and CE-001–CE-005, and relevant DOC-005 phase/gate requirements to the cross-page register without duplicating or overriding their authority.
+3. Reconcile the route conflict CON-016 through the controlled governing decision process.
+4. Identify the thirteen Dashboard/CRM references, if they are a distinct source set, and verify their exact identities and status (CON-017).
+5. Reconcile the Buyer package’s `/properties` CTA against the explicit Properties deferral. This is a separate unresolved interface decision: approved Buyer copy/UX may reference a destination that is not currently in scope. Do not silently remove, rewrite, disable or redirect the CTA.
+6. Continue page ownership, form/conversion, attribution, consent, CRM, Control Center and implementation crosswalks against source evidence.
+7. Keep CH-DEC-001 in draft status until the conflicts, missing decisions and source comparisons are complete and the owner approves the integrated register.
+
