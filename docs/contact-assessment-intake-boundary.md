@@ -1,0 +1,3 @@
+# Contact assessment intake boundary
+
+The existing inspection leads table must not be used for general enquiries. The dedicated intake table has no anonymous access. Before activation implement a server-side endpoint with challenge verification, rate limits, strict schema validation, idempotent transactional inserts, source attribution, operational notification outbox, and staff access policies. Do not enable the frontend endpoint before these controls are verified. Confirmation must only follow a committed insert. Test duplicate retries, conflicting payloads, invalid input, and direct navigation to confirmation. No live database migration or endpoint activation is authorised by this repository change alone.
