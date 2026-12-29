@@ -37,19 +37,26 @@ export interface PageMeta {
   noindex: boolean;
   /** Optional JSON-LD structured data object (RealEstateListings etc.). */
   structuredData?: Record<string, unknown>;
+  exactTitle?: boolean;
+  canonicalOrigin?: string;
 }
 
 export function usePageMeta(meta: PageMeta): void {
   useEffect(() => {
-    document.title = `${meta.title} — ${SITE_NAME}`;
+    const title = meta.exactTitle ? meta.title : `${meta.title} — ${SITE_NAME}`;
+    const url = `${meta.canonicalOrigin ?? window.location.origin}${meta.path}`;
+    document.title = title;
     setMeta('name', 'description', meta.description);
     setMeta('name', 'robots', meta.noindex ? 'noindex, nofollow' : 'noindex');
-    setCanonical(meta.path);
+    setCanonical(meta.canonicalOrigin ? url : meta.path);
 
-    setMeta('property', 'og:title', `${meta.title} — ${SITE_NAME}`);
+    setMeta('property', 'og:title', title);
     setMeta('property', 'og:description', meta.description);
     setMeta('property', 'og:type', 'website');
-    setMeta('property', 'og:url', `${window.location.origin}${meta.path}`);
+    setMeta('property', 'og:url', url);
+    setMeta('name', 'twitter:card', 'summary');
+    setMeta('name', 'twitter:title', title);
+    setMeta('name', 'twitter:description', meta.description);
 
     const existingLd = document.getElementById('ch-json-ld');
     if (existingLd) existingLd.remove();
@@ -60,7 +67,7 @@ export function usePageMeta(meta: PageMeta): void {
       script.textContent = JSON.stringify(meta.structuredData);
       document.head.appendChild(script);
     }
-  }, [meta.title, meta.description, meta.path, meta.noindex, meta.structuredData]);
+  }, [meta.title, meta.description, meta.path, meta.noindex, meta.structuredData, meta.exactTitle, meta.canonicalOrigin]);
 }
 
 // Neutral site-level structured data: organisation identity only. Property
