@@ -14,3 +14,24 @@ Deno.test('header input is normalized',()=>{
  const m=message({...row,contact_name:'QA\nInjected'},'internal_review',false);
  assert(!m.subject.includes('\n'));
 });
+
+Deno.test('all supported Contact services produce both message types',()=>{
+ for(const service of ['property_buying','property_selling','distress_property_buying','distress_property_selling','property_development','smart_homes','facility_management','land_banking','investment_consultancy','property_letting','real_estate_consultancy','unsure']){
+  const prospect=message({...row,service},'prospect_confirmation',false);
+  const internal=message({...row,service},'internal_review',false);
+  assert(prospect.subject.length>0&&prospect.text.length>0&&internal.subject.length>0&&internal.text.length>0);
+ }
+});
+Deno.test('reply-enabled acknowledgement does not promise a response time',()=>{
+ const m=message(row,'prospect_confirmation',true);
+ assert(m.text.includes('reply to this email')&&!/within \d+|response time|guarantee/i.test(m.text));
+});
+Deno.test('unknown service and message type fail closed',()=>{
+ for(const [r,t] of [[{...row,service:'unknown'},'prospect_confirmation'],[row,'unknown']] as const){
+  let rejected=false;try{message(r,t,false);}catch{rejected=true;}assert(rejected);
+ }
+});
+Deno.test('empty hypothesis does not become a negative prospect judgment',()=>{
+ const m=message(row,'internal_review',false);
+ assert(m.text.includes('No approved automated hypothesis matched.')&&!m.text.includes('not qualified'));
+});
