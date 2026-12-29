@@ -28,7 +28,7 @@ Source authority: current approved page package and its controlled revisions; do
 
 ## Page-specific source comparison and QA status
 
-### Homepage — implementation incomplete
+### Homepage — static implementation baseline complete; final acceptance blocked by open dependencies
 
 Verified against COPY-HOME-001 v1.2, package v1.7, pp. 11–18, and QA-HOME-001 v1.1 pp. 61–62:
 
@@ -40,7 +40,7 @@ Verified against COPY-HOME-001 v1.2, package v1.7, pp. 11–18, and QA-HOME-001 
 - Founder source contains additional working narrative paragraphs and founder content placeholder. Do not add unverified biography/project claims; verify before publishing (DEP-006).
 - Trust indicators, reviews, listing data, address/map, confirmed service areas and contact details are intentionally absent until verified. Existing About links in Why/founder sections are live; verify their exact destination/anchor during final reconciliation.
 - Homepage page-version attribute identifies COPY-HOME-001 v1.2; package authority is v1.7. This is not a package version mismatch.
-- QA-HOME-001 v1.1 architecture check: static section sequence PASS by source inspection. Copy completeness, conversion, operational proof, browser QA, responsive/visual QA, tracking, SEO and launch acceptance remain OPEN. Typecheck/build from earlier implementation is not end-to-end QA.
+- QA-HOME-001 v1.1 architecture check: static section sequence PASS by source inspection. Copy completeness, conversion, operational proof, browser QA, responsive/visual QA, tracking, SEO and launch acceptance remain OPEN. Automated CI confirmed for commit `0a7747e1213fec7cfda2dac26aeec34a837e6fac`: GitHub Actions run `52474395164` (Website quality) completed successfully; npm ci, typecheck and build passed. This is not end-to-end QA. No failing CI issues remain. Homepage may be marked complete only for its currently implementable static baseline, not launch-ready or conversion-complete. Reconcile DEP-001–011 after their owning pages, shared components and verified inputs are available; rerun browser, responsive, conversion, analytics and launch QA before final acceptance.
 
 ### About — implementation incomplete
 
