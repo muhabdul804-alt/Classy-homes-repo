@@ -44,3 +44,5 @@ Contact package v1.1 FINAL APPROVED — LOCKED, CONV-CONTACT-001, COPY-CONTACT-0
 ## Automated accessibility follow-up
 - Browser runs `52492784593` and `52492760697` failed in the newly added contrast assertion, not the Contact UI: the RGB parser contained an over-escaped digit regex. Fixed in `d0f92a0983bfcec183af0a12013674204c26b742`; rerun pending at the time of this entry.
 - Added pinned axe-core WCAG A/AA checks for desktop and mobile Contact landing and assessment review states, with JSON reports retained alongside screenshots. These checks do not replace manual screen-reader testing; fresh CI results are required before acceptance.
+
+- Fresh verification on commit `ec2756c5a671f6cd08dbfdc445e77db57cdd9eff`: Contact browser regression `52494483244`, Website Quality `52494483374`, and notification tests `52494483361` all passed. The browser job completed the pinned axe-core checks for desktop/mobile Contact landing and assessment review, the contrast assertion, keyboard and focus regressions, and uploaded evidence artifact `18133422832`. These are automated WCAG checks, not a manual screen-reader audit or live submission/delivery verification.
