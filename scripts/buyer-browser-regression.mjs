@@ -8,7 +8,7 @@ try{
  const section=page.locator('#buyer-assessment');
  await page.getByRole('link',{name:'Start Your Buyer Assessment',exact:true}).first().click();
  assert.equal(await section.getAttribute('data-source-cta'),'hero');
- await page.getByLabel('What are you looking to achieve through this property purchase?',{exact:true}).selectOption({index:1});
+ await page.getByLabel('What are you looking to achieve through this property purchase?',{exact:false}).selectOption({index:1});
  await page.getByRole('button',{name:'Continue'}).click();
  await page.getByLabel('Where would you ideally like to buy?').fill('Port Harcourt');
  await page.getByRole('button',{name:'Continue'}).click();
