@@ -27,7 +27,7 @@ export default function ConsentManager() {
   }
 
   if (!open) return null;
-  return <div className="fixed inset-x-3 bottom-3 z-[100] mx-auto max-w-3xl border border-line bg-white p-5 shadow-2xl sm:inset-x-6 sm:bottom-6" role="dialog" aria-modal="true" aria-labelledby="consent-title">
+  return <div className="fixed inset-x-3 bottom-3 z-[100] mx-auto max-w-3xl border border-line bg-white p-5 shadow-2xl sm:inset-x-6 sm:bottom-6" role="region" aria-label="Privacy and cookie preferences">
     <div className="flex flex-wrap items-start justify-between gap-3">
       <div className="max-w-2xl">
         <h2 id="consent-title" className="text-xl font-semibold">Your privacy choices</h2>
