@@ -5,6 +5,7 @@ import RequireStaff from './RequireStaff';
 import { useLeadRows, useContactRows, useInspectionRows } from '@/lib/crm';
 import { useCapabilities, checkCap } from '@/lib/capabilities';
 import BuyerAssessmentQueue from './BuyerAssessmentQueue';
+import SellerAssessmentQueue from './SellerAssessmentQueue';
 import LeadStatusControl, { StatusBadge } from './LeadStatusControl';
 import LeadQualificationDetails from './LeadQualificationDetails';
 import LeadFollowups from './LeadFollowups';
@@ -22,7 +23,7 @@ import { usePageMeta } from '@/lib/seo';
 // email sending, full Campaign Intelligence) are not rendered as fake
 // dashboards — they appear in "Not yet operational" with the honest reason.
 
-type Panel = 'overview' | 'leads' | 'contacts' | 'inspections' | 'users' | 'health' | 'growth' | 'opportunities' | 'buyer-assessments';
+type Panel = 'overview' | 'leads' | 'contacts' | 'inspections' | 'users' | 'health' | 'growth' | 'opportunities' | 'buyer-assessments' | 'seller-assessments';
 
 function AdminDashboard() {
   const { session, signOut } = useAuth();
@@ -70,6 +71,7 @@ function AdminDashboard() {
     { id: 'overview', label: 'Overview' },
     { id: 'leads', label: 'Leads & Enquiries' },
     { id: 'buyer-assessments', label: 'Buyer Assessments' },
+    { id: 'seller-assessments', label: 'Seller Assessments' },
     { id: 'contacts', label: 'Contacts' },
     { id: 'opportunities', label: 'Opportunities' },
     { id: 'inspections', label: 'Inspections' },
@@ -141,6 +143,7 @@ function AdminDashboard() {
         )}
 
         {panel === 'buyer-assessments' && <BuyerAssessmentQueue />}
+          {panel === 'seller-assessments' && <SellerAssessmentQueue />}
         {panel === 'opportunities' && <OpportunityWorkflow contacts={contacts ?? []} leads={leads ?? []} />}
         {panel === 'growth' && caps['attribution.view'] === true && <GrowthIntelligence leads={leads ?? []} />}
         {panel === 'leads' && (
