@@ -1,4 +1,5 @@
 import { Routes, Route } from 'react-router-dom';
+import AboutPage from '@/pages/AboutPage';
 import GdePage from '@/pages/GdePage';
 import PropertyPage from '@/pages/PropertyPage';
 import ThankYouPage from '@/pages/ThankYouPage';
@@ -10,6 +11,7 @@ import NotFoundPage from '@/pages/NotFoundPage';
 export default function App() {
   return (
     <Routes>
+      <Route path="/about" element={<AboutPage />} />
       <Route path="/gde" element={<GdePage />} />
       <Route path="/gde/de-rawlings" element={<PropertyPage />} />
       <Route path="/gde/de-rawlings/thank-you" element={<ThankYouPage />} />
