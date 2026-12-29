@@ -3,7 +3,7 @@ const json=(statusCode,body)=>({statusCode,headers:{'content-type':'application/
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const fields=new Set('role roleOther location propertyType description condition occupancy saleStage reason timing flexibility price support authority otherOwners authorityDetails existingBuyer offerTerms concerns additional deadline deadlineDate constraint constraintDetails name email phone channel marketing'.split(' '));
 const present=x=>typeof x==='string'&&x.trim().length>0;
-const validPhone=x=>!present(x)||(/^[+()\\d .-]+$/.test(x)&&x.replace(/\\D/g,'').length>=7&&x.replace(/\\D/g,'').length<=15);
+const validPhone=x=>!present(x)||(/^[+()\d .-]+$/.test(x)&&x.replace(/\D/g,'').length>=7&&x.replace(/\D/g,'').length<=15);
 export async function handler(event){
  if(process.env.SELLER_SUBMISSION_ENABLED!=='true')return json(503,{message:'Submission unavailable'});
  if(event.httpMethod!=='POST')return json(405,{message:'Method not allowed'});
@@ -13,7 +13,7 @@ export async function handler(event){
  const key=event.headers['idempotency-key'];if(!uuid.test(key||''))return json(400,{message:'Invalid request'});
  let body;try{body=JSON.parse(event.body||'')}catch{return json(400,{message:'Invalid request'})}
  if(!body||Object.keys(body).some(k=>!['context','answers','botToken','privacyVersion','origin','source'].includes(k))||!['hero','assessment','distress','closing','direct'].includes(body.origin)||!['ordinary','distress'].includes(body.context)||!body.answers||typeof body.answers!=='object'||Array.isArray(body.answers)||Object.keys(body.answers).some(k=>!fields.has(k)))return json(400,{message:'Invalid request'});
- const source=body.source??{};if(!source||typeof source!=='object'||Array.isArray(source)||Object.keys(source).some(k=>!['source','medium','campaign','content','referrer'].includes(k))||Object.values(source).some(v=>typeof v!=='string'||v.length>100||!/^[\\p{L}\\p{N} ._~%+:-]+$/u.test(v)))return json(400,{message:'Invalid source context'});
+ const source=body.source??{};if(!source||typeof source!=='object'||Array.isArray(source)||Object.keys(source).some(k=>!['source','medium','campaign','content','referrer'].includes(k))||Object.values(source).some(v=>typeof v!=='string'||v.length>100||!/^[\p{L}\p{N} ._~%+:-]+$/u.test(v)))return json(400,{message:'Invalid source context'});
  const a=body.answers;
  if(Object.values(a).some(v=>typeof v!=='string'||v.length>1000)||!['Owner','Authorised representative','Joint owner/representative','Developer/business representative','Other'].includes(a.role)||!present(a.location)||!['Planning a sale','Preparing property/information','Already marketed','Enquiries received','Buyer interested','Offer received','Agreement in progress','Other/not sure'].includes(a.saleStage)||!present(a.name)||(!present(a.email)&&!present(a.phone))||(a.email&&!/^\S+@\S+\.\S+$/.test(a.email))||(a.role==='Other'&&!present(a.roleOther))||(a.channel&&!['Email','Phone'].includes(a.channel))||(a.channel==='Email'&&!present(a.email))||(a.channel==='Phone'&&!present(a.phone)))return json(400,{message:'Please check the required assessment details.'});
  if((a.otherOwners==='No'&&'authorityDetails'in a)||(!['Buyer interested','Offer received','Agreement in progress'].includes(a.saleStage)&&('existingBuyer'in a||'offerTerms'in a))||(a.existingBuyer==='No'&&'offerTerms'in a)||(a.marketing&&a.marketing!=='Yes'))return json(400,{message:'Please check conditional answers.'});
