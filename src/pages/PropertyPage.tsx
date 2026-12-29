@@ -154,7 +154,6 @@ export default function PropertyPage() {
           <ul className="mt-8 max-w-2xl list-disc pl-5 text-ink-soft space-y-1">
             {S.HERO.facts.map((f) => <li key={f}>{f}</li>)}
           </ul>
-          <p className="mt-6 text-[13px] text-ink-mute max-w-xl">{S.HERO.mediaNote}</p>
         </div>
       </header>
 
