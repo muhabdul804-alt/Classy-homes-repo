@@ -1,0 +1,7 @@
+import {Link} from 'react-router-dom';
+import {usePageMeta} from '@/lib/seo';
+export default function BuyerThankYouPage(){
+ usePageMeta({title:'Buyer Assessment received',description:'Buyer Assessment confirmation.',path:'/services/buyer-page/thank-you',noindex:true});
+ let confirmed=false;try{confirmed=Boolean(sessionStorage.getItem('ch_buyer_confirmation'));}catch{/* direct access */}
+ return <main className="section-pad min-h-screen"><div className="container-content max-w-3xl space-y-5">{confirmed?<><h1 className="text-3xl font-semibold">Buyer Assessment received</h1><p>The Buyer Assessment was received successfully. The submitted information will help Classy Homes understand the buyer's objectives and prepare for the next conversation.</p><p>Classy Homes will reach out to agree on a suitable date and time for a Property Discovery Call. The buyer will receive a confirmation email containing the Calendly booking link.</p><p>The call will review the assessment, clarify the buyer's situation and discuss an appropriate way forward.</p><p>Submission does not confirm property availability, inspection booking, financing approval or an accepted engagement.</p><Link className="btn-secondary" to="/services">Explore Our Services</Link></>:<><h1 className="text-3xl font-semibold">Confirmation unavailable</h1><p>We cannot confirm a submission from this page.</p><Link to="/services/buyer-page">Return to the Buyer page</Link></>}</div></main>;
+}
