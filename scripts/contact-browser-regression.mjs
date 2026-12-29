@@ -31,6 +31,8 @@ for(const viewport of [{width:390,height:844},{width:1280,height:800}]){
  await connection.selectOption({label:'Yes'});
  assert.equal(await connection.inputValue(),'Yes','consultancy selection did not persist');
  assert.equal(await page.getByLabel(/^What property-related decision or question/).inputValue(),'Buying/selling decision');
+ await page.getByRole('button',{name:'Continue'}).click();
+ assert.match(await page.locator('h1').innerText(),/Your objectives/);
  const conditional=page.locator('[data-question="If yes, what is the property type and location?"] textarea');
  try{await conditional.waitFor({state:'visible',timeout:5000});}catch(e){console.error('Conditional state:',await page.locator('main').innerText(),await page.locator('select').evaluateAll(es=>es.map(e=>({value:e.value,html:e.outerHTML.slice(0,350)}))),await page.locator('[data-question]').evaluateAll(es=>es.map(e=>e.getAttribute('data-question'))),errors);throw e;}
  await page.getByLabel(/^Is this connected to a particular property or location\?/).selectOption('No');
