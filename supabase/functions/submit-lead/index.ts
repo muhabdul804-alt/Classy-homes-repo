@@ -138,6 +138,7 @@ Deno.serve(async (req: Request) => {
         funding_position: body.fundingPosition ?? null,
         price_comfort: body.priceComfort ?? null,
         decision_role: body.decisionRole ?? null,
+        anything_else: body.anythingElse?.trim() || null,
       },
     });
     if (error) {
