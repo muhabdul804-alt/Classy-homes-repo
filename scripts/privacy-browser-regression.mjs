@@ -28,7 +28,7 @@ try {
     localStorage.setItem('ch_visitor_key', 'test-visitor');
     localStorage.setItem('ch_first_touch', '{"utm_source":"qa"}');
     localStorage.setItem('ch_last_touch', '{"utm_source":"qa"}');
-    localStorage.setItem('ch_buyer_acquisition_v1', '{"source":"qa"}');
+    sessionStorage.setItem('ch_buyer_acquisition_v1', '{"source":"qa"}');
     sessionStorage.setItem('ch_journey_key', 'test-journey');
     sessionStorage.setItem('ch_session_key', 'test-session');
     sessionStorage.setItem('ch_seller_acquisition', '{"source":"qa"}');
