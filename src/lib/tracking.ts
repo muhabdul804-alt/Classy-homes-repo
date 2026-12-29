@@ -33,7 +33,8 @@ export function setConsent(state: ConsentState): void {
   localStorage.setItem('ch_consent', JSON.stringify(state));
   if (state.analytics) persistAttribution();
   if (!state.analytics) {
-    for (const key of ['ch_first_touch', 'ch_last_touch', VISITOR_KEY_STORAGE]) localStorage.removeItem(key);
+    for (const key of ['ch_first_touch', 'ch_last_touch', VISITOR_KEY_STORAGE, 'ch_buyer_acquisition_v1']) localStorage.removeItem(key);
+    sessionStorage.removeItem('ch_seller_acquisition');
     for (const key of [JOURNEY_KEY_STORAGE, SESSION_KEY_STORAGE]) sessionStorage.removeItem(key);
   }
 }
