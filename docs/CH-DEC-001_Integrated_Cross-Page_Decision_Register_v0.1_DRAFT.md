@@ -1,0 +1,364 @@
+# Classy Homes — Integrated Cross-Page Decision Register
+
+**Document ID:** CH-DEC-001  
+**Version:** v0.1 — Consolidated reconciliation draft  
+**Status:** Working consolidation for source reconciliation and owner review; **not yet approved or locked**  
+**Prepared:** 29 December 2026  
+**Repository branch:** `implementation/remaining-website-pages`  
+**Purpose:** Establish one controlled, traceable cross-page decision register by bringing together the existing Working Cross-Page Decision Register v0.4, cross-page decisions and deferred requirements preserved in approved page packages, and the website-wide reconciliation roadmap CH-WRR-001.
+
+---
+
+## 1. What CH-DEC-001 is
+
+CH-DEC-001 is intended to become the **final integrated cross-page decision register and cross-page integration authority** for the Classy Homes website after reconciliation and explicit owner approval.
+
+It is not merely a renamed copy of WCD v0.4. It must preserve:
+1. Every existing WCD decision and its history, without renumbering, deletion or silent rewriting.
+2. Every cross-page decision, interface, dependency and deferred requirement preserved in the approved standalone page documents and cumulative page packages.
+3. The source authority and status of each extracted item, including whether it is approved, proposed, conditional, deferred, superseded or unresolved.
+4. The route, page ownership, conversion, tracking, privacy, CRM, operational and technical boundaries needed to prevent conflicting implementation across pages.
+5. The reconciliation outcomes, conflicts, missing decisions and implementation discrepancies identified through the website-wide review.
+
+This v0.1 is a consolidation baseline. It does **not** convert working decisions or proposals into approved decisions, and does not supersede any page package or governing source until controlled approval is recorded.
+
+## 2. Authority and precedence
+
+Apply the following hierarchy and conflict process:
+
+1. The five approved project governing documents DOC-001–DOC-005, interpreted using their own authority hierarchy and conflict rules.
+2. Approved and locked standalone page documents and cumulative page packages, within their defined page scope.
+3. Approved project-wide decisions and shared systems specifications, once the applicable version, approval and scope are verified.
+4. Existing WCD v0.4 entries, preserved as working cross-page decisions pending reconciliation.
+5. CH-WRR-001, which governs the reconciliation workflow and registers but does not itself approve substantive decisions.
+6. Reviewed drafts, historical research, implementation notes and conversation records as evidence, not automatic authority.
+7. Current code, database, CI and deployment as implementation evidence, not proof of business or copy approval.
+
+Where sources conflict: identify the exact passages and versions; check DOC-003 and other governing correction/supersession records; preserve both source positions; record the impact and decision owner; and mark the item **BLOCKED — DECISION REQUIRED** unless an authoritative source resolves it. Do not resolve conflicts by recency, convenience or inferred intent.
+
+## 3. Register conventions
+
+Each decision has a stable identifier, source, affected pages/systems, status, boundary and reconciliation disposition.
+
+- **Confirmed / retain:** source evidence supports retention without changing the original scope.
+- **Approved within source scope:** approved in a page package but not automatically a global operating rule.
+- **Working decision:** carried forward from WCD; requires source reconciliation before final status.
+- **Proposal / conditional:** not approved for implementation or public claim.
+- **Deferred:** deliberately postponed; not a current implementation requirement.
+- **Conflict:** sources disagree or implementation differs from approved direction.
+- **Open:** required source, decision, evidence or owner is missing.
+- **Superseded:** retained for history, with the replacing authority cited.
+
+Existing WCD identifiers WCD-001–WCD-078 remain unchanged. New package-derived entries use **CPD-001 onward**. CPD identifiers are new traceability records, not replacements for source document IDs or WCD identifiers.
+
+---
+
+## 4. Existing Working Cross-Page Decision Register — preserved WCD-001–WCD-078
+
+The entries below preserve the subject and intended effect of the WCD v0.4 register. Their presence here does not by itself elevate their status beyond the authority held in their source.
+
+### 4.1 Positioning and identity
+
+| ID | Decision carried forward | Affected areas | Status / boundary |
+|---|---|---|---|
+| WCD-001 | Introduce the Solution, Convenience and Experience identity filter. | Homepage | Working decision; reconcile against approved Homepage and About sources. |
+| WCD-002 | Use service-specific versions of the identity filter rather than repeating generic Homepage wording. | Buyer, Seller, Services | Working decision; page-specific copy remains governed by each package. |
+| WCD-003 | Correct the existing identity-filter treatment where required. | De Rawlings | Working decision; exact correction must be sourced from governing copy and decision archive. |
+| WCD-004 | Preserve the distinction between identity positioning and risk management. | Relevant pages | Retain as a core conceptual boundary; reconcile against Transaction Assurance Framework. |
+| WCD-005 | Position convenience around Classy Homes taking on agreed work while customers retain decisions and approvals. | Relevant service pages | Retain; do not imply unapproved capabilities or authority. |
+| WCD-006 | Preserve honest suitability assessment and redirection where Classy Homes cannot establish a suitable direction. | Company-wide | Retain as a customer-agency and suitability principle. |
+| WCD-007 | Preserve paid discovery as a potential additional delivery mechanism, subject to business validation and service-specific adoption. | Homepage, Services, Buyer, Seller, CH-OPS-001 | Conditional proposal; no public offer, fees or operating promise without approval. |
+
+### 4.2 Page-specific responsibilities
+
+| ID | Decision carried forward | Affected areas | Status / boundary |
+|---|---|---|---|
+| WCD-008 | Homepage introduces the wider company worldview. | Homepage | Working decision; verify against Homepage package. |
+| WCD-009 | Services helps customers discover the appropriate service. | Services | Approved Services strategy supports the routing/explanation role. |
+| WCD-010 | Buyer develops the buyer-specific decision journey. | Buyer | Approved Buyer package governs details. |
+| WCD-011 | Seller develops the seller-specific decision journey. | Seller | Approved Seller package governs details. |
+| WCD-012 | De Rawlings presents property-specific evidence and qualification. | De Rawlings | Preserve separation from generic Services and Contact qualification. |
+| WCD-013 | Preserve the single De Rawlings project card on the Homepage. | Homepage | Working decision; verify rendered implementation and Homepage source. |
+| WCD-014 | Preserve customer research and decision criteria ahead of creative development. | Relevant pages | Retain as process principle. |
+
+### 4.3 Process architecture
+
+| ID | Decision carried forward | Affected areas | Status / boundary |
+|---|---|---|---|
+| WCD-015 | Introduce a generic Homepage enquiry-to-engagement process including discovery, strategy and a suitability checkpoint before engagement commitment. | Homepage | Working decision; exact stage and wording remain source-controlled. |
+| WCD-016 | Develop a broader service-delivery process. | Services | Services package governs page presentation; operational capability needs verification. |
+| WCD-017 | Preserve the buyer-specific buying process. | Buyer | Approved Buyer package governs details. |
+| WCD-018 | Develop a seller-specific process covering normal selling, distress situations, suitability and honest redirection. | Seller | Approved Seller package governs details. |
+| WCD-019 | Preserve the property-specific inspection and qualification process. | De Rawlings | Keep separate from Buyer, Seller and Contact assessments. |
+| WCD-020 | Place the suitability checkpoint after discovery and strategy development, before engagement commitment. | Relevant journeys | Working decision; reconcile with each page’s actual stages. |
+| WCD-021 | Examine reasonable existing sources before recommending additional paid discovery. | Relevant services | Retain as a discovery-efficiency principle; no paid-discovery promise. |
+| WCD-022 | Preserve human review rather than opaque automated qualification; automation may support routing and recordkeeping. | Buyer, Seller, Contact and relevant qualification journeys | Retain; do not imply automated decisions replace accountable human judgment. |
+
+### 4.4 Assessment and conversion ownership
+
+| ID | Decision carried forward | Affected areas | Status / boundary |
+|---|---|---|---|
+| WCD-023 | Keep Buyer Assessment separate from Contact’s shared assessment. | Buyer, Contact | Approved Buyer and Contact packages support this boundary. |
+| WCD-024 | Keep Buyer Assessment separate from Seller Assessment. | Buyer, Seller | Approved Buyer and Seller packages support this boundary. |
+| WCD-025 | Keep Buyer Assessment separate from De Rawlings inspection qualification. | Buyer, De Rawlings | Retain distinct forms, purpose and journey ownership. |
+| WCD-026 | Preserve Homepage’s direct Buyer and Seller links. | Homepage | Verify exact destinations against canonical route register. |
+| WCD-027 | Do not route ordinary Buyer enquiries through Contact’s shared assessment. | Buyer, Contact | Retain. |
+| WCD-028 | Preserve Buyer Assessment → Property Discovery Call → Strategy → Engagement progression. | Buyer | Buyer-specific; no transfer to other pages. |
+| WCD-029 | Successful Buyer Assessment submission is the primary conversion. | Buyer | Buyer-specific; reconcile with conversion source. |
+| WCD-030 | Buyer thank-you page is confirmation, not another conversion. | Buyer | Retain; avoid duplicate conversion counting. |
+| WCD-031 | Preserve normal and distress-buyer pathways. | Buyer | Buyer-specific. |
+| WCD-032 | Preserve normal property-led, search-led and not-yet-defined situations. | Buyer | Buyer-specific; preserve unresolved branch status. |
+| WCD-033 | Preserve distress property-led, search-led and incomplete-information situations. | Buyer | Buyer-specific. |
+| WCD-034 | Preserve original page, section and CTA context. | Relevant conversion journeys | Retain; reconcile with attribution and analytics taxonomy. |
+
+### 4.5 Buyer UX and situation recognition
+
+| ID | Decision carried forward | Affected areas | Status / boundary |
+|---|---|---|---|
+| WCD-035 | Use textual buyer-situation recognition in the Buyer hero. | Buyer | Buyer-specific. |
+| WCD-036 | Defer Buyer situation cards and micro-commitments. | Buyer | Deferred pending evidence. |
+| WCD-037 | Test situation cards on the property-page journey first. | GDE / property pages | Original test direction retained; Properties page is currently deferred. |
+| WCD-038 | Reconsider Buyer situation cards only after evidence from the property-page test. | Buyer | Deferred; do not conflate Buyer situation cards with property listing cards. |
+
+### 4.6 Email and booking decisions
+
+| ID | Decision carried forward | Affected areas | Status / boundary |
+|---|---|---|---|
+| WCD-039 | Use exactly two Classy Homes-authored Buyer submission emails: internal notification and Buyer confirmation. | Buyer | Buyer-specific; no transfer to Seller or Contact. |
+| WCD-040 | Include the Property Discovery Call booking link in the Buyer confirmation. | Buyer | Buyer-specific. |
+| WCD-041 | Use Calendly initially. | Discovery booking | Buyer-specific initial provider decision; verify current operational configuration. |
+| WCD-042 | Preserve future native booking route `/book-property-discovery-call`. | System-wide booking | Future route; not current route implementation authority. |
+| WCD-043 | Team calls to confirm bookings or encourage booking where Buyer has not scheduled. | Buyer | Operational dependency; owner/capacity and process require verification. |
+| WCD-044 | Calendly’s own booking confirmations are provider communications, not additional Classy Homes-authored emails. | Booking | Retain distinction. |
+| WCD-045 | Do not introduce an additional automated Buyer follow-up email sequence. | Buyer | Buyer-specific. |
+
+### 4.7 Tracking and systems
+
+| ID | Decision carried forward | Affected areas | Status / boundary |
+|---|---|---|---|
+| WCD-046 | Separate acquisition attribution from CTA-origin context and reconcile both against route and conversion definitions. | Relevant pages, analytics and CRM | Retain; global taxonomy remains integration work. |
+| WCD-047 | Keep visitor, session, event and lead identities distinct. | System-wide | Retain. |
+| WCD-048 | Do not send personal or sensitive assessment information into analytics. | System-wide | Retain as a privacy boundary. |
+| WCD-049 | Defer provider selection, event dictionary, CRM mapping and Dashboard architecture until systems integration; preserve page-level requirements meanwhile. | System-wide | Reconcile against later implementation and source specifications; do not treat implementation as approval. |
+| WCD-050 | Review page-level tracking, route reconciliation and the original thirteen Dashboard/CRM source documents during systems integration. | System-wide | Retain as a required integration activity; verify the thirteen-document source set. |
+
+### 4.8 Property portfolio and route proposals
+
+| ID | Decision carried forward | Affected areas | Status / boundary |
+|---|---|---|---|
+| WCD-051 | Preserve complete reviewed drafts alongside approved standalone sources. | Document governance | Retain. |
+| WCD-052 | Do not silently replace reviewed content with compressed content. | Document governance | Retain. |
+| WCD-053 | Update approved documents through controlled versioning. | Document governance | Retain. |
+| WCD-054 | Verify cumulative package content against standalone sources. | Document governance | Retain. |
+| WCD-055 | Preserve unresolved source discrepancies explicitly. | Document governance | Retain. |
+| WCD-056 | Do not treat a working decision log as implementation approval. | Document governance | Retain. |
+| WCD-057 | Develop paid-property-discovery engagement packages and commercial models for management review; no fees, refunds, funding commitments or public promises until approval. | Management, Services, Buyer, Seller, CH-OPS-001 | Conditional proposal; no public offer authority. |
+| WCD-058 | Preserve service-specific proof architecture alongside Services delivery process. | Services and commercial pages | Retain; evidence must be authentic, relevant and verified. |
+| WCD-059 | Develop Seller-specific normal, distress and suitability pathways with human review and honest redirection. | Seller, Services, Homepage links | Seller-specific; no urgency-based pressure or unverified promises. |
+| WCD-060 | Develop proposed Properties portfolio with Active Listings and Sold Properties views, subject to source, route and implementation reconciliation. | Properties, Control Center | **Deferred** by current user direction; not an active page build instruction. |
+| WCD-061 | Support dynamic property cards and unit-level availability only where underlying inventory and permissions substantiate them. | Properties, property detail pages, Control Center | Conditional; no fabricated listings or availability. |
+| WCD-062 | Manage property inventory, unit availability and listing lifecycle through Control Center, subject to approved responsibilities and permissions. | Control Center, property inventory | Conditional on approved role/permission and data model. |
+| WCD-063 | Introduce compact commercial-page proof sections linking to authentic Google reviews, subject to source verification, suitability and implementation validation. | Homepage, Services, Buyer, Seller and relevant pages | Conditional; no fabricated or implied endorsement. |
+| WCD-064 | Reconcile route changes with acquisition attribution, CTA origin, conversion definitions and journey ownership; preserve approved GDE routes until controlled reconciliation authorises change. | Properties, GDE, De Rawlings, Buyer, tracking, CRM, QA | **Updated by explicit user reconfirmation:** retain approved GDE route architecture; Properties is deferred. |
+| WCD-065 | Include dynamic listing status, unit availability and listing lifecycle transitions in QA, including public/Control Center consistency. | Properties, property detail pages, Control Center, QA | Deferred with Properties; retain as future acceptance requirement if Properties is resumed. |
+| WCD-066 | Test property-management permissions and Control Center responsibilities, including role boundaries and authorised updates. | Control Center, property management, QA | Shared system requirement; permission decisions must be sourced and approved. |
+| WCD-067 | Test route continuity and conversion integrity across connected customer journeys, including redirects, origin preservation and primary conversion ownership. | All public journeys, tracking, QA | Retain as site-wide acceptance requirement. |
+
+### 4.9 Seller research and adaptation
+
+| ID | Decision carried forward | Affected areas | Status / boundary |
+|---|---|---|---|
+| WCD-068 | Apply Buyer research process as methodological precedent for Seller research while collecting/interpreting Seller-specific evidence independently. | Seller, Buyer, Services, future pages | Methodology only; no Buyer facts transferred. |
+| WCD-069 | Missing first-party Seller CRM, enquiry, call, transaction or interview records are validation inputs, not prerequisites for useful initial research where other evidence is sufficient. | Seller, research, page strategy | Does not authorise claims about actual Classy Homes performance or customer patterns. |
+| WCD-070 | Do not treat historical keyword-export currency as geographic targeting; record geography, language, network, date and currency separately. | SEO, Seller, Buyer, Google Ads, analytics | Retain as research methodology. |
+| WCD-071 | Historical keyword research and semantic intent maps may support initial website research without current volume/CPC metrics; campaign-stage research must refine targeting and feed findings back into the website. | Seller, Buyer, SEO, Google Ads | Retain; stale metrics are not current demand evidence. |
+| WCD-072 | Seller may adopt Buyer’s general argument sequence, but all Seller segments, motivations, objections, evidence, language, scope and conversion logic remain Seller-specific. | Seller, Buyer, Homepage, Services | Methodological/structural precedent only. |
+| WCD-073 | Ordinary property selling and distress property selling remain distinct; urgency is context, not pressure, and no speed/price/completion guarantee. | Seller, SEO, conversion, assessment | Retain. |
+| WCD-074 | Seller research baseline is evidence foundation for Buyer-to-Seller Adaptation Blueprint; Blueprint maps all nine Buyer package documents and records transfer, adaptation, non-equivalence, unresolved decisions and approval dependencies. | Seller, Buyer package, Blueprint | Research approval does not approve Seller strategy, copy, operations or implementation. |
+| WCD-075 | Original ten-phase Classy Homes programme roadmap remains governing project sequence: Foundation; Research; Positioning; Website/conversion infrastructure; Tracking/dashboard; Creative production; Campaign setup; Launch readiness; Controlled initial launch; Optimisation/expansion. | Project-wide | Retain; detailed status/dependencies belong in governing roadmap/tracker. |
+
+### 4.10 About-page additions
+
+| ID | Decision carried forward | Affected areas | Status / boundary |
+|---|---|---|---|
+| WCD-076 | About routes visitors into relevant Buyer, Seller, Property, Services or Contact journeys; Homepage and destination-page architecture must remain consistent. | About, Homepage, destination pages | Use confirmed canonical routes only; Properties destination currently deferred. |
+| WCD-077 | Classy Homes Transaction Assurance Framework is a brand-wide transaction-confidence framework, distinct from Royal Treatment customer-experience principles. | About and relevant pages | Retain distinction; operational adoption/validation remains separate from website presentation. |
+| WCD-078 | About uses global analytics, consent, attribution and CRM architecture rather than an independent event taxonomy or enquiry queue. | About and shared systems | Retain; no PII in analytics; reconcile global taxonomy before activation. |
+
+---
+
+## 5. Additional cross-page decisions extracted from page packages — CPD-001 onward
+
+These entries capture cross-page decisions and deferred requirements located in page-package source material. They are added so that decisions preserved outside WCD are not lost. The original package wording and source location must remain traceable. Where the package describes a proposal, future requirement or dependency, the CPD entry retains that status and does not convert it into approval.
+
+| ID | Extracted decision / requirement | Source | Affected pages / systems | Status / boundary |
+|---|---|---|---|---|
+| CPD-001 | Services is the central explanation and routing layer for the breadth of Classy Homes property-related services; it is not a replacement for dedicated Buyer, Seller, Contact or individual property journeys. | Services package v1.0, PAGE-SERVICES-001 and source-of-truth section | Homepage, Services, Buyer, Seller, Contact, property pages | Approved Services scope; retain page separation. |
+| CPD-002 | Services must use the approved shared-service categories and shared qualification mechanism recorded in wider project context. | Services package v1.0, source-of-truth and cross-page requirements | Services, Contact, shared qualification | Approved Services requirement; exact taxonomy must reconcile with Homepage category structure. |
+| CPD-003 | Buyer and Seller pages must not have their audience-specific assessment journeys absorbed or replaced by Services. | Services package v1.0, source-of-truth section | Services, Buyer, Seller | Confirmed boundary; align with WCD-023–027. |
+| CPD-004 | Individual property pages require a property-specific worldview shift connecting actual property features to overlooked value and suitability, distinct from company- and service-level positioning. | Services package v1.0, PAGE-SERVICES-001 | Services, GDE, De Rawlings, future property pages | Approved deferred requirement; property facts and claims must be verified. |
+| CPD-005 | De Rawlings inspection qualification remains distinct from the general Services qualification popup. | Services package v1.0, source-of-truth section | Services, De Rawlings, Contact | Confirmed boundary; align with WCD-019, WCD-025. |
+| CPD-006 | Homepage and About service links should arrive at the appropriate Services section or approved dedicated journey. | Services package v1.0, UX-SERVICES-001 cross-page UX requirements | Homepage, About, Services | Approved UX requirement; exact routes/anchors require route register validation. |
+| CPD-007 | Buyer and Seller pages maintain direct pathways; Services must not duplicate their assessment experiences. | Services package v1.0, UX-SERVICES-001 | Services, Buyer, Seller | Approved UX requirement. |
+| CPD-008 | Property Letting may route interested visitors to the De Rawlings property page for detailed leasing information and enquiry. | Services package v1.0, UX-SERVICES-001 | Services, GDE, De Rawlings | Approved conditional pathway; verify leasing experience and current route. |
+| CPD-009 | The six-category Services taxonomy must be reconciled with the earlier five-category Homepage presentation; Homepage card count, names, descriptions, service references, anchors and Buyer/Seller links must be reviewed through controlled revision. | Services package v1.0, PAGE-SERVICES-001 §15 | Homepage, Services | Explicit cross-page discrepancy; Homepage package v1.6 must be reconciled before changing either source. |
+| CPD-010 | Buyer page must serve general commercial buyers and distress buyers with a dedicated distress-buyer section, its own research, language, concerns, desires, worldview shift, positioning and conversion path. | Services package v1.0, PAGE-SERVICES-001 §16 | Services, Buyer, SEO | Deferred receiving-page requirement; Buyer package is now approved and should be checked for complete adoption. |
+| CPD-011 | Seller page must serve general sellers and distress sellers with a dedicated distress-seller section, independent research, language, concerns, desires, worldview shift, positioning and conversion path. | Services package v1.0, PAGE-SERVICES-001 §16 | Services, Seller, SEO | Deferred receiving-page requirement; Seller package is now approved and should be checked for complete adoption. |
+| CPD-012 | De Rawlings property page should include a dedicated leasing experience alongside sales, address tenant audience and allow interest under a flexible commercial arrangement; retain property-specific worldview shift. | Services package v1.0, PAGE-SERVICES-001 §16 | Services, GDE, De Rawlings | Source requirement; verify against DOC-002 and current approved GDE documents. Commercial terms must not be invented. |
+| CPD-013 | GDE should include a situation-identification option for visitors looking to rent or lease; exact wording and implementation belong in GDE documentation. | Services package v1.0, PAGE-SERVICES-001 §16 | GDE, De Rawlings | Deferred source-derived requirement; wording requires governing copy verification. |
+| CPD-014 | Inspection qualification should recognise leasing as a reason to inspect, with intent options for purchasing, leasing, or both/exploring options. | Services package v1.0, PAGE-SERVICES-001 §16 | De Rawlings, inspection form | Deferred requirement; must reconcile against approved inspection-form fields and DOC-002. |
+| CPD-015 | Research should investigate commercial buyer, distress buyer, property seller, distress seller, property/feature, location-based and property-letting search categories; landing pages should reflect actual search intent. | Services package v1.0, PAGE-SERVICES-001 §16 | Buyer, Seller, De Rawlings, SEO, Ads | Research direction; campaign decisions require current research. |
+| CPD-016 | Services conversion architecture must preserve service preselection and source context when a service-specific CTA enters shared qualification; general CTA enters service identification. | Services package v1.0, CONV-SERVICES-001 / TRACK-SERVICES-001 cross-page references | Services, Contact, analytics, CRM | Approved page-level handoff requirement; exact global event/CRM mapping remains integration work. |
+| CPD-017 | Homepage general CTA can enter Contact’s shared qualification at service identification; Buyer and Seller remain direct journeys. | Contact package v1.1, cross-page interface table | Homepage, Contact, Buyer, Seller | Approved Contact interface requirement; preserve distinct Buyer/Seller assessments. |
+| CPD-018 | About may enter the shared general-service qualification system while preserving origin context. | Contact package v1.1, cross-page interface table | About, Contact, attribution | Approved interface requirement; preserve source/CTA context. |
+| CPD-019 | Services service-specific CTA can enter shared Contact qualification with service preselected; general CTA enters service identification. | Contact package v1.1, cross-page interface table | Services, Contact | Approved interface requirement; reconcile service-purpose IDs with authoritative CRM schema. |
+| CPD-020 | Buyer Assessment remains distinct and must not collapse into generic Contact qualification. | Contact package v1.1, cross-page interface table | Buyer, Contact | Approved boundary; align with WCD-023 and WCD-027. |
+| CPD-021 | Seller Assessment remains distinct and must not collapse into generic Contact qualification. | Contact package v1.1, cross-page interface table | Seller, Contact | Approved boundary; align with WCD-024. |
+| CPD-022 | De Rawlings inspection remains property-specific; leasing interest uses Property Letting classification with De Rawlings context and subtype. | Contact package v1.1, cross-page interface table | De Rawlings, Contact, CRM | Approved interface requirement; preserve unique lead_id and purpose_id distinction. |
+| CPD-023 | Contact shared qualification must preserve origin page, section, service, CTA and eligible campaign/referral attribution. | Contact package v1.1, route/interface and source-context requirements | Homepage, About, Services, Contact, analytics, CRM | Approved page-level requirement; global taxonomy mapping remains open. |
+| CPD-024 | Contact shared qualification must not invent channels, staff, response-time promises, office details, booking availability, form fields or automated email promises. | Contact package v1.1, scope boundaries | Contact and all pages linking to Contact | Approved claims/operations boundary. |
+| CPD-025 | A CTA click, popup open or thank-you page view is not a successfully created lead. | Contact package v1.1, scope boundaries | All pages, Contact, CRM, analytics | Approved conversion-integrity requirement. |
+| CPD-026 | Contact’s canonical successful-submission destination is governed by Contact documentation; the historical `/contact/thank-you` path is marked superseded there. | Contact package v1.1, cross-page interface table | Contact, routing | Contact-specific route; verify actual final route against package and implementation. |
+| CPD-027 | The global event dictionary, consent/lawful basis, retention, deletion, access control, CRM status mapping and Dashboard architecture remain shared integration dependencies, not independent page-level choices. | Buyer v1.0, TRACK-BUYER-001; Contact v1.1; About v2.0 | All pages, analytics, CRM, privacy | Shared integration dependency; reconcile with current implementation and original Dashboard/CRM source set. |
+| CPD-028 | Buyer tracking keeps acquisition source, page entry and CTA/section origin distinct; page-level event candidates must be standardised in the shared event dictionary. | Buyer v1.0, TRACK-BUYER-001 | Buyer, all pages, analytics | Approved Buyer tracking requirements; global names remain deferred. |
+| CPD-029 | Buyer booking clicks, booking completion and team confirmation/assistance are supporting milestones, not additional primary conversions; do not assume provider callbacks or CRM transitions before integration approval. | Buyer v1.0, CONV/TRACK controlled revisions | Buyer, booking, CRM, analytics | Buyer-specific approved boundary; operational configuration still needs verification. |
+| CPD-030 | No personal or sensitive Buyer assessment content may be sent in analytics parameters; shared consent, retention, deletion, access, CRM and Dashboard architecture remain integration dependencies. | Buyer v1.0, TRACK-BUYER-001 | Buyer, all analytics and CRM | Approved privacy boundary. |
+| CPD-031 | Seller must not inherit Buyer facts, claims, workflow, emails, Calendly or commercial model; Buyer package is a methodological comparator only. | Seller v1.0, source authority and reconciliation controls | Buyer, Seller | Approved Seller package boundary. |
+| CPD-032 | Seller canonical route, anchor, thank-you and form destination must be reconciled with Homepage, Services, Contact, Buyer, property and GDE routes; do not copy Buyer routes. | Seller v1.0, dependency register | Seller, all route-owning pages | Open route-authority dependency; must be resolved in route matrix. |
+| CPD-033 | Seller CRM/Dashboard mapping requires approved cross-page integration; do not invent statuses, and failed handoffs must remain visible. | Seller v1.0, tracking and dependency controls | Seller, CRM, Dashboard | Approved constraint; global mapping remains open. |
+| CPD-034 | Seller ordinary/distress situations, Seller assessment, proof, email, privacy and operating responsibilities remain Seller-specific. | Seller v1.0, source reconciliation and package controls | Seller, Buyer, Services, Contact | Approved Seller boundary; no Buyer workflow leakage. |
+| CPD-035 | About page routes only to confirmed canonical destinations and must not publish unfinished destinations. | About v2.0, PAGE-001 / WCD-076 | About, Homepage, all destination pages | Approved About requirement; Properties route currently deferred. |
+| CPD-036 | The Transaction Assurance Framework is brand-wide and distinct from the six Royal Treatment principles; website presentation does not prove operational adoption. | About v2.0, PAGE/COPY/UX sources; WCD-077 | About, Homepage, Buyer, Seller, Services | Approved conceptual distinction; operational proof and adoption remain separate. |
+| CPD-037 | About page uses shared global analytics, consent, attribution and CRM architecture and must not create its own event taxonomy or enquiry queue. | About v2.0, TRACK-001; WCD-078 | About, analytics, CRM | Approved requirement; shared integration remains open. |
+| CPD-038 | Authentic Google reviews/testimonials may be used as proof only with source verification, relevance, permissions and accurate attribution; do not fabricate or imply endorsement. | About v2.0 and WCD-063 | Homepage, About, Services, Buyer, Seller | Conditional proof requirement; review feed and media integration require validation. |
+| CPD-039 | Cross-page route changes must preserve acquisition attribution, CTA origin, conversion definitions, journey ownership, redirects and parameter/context handoff. | WCD-064, Buyer/Contact/Seller route dependencies, CH-WRR-001 | All public pages, analytics, CRM, QA | Retain as mandatory route-reconciliation criterion. |
+| CPD-040 | Property inventory, unit availability, listing lifecycle, public listing cards and Control Center records must be consistent and permission-controlled if/when Properties work is resumed. | WCD-060–066 and shared Control Center requirements | Properties, Control Center, QA | Deferred with Properties; no fabricated inventory. |
+
+---
+
+## 6. Confirmed route and page-ownership decisions
+
+The following route direction has been explicitly reconfirmed by the project owner during this reconciliation:
+
+| Journey / page | Canonical route or destination | Ownership | Status |
+|---|---|---|---|
+| Homepage | `/` | Homepage | Existing canonical route. |
+| About | `/about` | About | Existing route; destination links must use confirmed routes. |
+| Services | `/services` | Services | Existing route. |
+| Buyer | `/services/buyer-page` | Buyer | Existing route; Buyer assessment is independent. |
+| Buyer confirmation | `/services/buyer-page/thank-you` | Buyer | Confirmation, not second conversion. |
+| Seller | `/services/seller-page` | Seller | Existing route; Seller assessment independent. |
+| Contact | `/contact` | Contact | Owns shared general-service qualification. |
+| Contact assessment | `/contact/assessment` | Contact | Shared general-service assessment only. |
+| Contact confirmation | `/contact/assessment/thank-you` | Contact | Contact-specific confirmation. |
+| GDE | `/gde` | GDE | **Approved route retained.** |
+| De Rawlings | `/gde/de-rawlings` | De Rawlings | **Approved route retained.** |
+| De Rawlings confirmation | `/thank-you` | De Rawlings | **Approved destination reconfirmed by owner.** |
+| Properties | `/properties` | Future Properties page | **Deferred; do not implement or change routes.** |
+| Proposed nested GDE routes | `/properties/gde`, `/properties/gde/de-rawlings`, `/properties/gde/de-rawlings/thank-you` | None | **Not approved; do not implement.** |
+
+**Implementation discrepancy:** current `src/App.tsx` was observed to use `/gde/de-rawlings/thank-you` rather than the reconfirmed `/thank-you`. This is recorded for controlled correction after route/source reconciliation; this document itself does not authorise a code change.
+
+**Route guardrail:** WCD-060–067 do not authorise changing the GDE route family. Properties is deferred and is not a parent route for GDE or De Rawlings.
+
+---
+
+## 7. Page ownership and non-overlap matrix
+
+| Page / system | Primary responsibility | Owns | Must not absorb / duplicate |
+|---|---|---|---|
+| Homepage | Company worldview and broad entry/navigation | Homepage copy, direct Buyer/Seller links, single De Rawlings project card, homepage-level process and CTA context | Buyer/Seller assessments, Contact qualification details, De Rawlings inspection qualification |
+| About | Company identity, philosophy, experience and brand-wide assurance framework | About narrative, Royal Treatment principles, Transaction Assurance Framework presentation, routes to confirmed destinations | Separate enquiry queue, independent analytics taxonomy, unverified operational assurance claims |
+| Services | Explain service categories, service-specific value and route visitors | Service taxonomy, service sections/anchors, service preselection/context for shared qualification | Buyer/Seller audience assessments, De Rawlings inspection qualification |
+| Buyer | Buyer-specific decision journey and assessment | Buyer segments, Buyer Assessment, Buyer conversion and Buyer-specific two-email/booking model | Contact, Seller or De Rawlings qualification; Seller claims/workflow |
+| Seller | Seller-specific normal/distress decision journey and assessment | Seller-specific copy, qualification, evidence, email and conversion logic | Buyer workflow, Buyer emails/Calendly, Contact shared assessment, invented operating claims |
+| Contact | Shared general-service qualification and general enquiries | Contact assessment, service identification/preselection, origin context and Contact confirmation | Buyer, Seller and De Rawlings assessments |
+| GDE | Property/project entry and situation identification | GDE page journey and approved project/property navigation | Generic Services or Contact qualification replacing inspection qualification |
+| De Rawlings | Property-specific evidence and inspection/qualification | Property-specific sales/leasing context, inspection qualification and confirmation | Buyer Assessment, Seller Assessment, generic Contact assessment |
+| Properties | Deferred portfolio destination | No current implementation ownership established | Must not become parent of GDE/De Rawlings without new approval |
+| Control Center / CRM / Growth Intelligence | Shared operational record, permissions, follow-up and reporting | Shared system responsibilities under approved role and data governance | Public claims or property availability unsupported by authoritative records |
+
+This matrix is a reconciliation baseline. Final ownership must be cross-checked against each page’s standalone PAGE, CONV, TRACK and QA specifications.
+
+---
+
+## 8. Global systems and data boundaries
+
+1. Preserve acquisition attribution separately from CTA/section origin.
+2. Keep visitor, session, event and lead identities distinct.
+3. Do not send PII, personal contact details, property addresses, free text, financial details or sensitive assessment responses to analytics.
+4. Do not treat CTA clicks, form opens or confirmation-page views as successful lead creation.
+5. Keep each page’s qualification and primary conversion definition distinct.
+6. Define one shared event dictionary, consent model, lawful basis, retention/deletion, access control, CRM purpose/status mapping, Dashboard definitions and provider configuration through the controlled integration workstream.
+7. Do not invent CRM statuses, purpose IDs, provider callbacks, booking states or email triggers.
+8. Preserve failed handoffs and notification failures as observable operational states.
+9. Separate QA and production environments; code or CI success does not prove production readiness.
+10. Any property inventory shown publicly must be backed by verified source records, authorised media and role-controlled status/availability.
+
+---
+
+## 9. Conflicts, missing decisions and implementation discrepancies
+
+| ID | Issue | Source / evidence | Impact | Current disposition |
+|---|---|---|---|---|
+| CON-001 | Services package v1.0 requires reconciling six service categories with earlier five-category Homepage presentation. | Services v1.0 §15; Homepage v1.6 | Category count, labels, cards, anchors and copy may differ. | Open source reconciliation; no silent edits to either package. |
+| CON-002 | Services package carries Buyer/Seller distress-page requirements; current Buyer and Seller packages must be checked for complete adoption and any controlled supersession. | Services v1.0 §16; Buyer v1.0; Seller v1.0 | Missing sections or inconsistent link architecture. | Compare exact standalone source and cumulative package sections. |
+| CON-003 | Services package carries De Rawlings leasing, GDE rent/lease identification and inspection-intent options. | Services v1.0 §16; DOC-002 and GDE source documents | Could be missing, altered or superseded in GDE/De Rawlings implementation. | Verify exact governing copy and approved form fields before action. |
+| CON-004 | GDE confirmation route in current code differs from owner-reconfirmed `/thank-you`. | Owner route confirmation; current `src/App.tsx` | Broken or inconsistent canonical journey and attribution. | Record as implementation discrepancy; correct only through controlled route reconciliation. |
+| CON-005 | Properties route and Active/Sold portfolio proposal remain in WCD-060–067, but user has deferred Properties. | WCD-060–067; current owner instruction | Could be misread as current implementation authority. | Mark deferred; preserve as historical/future proposal only. |
+| CON-006 | Contact package’s cross-page interface uses Contact shared qualification while preserving distinct Buyer, Seller and De Rawlings assessments. | Contact v1.1 | Incorrect shared form routing or purpose mapping would merge distinct journeys. | Retain separation; verify route/form code and CRM mapping. |
+| CON-007 | Buyer, Contact, Seller and About packages defer global tracking/CRM/consent/retention integration. | Buyer v1.0; Contact v1.1; Seller v1.0; About v2.0 | Local implementation may have created unapproved global schema or inconsistent event names. | Compare implementation with original Dashboard/CRM source set and current shared-system specifications. |
+| CON-008 | Seller canonical route/anchor/thank-you/form destination is explicitly a cross-page dependency and must not be copied from Buyer. | Seller v1.0 | Route/CTA mismatch or Buyer workflow leakage. | Verify exact approved Seller route in standalone PAGE/UX/CONV sources. |
+| CON-009 | About v2.0 compilation contains an inconsistency between the document register’s QA-001 v1.1 approval statement and contents listing that labels QA-001 v1.1 pending approval. | About package v2.0, pp. 1–3 | Ambiguous QA source status. | Check standalone QA-001 v1.1 approval record and package revision history; preserve both statements pending resolution. |
+| CON-010 | Contact package v1.1 file title/label says final approved and locked, but opening pages preserve historical v1.0 final-review language and controlled revisions. | Contact package v1.1 | Need verify final v1.1 package approval record and exact included document status. | Inspect final approval pages and standalone source versions before declaring full package integrity. |
+| CON-011 | Existing repository `PROJECT_STATE.md` describes a 16 December clean-restart preparation state and says implementation is not authorised, while later approved packages and implementation activity exist. | Repo `docs/classy-homes/PROJECT_STATE.md`, `DOCUMENT_INDEX.md`, later page packages and commits | Stale project-control record may mislead future execution. | Create a controlled current-state supplement or revision only after checking DOC-003/DOC-005 and approval authority; do not silently edit governing documents. |
+| CON-012 | The original thirteen Dashboard/CRM source documents referenced by page packages and WCD-050 have not yet been fully inventoried and reconciled in this consolidation. | Buyer v1.0, Contact v1.1, WCD-050 | Shared architecture cannot be considered fully reconciled. | Locate all thirteen documents and their current approval/status before closing global integration. |
+| CON-013 | The standalone page documents referenced inside cumulative packages have not yet all been obtained as separate Library artifacts and compared paragraph/table-by-paragraph/table. | Package registers and source-control rules | Cumulative package integrity is not yet independently demonstrated. | Continue standalone-to-package comparison; do not claim audit completion. |
+| CON-014 | Some package-derived cross-page requirements may have been superseded by later approved receiving-page packages. | Services v1.0 vs later Buyer/Seller/GDE/De Rawlings docs | Earlier deferred notes may not represent current receiving-page authority. | Compare each CPD against latest approved receiving-page source; mark superseded only with exact authority. |
+| CON-015 | Current code routes, forms and CRM implementation need complete crosswalk against the approved source matrices. | Current repo implementation | Code may contain unapproved route, copy, form, conversion or workflow differences. | Build evidence-based implementation discrepancy register in next reconciliation pass. |
+
+---
+
+## 10. Required next reconciliation work
+
+The following work remains mandatory before CH-DEC-001 can be presented as final and approved:
+
+1. Complete the full source-document inventory, including the five governing documents, original five sources, original thirteen Dashboard/CRM documents, all page package versions, standalone PAGE/COPY/UX/CONV/TRACK/SEO/QA documents, operational specifications, route decisions and shared system documents.
+2. Identify the latest approved package for each page and record the package-level approval evidence.
+3. Retrieve each standalone document that is reproduced or referenced in each cumulative package. Compare full content and ordering, including tables, appendices, approval records and supersession notes.
+4. Verify all CPD-001–CPD-040 entries against their exact source passages and the latest receiving-page packages. Add further CPD entries where additional preserved cross-page decisions are found.
+5. Reconcile every WCD-001–WCD-078 item against governing DOC-003, page packages and shared systems sources. Preserve WCD wording/history and record exact disposition.
+6. Finalise page ownership, route, conversion, form and confirmation matrices.
+7. Compare current implementation with approved copy, route, CTA, forms, analytics, CRM, permissions and Control Center specifications.
+8. Resolve or assign every conflict, missing decision, source gap and implementation discrepancy.
+9. Produce a complete source-to-decision traceability appendix and change history.
+10. Present the consolidated document for explicit owner review and approval. Only after approval may CH-DEC-001 be marked **FINAL — APPROVED & LOCKED**.
+
+## 11. Approval boundary
+
+This draft does not authorise:
+- Changes to approved public copy or source documents.
+- Route changes or redirects.
+- Properties page implementation.
+- Form-field, qualification, email, booking or notification changes.
+- CRM, analytics, consent, privacy, retention or provider activation.
+- Operational adoption, public claims, publication, deployment or launch.
+
+The confirmed GDE route direction is retained as stated in §6. Properties remains deferred.
+
+## 12. Source register consulted for this consolidation
+
+| Source | Version / status located | Use in this draft |
+|---|---|---|
+| Working Cross-Page Decision Register | v0.4, working project record | WCD-001–WCD-078 preserved. |
+| Homepage Source Document Package | v1.6, active; seven source specifications approved | Homepage role, category reconciliation and cross-page baseline. |
+| Services Page Source Document Package | v1.0, final approved and locked | Services ownership, category taxonomy, Buyer/Seller/De Rawlings/GDE deferred requirements and UX handoffs. |
+| Buyer Page Source Document Package | v1.0, approved and locked | Buyer journey, assessment ownership, conversion, booking, tracking and shared-system dependencies. |
+| Seller Source Document Package | v1.0, owner-approved and locked, documentary scope | Seller-specific ownership, routes, tracking, CRM, proof and no-Buyer-leakage boundaries. |
+| Contact Page Source Document Package | v1.1, final approved and locked as identified in Library | Shared qualification interface, separate assessment journeys, origin context and global integration dependencies. |
+| About Page Source Document Package | v2.0, compilation; current source statuses need a QA-001 v1.1 check | About routing, Transaction Assurance Framework and global analytics/CRM dependencies. |
+| CH-WRR-001 | v1.0 working draft | Reconciliation workflow, matrices and controlled approval sequence. |
+| Current repository | Branch `implementation/remaining-website-pages` | Implementation evidence only; route discrepancy recorded. |
+| DOC-001–DOC-005 and SRC-001–SRC-005 | Present in repository; authority/status to be reconciled directly | Governing authority and original-source evidence; not yet fully crosswalked in this draft. |
+
+**End of CH-DEC-001 v0.1 — consolidated reconciliation draft.**
