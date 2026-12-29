@@ -15,3 +15,4 @@ test('general property-led assessment retains voluntary source context',()=>{ass
 test('review and submission model exclude inactive pathway values',()=>{assert.match(ui,/const selectedAnswers=Object\.fromEntries\(all\.filter/);assert.match(ui,/selectedAnswers\[f\[0\]\]/);});
 test('assessment controls have explicit labels and grouped multi-selects',()=>{assert.match(ui,/htmlFor=\{id\}/);assert.match(ui,/<fieldset/);assert.match(ui,/<legend>/);assert.match(ui,/aria-required/);});
 test('repeated CTA entries receive a new pathway preselection token',()=>{assert.match(page,/sequence:e\.sequence\+1/);assert.match(page,/entryKey=\{entry\.sequence\}/);});
+test('review stage does not index past question stages',()=>{assert.match(ui,/stages\[step\]\?\.\[1\]\?\?\[\]/);});
