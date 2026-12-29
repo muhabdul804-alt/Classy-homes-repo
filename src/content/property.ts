@@ -34,7 +34,7 @@ export const BUYER_IDENTITY = {
   heading: "The home you choose should make sense for the life you're building.",
   body: [
     'A home is part of how you experience everyday life. It shapes the moments you share with family, the comfort you return to after a demanding day, the privacy you enjoy and the standards you choose to live by.',
-    'For some people, buying a home is about giving their family more room to grow. For others, it\u2019s a reflection of how far they\u2019ve come, a place to return to in Nigeria, or a deliberate step towards building an investment portfolio.',
+    'For some people, buying a home is about giving their family more room to grow. For others, it\'s a reflection of how far they\'ve come, a place to return to in Nigeria, or a deliberate step towards building an investment portfolio.',
     'De Rawlings brings together a range of residential features and living spaces for people who want their next property decision to mean more than simply acquiring another building.',
   ],
   instruction: 'Explore the different aspirations to discover the experiences that may matter most to you.',
@@ -51,7 +51,7 @@ export const BUYER_IDENTITY = {
       title: 'For the professional whose home should reflect their standards',
       visibleHeadline: "Let your home reflect the standards you've worked to establish.",
       expandable: [
-        'The home you return to should feel consistent with the life you\u2019re building. A place where you can unwind after a demanding day, enjoy your privacy, receive guests and organise your personal life without compromising the standards you value.',
+        'The home you return to should feel consistent with the life you\'re building. A place where you can unwind after a demanding day, enjoy your privacy, receive guests and organise your personal life without compromising the standards you value.',
         'De Rawlings combines contemporary residential spaces with smart-control installations and considered interior features to offer a home experience that goes beyond the basics.',
       ],
     },
@@ -59,7 +59,7 @@ export const BUYER_IDENTITY = {
       title: 'For Nigerians abroad and those preparing to return',
       visibleHeadline: 'Have a place of your own to return to in Nigeria.',
       expandable: [
-        'Whether you\u2019re visiting regularly, preparing to relocate or simply want a personal home in Port Harcourt, owning a property in Nigeria can give you a place to call your own whenever life brings you back.',
+        'Whether you\'re visiting regularly, preparing to relocate or simply want a personal home in Port Harcourt, owning a property in Nigeria can give you a place to call your own whenever life brings you back.',
         'But buying from a distance requires more than attractive photographs. You need a clear view of the property, access to the relevant information and an opportunity to arrange proper inspection and independent legal checks.',
         'De Rawlings offers an opportunity to explore a residential property in Rumuibekwe while taking the time to understand the purchase process before making a decision.',
       ],
@@ -69,7 +69,7 @@ export const BUYER_IDENTITY = {
       visibleHeadline: 'Make your next property acquisition a deliberate decision.',
       expandable: [
         'A property purchase can serve more than one purpose. Beyond personal use, a residential property may offer opportunities for long-term letting or furnished accommodation, depending on the location, property specifications, operating arrangements and actual tenant demand.',
-        'If you\u2019re considering De Rawlings as an investment, explore the possible rental pathways and discuss the practicalities of marketing, tenant sourcing and property management with Classy Homes before making your decision.',
+        'If you\'re considering De Rawlings as an investment, explore the possible rental pathways and discuss the practicalities of marketing, tenant sourcing and property management with Classy Homes before making your decision.',
       ],
     },
   ],
@@ -83,11 +83,11 @@ export const OVERVIEW = {
     'The development brings together residential space, smart-control installations, solar power and a selection of interior features intended to make the home more comfortable and convenient to use.',
     'But the experience of a home is not defined by its features alone. It is also about how its spaces work together: where family life happens, where you find privacy, how you organise your day and how easily the home accommodates the things that matter to you.',
     'With four-bedroom layouts, different living spaces and options for fitted or furnished acquisition, De Rawlings offers prospective homeowners the opportunity to explore a property that can serve different household needs and preferences.',
-    'Whether you\u2019re considering it as a family home, a personal residence or a property investment, the best way to understand what it offers is to explore the development and examine the details for yourself.',
+    'Whether you\'re considering it as a family home, a personal residence or a property investment, the best way to understand what it offers is to explore the development and examine the details for yourself.',
   ],
   readMoreControl: 'Continue exploring the De Rawlings story',
   expandable: [
-    'The development\u2019s smart-control installations and solar provision add another dimension to the residential experience. Its interior features, kitchen arrangements, storage spaces and other fittings contribute to how the property can be used and enjoyed.',
+    'The development\'s smart-control installations and solar provision add another dimension to the residential experience. Its interior features, kitchen arrangements, storage spaces and other fittings contribute to how the property can be used and enjoyed.',
     'For buyers who want to personalise aspects of their home, the available finishing and furnishing arrangements are also worth discussing during the purchase process. The precise options depend on the individual unit and its current completion status.',
     'De Rawlings is not a decision to make from photographs alone. Explore the property, ask questions, examine the installations and have the relevant documentation independently reviewed before committing to a purchase.',
   ],
@@ -107,8 +107,8 @@ export const FEATURES = {
       visibleHeadline: "Have solar power as part of your home's energy provision.",
       expandable: [
         'Each of the six units has a solar installation, providing an additional source of electricity for the home.',
-        'For a household, having solar provision as part of the property\u2019s energy arrangement can offer another layer of convenience and reduce dependence on a single source of electricity.',
-        'During your inspection, ask the team to explain the system installed in the particular unit you\u2019re considering, including its capacity, battery storage, supported loads, backup arrangements and operating limitations.',
+        'For a household, having solar provision as part of the property\'s energy arrangement can offer another layer of convenience and reduce dependence on a single source of electricity.',
+        'During your inspection, ask the team to explain the system installed in the particular unit you\'re considering, including its capacity, battery storage, supported loads, backup arrangements and operating limitations.',
       ],
     },
     {
@@ -124,7 +124,7 @@ export const FEATURES = {
       visibleHeadline: 'Make arriving home a more convenient experience.',
       expandable: [
         'The development includes an automated garage feature, adding convenience to the experience of accessing and securing your parking space.',
-        'Rather than treating the garage as an afterthought, this feature forms part of the property\u2019s overall residential arrangement.',
+        'Rather than treating the garage as an afterthought, this feature forms part of the property\'s overall residential arrangement.',
         'Explore its operation during your inspection and ask the team about the controls and access arrangements.',
       ],
     },
@@ -133,7 +133,7 @@ export const FEATURES = {
       visibleHeadline: 'Make everyday kitchen activities more convenient.',
       expandable: [
         'The kitchen is one of the spaces a household returns to throughout the day. Its layout, fittings and appliances influence how easily meals are prepared, how items are organised and how the space supports everyday routines.',
-        'De Rawlings includes a smart-kitchen arrangement and appliances. Explore the actual kitchen during your inspection, examine the installed fittings and ask which appliances and smart functions are included in the package you\u2019re considering.',
+        'De Rawlings includes a smart-kitchen arrangement and appliances. Explore the actual kitchen during your inspection, examine the installed fittings and ask which appliances and smart functions are included in the package you\'re considering.',
       ],
     },
     {
@@ -166,7 +166,7 @@ export const FEATURES = {
       expandable: [
         'Different households use their homes differently. A space that one family uses for entertainment may be more valuable to another as a private office, study or library.',
         'The development has been presented with options for selected spaces to serve alternative purposes, including a cinema, office or library.',
-        'Discuss the configurations available for the particular unit you\u2019re considering. Any alternative layout or finishing arrangement should be confirmed before it forms part of your purchase agreement.',
+        'Discuss the configurations available for the particular unit you\'re considering. Any alternative layout or finishing arrangement should be confirmed before it forms part of your purchase agreement.',
       ],
     },
     {
@@ -244,7 +244,7 @@ export const CONFIGURATIONS = {
     'De Rawlings comprises four-bedroom duplex units, offering households multiple rooms and living spaces to organise around their needs.',
     'The way a household uses its space is personal. While one buyer may prefer a dedicated entertainment area, another may place greater value on a home office, study or library.',
     'Selected alternative uses for spaces, including a cinema, office or library, have been identified as possibilities within the development.',
-    'If customisation matters to you, discuss the options available for the specific unit you\u2019re considering. The available arrangements depend on the unit\u2019s current stage of completion and the finishing options the seller can accommodate.',
+    'If customisation matters to you, discuss the options available for the specific unit you\'re considering. The available arrangements depend on the unit\'s current stage of completion and the finishing options the seller can accommodate.',
   ],
   cta: 'Discuss Available Configurations',
   supportingNote: 'Any agreed customisation, included fittings and completion obligations should be documented before purchase.',
@@ -295,7 +295,7 @@ export const INVESTMENT = {
   heading: 'Consider the different ways your property could serve you.',
   body: [
     'A residential property can serve as a personal home, but it may also provide opportunities for rental use.',
-    'If you\u2019re considering De Rawlings as an investment, two possible pathways worth exploring are long-term residential letting and furnished executive or corporate accommodation.',
+    'If you\'re considering De Rawlings as an investment, two possible pathways worth exploring are long-term residential letting and furnished executive or corporate accommodation.',
     'The suitability of either approach will depend on actual tenant demand, rental terms, furnishing costs, operating expenses, management arrangements and the specific unit acquired.',
   ],
   instruction: 'Explore the two rental pathways to understand what each could involve.',
@@ -306,7 +306,7 @@ export const INVESTMENT = {
       expandable: [
         'Long-term residential letting involves making the property available to tenants who want a home for an extended period.',
         'The four-bedroom duplex configuration may be relevant to households looking for a larger residential property in Port Harcourt.',
-        'Before choosing this route, consider the local rental market, the tenant profile you\u2019re targeting, the rental terms, property upkeep and the costs associated with maintaining the property.',
+        'Before choosing this route, consider the local rental market, the tenant profile you\'re targeting, the rental terms, property upkeep and the costs associated with maintaining the property.',
         'Classy Homes can be approached to discuss property marketing and tenant-sourcing support, subject to the agreed service arrangement.',
       ],
     },
@@ -327,7 +327,7 @@ export const INVESTMENT = {
       'The specific services, responsibilities, fees and management arrangements should be established before any engagement begins.',
     ],
   },
-  closing: 'An investment decision should be based on the property\u2019s actual condition, the relevant market, the operating arrangements and your own financial assessment—not on an assumed rental return.',
+  closing: 'An investment decision should be based on the property\'s actual condition, the relevant market, the operating arrangements and your own financial assessment—not on an assumed rental return.',
 } as const;
 
 export const WHY_CLASSY_HOMES = {
@@ -363,7 +363,7 @@ export const WHY_CLASSY_HOMES = {
   },
   partB: {
     heading: 'A more informed property purchase',
-    visibleHeadline: 'Don\u2019t buy property based on trust alone. Understand what you\u2019re buying and how the transaction is being handled.',
+    visibleHeadline: 'Don\'t buy property based on trust alone. Understand what you\'re buying and how the transaction is being handled.',
     intro: [
       'A property purchase involves more than agreeing on a price. Buyers need to understand the ownership position, review the relevant documentation, establish the obligations of each party and know how payment and transfer will be handled.',
       'For De Rawlings, the intended transaction-support approach is built around appropriate legal representation, independent buyer advice and documented purchase arrangements.',
@@ -382,15 +382,15 @@ export const WHY_CLASSY_HOMES = {
         visibleHeadline: 'Have your own lawyer review the purchase independently.',
         expandable: [
           'The buyer should be free to appoint an independent property lawyer to advise on the purchase.',
-          'The buyer\u2019s lawyer should act in the buyer\u2019s interests, separately from the seller\u2019s legal representative. The buyer should not have to rely solely on the seller\u2019s or agent\u2019s explanation of the documentation.',
+          'The buyer\'s lawyer should act in the buyer\'s interests, separately from the seller\'s legal representative. The buyer should not have to rely solely on the seller\'s or agent\'s explanation of the documentation.',
         ],
       },
       {
         title: 'Title and ownership due diligence',
         visibleHeadline: 'Review the ownership position before committing.',
         expandable: [
-          'The relevant title and ownership documents should be reviewed by the buyer\u2019s independent legal representative.',
-          'This includes examining the seller\u2019s ownership position, authority to sell, the relevant title documentation and any matters that may affect the proposed transfer.',
+          'The relevant title and ownership documents should be reviewed by the buyer\'s independent legal representative.',
+          'This includes examining the seller\'s ownership position, authority to sell, the relevant title documentation and any matters that may affect the proposed transfer.',
           'The property has been presented as having a Certificate of Occupancy. The buyer should have their lawyer independently examine the actual documents and advise on their legal implications, registration and any relevant encumbrances.',
         ],
       },
@@ -398,7 +398,7 @@ export const WHY_CLASSY_HOMES = {
         title: 'Purchase agreement and obligations',
         visibleHeadline: 'Understand the obligations before signing.',
         expandable: [
-          'The purchase agreement should clearly record the property being acquired, the agreed price, the payment arrangements, the parties\u2019 obligations, completion conditions and other relevant terms.',
+          'The purchase agreement should clearly record the property being acquired, the agreed price, the payment arrangements, the parties\' obligations, completion conditions and other relevant terms.',
           'Any agreed furnishing package, finishing arrangements, customisation, maintenance obligations or completion commitments should be properly documented.',
         ],
       },
@@ -408,7 +408,7 @@ export const WHY_CLASSY_HOMES = {
         expandable: [
           'The payment schedule and transfer arrangements should be agreed and documented before the buyer proceeds.',
           'The buyer should understand when payments are due, the conditions attached to them, the documentation to be provided and the steps required to complete the transfer.',
-          'These arrangements should be reviewed with the buyer\u2019s independent legal representative.',
+          'These arrangements should be reviewed with the buyer\'s independent legal representative.',
         ],
       },
       {
@@ -426,12 +426,12 @@ export const WHY_CLASSY_HOMES = {
 
 export const INSPECTION_SECTION = {
   eyebrow: 'SEE IT FOR YOURSELF',
-  heading: 'Don\u2019t leave an important property decision to photographs alone.',
+  heading: 'Don\'t leave an important property decision to photographs alone.',
   body: [
     'A video or photograph can introduce you to a property, but an inspection allows you to experience the actual spaces and examine the details for yourself.',
-    'Walk through the rooms, explore the fittings, examine the finishes, ask about the solar and smart-control installations, and understand the arrangements for the unit you\u2019re considering.',
-    'If you\u2019re purchasing jointly, consider attending with the other decision-maker. If you\u2019re considering the property as an investment, use the visit to explore the practical questions that matter to your intended rental strategy.',
-    'An inspection gives you an opportunity to move from what you\u2019ve seen online to a more informed understanding of the property.',
+    'Walk through the rooms, explore the fittings, examine the finishes, ask about the solar and smart-control installations, and understand the arrangements for the unit you\'re considering.',
+    'If you\'re purchasing jointly, consider attending with the other decision-maker. If you\'re considering the property as an investment, use the visit to explore the practical questions that matter to your intended rental strategy.',
+    'An inspection gives you an opportunity to move from what you\'ve seen online to a more informed understanding of the property.',
   ],
   primaryCta: 'Book an Inspection',
   supportingText: 'Submit your preferred inspection details and the Classy Homes team will contact you to coordinate and confirm your visit.',
@@ -440,12 +440,12 @@ export const INSPECTION_SECTION = {
 
 export const AVAILABILITY = {
   eyebrow: 'CURRENT PROPERTY AVAILABILITY',
-  heading: 'If you\u2019re interested, take the next step while the property is available.',
+  heading: 'If you\'re interested, take the next step while the property is available.',
   body: [
     'De Rawlings is actively marketed by Classy Homes and other real estate partners.',
     'The development consists of six duplexes. The latest information supplied by the property manager indicates that two units are occupied and four remain available.',
     'Availability can change as sales progress, so the position should always be confirmed with the Classy Homes team before making plans around a particular unit.',
-    'An enquiry or expression of interest does not reserve a property. If you\u2019re seriously considering De Rawlings, arrange an inspection, ask the relevant questions and progress through the agreed purchase process.',
+    'An enquiry or expression of interest does not reserve a property. If you\'re seriously considering De Rawlings, arrange an inspection, ask the relevant questions and progress through the agreed purchase process.',
   ],
   primaryCta: 'Book an Inspection',
   secondaryCta: 'Confirm Current Availability on WhatsApp',
@@ -468,11 +468,11 @@ export const FAQ_SECTION = {
         },
         {
           q: 'What are the main features of the property?',
-          a: 'The supplied property information includes solar installations across all units, smart-control installations, Alexa-enabled functions, an automated garage, a smart kitchen, walk-in closets, water-treatment arrangements and interior finishes. The exact installations and inclusions should be examined and confirmed for the unit you\u2019re considering.',
+          a: 'The supplied property information includes solar installations across all units, smart-control installations, Alexa-enabled functions, an automated garage, a smart kitchen, walk-in closets, water-treatment arrangements and interior finishes. The exact installations and inclusions should be examined and confirmed for the unit you\'re considering.',
         },
         {
           q: 'Does every unit have solar power?',
-          a: 'The property manager has confirmed that solar installations are provided across all units. Ask the team to explain the capacity, battery storage, supported loads and operating arrangements for the particular unit you\u2019re considering.',
+          a: 'The property manager has confirmed that solar installations are provided across all units. Ask the team to explain the capacity, battery storage, supported loads and operating arrangements for the particular unit you\'re considering.',
         },
         {
           q: 'Can I choose how some spaces are configured?',
@@ -497,11 +497,11 @@ export const FAQ_SECTION = {
         },
         {
           q: 'Should I use my own lawyer?',
-          a: 'Yes. You should have your own independent property lawyer review the ownership position, title documents, purchase agreement and proposed transfer arrangements. The seller\u2019s legal representative does not replace independent advice for the buyer.',
+          a: 'Yes. You should have your own independent property lawyer review the ownership position, title documents, purchase agreement and proposed transfer arrangements. The seller\'s legal representative does not replace independent advice for the buyer.',
         },
         {
           q: 'What should my lawyer examine?',
-          a: 'Your lawyer should determine the appropriate due-diligence checks, including the seller\u2019s ownership and authority to sell, title documentation, relevant registrations, encumbrances and the proposed transfer arrangements.',
+          a: 'Your lawyer should determine the appropriate due-diligence checks, including the seller\'s ownership and authority to sell, title documentation, relevant registrations, encumbrances and the proposed transfer arrangements.',
         },
       ],
     },
@@ -531,7 +531,7 @@ export const FAQ_SECTION = {
       faqs: [
         {
           q: 'Are the units completed?',
-          a: 'Completion status should be confirmed for the specific unit you\u2019re considering. Ask the team to explain its present condition, any outstanding finishing work and the agreed completion obligations before purchase.',
+          a: 'Completion status should be confirmed for the specific unit you\'re considering. Ask the team to explain its present condition, any outstanding finishing work and the agreed completion obligations before purchase.',
         },
         {
           q: 'Can I agree on finishing options before purchase?',
@@ -573,7 +573,7 @@ export const FAQ_SECTION = {
         },
         {
           q: 'Is rental income guaranteed?',
-          a: 'No rental income, occupancy level or investment return is guaranteed. Any investment decision should be based on your own market assessment, the property\u2019s condition, operating costs and independent financial evaluation.',
+          a: 'No rental income, occupancy level or investment return is guaranteed. Any investment decision should be based on your own market assessment, the property\'s condition, operating costs and independent financial evaluation.',
         },
         {
           q: 'Can the property be used for corporate accommodation?',
@@ -588,7 +588,7 @@ export const FINAL_CONVERSION = {
   eyebrow: 'YOUR NEXT STEP STARTS HERE',
   heading: 'Ready to experience De Rawlings for yourself?',
   body: [
-    'You\u2019ve explored the property, its features, its location and the purchase considerations.',
+    'You\'ve explored the property, its features, its location and the purchase considerations.',
     'If it looks like a property worth considering, take the next step.',
     'Arrange an inspection, ask the questions that matter to you and give yourself the opportunity to evaluate the property in person before making a decision.',
   ],
