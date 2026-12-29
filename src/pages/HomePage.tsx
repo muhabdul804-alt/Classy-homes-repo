@@ -1,0 +1,88 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { persistAttribution } from '@/lib/tracking';
+import { useEffect } from 'react';
+import { usePageMeta } from '@/lib/seo';
+
+const journeys = [
+  ["I'm Looking to Buy", "Find a property that meets your needs, reflects your standards and makes sense for the future you're planning.", "Explore the Buying Experience"],
+  ["I'm Looking to Sell", "Your property deserves more than simply being listed. Explore a more considered approach to presenting your property and connecting with prospective buyers.", "Discover How We Help Sellers"],
+  ["I'm Looking to Invest", "Explore property opportunities and consider how they align with your investment objectives, expectations and plans.", "Explore Investment Opportunities"],
+  ["I'm Looking to Develop", "Have a development idea, land opportunity or property project in mind? Discover how we can help you explore the next steps.", "Explore Development Services"],
+  ["I Need Property Management", "Property ownership comes with ongoing responsibilities. Discover support for managing your property and the needs associated with it.", "Explore Property Management"],
+] as const;
+const services = [
+  ["Property Sales & Acquisition", "Whether you're looking to acquire a property or bring one to market, discover a more considered approach to your buying or selling journey.", "Explore Property Sales & Acquisition"],
+  ["Property Development", "Have a property development opportunity or project in mind? Explore how we can support your development objectives and the journey towards bringing your plans to life.", "Explore Property Development"],
+  ["Property & Facility Management", "Managing a property involves more than simply owning it. Explore support for overseeing property responsibilities, facilities and ongoing management needs.", "Explore Property Management"],
+  ["Property Investment & Land Banking", "Considering property as part of your investment plans? Explore opportunities and discuss how they relate to your objectives and expectations.", "Explore Property Investment"],
+  ["Real Estate Consultancy", "Sometimes, the most important step is knowing what to consider before making a property decision. Explore how our real estate consultancy can help you assess your options.", "Explore Real Estate Consultancy"],
+] as const;
+const principles = [
+  ["Recognised", "Your goals, preferences and circumstances matter. We want to understand what you're actually looking for rather than treat every customer as another enquiry."],
+  ["Respected", "Your time, resources and decisions deserve thoughtful attention throughout your property journey."],
+  ["Reassured", "You should have the opportunity to understand the property, the relevant information and the decisions ahead of you."],
+  ["Relieved", "Property journeys can involve complicated decisions. We aim to make the process easier to understand and navigate."],
+  ["Rewarded", "The experience should deliver meaningful value beyond simply completing a transaction."],
+  ["Remembered", "Our relationship with you should not end when a transaction is complete."],
+] as const;
+const experience = [
+  ["Understand Your Goals", "We begin by understanding your needs, preferences and what a successful outcome looks like to you."],
+  ["Explore Your Options", "With a clearer understanding of your objectives, we help you explore relevant property opportunities, services or possible next steps."],
+  ["Make Informed Decisions", "Property decisions deserve careful consideration. We aim to give you the information and guidance needed to evaluate your options."],
+  ["Move Forward With Confidence", "When you're ready to proceed, we support your next steps and help you navigate the journey towards your intended outcome."],
+] as const;
+const faqs = [
+  ["What does Classy Homes do?", "Classy Homes provides real estate services spanning property buying and selling, property development, property management, investment opportunities and real estate consultancy.\n\nThe specific services available depend on the nature and location of your requirements."],
+  ["Can Classy Homes help me find a property?", "Yes. You can explore available property listings on our website or contact our team to discuss what you're looking for."],
+  ["Does Classy Homes work with property sellers?", "Yes. If you're considering selling a property, you can contact our team to discuss your property and explore the available options."],
+  ["Does Classy Homes offer property management?", "Property management is part of our service offering. Contact our team to discuss your property, requirements and the scope of support available."],
+  ["Can I approach Classy Homes about a property investment opportunity?", "Yes. You can contact our team to discuss your investment interests and explore relevant opportunities. Individual opportunities should be assessed carefully before making a decision."],
+  ["Where is Classy Homes located?", "Classy Homes is based in Port Harcourt, Rivers State. You can find our confirmed office location and contact details on this page."],
+  ["How do I get started?", "You can begin by exploring our available properties, learning about our services or telling us what you need through our enquiry form. Our team will review your request and get back to you."],
+] as const;
+
+const section = "section-pad border-b border-line";
+const wrap = "container-content";
+const card = "border border-line bg-white p-6";
+function Cards({ items }: { items: readonly (readonly [string, string])[] }) {
+  return <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-8">{items.map(([title, text]) => <article key={title} className={card}><h3 className="text-xl font-semibold mb-3">{title}</h3><p className="text-ink-soft">{text}</p></article>)}</div>;
+}
+
+export default function HomePage() {
+  const [activeFaq, setActiveFaq] = useState<number | null>(null);
+  useEffect(() => { persistAttribution(); }, []);
+  usePageMeta({ title: 'Classy Homes', description: 'A better property experience, built around you.', path: '/', noindex: true, canonicalOrigin: 'https://classyhomes.classygroups.com' });
+  return <main className="min-h-screen bg-ivory" data-page-id="homepage" data-page-version="COPY-HOME-001-v1.2">
+    <section id="home_hero" className={section}><div className={wrap}>
+      <p className="eyebrow">A BETTER WAY TO EXPERIENCE REAL ESTATE</p>
+      <h1 className="text-4xl sm:text-5xl font-semibold mt-4 mb-8">Make Better Property Decisions. Enjoy a Better Property Experience.</h1>
+      <div className="max-w-3xl space-y-4 text-ink-soft">
+        <p>Buying, selling, developing or investing in property shouldn't mean having to choose between getting the right outcome and receiving the experience you deserve.</p>
+        <p>At Classy Homes, we bring together property solutions, thoughtful guidance and a customer experience designed around what matters to you — helping you make more informed decisions and move forward with greater clarity and confidence.</p>
+        <p>Whether you're looking to buy a home, sell a property, explore investment opportunities or develop a property, you deserve both a better outcome and a better experience getting there.</p>
+      </div>
+    </div></section>
+    <section id="home_trust" className={section}><div className={wrap}><p className="eyebrow">THE PEOPLE AND EXPERIENCE BEHIND CLASSY HOMES</p><p className="mt-4 text-ink-soft">A property decision deserves a company you can learn about, evaluate and engage with confidently.</p></div></section>
+    <section id="home_journeys" className={section}><div className={wrap}><h2 className="text-3xl font-semibold">What Are You Looking to Achieve?</h2><p className="mt-4 text-ink-soft">Every property journey is different. Whether you already know what you want or you're still exploring your options, start with the journey that best describes your situation.</p><Cards items={journeys}/></div></section>
+    <section id="home_services" className={section}><div className={wrap}><h2 className="text-3xl font-semibold">Property Solutions Built Around What You Need.</h2><p className="mt-4 text-ink-soft">From finding the right property to developing, managing or investing in one, your requirements deserve more than a one-size-fits-all approach.</p><p className="mt-4 text-ink-soft">Explore the services we provide and discover how Classy Homes can support your property goals.</p><Cards items={services}/></div></section>
+    <section id="home_properties" className={section}><div className={wrap}><h2 className="text-3xl font-semibold">Find a Property That Fits Your Next Chapter.</h2><p className="mt-4 text-ink-soft">A property is more than an address. It can be the beginning of a new home, a business opportunity, an investment or a new direction.</p><p className="mt-4 text-ink-soft">Explore available properties and discover opportunities that align with what matters to you.</p></div></section>
+    <section id="home_why" className={section}><div className={wrap}>
+      <p className="eyebrow">A BETTER STANDARD FOR PROPERTY DECISIONS</p><h2 className="text-3xl font-semibold mt-4">Choosing a Real Estate Company Should Be About More Than What It Promises.</h2>
+      <div className="max-w-3xl mt-8 space-y-4 text-ink-soft">
+        <p>When people choose a real estate company, they often begin with the obvious things: the properties it advertises, the price it offers, how quickly it responds or how confidently it promises to help.</p><p>Those things may matter. But they don't always tell you what your experience will actually be like.</p>
+        <p>What happens when you need clearer information? When you have questions about documentation? When something needs to be explained? When your requirements are different from what was initially presented? Or when you need support beyond the first conversation?</p>
+        <p>A property decision is too important to be based on promises alone.</p><p>The better question is: What kind of experience, information and process can you expect from the people you choose to work with?</p>
+        <p>At Classy Homes, we believe a better property experience should be built around more than completing a transaction.</p><p>It should begin with understanding your needs, giving your decisions the attention they deserve and creating a process in which you feel properly considered.</p>
+      </div><h3 className="text-2xl font-semibold mt-8">A Customer Experience That Goes Beyond the Transaction</h3><Cards items={principles}/>
+      <Link to="/about" className="btn-primary inline-block mt-8">Discover the Classy Homes Experience</Link>
+    </div></section>
+    <section id="home_reviews" className={section}><div className={wrap}><p className="eyebrow">EXPERIENCES THAT SPEAK FOR THEMSELVES</p><h2 className="text-3xl font-semibold mt-4">Don't Just Take Our Word for It.</h2><p className="mt-4 text-ink-soft">A better property experience should be reflected in the experiences of the people who have worked with us.</p><p className="mt-4 text-ink-soft">Hear from customers who have engaged with Classy Homes and discover what their experiences have meant to them.</p></div></section>
+    <section id="home_experience" className={section}><div className={wrap}><h2 className="text-3xl font-semibold">A Better Property Experience Starts With Understanding You.</h2><p className="mt-4 text-ink-soft">No two property journeys are exactly alike. That's why we believe the experience should begin with understanding what you're trying to achieve — not simply showing you what's available.</p><Cards items={experience}/></div></section>
+    <section id="home_founder" className={section}><div className={wrap}><p className="eyebrow">THE VISION BEHIND CLASSY HOMES</p><h2 className="text-3xl font-semibold mt-4">Building Businesses People Would Want to Return To.</h2><div className="max-w-3xl mt-8 space-y-4 text-ink-soft"><p>For Perry Agada, the vision behind Classy Homes extends beyond helping people buy, sell or develop property.</p><p>It is rooted in a broader ambition: building businesses that customers would genuinely want to return to — businesses where the quality of the experience matters just as much as the service being provided.</p></div><Link to="/about" className="btn-primary inline-block mt-8">Discover the Story Behind Classy Homes</Link></div></section>
+    <section id="home_location" className={section}><div className={wrap}><p className="eyebrow">ROOTED IN PORT HARCOURT. CONNECTED TO YOUR PROPERTY GOALS.</p><h2 className="text-3xl font-semibold mt-4">Real Estate Support Across Port Harcourt and Rivers State.</h2><p className="mt-4 text-ink-soft">Classy Homes is based in Port Harcourt, Rivers State, and serves customers exploring property opportunities and real estate services across its operating areas.</p><p className="mt-4 text-ink-soft">Whether you're looking to buy, sell, invest, develop or manage property, speak with our team about your requirements and the locations we cover.</p></div></section>
+    <section id="home_faq" className={section}><div className={wrap}><h2 className="text-3xl font-semibold">Questions About Your Property Journey?</h2><p className="mt-4 text-ink-soft">Here are answers to some questions you may have as you explore Classy Homes.</p><div className="mt-8 space-y-3">{faqs.map(([q,a],i)=><div key={q} className={card}><button type="button" className="w-full text-left flex justify-between gap-4 font-semibold" aria-expanded={activeFaq===i} aria-controls={`home-faq-${i}`} onClick={()=>setActiveFaq(activeFaq===i?null:i)}>{q}<span aria-hidden="true">{activeFaq===i?'−':'+'}</span></button><div id={`home-faq-${i}`} hidden={activeFaq!==i} className="mt-4 text-ink-soft whitespace-pre-line">{a}</div></div>)}</div></div></section>
+    <section id="home_final" className={section}><div className={wrap}><h2 className="text-3xl font-semibold">Your Property Goals Deserve the Right Attention.</h2><p className="mt-4 text-ink-soft">Whether you're looking to buy, sell, develop, invest or manage property, the first step is understanding what matters to you.</p><p className="mt-4 text-ink-soft">Tell us what you're looking for, and let's explore how Classy Homes can help you move forward.</p></div></section>
+    <footer id="home_footer" className={section}><div className={wrap}><p className="text-2xl font-semibold">Classy Homes: A better property experience, built around you.</p><p className="mt-4 text-ink-soft">We believe every customer deserves to feel like royalty — through the respect, care, attention and value they receive throughout their property journey.</p><p className="mt-8">A Classy Group Company.</p></div></footer>
+  </main>;
+}
