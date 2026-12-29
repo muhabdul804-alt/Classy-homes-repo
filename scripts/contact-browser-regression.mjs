@@ -37,6 +37,12 @@ for(const viewport of [{width:390,height:844},{width:1280,height:800}]){
   assert.equal(await page.getByRole('button',{name:'Submit enquiry'}).isDisabled(),true);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  }
+ await page.goto('http://127.0.0.1:4173/contact/assessment?service=property_buying');
+ const propertyType=page.getByLabel(/^What type of property are you looking to buy\?/);
+ await propertyType.selectOption('Other');
+ await page.getByRole('textbox',{name:/^Please explain:/}).fill('STALE_TEST_VALUE');
+ await propertyType.selectOption('House');
+ assert.equal(await page.getByRole('textbox',{name:/^Please explain:/}).count(),0);
  await page.goto('http://127.0.0.1:4173/contact/assessment?service=real_estate_consultancy');
  await page.getByLabel(/^What property-related decision or question would you like guidance on\?/).selectOption({label:'Buying/selling decision'});
  const connection=page.getByLabel(/^Is this connected to a particular property or location\?/);
