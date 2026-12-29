@@ -7,7 +7,7 @@ Deno.serve(async req=>{
  if(!origin||req.headers.get('origin')!==origin)return respond(403,{error:'Forbidden'});
  if(req.method==='OPTIONS')return new Response(null,{status:204,headers:cors});
  if(req.method!=='POST')return respond(405,{error:'Method not allowed'});
- if(!Deno.env.get('TURNSTILE_SECRET_KEY')||!Deno.env.get('CONTACT_SUBMISSIONS_ENABLED'))return respond(503,{error:'Unavailable'});
+ if(!Deno.env.get('TURNSTILE_SECRET_KEY')||Deno.env.get('CONTACT_SUBMISSIONS_ENABLED')!=='true')return respond(503,{error:'Unavailable'});
  try{
   if(Number(req.headers.get('content-length')??0)>24000)return respond(413,{error:'Too large'});
   const raw=await req.text();if(raw.length>24000)return respond(413,{error:'Too large'});
