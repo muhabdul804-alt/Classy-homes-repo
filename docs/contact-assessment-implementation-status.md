@@ -4,15 +4,15 @@
 - Shared five-step assessment, eleven service paths, service preselection, retry-preserving client, confirmed-only success route and direct-entry guard.
 - QA migrations for intake, idempotency, notification/conversion outboxes, category mapping, restricted RPCs and atomic rate limiting. Rollback tests verified duplicate, conflict, notification eligibility, conversion, De Rawlings mapping and rate-limit reset. No test leads retained.
 - QA Edge Function deployed (version 6), with origin, Turnstile, rate limiting, approved service/question validation, required-answer checks, structured-choice validation and canonical retry hashing. Public submission remains disabled until required configuration is present.
-- Notification lease/retry migration applied to QA. Rollback regression verified exclusive leases, rejection of wrong tokens, backoff, retry, successful completion and no reclaim of sent messages. A disabled QA notification worker is staged with a Resend adapter (the existing email-record schema uses resend_id), approved Contact templates, provider idempotency and bounded requests. Provider choice and operational configuration are not verified; no delivery was activated. Template CI is pending after a dependency-install fix.
+- Notification lease/retry migration applied to QA. Rollback regression verified exclusive leases, rejection of wrong tokens, backoff, retry, successful completion and no reclaim of sent messages. A disabled QA notification worker is staged with a Resend adapter (the existing email-record schema uses resend_id), approved Contact templates, provider idempotency and bounded requests. Provider choice and operational configuration are not verified; no delivery was activated. Template CI passed after the dependency-install fix (run `52489336405`).
 - Contact-specific attribution and analytics are consent-gated. Withdrawal clears stored attribution and identifiers; no Contact conversion is sent to the De Rawlings tracking endpoint.
 - Server summary stores bounded prospect-reported evidence and the approved buyer hypothesis example only. Other paths remain manual-review, not scored or inferred.
-- Contact browser regression passed on commit `e536c862ed69e765b46a792fbfdaeb4e3f41b862` (run `52487219644`), covering general entry, all eleven service paths, consultancy conditional visibility/removal, mobile/desktop layout, review and direct thank-you guard. Website Quality also passed (run `52487221429`), including TypeScript and production build. Keyboard validation and step-focus regression coverage was added subsequently and requires its own CI result. These tests are not a live submission test.
+- Contact browser regression, Website Quality and notification template CI passed on commit `bf49a0273338da55ba3428a5895a4557acd71a1f` (runs `52489336630`, `52489336445`, `52489336405`). Browser coverage includes keyboard validation and focus, general entry, all eleven service paths, consultancy conditional visibility/removal, mobile/desktop layout, review and direct thank-you guard. These tests are not a live submission test.
 - Verified-safe public copy remains implemented; unverified contact channels, office details, FAQs and WhatsApp are withheld.
 
 ## Final acceptance remains open
-1. Run and inspect the browser CI result; execute keyboard, screen-reader and visual checks. Run a controlled QA end-to-end submission with approved Turnstile/origin/endpoint configuration, duplicate/retry and failure tests. Do not activate production from this checklist.
-2. Notification outbox has tested lease/retry primitives but no configured delivery worker. Provider, verified sender, monitored reply-to and internal recipient require operational confirmation. Verify actual delivery, retries, suppression and failure visibility.
+1. Execute remaining screen-reader and visual checks. Run a controlled QA end-to-end submission with approved Turnstile/origin/endpoint configuration, duplicate/retry and failure tests. Do not activate production from this checklist.
+2. Notification outbox has tested lease/retry primitives and a deployed but disabled delivery worker; no configured delivery provider or schedule is verified. Provider, verified sender, monitored reply-to and internal recipient require operational confirmation. Verify actual delivery, retries, suppression and failure visibility.
 3. CRM canonical mapping, full hypothesis coverage and global analytics/consent/retention rules belong to the deferred cross-page integration design. Contact does not claim these are complete. Preserve no-PII analytics and confirmed-lead-only conversion semantics.
 4. Legal/privacy review must establish acknowledgement wording, lawful basis, retention/deletion/access and operational ownership. Do not invent wording or retention periods.
 5. Homepage/About handoffs and global navigation/footer remain cross-page dependencies; wire only source-authorised CTAs after the shared journey is verified. Verified business facts and FAQ answers require owner evidence before publication.
@@ -20,3 +20,8 @@
 
 ## Source authority
 Contact package v1.1 FINAL APPROVED — LOCKED, CONV-CONTACT-001, COPY-CONTACT-002, TRACK-CONTACT-001 and QA-CONTACT-001. Package approval is not operational, publication or launch approval.
+
+## Latest QA verification
+- Confirmed both QA Edge Functions are deployed: intake v6 and notifications v2.
+- QA database has zero submission, notification and conversion rows after isolated tests.
+- Direct HTTP verification from the current execution environment was blocked by DNS resolution. No live endpoint or delivery claim is made.
