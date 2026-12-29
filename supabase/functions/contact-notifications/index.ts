@@ -2,7 +2,7 @@ import {createClient} from 'npm:@supabase/supabase-js@2.57.4';
 const labels:Record<string,string>={property_buying:'Property Buying',property_selling:'Property Selling',distress_property_buying:'Distress Property Buying',distress_property_selling:'Distress Property Selling',property_development:'Property Development',smart_homes:'Smart Homes',facility_management:'Facility Management',land_banking:'Land Banking',investment_consultancy:'Investment Consultancy',property_letting:'Property Letting',real_estate_consultancy:'Real Estate Consultancy',unsure:"I'm not sure"};
 const clean=(v:unknown)=>String(v??'').replace(/[\r\n\t]+/g,' ').trim();
 const lines=(v:unknown)=>Array.isArray(v)?v.map(clean).join('\n'):'';
-function message(row:Record<string,any>,type:string,replyEnabled:boolean){
+export function message(row:Record<string,any>,type:string,replyEnabled:boolean){
  const name=clean(row.contact_name),service=labels[row.service];if(!service)throw Error('invalid_service');
  if(type==='prospect_confirmation'){
   const greeting=name.split(/\s+/)[0];
@@ -28,7 +28,7 @@ function message(row:Record<string,any>,type:string,replyEnabled:boolean){
   'Please review the submitted information and decide the appropriate handling action in line with current Classy Homes processes. The recommendation is advisory; verify relevant details with the prospect before making commitments.'
  ].join('\n\n')};
 }
-Deno.serve(async req=>{
+if(import.meta.main)Deno.serve(async req=>{
  if(req.method!=='POST')return new Response(null,{status:405});
  const secret=Deno.env.get('CONTACT_NOTIFICATION_WORKER_SECRET');
  if(!secret||req.headers.get('authorization')!=='Bearer '+secret)return new Response(null,{status:401});
@@ -47,7 +47,7 @@ Deno.serve(async req=>{
    const prospect=job.message_type==='prospect_confirmation';const to=prospect?row.contact_detail:recipient;
    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)){code='invalid_recipient';throw Error(code);}
    const m=message(row,job.message_type,replyEnabled);
-   const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json','Idempotency-Key':'contact-'+job.id},body:JSON.stringify({from:sender,to:[to],subject:m.subject,text:m.text,...(replyEnabled?{reply_to:reply}:{}),tags:[{name:'contact_message_type',value:job.message_type}]})});
+   const response=await fetch('https://api.resend.com/emails',{signal:AbortSignal.timeout(15000),method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json','Idempotency-Key':'contact-'+job.id},body:JSON.stringify({from:sender,to:[to],subject:m.subject,text:m.text,...(replyEnabled?{reply_to:reply}:{}),tags:[{name:'contact_message_type',value:job.message_type}]})});
    ok=response.ok;code=response.status===429?'provider_rate_limited':response.status>=400&&response.status<500?'provider_rejected':'provider_unavailable';
   }catch{}
   const finish=await db.rpc('contact_finish_notification',{p_id:job.id,p_lease:job.lease_token,p_sent:ok,p_error_code:ok?null:code});
