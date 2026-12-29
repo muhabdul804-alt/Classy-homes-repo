@@ -4,7 +4,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const axeSource=require.resolve('axe-core/axe.min.js');
-async function audit(page,label){await page.addScriptTag({path:axeSource});const result=await page.evaluate(async()=>window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));await writeFile(`artifacts/contact-browser/axe-${label}.json`,JSON.stringify(result,null,2));assert.deepEqual(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})),[],`axe violations on ${label}`);}
+async function audit(page,label){await page.addScriptTag({path:axeSource});const result=await page.evaluate(async()=>window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));await writeFile(`artifacts/contact-browser/axe-${label}.json`,JSON.stringify(result,null,2));assert.deepEqual(result.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,html:n.html,summary:n.failureSummary}))})),[],`axe violations on ${label}`);}
 await mkdir('artifacts/contact-browser',{recursive:true});
 const browser=await chromium.launch();
 const paths=['property_buying','property_selling','distress_property_buying','distress_property_selling','property_development','smart_homes','facility_management','land_banking','investment_consultancy','property_letting','real_estate_consultancy'];
