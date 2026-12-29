@@ -9,9 +9,10 @@ create table if not exists public.seller_assessments (
  created_at timestamptz not null default now()
 );
 alter table public.seller_assessments enable row level security;
-revoke all on public.seller_assessments from anon, authenticated;
+revoke all on public.seller_assessments from public, anon, authenticated;
+grant select, insert on public.seller_assessments to service_role;
 create or replace function public.submit_seller_assessment(p_key uuid,p_hash text,p_context text,p_answers jsonb,p_privacy_version text)
-returns uuid language plpgsql security definer set search_path=public,pg_temp as $$
+returns uuid language plpgsql security invoker set search_path=public,pg_temp as $$
 declare v_id uuid; v_hash text;
 begin
  insert into public.seller_assessments(idempotency_key,payload_hash,context,answers,privacy_version)
