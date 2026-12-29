@@ -10,10 +10,10 @@ const uncertain=['What are you still defining?','Where would you like guidance?'
 const distressProperty=['Available property details, source/listing and asking price','Seller circumstances/authority information if known','Documentation status and known obligations','Concerns and reasons for considering it'];
 const distressUnknown=['What is known about the opportunity?','What is unknown?','What prompted your interest?'];
 const input='w-full p-3 border border-line mt-2';
-export default function BuyerAssessment(){
+export default function BuyerAssessment({distressIntent=false}:{distressIntent?:boolean}){
  const [params]=useSearchParams(),navigate=useNavigate(),heading=useRef<HTMLHeadingElement>(null),errorRef=useRef<HTMLParagraphElement>(null);
  const [step,setStep]=useState(1),[path,setPath]=useState(params.get('intent')==='distress'?'distress':''),[state,setState]=useState(''),[answers,setAnswers]=useState<Answers>({}),[name,setName]=useState(''),[email,setEmail]=useState(''),[phone,setPhone]=useState(''),[channel,setChannel]=useState(''),[marketing,setMarketing]=useState(false),[error,setError]=useState('');
- useEffect(()=>{heading.current?.focus();},[step]);useEffect(()=>{if(error)errorRef.current?.focus();},[error]);
+ useEffect(()=>{heading.current?.focus();},[step]);useEffect(()=>{if(distressIntent){setPath('distress');setState('');setStep(1);}},[distressIntent]);useEffect(()=>{if(error)errorRef.current?.focus();},[error]);
  const fields=path==='distress'?(state===distress[0]?search:state===distress[4]?distressUnknown:distressProperty):([normal[0],normal[1]].includes(state)?property:state===normal[2]?search:uncertain);
  const field=(q:string)=><label className="block" key={q}>{q}<textarea rows={2} maxLength={1000} className={input} value={answers[q]??''} onChange={e=>setAnswers(a=>({...a,[q]:e.target.value}))}/></label>;
  function next(){setError('');if(step===1&&!path){setError('Select a buying situation.');return;}if(step===3&&!state){setError('Select the option that best describes your situation.');return;}if(step===5&&(!name.trim()||!/^\S+@\S+\.\S+$/.test(email)||!phone.trim()||!channel)){setError('Enter your name, valid email, phone and preferred contact channel.');return;}setStep(s=>Math.min(5,s+1));}
