@@ -1,6 +1,6 @@
 import type {BuyerAcquisition} from './buyer-attribution';
 type Payload={pathway:string;answers:Record<string,unknown>;sourceContext:{page:string;cta:string;acquisition:BuyerAcquisition}};
-const config={enabled:import.meta.env.VITE_BUYER_SUBMISSION_ENABLED==='true',siteKey:import.meta.env.VITE_BUYER_TURNSTILE_SITE_KEY||'',noticeVersion:import.meta.env.VITE_BUYER_PRIVACY_VERSION||'',noticeUrl:import.meta.env.VITE_BUYER_PRIVACY_URL||'',noticeAcknowledgement:import.meta.env.VITE_BUYER_PRIVACY_ACK||''};
+const config={enabled:import.meta.env.VITE_BUYER_SUBMISSION_ENABLED==='true',siteKey:import.meta.env.VITE_BUYER_TURNSTILE_SITE_KEY||'',noticeVersion:import.meta.env.VITE_BUYER_PRIVACY_VERSION||'',noticeUrl:import.meta.env.VITE_BUYER_PRIVACY_URL||'https://classyhomes.classygroups.com/privacy-policy',noticeAcknowledgement:import.meta.env.VITE_BUYER_PRIVACY_ACK||''};
 export const buyerSubmissionReady=config.enabled&&!!config.siteKey&&!!config.noticeVersion&&!!config.noticeAcknowledgement&&/^https:\/\//.test(config.noticeUrl);
 export const buyerPublicConfig=config;
 export async function submitBuyer(payload:Payload,botToken:string,key:string){
