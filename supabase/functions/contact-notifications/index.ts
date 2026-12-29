@@ -4,7 +4,7 @@ const clean=(v:unknown)=>String(v??'').replace(/[\r\n\t]+/g,' ').trim();
 const lines=(v:unknown)=>Array.isArray(v)?v.map(clean).join('\n'):'';
 const record=(v:unknown):Record<string,unknown>=>v&&typeof v==='object'&&!Array.isArray(v)?v as Record<string,unknown>:{};
 export function message(row:Record<string,unknown>,type:string,replyEnabled:boolean){
- const name=clean(row.contact_name),service=labels[row.service];if(!service)throw Error('invalid_service');
+ const name=clean(row.contact_name),service=labels[String(row.service??'')];if(!service)throw Error('invalid_service');
  if(type==='prospect_confirmation'){
   const greeting=name.split(/\s+/)[0];
   return {subject:"We've received your enquiry — Classy Homes",text:[
@@ -15,7 +15,7 @@ export function message(row:Record<string,unknown>,type:string,replyEnabled:bool
    'Thank you for considering Classy Homes. Every property decision deserves care and attention, and we appreciate the opportunity to understand what you need.','Classy Homes'].join('\n\n')};
  }
  if(type!=='internal_review')throw Error('invalid_type');
- const s=row.qualification_summary??{},source=row.source_context??{};
+ const s=record(row.qualification_summary),source=record(row.source_context);
  const hypotheses=Array.isArray(s.hypotheses)?s.hypotheses.map((item:unknown)=>{const h=record(item);const evidence=Array.isArray(h.evidence)?h.evidence:[];return [clean(h.hypothesis),'Evidence: '+evidence.map((entry:unknown)=>{const e=record(entry);return clean(e.question)+': '+clean(e.answer)}).join('; '),'Confidence: '+clean(h.confidence),'Limitations: '+lines(h.limitations)].join('\n')}).join('\n\n'):'';
  return {subject:'New '+service+' enquiry — '+name+' — '+row.id,text:[
   'A new enquiry has been successfully created through the Classy Homes assessment.',
