@@ -45,14 +45,14 @@ const faqs = [
 const section = "section-pad border-b border-line";
 const wrap = "container-content";
 const card = "border border-line bg-white p-6";
-function Cards({ items }: { items: readonly (readonly [string, string])[] }) {
+function Cards({ items }: { items: readonly (readonly [string, string, ...string[]])[] }) {
   return <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-8">{items.map(([title, text]) => <article key={title} className={card}><h3 className="text-xl font-semibold mb-3">{title}</h3><p className="text-ink-soft">{text}</p></article>)}</div>;
 }
 
 export default function HomePage() {
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
   useEffect(() => { persistAttribution(); }, []);
-  usePageMeta({ title: 'Classy Homes', description: 'A better property experience, built around you.', path: '/', noindex: true, canonicalOrigin: 'https://classyhomes.classygroups.com' });
+  usePageMeta({ title: 'Classy Homes | Real Estate Company in Port Harcourt', description: 'Discover Classy Homes, a real estate company in Port Harcourt offering property solutions for buying, selling, investment, development and management.', exactTitle: true, path: '/', noindex: true, canonicalOrigin: 'https://classyhomes.classygroups.com' });
   return <main className="min-h-screen bg-ivory" data-page-id="homepage" data-page-version="COPY-HOME-001-v1.2">
     <section id="home_hero" className={section}><div className={wrap}>
       <p className="eyebrow">A BETTER WAY TO EXPERIENCE REAL ESTATE</p>
