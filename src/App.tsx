@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useLocation } from 'react-router-dom';
 import HomePage from '@/pages/HomePage';
 import AboutPage from '@/pages/AboutPage';
 import BuyerPage from '@/pages/BuyerPage';
@@ -21,6 +21,8 @@ import SiteFooter from '@/components/SiteFooter';
 import ConsentManager from '@/components/ConsentManager';
 
 export default function App() {
+  const location = useLocation();
+  const publicRoute = !location.pathname.startsWith('/admin');
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
@@ -42,7 +44,7 @@ export default function App() {
       <Route path="/admin/manager" element={<ManagerWorkspace />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
-    <SiteFooter />
-    <ConsentManager />
+    {publicRoute && <SiteFooter />}
+    {publicRoute && <ConsentManager />}
   );
 }
