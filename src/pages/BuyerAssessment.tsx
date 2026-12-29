@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react';
-import {useNavigate,useSearchParams} from 'react-router-dom';
+import {useSearchParams} from 'react-router-dom';
 type Answers=Record<string,string>;
 const normal=['I have a specific property in mind','I have a shortlist of properties','I want help finding suitable properties','I am still defining what I need / not sure yet'];
 const distress=['Looking for urgent-sale/below-market opportunities','Identified a specific urgent-sale property','Someone offered a discounted property','Evaluating an opportunity and needing help understanding it','Other relevant circumstances'];
@@ -11,7 +11,7 @@ const distressProperty=['Available property details, source/listing and asking p
 const distressUnknown=['What is known about the opportunity?','What is unknown?','What prompted your interest?'];
 const input='w-full p-3 border border-line mt-2';
 export default function BuyerAssessment({distressIntent=false}:{distressIntent?:boolean}){
- const [params]=useSearchParams(),navigate=useNavigate(),heading=useRef<HTMLHeadingElement>(null),errorRef=useRef<HTMLParagraphElement>(null);
+ const [params]=useSearchParams(),heading=useRef<HTMLHeadingElement>(null),errorRef=useRef<HTMLParagraphElement>(null);
  const [step,setStep]=useState(1),[path,setPath]=useState(params.get('intent')==='distress'?'distress':''),[state,setState]=useState(''),[answers,setAnswers]=useState<Answers>({}),[name,setName]=useState(''),[email,setEmail]=useState(''),[phone,setPhone]=useState(''),[channel,setChannel]=useState(''),[marketing,setMarketing]=useState(false),[error,setError]=useState('');
  useEffect(()=>{heading.current?.focus();},[step]);useEffect(()=>{if(distressIntent){setPath('distress');setState('');setStep(1);}},[distressIntent]);useEffect(()=>{if(error)errorRef.current?.focus();},[error]);
  const fields=path==='distress'?(state===distress[0]?search:state===distress[4]?distressUnknown:distressProperty):([normal[0],normal[1]].includes(state)?property:state===normal[2]?search:uncertain);
