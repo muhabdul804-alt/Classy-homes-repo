@@ -70,7 +70,7 @@ const services = [
   {
     "name": "PROPERTY SELLING",
     "q": "Looking to sell your property?",
-    "body": "Putting your property on the market is only the beginning. You also want to attract serious interest, understand the offers you receive and know what's happening throughout the selling process. A successful <PARSED TEXT FOR PAGE: 20 / 71> sale is about more than getting enquiries. It's about finding a suitable buyer and moving towards an agreement that works for you.",
+    "body": "Putting your property on the market is only the beginning. You also want to attract serious interest, understand the offers you receive and know what's happening throughout the selling process. A successful sale is about more than getting enquiries. It's about finding a suitable buyer and moving towards an agreement that works for you.",
     "bullets": [
       "How your property is presented and positioned.",
       "How interested buyers are reached and engaged.",
@@ -177,7 +177,7 @@ const services = [
     "body": "Finding a property is only part of the decision. You also want to know whether it suits your needs, what it will really cost and whether the terms work for your circumstances. The advertised rent is important, but it shouldn't be the only thing you consider.",
     "bullets": [
       "Location and access to the places that matter to you.",
-      "The property's condition, facilities and suitability. <PARSED TEXT FOR PAGE: 23 / 71>",
+      "The property's condition, facilities and suitability.",
       "The total costs involved—not just the rent.",
       "The proposed duration, payment arrangements and tenancy terms.",
       "Whether the property fits your intended use and occupancy needs."
@@ -209,7 +209,7 @@ const faqs = [
   ],
   [
     "Can I buy or sell a distressed property through Classy Homes?",
-    "We provide separate pathways for people interested in acquiring distressed properties and owners who need to sell under pressing circumstances. Each situation requires its own assessment. <PARSED TEXT FOR PAGE: 24 / 71>"
+    "We provide separate pathways for people interested in acquiring distressed properties and owners who need to sell under pressing circumstances. Each situation requires its own assessment."
   ],
   [
     "Are smart homes part of Classy Homes' property development?",
