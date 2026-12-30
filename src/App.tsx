@@ -39,6 +39,8 @@ export default function App() {
       <Route path="/contact/assessment" element={<ContactAssessmentPage />} />
       <Route path="/gde" element={<GdePage />} />
       <Route path="/gde/de-rawlings" element={<PropertyPage />} />
+      <Route path="/thank-you" element={<ThankYouPage />} />
+      {/* Legacy inspection confirmation URL remains a compatibility alias. */}
       <Route path="/gde/de-rawlings/thank-you" element={<ThankYouPage />} />
       <Route path="/admin" element={<AdminAuthPage />} />
       <Route path="/admin/control-center" element={<AdminControlCenter />} />
