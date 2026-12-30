@@ -7,12 +7,12 @@ begin
  if not found then return null; end if;
  update public.buyer_notification_outbox set status='processing',lease_token=p_token,claimed_at=now(),attempts=attempts+1 where id=v_row.id returning * into v_row;
  select * into v_assessment from public.buyer_assessments where id=v_row.assessment_id;
- return jsonb_build_object('id',v_row.id,'kind',v_row.notification_kind,'attempts',v_row.attempts,'assessment',jsonb_build_object('id',v_assessment.id,'pathway',v_assessment.pathway,'answers',v_assessment.answers,'sourceContext',v_assessment.source_context,'consentAt',v_assessment.consent_at,'noticeVersion',v_assessment.consent_notice_version,'marketingConsent',v_assessment.marketing_consent));
+ return jsonb_build_object('id',v_row.id,'kind',v_row.notification_kind,'attempts',v_row.attempts,'assessment',jsonb_build_object('id',v_assessment.id,'pathway',v_assessment.pathway,'answers',v_assessment.answers));
 end $$;
 create or replace function public.finish_buyer_notification(p_id uuid,p_token uuid,p_status text,p_code text default null,p_receipt text default null) returns boolean language plpgsql security invoker set search_path=public as $$
 begin
  if p_status not in ('sent','retry','failed') then raise exception 'invalid status'; end if;
- update public.buyer_notification_outbox set status=case when p_status='retry' and attempts<3 then 'pending' when p_status='sent' then 'sent' else 'failed' end,next_attempt_at=case when p_status='retry' and attempts<3 then now()+interval '5 minutes' end,failure_code=p_code,provider_receipt=p_receipt,lease_token=null where id=p_id and status='processing' and lease_token=p_token;
+ update public.buyer_notification_outbox set status=case when p_status='retry' and attempts<3 then 'pending' when p_status='sent' then 'sent' else 'failed' end, next_attempt_at=case when p_status='retry' and attempts<3 then now()+interval '5 minutes' end, failure_code=p_code,provider_receipt=p_receipt,lease_token=null where id=p_id and status='processing' and lease_token=p_token;
  return found;
 end $$;
 revoke all on function public.claim_buyer_notification(uuid),public.finish_buyer_notification(uuid,uuid,text,text,text) from public,anon,authenticated;
