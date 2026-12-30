@@ -537,3 +537,22 @@ Contact v1.1 explicitly leaves open: production domain and final Contact URL con
 5. Map every cross-page requirement to its source IDs and to WCD/CPD records; add any missing package-derived decisions without duplicating page-specific rules.
 6. Complete shared form/conversion, attribution/event, consent/privacy, CRM/Control Center, notification and operational ownership matrices.
 7. Preserve all remaining source conflicts, missing evidence and implementation discrepancies; no item becomes approved merely through consolidation.
+
+
+## Reconciliation pass 4 — implementation audit and controlled correction (30 December 2026)
+
+Evidence inspected: current branch source files src/App.tsx, src/pages/{HomePage,AboutPage,ServicesPage,BuyerPage,SellerPage,GdePage,PropertyPage,ThankYouPage}.tsx, src/components/InspectionModal.tsx, src/lib/{seo,tracking}.ts, public/sitemap.xml, and the existing governing/package records. This is a focused source-code audit, not a full rendered-page, production, exact-copy or accessibility certification.
+
+| Audit item | Source evidence | Implementation finding / disposition |
+|---|---|---|
+| Public route inventory | src/App.tsx | Existing routes: /, /about, /services, /services/buyer-page, /services/buyer-page/thank-you, /services/seller-page, /contact, /contact/assessment, /contact/assessment/thank-you, /gde, /gde/de-rawlings. No /properties or Seller confirmation route is registered. |
+| Inspection confirmation | Owner-reconfirmed route in section 6 | Corrected form navigation and thank-you canonical to /thank-you. Retained the former nested route as a compatibility alias to avoid breaking existing links; both render the same confirmation component. Verify reference query and submission path in browser QA. |
+| Seller assessment | src/pages/SellerPage.tsx | Successful submission currently shows a reference inline; no Seller confirmation route is registered. Verify the standalone Seller conversion specification before changing this behaviour. |
+| Deferred Properties | src/pages/BuyerPage.tsx | Active Property Opportunities CTA points to /properties, which has no route. Existing approved copy is retained; do not silently redirect or replace it. Requires a controlled CTA disposition or an authorised Properties implementation. |
+| About property CTAs | src/pages/AboutPage.tsx | Both Explore Properties links currently target /gde. Verify against approved destination and property scope; GDE is not the general Properties page. |
+| SEO launch gate | src/lib/seo.ts, public/sitemap.xml | Shared SEO helper intentionally emits noindex pending launch authorisation. About/Home/Services/Buyer/Seller source calls also request noindex. Do not remove this staging guard without controlled release configuration; audit page metadata, canonical, structured data and sitemap separately. |
+| Analytics/consent | src/lib/tracking.ts | Shared event delivery and attribution are gated by analytics consent; verify payload allowlist, purpose mapping and provider configuration separately. No inference of production activation. |
+| Exact-copy integrity | src/pages/ServicesPage.tsx | At least one public string contains a literal parsed-page marker (<PARSED TEXT FOR PAGE: 24 / 71>). Confirm all affected occurrences against approved copy sources before correction; marker is an implementation defect, not approved copy. |
+| Runtime and accessibility | Source inspection only | Browser, screen-reader, live endpoint, external provider and production verification remain unverified in this pass. CI results must be tied to the correction commit. |
+
+Correction commits: 76161811bbc72925b064366bb82afd07209fa0e0 (route), 075e1560a67100ab77094d6a472fea4cfffd17de (submission navigation), be2e5a37b0f15cce9069fa1ac4905acdf9b6ed5a (confirmation canonical). The register remains a draft; this pass does not supersede governing source documents or certify the full implementation.
