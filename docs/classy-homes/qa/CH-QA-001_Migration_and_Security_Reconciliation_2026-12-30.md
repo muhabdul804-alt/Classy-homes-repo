@@ -1,0 +1,96 @@
+# Classy Homes — QA migration and security reconciliation
+
+**Date:** 30 December 2026  
+**Branch:** `implementation/remaining-website-pages`  
+**Environment:** Classy Homes QA only  
+**Status:** Evidence checkpoint; production migration and activation remain blocked.
+
+## 1. Repository-to-QA migration mapping
+
+Matching uses the semantic migration-name suffix, not version equality. A match confirms history correspondence only; it does not prove SQL byte equality or replayability.
+
+| Repository path | Applied QA version |
+|---|---|
+| `supabase/migrations/202612290001_contact_assessment_intake.sql` | `20261229081711` |
+| `supabase/migrations/202612290001_seller_assessment.sql` | `20261229132426` |
+| `supabase/migrations/202612290002_contact_intake_rpc.sql` | `20261229081713` |
+| `supabase/migrations/202612290002_seller_review.sql` | `20261229132515` |
+| `supabase/migrations/202612290003_contact_conversion_outbox.sql` | `20261229081715` |
+| `supabase/migrations/202612290003_seller_notification_worker.sql` | `20261229132627` |
+| `supabase/migrations/202612290004_contact_category_on_insert.sql` | `20261229081737` |
+| `supabase/migrations/202612290004_contact_category_trigger.sql` | **UNMAPPED** |
+| `supabase/migrations/202612290004_seller_attribution.sql` | `20261229132736` |
+| `supabase/migrations/202612290005_contact_trigger_privileges.sql` | `20261229081811` |
+| `supabase/migrations/202612290005_seller_queue_attribution.sql` | `20261229132850` |
+| `supabase/migrations/202612290006_contact_rate_limit.sql` | `20261229082127` |
+| `supabase/migrations/202612290007_contact_notification_leases.sql` | `20261229090912` |
+| `supabase/migrations/202612290008_contact_conversion_consent.sql` | `20261229092550` |
+| `supabase/migrations/202612290009_contact_exhausted_leases.sql` | `20261229095648` |
+| `supabase/migrations/20261229123000_buyer_notification_delivery_leases.sql` | `20261229122950` |
+| `supabase/migrations/20261229124000_buyer_assessment_crm_queue.sql` | `20261229123403` |
+| `supabase/migrations/20261229130000_buyer_notification_submission_timestamp.sql` | `20261229125626` |
+| `supabase/migrations/20261229160518_seller_privacy_acknowledgement.sql` | `20261229160518` |
+| `supabase/migrations/20261229160538_seller_queue_privacy_metadata.sql` | `20261229160538` |
+
+### Findings
+
+1. Five repository version prefixes are duplicated across Contact and Seller files: `202612290001`–`202612290005`. A clean migration runner may reject duplicate versions or apply an ambiguous order. Do not treat the repository sequence as a reproducible production baseline.
+2. `202612290004_contact_category_trigger.sql` has no matching QA history record. It defines a second category trigger, whereas QA currently contains only the earlier `contact_assign_service_category` trigger. It must not be replayed as an independently approved migration. Determine whether it is a duplicate implementation and preserve the authoritative existing trigger before changing migration history.
+3. Buyer lease, CRM queue and submission-timestamp migrations have matching semantic names but different repository and QA version identifiers. Historical applied migrations must not be renamed or rewritten in place.
+4. The QA migration history contains entries not represented by the changed repository migration files in this branch comparison, including foundational migrations and the following Buyer migrations. These require source-path/hash reconciliation before a clean replay claim.
+
+## 2. QA history entries not mapped by the changed repository migration paths
+
+| QA version | Recorded migration name |
+|---|---|
+| `20261218104310` | `20261218104310_0001_foundation_roles_accounts` |
+| `20261218104404` | `20261218104404_0002_crm_core` |
+| `20261218104425` | `20261218104425_0003_property_inventory` |
+| `20261218104437` | `20261218104437_0004_tracking_attribution` |
+| `20261218104447` | `20261218104447_0005_inspections` |
+| `20261218104458` | `20261218104458_0006_notifications_health_settings` |
+| `20261218104512` | `20261218104512_0007_seed_and_lead_capture` |
+| `20261218104559` | `20261218104559_0008_storage_buckets` |
+| `20261218111418` | `20261218111418_20261218113000_0009_lead_dedupe_claims` |
+| `20261218111623` | `20261218111623_20261218120000_0010_backfill_lead_trigger_split` |
+| `20261218112027` | `20261218112027_20261218120500_0011_phase11_workspace_backend` |
+| `20261218112559` | `20261218112559_20261218130000_0012_function_hardening` |
+| `20261218112647` | `20261218112647_20261218131000_0013_revoke_role_table_grants` |
+| `20261228090000` | `20261228090000_0014_fail_closed_lead_claims` |
+| `20261228100000` | `20261228100000_0015_atomic_capture_and_manual_registration` |
+| `20261228110000` | `20261228110000_0016_manager_lead_advance` |
+| `20261228120000` | `20261228120000_0017_manual_registration_provenance` |
+| `20261228130000` | `20261228130000_0018_identity_and_opportunity_foundation` |
+| `20261228140000` | `20261228140000_0019_provenance_and_merge_bypass_hardening` |
+| `20261228150000` | `20261228150000_0020_opportunity_workflow` |
+| `20261228160000` | `20261228160000_0021_staff_followup` |
+| `20261228170000` | `20261228170000_0022_unify_followups` |
+| `20261229113559` | `buyer_assessment_qa_storage` |
+| `20261229115207` | `buyer_atomic_submission_qa` |
+| `20261229123228` | `buyer_notification_claim_full_assessment` |
+
+The branch comparison only covers changes relative to `main`; this table does not assert that a foundational file is absent from the repository. It establishes that its source and hash were not reconciled in this pass.
+
+## 3. Read-only QA security evidence
+
+- RLS was enabled on all seven directly inspected assessment/outbox tables: Buyer assessments; Contact submissions, notification outbox and conversion outbox; Seller assessments, notification outbox and reviews.
+- QA trigger inventory contained one Contact category trigger, one Contact conversion enqueue trigger and one Seller notification enqueue trigger.
+- Supabase Security Advisor returned 12 informational RLS-without-policy findings for private intake/outbox/claim tables, 16 warnings for authenticated-executable SECURITY DEFINER functions, and one leaked-password-protection configuration warning.
+- Buyer and Seller assessment queue/review RPCs inspected in QA explicitly require authenticated identity plus `lead.view` or `lead.advance`. Authenticated execution is therefore intentional for these RPCs, subject to preserving their capability checks. Other advisor-listed RPCs require individual authorization review; do not blindly revoke their execution grants.
+- The leaked-password-protection warning is not closed by this evidence. Verify and enable the supported Auth setting in QA, then separately verify production configuration before release.
+
+## 4. Route evidence
+
+The inspection modal redirects to canonical `/thank-you?ref=...`; `/thank-you` is registered. A legacy/nested `/gde/de-rawlings/thank-you` route also remains registered and renders the same page. No route removal or redirect change was made without source-controlled approval.
+
+## 5. Required next steps before production migration
+
+1. Inventory every repository migration on the exact release branch, including files already present on main, and compute content hashes.
+2. Recover the exact applied SQL or migration artifacts for every QA history entry; record semantic name, version, hash and dependency order. Mark unrecoverable SQL as a release blocker rather than inferring equivalence.
+3. Establish a clean, isolated replay baseline with unique ordered migration versions. Preserve historical QA history; use a reviewed forward-only reconciliation strategy rather than editing applied migration records.
+4. Remove or formally classify the unmapped duplicate category-trigger migration only after confirming the current trigger definition and required behavior. Verify exactly one category trigger after replay.
+5. Run database tests and security/permission tests against the clean replay, including concurrent idempotency, notification leases, capability-denied access and RLS.
+6. Re-run Supabase Security Advisor and record disposition for every warning. Confirm Auth leaked-password protection in QA and production.
+7. Verify deployment configuration, challenge, origins, notification credentials and delivery independently; no production flags or secrets were changed in this pass.
+
+**No merge, production migration, deployment or submission activation is authorised by this checkpoint.**
