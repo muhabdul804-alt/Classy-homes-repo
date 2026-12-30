@@ -651,3 +651,23 @@ Disposition:
 - CI for 026d750 was queued at first check; do not mark latest head verified until all seven runs complete.
 
 Roadmap transition: continue CH-WRR-001 Phase 4 (copy, positioning, claims and evidence) and Phase 5 (conversion, forms and notifications) in parallel with the source-integrity reconciliation. Then Phase 6 property inventory/Control Center, Phase 7 tracking/analytics/CRM, Phase 8 technical/security/accessibility QA, Phase 9 final CH-DEC-001 integration and controlled approval, and Phase 10 release readiness/production verification.
+
+
+### Phase 4–8 parallel reconciliation checkpoint — 30 December 2026
+
+Baseline: 026d750c873b8af925beaa024d2c3c2fe504d052 passed all seven workflows, including the previously pending Buyer and Contact browser checks.
+
+Phase 4 (copy, positioning, claims and evidence): inspected current Buyer, Contact, Services, GDE and De Rawlings implementation alongside approved source evidence. Homepage COPY-HOME-001 v1.2 explicitly restricts trust indicators to verified evidence; preserve the existing external dependency for reviews, credentials and media. No new public copy or unsupported business claim was introduced. Exact paragraph-level reconciliation of every page remains open.
+
+Phase 5 (conversion, forms and notifications): Contact assessment has five stages, answer review/edit controls, challenge gating, receipt validation and confirmed thank-you navigation. Buyer assessment and Seller assessment remain configuration-gated; no production submission activation is implied. The De Rawlings inspection flow retains its approved route. The known De Rawlings cumulative pre-submission review/edit enhancement remains deferred post-launch, not silently marked complete.
+
+Phase 6 (inventory and Control Center): App registers protected Admin and Manager routes. Admin implementation reads contacts, leads, inspections and tracking events; Manager workspace contains permission-sensitive functionality. Full inventory, role-permission and live-data acceptance remain open. No verified property media or inventory data was fabricated.
+
+Phase 7 (tracking, analytics and CRM): identified and corrected two actual tracking defects:
+- 211c30c9f4abe994187c6e6db51ac25c2b321453 moved De Rawlings WhatsApp handoff tracking out of the URL-rendering helper and onto actual anchor clicks. The first correction introduced duplicate JSX onClick attributes on four links, caught by CI (TS17001). It was not accepted.
+- a2a85c9ce9fea52ea5f3c8e1b679232299d21788 gates GDE journey creation on analytics consent and removes the journey-key misuse as navigationSource. This prevents pre-consent journey storage and preserves the tracking payload's actual journey identity separately.
+- 6bceac317061d080545a8ad1c53e9a350e8abdaf composes the WhatsApp handoff and contextual event handlers into a single onClick per affected anchor, preserving both events only on actual clicks. Latest CI must pass before acceptance.
+
+Phase 8 (technical, security and accessibility): inspected shared consent gating, Contact receipt handling, protected admin routing and Services approved heading semantics. Automated regression evidence is necessary but does not replace manual assistive-technology, production configuration or delivery verification. Latest code correction is pending CI at this checkpoint.
+
+Phase 9/10: not complete. Final controlled decision integration, owner approval, live production credentials, production delivery and release verification remain explicit gates. Do not equate branch CI success with production readiness.
