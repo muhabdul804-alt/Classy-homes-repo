@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AboutReview } from '@/components/CustomerReviews';
 import { ABOUT } from '@/content/about';
 import { persistAttribution } from '@/lib/tracking';
 import { usePageMeta } from '@/lib/seo';
@@ -38,7 +39,7 @@ export default function AboutPage() {
           {index === 2 && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-8">{ABOUT.services.map(([name, text]) => <article key={name} data-service-id={name} className="bg-white border border-line p-6"><h3 className="font-semibold text-xl mb-3">{name}</h3><p className="text-ink-soft">{text}</p></article>)}</div>}
           {index === 4 && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-8">{ABOUT.principles.map(([name, text]) => <article key={name} className="bg-white border border-line p-6"><h3 className="font-semibold text-xl mb-3">{name}</h3><p className="text-ink-soft">{text}</p></article>)}</div>}
           {after.length > 0 && <div className="max-w-3xl mt-8"><Copy lines={after}/></div>}
-          {index === 4 && <aside className="mt-10 border border-line bg-ivory p-6"><h3 className="text-2xl font-semibold mb-4">A Customer's Experience</h3><Copy lines={ABOUT.testimonial}/></aside>}
+          {index === 4 && <aside className="mt-10 border border-line bg-ivory p-6"><h3 className="text-2xl font-semibold mb-4">A Customer's Experience</h3><Copy lines={ABOUT.testimonial}/><AboutReview/></aside>}
           {index === 5 && <>
             <div className="grid gap-4 lg:grid-cols-5 mt-8">
               {ABOUT.stages.map(([name, summary, ...details], i) => {
