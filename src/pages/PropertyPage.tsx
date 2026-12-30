@@ -126,7 +126,6 @@ export default function PropertyPage() {
 
   const whatsappHrefFor = (context: string): string | undefined => {
     const message = WHATSAPP_MESSAGES.find((m) => m.context === context)?.message ?? '';
-    trackEvent({ eventName: 'whatsapp_handoff_clicked', situationId: context });
     return whatsappHref(message) ?? undefined;
   };
 
@@ -143,7 +142,7 @@ export default function PropertyPage() {
           <div className="mt-8 flex flex-wrap gap-3">
             <button type="button" className="btn-primary" onClick={openModal}>{S.HERO.primaryCta}</button>
             {whatsappHrefFor('General Property Conversation') ? (
-              <a className="btn-whatsapp" href={whatsappHrefFor('General Property Conversation')} target="_blank" rel="noreferrer">
+              <a className="btn-whatsapp" href={whatsappHrefFor('General Property Conversation')} onClick={() => trackEvent({ eventName: 'whatsapp_handoff_clicked', situationId: 'General Property Conversation' })} target="_blank" rel="noreferrer">
                 {S.HERO.secondaryCta}
               </a>
             ) : (
@@ -265,7 +264,7 @@ export default function PropertyPage() {
             <p key={i} className="mt-4 text-ink-soft leading-relaxed">{p}</p>
           ))}
           {whatsappHrefFor('Discuss Available Configurations') ? (
-            <a className="btn-primary mt-6" href={whatsappHrefFor('Discuss Available Configurations')} target="_blank" rel="noreferrer"
+            <a className="btn-primary mt-6" href={whatsappHrefFor('Discuss Available Configurations')} onClick={() => trackEvent({ eventName: 'whatsapp_handoff_clicked', situationId: 'Discuss Available Configurations' })} target="_blank" rel="noreferrer"
               onClick={() => trackEvent({ eventName: 'configuration_enquiry_clicked' })}>
               {S.CONFIGURATIONS.cta}
             </a>
@@ -301,7 +300,7 @@ export default function PropertyPage() {
                   <p className="mt-3 text-[13px] text-ink-mute">{pkg.afterInclusions}</p>
                 )}
                 {whatsappHrefFor(pkg.cta === 'Enquire About the Fully Fitted Package' ? 'Enquire About Fully Fitted' : 'Enquire About Fully Furnished') ? (
-                  <a className="btn-ghost mt-5" href={whatsappHrefFor(pkg.cta === 'Enquire About the Fully Fitted Package' ? 'Enquire About Fully Fitted' : 'Enquire About Fully Furnished')} target="_blank" rel="noreferrer"
+                  <a className="btn-ghost mt-5" href={whatsappHrefFor(pkg.cta === 'Enquire About the Fully Fitted Package' ? 'Enquire About Fully Fitted' : 'Enquire About Fully Furnished')} onClick={() => trackEvent({ eventName: 'whatsapp_handoff_clicked', situationId: pkg.cta === 'Enquire About the Fully Fitted Package' ? 'Enquire About Fully Fitted' : 'Enquire About Fully Furnished' })} target="_blank" rel="noreferrer"
                     onClick={() => trackEvent({ eventName: 'pricing_package_enquiry_clicked', situationId: pkg.name })}>
                     {pkg.cta}
                   </a>
@@ -325,7 +324,7 @@ export default function PropertyPage() {
             </div>
           </div>
           {whatsappHrefFor('Ask Classy Homes a Question') ? (
-            <a className="btn-outline-blue mt-8" href={whatsappHrefFor('Ask Classy Homes a Question')} target="_blank" rel="noreferrer"
+            <a className="btn-outline-blue mt-8" href={whatsappHrefFor('Ask Classy Homes a Question')} onClick={() => trackEvent({ eventName: 'whatsapp_handoff_clicked', situationId: 'Ask Classy Homes a Question' })} target="_blank" rel="noreferrer"
               onClick={() => trackEvent({ eventName: 'general_enquiry_clicked' })}>
               {S.PRICING.supportingCta}
             </a>
@@ -412,7 +411,7 @@ export default function PropertyPage() {
           <button type="button" className="btn-primary mt-8" onClick={openModal}>{S.INSPECTION_SECTION.primaryCta}</button>
           <p className="mt-3 text-[13px] text-ink-mute">{S.INSPECTION_SECTION.supportingText}</p>
           {whatsappHrefFor('Ask Classy Homes a Question') ? (
-            <a className="btn-whatsapp mt-4" href={whatsappHrefFor('Ask Classy Homes a Question')} target="_blank" rel="noreferrer">
+            <a className="btn-whatsapp mt-4" href={whatsappHrefFor('Ask Classy Homes a Question')} onClick={() => trackEvent({ eventName: 'whatsapp_handoff_clicked', situationId: 'Ask Classy Homes a Question' })} target="_blank" rel="noreferrer">
               {S.INSPECTION_SECTION.secondaryCta}
             </a>
           ) : (
@@ -431,7 +430,7 @@ export default function PropertyPage() {
           ))}
           <button type="button" className="btn-primary mt-8" onClick={openModal}>{S.AVAILABILITY.primaryCta}</button>
           {whatsappHrefFor('Ask Classy Homes a Question') ? (
-            <a className="btn-whatsapp mt-4" href={whatsappHrefFor('Ask Classy Homes a Question')} target="_blank" rel="noreferrer">
+            <a className="btn-whatsapp mt-4" href={whatsappHrefFor('Ask Classy Homes a Question')} onClick={() => trackEvent({ eventName: 'whatsapp_handoff_clicked', situationId: 'Ask Classy Homes a Question' })} target="_blank" rel="noreferrer">
               {S.AVAILABILITY.secondaryCta}
             </a>
           ) : (
@@ -449,7 +448,7 @@ export default function PropertyPage() {
             <p key={i} className="mt-4 text-ink-soft leading-relaxed">{p}</p>
           ))}
           {whatsappHrefFor('Enquire About Referral Programme') ? (
-            <a className="btn-ghost mt-8" href={whatsappHrefFor('Enquire About Referral Programme')} target="_blank" rel="noreferrer"
+            <a className="btn-ghost mt-8" href={whatsappHrefFor('Enquire About Referral Programme')} onClick={() => trackEvent({ eventName: 'whatsapp_handoff_clicked', situationId: 'Enquire About Referral Programme' })} target="_blank" rel="noreferrer"
               onClick={() => trackEvent({ eventName: 'referral_enquiry_clicked' })}>
               {S.REFERRAL.cta}
             </a>
@@ -485,7 +484,7 @@ export default function PropertyPage() {
           ))}
           <button type="button" className="btn-primary mt-8" onClick={openModal}>{S.FINAL_CONVERSION.primaryCta}</button>
           {whatsappHrefFor('General Property Conversation') ? (
-            <a className="btn-whatsapp mt-4" href={whatsappHrefFor('General Property Conversation')} target="_blank" rel="noreferrer">
+            <a className="btn-whatsapp mt-4" href={whatsappHrefFor('General Property Conversation')} onClick={() => trackEvent({ eventName: 'whatsapp_handoff_clicked', situationId: 'General Property Conversation' })} target="_blank" rel="noreferrer">
               {S.FINAL_CONVERSION.secondaryCta}
             </a>
           ) : (
