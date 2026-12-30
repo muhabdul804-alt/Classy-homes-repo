@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { GDE_INTRO, GDE_CARDS, GDE_SKIP } from '@/content/gde';
-import { trackEvent, getJourneyKey, newJourney, persistAttribution, readAttribution } from '@/lib/tracking';
+import { trackEvent, getConsent, newJourney, persistAttribution, readAttribution } from '@/lib/tracking';
 import { usePageMeta } from '@/lib/seo';
 
 // GDE: one page, one introduction block, eight situation cards in approved
@@ -21,7 +21,7 @@ export default function GdePage() {
   });
 
   useEffect(() => {
-    newJourney();
+    if (getConsent().analytics) newJourney();
     persistAttribution();
     trackEvent({ eventName: 'gde_viewed', navigationSource: readAttribution().referrer });
   }, []);
@@ -32,7 +32,6 @@ export default function GdePage() {
     trackEvent({
       eventName: via === 'skip' ? 'gde_skipped' : 'gde_situation_cta_clicked',
       situationId,
-      navigationSource: getJourneyKey(),
     });
     trackEvent({ eventName: 'gde_property_page_entered' });
     navigate(propertyDestination);
