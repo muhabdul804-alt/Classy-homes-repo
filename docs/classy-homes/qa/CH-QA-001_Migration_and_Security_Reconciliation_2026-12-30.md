@@ -94,3 +94,10 @@ The inspection modal redirects to canonical `/thank-you?ref=...`; `/thank-you` i
 7. Verify deployment configuration, challenge, origins, notification credentials and delivery independently; no production flags or secrets were changed in this pass.
 
 **No merge, production migration, deployment or submission activation is authorised by this checkpoint.**
+
+
+## 6. Remediation performed after initial checkpoint
+
+- Commit `01196d4b0ad55c2e5891a2928929416afda555d2` added explicit button semantics and busy-state accessibility to the Seller assessment review action. Automated checks for this commit were not yet available at the time of this record.
+- Commit `849cbb92210f89952d09cfb59f6dab8ff4cd4554` removed the **unapplied** `202612290004_contact_category_trigger.sql` file from the implementation branch after confirming that QA has no matching migration-history entry, the earlier category migration already provides the required mapping, and QA contains exactly one category trigger. The removed file would have introduced a second trigger with the same category mapping. No applied migration, QA database object or production environment was changed.
+- The initial mapping table is retained as historical evidence of the discrepancy discovered. The remaining repeated version prefixes and repository-to-QA version mismatches are still unresolved; this removal does not establish clean replayability.
