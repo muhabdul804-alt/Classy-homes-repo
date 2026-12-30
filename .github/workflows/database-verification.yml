@@ -1,7 +1,7 @@
 name: Database migration verification
 on:
   push:
-    branches: [audit/initial-journey-corrections]
+    branches: [audit/initial-journey-corrections, implementation/remaining-website-pages]
   pull_request:
   workflow_dispatch:
 permissions:
