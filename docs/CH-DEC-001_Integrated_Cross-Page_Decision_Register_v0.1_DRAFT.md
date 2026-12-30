@@ -624,3 +624,30 @@ Source-backed implementation notes:
 - No property listing, testimonial, review, media, founder credential, operating-area claim or inventory detail was invented. Missing verified assets and dynamic integrations remain external dependencies.
 
 CI: bcfaccee8065e61a6714376d95d4c6ab648d667a subsequently completed all seven workflows successfully. The later CTA correction commits have separate CI runs; verify the latest branch head before sign-off.
+
+
+### Cross-page implementation audit checkpoint — 30 December 2026
+
+Scope: current implementation branch, after the CTA restoration commits. This closes the focused route/CTA and shared-handoff inspection pass, not the outstanding full source-integrity or production acceptance gates.
+
+Repository evidence:
+- App.tsx registers /, /about, /services, /services/buyer-page, /services/seller-page, /services/buyer-page/thank-you, /contact, /contact/assessment, /contact/assessment/thank-you, /gde, /gde/de-rawlings and /thank-you. The legacy /gde/de-rawlings/thank-you alias remains.
+- Homepage and About primary/final enquiry links, Services closing CTA, Contact page enquiry links and Contact assessment confirmation path are implemented. Homepage, About, Services and Contact assessment use the shared Contact assessment route.
+- Services ordinary Buyer/Seller CTAs use the dedicated journeys. Distress CTA entry behaviour remains subject to the current Buyer/Seller source reconciliation; no guessed destination has been introduced.
+- GDE and De Rawlings property pages retain the approved route architecture. The property page component is src/pages/PropertyPage.tsx.
+- Contact assessment gates submission on configured endpoint and verification key, preserves answers on failed confirmation, and only navigates to the approved thank-you route after a confirmed receipt.
+- Shared tracking dispatch returns without analytics consent. Contact assessment includes analytics attribution only when analytics consent is present.
+- A concrete attribution mismatch was identified: Homepage uses origin=homepage but Contact assessment accepted only home, about and services. Commit 026d750c873b8af925beaa024d2c3c2fe504d052 normalises homepage to home before building source metadata. This is a technical compatibility correction, not a copy or route change.
+- Services multiple H1s are not a unilateral defect: approved QA-SERVICES-001 explicitly requires eleven service H1s and forbids silent substitution. Retain and test the approved semantics.
+- Seller inline confirmation, Seller canonical route and distress handoff remain documentary/operating-model questions, not grounds for inventing a thank-you route.
+- Homepage/About/Services/Buyer/Seller/Contact/GDE/property/thank-you page-file marker scan previously found no literal extraction markers after Services correction; this is not a repository-wide copy audit.
+- Automated CI is evidence of tested implementation, not evidence of exact source-copy compliance, production activation, live notification delivery, or manual assistive-technology acceptance.
+
+Disposition:
+- Confirmed code defect fixed: Homepage origin attribution compatibility.
+- Confirmed implemented route and shared-handoff baseline: current registered routes and corrected CTA destinations.
+- Deferred or externally dependent: live credentials, verified reviews/media/inventory, actual delivery, production deployment, manual screen-reader testing.
+- Still open for controlled source reconciliation: complete standalone-versus-cumulative comparisons; Services CONV source restoration; every WCD/CPD entry against latest authority; distress Buyer/Seller pathway ownership; Seller canonical route; full page-level exact copy and tracking matrix.
+- CI for 026d750 was queued at first check; do not mark latest head verified until all seven runs complete.
+
+Roadmap transition: continue CH-WRR-001 Phase 4 (copy, positioning, claims and evidence) and Phase 5 (conversion, forms and notifications) in parallel with the source-integrity reconciliation. Then Phase 6 property inventory/Control Center, Phase 7 tracking/analytics/CRM, Phase 8 technical/security/accessibility QA, Phase 9 final CH-DEC-001 integration and controlled approval, and Phase 10 release readiness/production verification.
