@@ -556,3 +556,51 @@ Evidence inspected: current branch source files src/App.tsx, src/pages/{HomePage
 | Runtime and accessibility | Source inspection only | Browser, screen-reader, live endpoint, external provider and production verification remain unverified in this pass. CI results must be tied to the correction commit. |
 
 Correction commits: 76161811bbc72925b064366bb82afd07209fa0e0 (route), 075e1560a67100ab77094d6a472fea4cfffd17de (submission navigation), be2e5a37b0f15cce9069fa1ac4905acdf9b6ed5a (confirmation canonical). The register remains a draft; this pass does not supersede governing source documents or certify the full implementation.
+
+
+---
+
+## Reconciliation pass 4 — 30 December 2026
+
+### Scope and evidence boundary
+This pass checks the current implementation branch against the available page-package and integrity-audit evidence. It does not certify uninspected standalone files, production deployment, or live operational behaviour. The branch remains development-only. Existing approved GDE routes remain /gde → /gde/de-rawlings → /thank-you. The general /properties page is deferred.
+
+### 1. Source package and integrity reconciliation
+| Source | Current evidence | Disposition |
+|---|---|---|
+| Homepage | Classy_Homes_Homepage_Source_Document_Package_v1.7.docx: seven approved source specifications; package control and register identify v1.7. The 25 Dec integrity audit found no accessible standalone source set for exact equivalence testing. | Update the prior v1.6 inventory to v1.7. Standalone ordered comparison remains unverified; do not claim package-to-standalone equivalence. |
+| About | Classy_Homes_About_Page_Final_Source_Document_Package_v2.docx: seven current specifications plus superseded QA-001 v1.0. QA-001 v1.1 is the current QA source. | Retain CON-018 as documentary wording/control inconsistency only; current approval is supported by package register. Standalone exact comparison remains unverified. |
+| Services | Classy_Homes_Services_Page_Source_Document_Package_v1.0_FINAL_LOCKED.docx. Existing 25 Dec integrity audit: CONV-SERVICES-001 v0.2 only 3/222 standalone blocks matched; package contains condensed conversion summary; stale working-draft footer. | Confirmed major source-integrity defect. Use complete standalone CONV-SERVICES-001 v0.2 for conversion reconciliation; package requires controlled restoration, not silent replacement. PAGE/COPY/UX standalone comparison not certified. |
+| Buyer | Classy_Homes_Buyer_Page_Source_Document_Package_v1.0_APPROVED_LOCKED.docx and Classy_Homes_Buyer_Package_v1.0_Final_Approval_Audit.docx. Current package explicitly supersedes v0.9 and reproduces nine sources in full. | Prior 25 Dec Buyer v0.8 exception is historical, not automatically a current v1.0 defect. Preserve final audit evidence and verify controlling PAGE/UX/CONV/TRACK supersession registers. |
+| Seller | Classy_Homes_Seller_Source_Document_Package_v1.0_APPROVED_LOCKED.docx. Owner-approved documentary master incorporates integrated v0.3, QA/package-control specifications and CH-OPS-SELLER-001 v1.1. SELLER-PACKAGE-006 v1.0 is a review instrument, not itself a completed audit. | Current master located; exact standalone-to-cumulative equivalence and manifest/hash evidence not independently certified in this pass. Canonical Seller route/thank-you destination remain open in the source. |
+| Contact | Classy_Homes_Contact_Page_Source_Document_Package_v1.1_FINAL_APPROVED_LOCKED.docx. Existing integrity audit found most content preserved, stale opening metadata and missing standalone QA approval-control text. | Retain controlled integrity correction. Contact route authority explicitly supersedes older /contact/thank-you with /contact/assessment and /contact/assessment/thank-you. |
+| GDE / De Rawlings | Governing DOC-002/DOC-003 and existing approved architecture. Properties remains deferred. | Preserve /gde and /gde/de-rawlings; /thank-you is the current canonical inspection confirmation per explicit owner direction. Do not introduce /properties/gde routes. |
+
+### 2. Route and CTA crosswalk
+| Surface | Current implementation | Source / owner direction | Disposition |
+|---|---|---|---|
+| Inspection confirmation | /thank-you plus legacy /gde/de-rawlings/thank-you compatibility alias | Explicit owner direction: /thank-you canonical | Implemented; verify canonical metadata and legacy alias behaviour. |
+| Buyer property discovery | /properties (previously broken) | Owner direction: defer /properties and send current discovery traffic to /gde | Corrected Buyer CTA to /gde; retain approved label. |
+| Homepage property discovery | Section had no actionable CTA | COPY-HOME-001 v1.2: Explore All Properties; owner direction sends current discovery to /gde | Restored approved CTA label and /gde destination. Verified property cards remain dependent on authentic inventory/media. |
+| About property discovery | Two Explore Properties CTAs route to /gde | Owner direction supports current GDE destination | Retain; confirm both placements against approved About source. |
+| Contact shared assessment | /contact/assessment and /contact/assessment/thank-you | Contact package route reconciliation explicitly supersedes /contact/thank-you | Current route matches Contact authority. |
+| Services service CTAs | Buyer card routes to dedicated Buyer page; other service cards route to full-page Contact assessment | Services CONV-SERVICES-001 v0.2 originally specifies shared qualification entry; later Contact package supersedes popup route with full-page assessment. Buyer/Seller dedicated journey ownership must be reconciled against later page packages. | Do not silently replace Buyer/Seller dedicated journeys. Record exact exception and confirm each service CTA against current controlling package. |
+| Seller confirmation | Inline status after submission | Seller source leaves canonical route and thank-you destination unresolved; inline success is not automatically a defect | Preserve implementation pending controlled route decision; do not invent a thank-you route. |
+
+### 3. Confirmed implementation defects and corrections
+- ServicesPage.tsx contained three literal document-extraction markers inside customer-facing copy. Removed only the markers, preserving surrounding approved wording. Commit e0aa28231667ad466e57084ee3241406688435c6.
+- BuyerPage.tsx property-discovery CTA pointed to nonexistent /properties. Updated to /gde under explicit deferral direction. Commit 7e679e79cd909d61604d900e009c4d7ec093cd02.
+- HomePage.tsx omitted the approved Explore All Properties CTA in the property-discovery section. Restored the approved label and linked to /gde. Commit bcfaccee8065e61a6714376d95d4c6ab648d667a.
+- Page-file scan of Homepage, About, Services, Buyer, Seller, Contact, GDE, De Rawlings, Contact assessment and inspection thank-you found no remaining literal PARSED TEXT markers in those inspected files. This is not a repository-wide proof for every component or asset.
+
+### 4. CI evidence
+Commit f071d0501a675b1bbbd300864bfac0c8c8772e9f: all seven push workflows completed successfully (Static verification, Website quality, Buyer submission endpoint, Buyer browser, Seller, Contact browser and Contact notification).
+Commit e0aa28231667ad466e57084ee3241406688435c6: latest observed results at this pass: five completed successfully; Contact browser still running. Later commits have their own CI runs and must not inherit this status.
+Commit bcfaccee8065e61a6714376d95d4c6ab648d667a: latest observed results at this pass: five completed successfully (Static, Website quality, Buyer endpoint, Seller, Contact notifications); Buyer and Contact browser workflows still running. Recheck before declaring final branch green.
+
+### 5. Remaining controlled reconciliation
+1. Complete standalone-versus-cumulative ordered comparisons for all current source sets, including full paragraphs, table rows, titles, version/control metadata and approval records. Use the 25 Dec audit as evidence, not as proof for later package versions.
+2. Restore complete Services CONV source and missing control blocks in a controlled package revision; preserve old package bytes and document exact differences.
+3. Resolve Buyer/Seller dedicated journey entry versus shared Contact qualification for each Services CTA using current source supersession evidence and explicit owner decisions. Do not infer a new destination.
+4. Complete page-level copy, section, CTA, form, tracking and accessibility reconciliation against current source versions; inspect shared components and rendered output, not only page files.
+5. Verify latest CI, browser behaviour, consent-aware tracking, live submission, notification delivery and production deployment separately. No production activation is implied by this pass.
