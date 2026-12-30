@@ -54,7 +54,7 @@ export default function AboutPage() {
             </div>
             <h3 className="text-xl font-semibold mt-8 mb-4">Why This Matters</h3><div className="max-w-3xl"><Copy lines={ABOUT.why}/></div>
           </>}
-          {index === 7 && <><Link className="btn-primary inline-block mt-8" to="/gde">Explore Properties</Link><p className="mt-8 font-semibold">{ABOUT.closing}</p></>}
+          {index === 7 && <><div className="mt-8 flex flex-wrap gap-4"><Link className="btn-primary" to="/gde">Explore Properties</Link><Link className="btn-secondary" to="/services/buyer-page">Buying a Property?</Link><Link className="btn-secondary" to="/services/seller-page">Looking to Sell?</Link><Link className="btn-secondary" to="/contact">Speak With Our Team</Link></div><p className="mt-8 font-semibold">{ABOUT.closing}</p></>}
         </div>
       </section>;
     })}
