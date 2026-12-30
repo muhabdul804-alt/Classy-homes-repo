@@ -671,3 +671,18 @@ Phase 7 (tracking, analytics and CRM): identified and corrected two actual track
 Phase 8 (technical, security and accessibility): inspected shared consent gating, Contact receipt handling, protected admin routing and Services approved heading semantics. Automated regression evidence is necessary but does not replace manual assistive-technology, production configuration or delivery verification. Latest code correction is pending CI at this checkpoint.
 
 Phase 9/10: not complete. Final controlled decision integration, owner approval, live production credentials, production delivery and release verification remain explicit gates. Do not equate branch CI success with production readiness.
+
+
+## 13. Gate checkpoint — 30 December 2026
+
+GitHub Actions push run for commit `d3ab1fa51a4c91b35257822e554505c038722a9f` completed successfully for all seven workflows: Website quality, Seller regression, Static verification, Buyer submission endpoint tests, Contact notification tests, Buyer browser regression and Contact browser regression. This establishes automated branch acceptance only, not production readiness or manual accessibility acceptance.
+
+The implementation branch is 306 commits ahead of main and zero behind at main commit `d0958e467ab6d0891a2be279c76b25a6227ef8b1`. This is not merge approval.
+
+### QA migration-history discrepancy — release blocker
+
+Read-only inspection of the connected Classy Homes QA migration history found that applied Contact, Buyer and Seller migration versions differ from repository filename prefixes. Examples: Contact intake `20261229081711`, Seller assessment `20261229132426`, Buyer notification leases `20261229122950`. The repository also contains repeated version prefixes across Contact and Seller migrations (`202612290001` through `202612290005`). The repository migration sequence is not yet verified as cleanly replayable. Do not rename or replay historical migrations until complete repository-to-QA mapping and isolated clean replay are verified. Production migration remains blocked.
+
+Read-only QA trigger inspection confirmed one Contact category trigger, one Contact conversion enqueue trigger and one Seller notification enqueue trigger. This verifies current QA trigger state, not migration reproducibility.
+
+Remaining acceptance gates: exact approved source/copy reconciliation; clean database replay; production configuration and delivery verification; manual keyboard and screen-reader verification; controlled decision and legal approval. QA and CI success do not authorize production activation.
