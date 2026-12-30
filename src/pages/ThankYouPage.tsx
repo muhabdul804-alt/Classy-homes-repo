@@ -14,7 +14,7 @@ export default function ThankYouPage() {
   usePageMeta({
     title: THANK_YOU.heading,
     description: THANK_YOU.intro[0] ?? '',
-    path: '/gde/de-rawlings/thank-you',
+    path: '/thank-you',
     noindex: true,
   });
   const reference = params.get('ref') ?? '';
