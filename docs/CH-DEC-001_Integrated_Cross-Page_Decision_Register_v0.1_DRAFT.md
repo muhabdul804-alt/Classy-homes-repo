@@ -604,3 +604,23 @@ Commit bcfaccee8065e61a6714376d95d4c6ab648d667a: latest observed results at this
 3. Resolve Buyer/Seller dedicated journey entry versus shared Contact qualification for each Services CTA using current source supersession evidence and explicit owner decisions. Do not infer a new destination.
 4. Complete page-level copy, section, CTA, form, tracking and accessibility reconciliation against current source versions; inspect shared components and rendered output, not only page files.
 5. Verify latest CI, browser behaviour, consent-aware tracking, live submission, notification delivery and production deployment separately. No production activation is implied by this pass.
+
+
+### Pass 4 continuation — CTA implementation evidence
+
+Subsequent source-backed corrections on the same branch:
+
+- 43238c8c7d804e324189a023fdce50ef855022e9 — restored COPY-SERVICES-001 v0.2 closing CTAs: Tell Us What You Need → shared Contact assessment, and Chat With Us on WhatsApp → owner-confirmed WhatsApp destination. All seven workflows passed on this commit.
+- 3f18c5ccb56e96cfa8572968abae5d6e87c375ee — restored Homepage hero primary, property-discovery and WhatsApp CTAs, plus property-discovery secondary enquiry CTA, using approved COPY-HOME-001 v1.2 labels and the current /gde discovery direction.
+- 70563f7b1bd247dd91756e87e9160e3ced8f061a — connected Services Property Selling CTA to the existing dedicated Seller implementation route, consistent with the Services source's explicit dedicated Buyer/Seller pathway requirement. The Seller route remains an implementation route pending canonical route approval.
+- 8062ec7d555ce315c869607e9dcc8d285bc902a7 — restored Homepage journey and service card CTAs. Buyer/Seller cards point to their existing dedicated journeys; other cards point to current approved Services category anchors.
+- d3161ca9b42323d6d7aa517c5135068f82ec0ddc — restored Homepage FAQ and final primary enquiry CTAs and final WhatsApp alternative.
+- c9d93c6b22386d98d0cf57512f669d50ff2e9fe0 — restored About final secondary pathways: Buying a Property?, Looking to Sell?, Speak With Our Team. Property discovery remains /gde.
+
+Source-backed implementation notes:
+- Homepage v1.7 explicitly requires Buyer and Seller journey cards to lead to their respective acquisition pages and other service cards to the relevant Services anchors. Its historical anchor spellings are superseded by the current Services v1.0 category anchors: property-sales-acquisition, property-development-smart-homes, property-facility-management, property-investment-land-banking, property-letting and real-estate-consultancy.
+- Services v1.0 explicitly says the page introduces buying and selling and directs visitors to dedicated Buyer and Seller pages. This supports the direct ordinary Buyer/Seller CTA links; it does not settle the exact distress-path entry behaviour.
+- About COPY-001 v1.0 explicitly requires final secondary CTAs for Buyer, Seller and team contact. Their labels are preserved verbatim.
+- No property listing, testimonial, review, media, founder credential, operating-area claim or inventory detail was invented. Missing verified assets and dynamic integrations remain external dependencies.
+
+CI: bcfaccee8065e61a6714376d95d4c6ab648d667a subsequently completed all seven workflows successfully. The later CTA correction commits have separate CI runs; verify the latest branch head before sign-off.
