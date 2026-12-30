@@ -264,8 +264,8 @@ export default function PropertyPage() {
             <p key={i} className="mt-4 text-ink-soft leading-relaxed">{p}</p>
           ))}
           {whatsappHrefFor('Discuss Available Configurations') ? (
-            <a className="btn-primary mt-6" href={whatsappHrefFor('Discuss Available Configurations')} onClick={() => trackEvent({ eventName: 'whatsapp_handoff_clicked', situationId: 'Discuss Available Configurations' })} target="_blank" rel="noreferrer"
-              onClick={() => trackEvent({ eventName: 'configuration_enquiry_clicked' })}>
+            <a className="btn-primary mt-6" href={whatsappHrefFor('Discuss Available Configurations')} target="_blank" rel="noreferrer"
+              onClick={() => { trackEvent({ eventName: 'whatsapp_handoff_clicked', situationId: 'Discuss Available Configurations' }); trackEvent({ eventName: 'configuration_enquiry_clicked' }); }}>
               {S.CONFIGURATIONS.cta}
             </a>
           ) : (
@@ -300,8 +300,8 @@ export default function PropertyPage() {
                   <p className="mt-3 text-[13px] text-ink-mute">{pkg.afterInclusions}</p>
                 )}
                 {whatsappHrefFor(pkg.cta === 'Enquire About the Fully Fitted Package' ? 'Enquire About Fully Fitted' : 'Enquire About Fully Furnished') ? (
-                  <a className="btn-ghost mt-5" href={whatsappHrefFor(pkg.cta === 'Enquire About the Fully Fitted Package' ? 'Enquire About Fully Fitted' : 'Enquire About Fully Furnished')} onClick={() => trackEvent({ eventName: 'whatsapp_handoff_clicked', situationId: pkg.cta === 'Enquire About the Fully Fitted Package' ? 'Enquire About Fully Fitted' : 'Enquire About Fully Furnished' })} target="_blank" rel="noreferrer"
-                    onClick={() => trackEvent({ eventName: 'pricing_package_enquiry_clicked', situationId: pkg.name })}>
+                  <a className="btn-ghost mt-5" href={whatsappHrefFor(pkg.cta === 'Enquire About the Fully Fitted Package' ? 'Enquire About Fully Fitted' : 'Enquire About Fully Furnished')} target="_blank" rel="noreferrer"
+                    onClick={() => { trackEvent({ eventName: 'whatsapp_handoff_clicked', situationId: pkg.cta === 'Enquire About the Fully Fitted Package' ? 'Enquire About Fully Fitted' : 'Enquire About Fully Furnished' }); trackEvent({ eventName: 'pricing_package_enquiry_clicked', situationId: pkg.name }); }}>
                     {pkg.cta}
                   </a>
                 ) : (
@@ -324,8 +324,8 @@ export default function PropertyPage() {
             </div>
           </div>
           {whatsappHrefFor('Ask Classy Homes a Question') ? (
-            <a className="btn-outline-blue mt-8" href={whatsappHrefFor('Ask Classy Homes a Question')} onClick={() => trackEvent({ eventName: 'whatsapp_handoff_clicked', situationId: 'Ask Classy Homes a Question' })} target="_blank" rel="noreferrer"
-              onClick={() => trackEvent({ eventName: 'general_enquiry_clicked' })}>
+            <a className="btn-outline-blue mt-8" href={whatsappHrefFor('Ask Classy Homes a Question')} target="_blank" rel="noreferrer"
+              onClick={() => { trackEvent({ eventName: 'whatsapp_handoff_clicked', situationId: 'Ask Classy Homes a Question' }); trackEvent({ eventName: 'general_enquiry_clicked' }); }}>
               {S.PRICING.supportingCta}
             </a>
           ) : (
@@ -448,8 +448,8 @@ export default function PropertyPage() {
             <p key={i} className="mt-4 text-ink-soft leading-relaxed">{p}</p>
           ))}
           {whatsappHrefFor('Enquire About Referral Programme') ? (
-            <a className="btn-ghost mt-8" href={whatsappHrefFor('Enquire About Referral Programme')} onClick={() => trackEvent({ eventName: 'whatsapp_handoff_clicked', situationId: 'Enquire About Referral Programme' })} target="_blank" rel="noreferrer"
-              onClick={() => trackEvent({ eventName: 'referral_enquiry_clicked' })}>
+            <a className="btn-ghost mt-8" href={whatsappHrefFor('Enquire About Referral Programme')} target="_blank" rel="noreferrer"
+              onClick={() => { trackEvent({ eventName: 'whatsapp_handoff_clicked', situationId: 'Enquire About Referral Programme' }); trackEvent({ eventName: 'referral_enquiry_clicked' }); }}>
               {S.REFERRAL.cta}
             </a>
           ) : (
