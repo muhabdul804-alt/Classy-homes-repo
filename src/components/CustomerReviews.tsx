@@ -11,15 +11,15 @@ const leaveReview = 'https://g.page/r/CQ5Y1TPVmHtAEBM/review';
 const aboutReview = 'https://maps.app.goo.gl/mvqEr499wvHGm7FV9';
 
 export function ReviewCard({ review }: { review: { name: string; text: string } }) {
-  return <figure className="border border-line bg-white p-6"><p className="text-amber-600" aria-label="5 out of 5 stars">★★★★★</p><blockquote className="mt-4 text-ink-soft">{review.text}</blockquote><figcaption className="mt-4 font-semibold">{review.name}</figcaption><p className="text-sm text-ink-soft">Google review</p></figure>;
+  return <figure className="border border-line bg-white p-6"><p className="text-amber-600"><span aria-hidden="true">★★★★★</span><span className="sr-only">5 out of 5 stars</span></p><blockquote className="mt-4 text-ink-soft">{review.text}</blockquote><figcaption className="mt-4 font-semibold">{review.name}</figcaption><p className="text-sm text-ink-soft">Google review</p></figure>;
 }
 
 export function HomeReviews() {
   const [active, setActive] = useState(0);
   const move = (delta: number) => setActive((active + delta + reviews.length) % reviews.length);
-  return <div className="mt-8 max-w-3xl"><ReviewCard review={reviews[active]}/><div className="mt-4 flex items-center gap-4"><button type="button" className="btn-secondary" aria-label="Previous review" onClick={() => move(-1)}>Previous</button><span aria-live="polite">{active + 1} / {reviews.length}</span><button type="button" className="btn-secondary" aria-label="Next review" onClick={() => move(1)}>Next</button></div><div className="mt-6 flex flex-wrap gap-4"><a className="btn-primary" href={allReviews} target="_blank" rel="noopener noreferrer">Read All Google Reviews</a><a className="btn-secondary" href={leaveReview} target="_blank" rel="noopener noreferrer">Leave a Google Review</a></div></div>;
+  return <div className="mt-8 max-w-3xl"><ReviewCard review={reviews[active]}/><div className="mt-4 flex items-center gap-4"><button type="button" className="btn-ghost" aria-label="Previous review" onClick={() => move(-1)}>Previous</button><span aria-live="polite">{active + 1} / {reviews.length}</span><button type="button" className="btn-ghost" aria-label="Next review" onClick={() => move(1)}>Next</button></div><div className="mt-6 flex flex-wrap gap-4"><a className="btn-primary" href={allReviews} target="_blank" rel="noopener noreferrer">Read All Google Reviews</a><a className="btn-ghost" href={leaveReview} target="_blank" rel="noopener noreferrer">Leave a Google Review</a></div></div>;
 }
 
 export function AboutReview() {
-  return <div className="mt-6"><ReviewCard review={reviews[1]}/><a className="btn-secondary inline-block mt-4" href={aboutReview} target="_blank" rel="noopener noreferrer">Read This Review on Google</a></div>;
+  return <div className="mt-6"><ReviewCard review={reviews[1]}/><a className="btn-ghost inline-block mt-4" href={aboutReview} target="_blank" rel="noopener noreferrer">Read This Review on Google</a></div>;
 }
