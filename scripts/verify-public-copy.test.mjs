@@ -235,3 +235,11 @@ test('Seller operating modules retain source qualification and pending copy stay
   assert.ok(!source.includes('You retain the decision about whether to proceed. Classy Homes undertakes only the work agreed with you'));
   assert.ok(!source.includes('The Seller risk-management approach addresses matters such as:'));
 });
+
+test('Seller review uses the same active answers as submission and resets on context change', () => {
+  const source = readFileSync('src/pages/SellerPage.tsx','utf8');
+  assert.ok(source.includes('const answers=activeAnswers();'));
+  assert.ok(source.includes('Object.entries(activeAnswers()).map(([k,v])=><div key={k}><dt>{answerLabels[k]||k}</dt><dd>{v}</dd></div>)'));
+  assert.ok(source.includes("'deadline','deadlineDate','constraint','constraintDetails'"));
+  assert.ok(source.includes("setContext(c);setStage(0);setReview(false);setError('');"));
+});
