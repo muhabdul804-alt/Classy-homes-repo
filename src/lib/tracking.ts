@@ -86,37 +86,50 @@ export interface Attribution {
   referrer: string;
 }
 
+const ACQUISITION_KEYS = ['src', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid'] as const;
+
+function externalReferrer(): string {
+  if (!document.referrer) return '';
+  try {
+    const url = new URL(document.referrer);
+    return url.origin === window.location.origin ? '' : url.origin + url.pathname;
+  } catch { return ''; }
+}
+
+function storedAttribution(key: string): Attribution | null {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
+    const value = JSON.parse(raw) as Attribution;
+    return typeof value.landing_page === 'string' && typeof value.referrer === 'string' ? value : null;
+  } catch { return null; }
+}
+
 export function readAttribution(): Attribution {
   const params = new URLSearchParams(window.location.search);
   const attr: Attribution = {
     landing_page: window.location.pathname,
-    referrer: document.referrer || '',
+    referrer: externalReferrer(),
   };
-  for (const key of [
-    'src',
-    'utm_source',
-    'utm_medium',
-    'utm_campaign',
-    'utm_content',
-    'utm_term',
-    'gclid',
-    'fbclid',
-  ]) {
+  for (const key of ACQUISITION_KEYS) {
     const value = params.get(key);
     if (value) (attr as unknown as Record<string, string>)[key] = value;
   }
   return attr;
 }
 
-// First-touch / last-touch preservation: first-touch stored once per visitor,
-// last-touch refreshed on every landing.
+// Internal navigation is journey context, not a new acquisition touch.
 export function persistAttribution(): void {
   if (!readConsent().analytics) return;
   const attr = readAttribution();
   if (!localStorage.getItem('ch_first_touch')) {
     localStorage.setItem('ch_first_touch', JSON.stringify(attr));
   }
-  localStorage.setItem('ch_last_touch', JSON.stringify(attr));
+  const last = storedAttribution('ch_last_touch');
+  const hasCampaign = ACQUISITION_KEYS.some(key => Boolean(attr[key]));
+  if (!last || hasCampaign || attr.referrer) {
+    localStorage.setItem('ch_last_touch', JSON.stringify(attr));
+  }
 }
 
 export function getJourneyKey(): string {
@@ -160,7 +173,7 @@ export async function trackEvent(input: TrackEventInput): Promise<void> {
     interaction_sequence: sequence,
     navigation_source: input.navigationSource ?? (document.referrer || null),
     consent_state: consent,
-    attribution: consent.analytics ? readAttribution() : { landing_page: window.location.pathname, referrer: document.referrer || '' },
+    attribution: storedAttribution('ch_last_touch') ?? readAttribution(),
   };
   try {
     await supabase.functions.invoke('track-event', { body: payload });
