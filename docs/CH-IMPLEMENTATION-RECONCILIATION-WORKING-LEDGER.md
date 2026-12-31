@@ -66,6 +66,7 @@ Status: OPEN. This is an evidence ledger, not a source amendment or a launch app
 - Corrected .github/workflows/database-verification.yml to pin Supabase CLI 2.39.2 rather than latest (commit 44332a8). This removes latest-release API resolution dependency; migration replay result must still be verified.
 - QA schema confirms leads is an inspection-specific lifecycle: source limited to Website inspection request/Manual registration; status limited to eight inspection lifecycle values; required contact linkage. Buyer, Seller and Contact assessment tables have distinct records and no lead_id.
 - QA RLS enabled on all four tables and seller reviews. Buyer/Seller/Contact assessments and seller reviews grant no anon SELECT/INSERT. Leads has table-level anon grants but policies restrict SELECT/INSERT/UPDATE to authenticated capability holders (lead.view/create/advance/close); no anon policy found. Do not infer public access from grants alone.
+- Executed rollback-only QA query under anon role: SELECT count(*) from public.leads returned zero visible rows. This confirms RLS hides current leads from anon; no public data was exposed.
 - Approved Seller tracking and Contact package confirm CRM/dashboard translation is reserved for canonical cross-page governance; do not silently reinterpret assessment IDs as inspection leads.
 
 ## Explicit source discrepancies
