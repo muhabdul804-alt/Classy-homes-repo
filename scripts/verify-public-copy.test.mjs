@@ -443,3 +443,14 @@ test('property risk philosophy distinguishes the three experience dimensions', (
   assert.match(source, /does not mean that every risk can be eliminated/);
   assert.match(source, /independent advice available before commitment/);
 });
+
+
+test('De Rawlings maintenance and inspection wording match DOC-002 verbatim', () => {
+  const [pricing] = loadTs('src/content/property.ts', ['PRICING']);
+  const property = readFileSync('src/content/property.ts','utf8');
+  const inspection = readFileSync('src/content/inspection-form.ts','utf8');
+  assert.ok(property.includes('The stated maintenance contribution is \\u20A6250,000 per month. The services identified include security, car wash, inverter electricity, refuse-bin services and general external cleaning. Ask the team to confirm the precise scope, application and any additional charges.'));
+  assert.ok(!property.includes('The stated monthly maintenance contribution'));
+  assert.ok(inspection.includes("Tell us a little about what you're looking for and your preferred inspection arrangements."));
+  assert.ok(inspection.includes("Let us know which arrangement you'd like to explore."));
+});
