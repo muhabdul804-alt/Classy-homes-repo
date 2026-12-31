@@ -54,7 +54,7 @@ export default function AboutPage() {
                 </article>;
               })}
             </div>
-            <h3 className="text-xl font-semibold mt-8 mb-4">Why This Matters</h3><div className="max-w-3xl"><Copy lines={ABOUT.why}/></div>
+            <h3 className="text-xl font-semibold mt-8 mb-4">Why This Matters</h3><div className="max-w-3xl"><Copy lines={ABOUT.why}/></div><a className="btn-primary inline-block mt-8" href="#about_risk_management">Discover Our Transaction Assurance Framework</a>
           </>}
           {index === 5 && <div id="about_risk_management" className="mt-12 border-t border-line pt-8">
             <h3 className="text-2xl font-semibold mb-4">Risk Management Is Part of a Better Property Experience.</h3>
