@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import * as S from '@/content/property';
 import { AMENITIES } from '@/content/amenities';
 import { PERRY_PHONE, WHATSAPP_MESSAGES, whatsappHref, PERRY_PHONE_DISPLAY } from '@/content/whatsapp';
@@ -16,10 +17,18 @@ import InspectionModal from '@/components/InspectionModal';
 // - Section 12: nested FAQ accordion (topic -> question).
 
 function usePageView() {
+  const location = useLocation();
+  const trackedLocation = useRef<string>();
   useEffect(() => {
+    if (trackedLocation.current === location.key) return;
+    trackedLocation.current = location.key;
     persistAttribution();
     trackEvent({ eventName: 'property_page_viewed' });
-  }, []);
+    const entry = (location.state as { gdeEntry?: { via?: string; situationId?: string } } | null)?.gdeEntry;
+    if (entry?.via === 'cta' || entry?.via === 'skip') {
+      trackEvent({ eventName: 'gde_property_page_entered', situationId: entry.situationId, navigationSource: '/gde' });
+    }
+  }, [location.key, location.state]);
 }
 
 function AccordionItem({
