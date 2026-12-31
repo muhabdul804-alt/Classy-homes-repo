@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
 import HomePage from '@/pages/HomePage';
 import AboutPage from '@/pages/AboutPage';
 import BuyerPage from '@/pages/BuyerPage';
@@ -41,7 +41,7 @@ export default function App() {
       <Route path="/gde/de-rawlings" element={<PropertyPage />} />
       <Route path="/thank-you" element={<ThankYouPage />} />
       {/* Legacy inspection confirmation URL remains a compatibility alias. */}
-      <Route path="/gde/de-rawlings/thank-you" element={<ThankYouPage />} />
+      <Route path="/gde/de-rawlings/thank-you" element={<Navigate to={{ pathname: "/thank-you", search: location.search, hash: location.hash }} replace />} />
       <Route path="/admin" element={<AdminAuthPage />} />
       <Route path="/admin/control-center" element={<AdminControlCenter />} />
       <Route path="/admin/manager" element={<ManagerWorkspace />} />
