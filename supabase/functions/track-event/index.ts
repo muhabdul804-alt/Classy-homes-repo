@@ -128,7 +128,8 @@ Deno.serve(async (req: Request) => {
     }
     if ((body.journey_type != null && body.journey_type !== 'de_rawlings_buyer') ||
         (body.property != null && body.property !== 'DE-RAWLINGS') ||
-        !isSituation(body.situation_id) || !isSituation(body.previous_situation_id) ||
+        !isSituation(body.situation_id, GDE_EVENTS.has(eventName)) ||
+        !isSituation(body.previous_situation_id, GDE_EVENTS.has(eventName)) ||
         !isSequence(body.interaction_sequence) ||
         (body.occurred_at != null && !isTimestamp(body.occurred_at))) {
       return json({ error: 'Invalid tracking context' }, 400);
