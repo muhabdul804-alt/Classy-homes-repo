@@ -86,3 +86,16 @@ Baseline: implementation/remaining-website-pages after commit 183053d. This pass
 ### Completion boundary
 
 The implementation copy corrections identified in this pass are complete. Source-level comparison is not a substitute for rendered-browser, screen-reader, operational-channel, legal or deployment verification. The following are deliberately not marked as copy-implementation defects: legal publication approval, authentic media/review verification, final SEO approval, production deployment and externally confirmed operating details. The source package’s pending-owner-review Seller wording remains withheld rather than published by inference.
+
+
+## Rendered-page audit closure — 31 December 2026
+
+Implementation head: d50b95684dff8f72bf4abfc73832e266685bb52c.
+
+Added `scripts/public-copy-browser-audit.mjs` and integrated it into the Contact browser workflow. The audit passed in Chromium against the implementation-branch preview at 390px and 1280px: 14 public route states × two viewports. It verifies one H1, unique rendered IDs, internal route validity, no /properties route, page-error absence, accordion/FAQ interaction, and captures full-page screenshots and rendered-text evidence.
+
+Exact source-data checks in the browser cover the complete About section headings and paragraphs, all eight GDE situation narratives and CTAs, the De Rawlings hero and fourteen-section order, inspection intro and all five form stages, review/edit value preservation without submission, and inspection thank-you source copy plus reference-bound conditional preferences. Direct Buyer and Contact confirmation routes do not fabricate successful submissions. Privacy and Terms retain visible working-draft/legal-review notices, noindex and 12/13 section inventories. Seller pending-owner-review copy remains unpublished. The existing static source-copy regression suite also passed on this head.
+
+The audit exposed two audit-fixture defects, not public-copy defects: Homepage FAQ decorative icons were initially included in text matching, and the inspection intro button was initially mistaken for the stage-one Continue button. Both fixtures were corrected against the rendered accessibility/source contracts before the passing run. No public copy was changed or invented in this rendered audit pass.
+
+Source authority boundary: the source-level corrections already recorded above are implemented. This browser evidence does not certify standalone-versus-cumulative package equivalence where the current standalone source set is unavailable. The 25 December integrity audit records missing standalone Homepage/About source sets, the Services v1.0 condensed CONV section and stale footer, and Contact opening/QA control metadata discrepancies. These are controlled-document integrity and cross-page governance items, not a basis to rewrite public copy or implement condensed conversion requirements. Seller pending-owner-review text, legal approval, authentic media/reviews, final SEO, live deployment, external services and manual screen-reader checks remain separate release boundaries. No main or production deployment occurred.
