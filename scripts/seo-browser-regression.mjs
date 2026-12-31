@@ -13,8 +13,9 @@ const browser=await chromium.launch();
 try{
  const page=await browser.newPage();
  for(const path of routes){
+  console.log('SEO route:',path);
   const response=await page.goto(base+path);assert.equal(response.status(),200,path);
-  await page.waitForFunction(p=>document.querySelector('link[rel=canonical]')?.href=== 'https://classyhomes.classygroups.com'+p,path);
+  try { await page.waitForFunction(p=>document.querySelector('link[rel=canonical]')?.getAttribute('href')=== 'https://classyhomes.classygroups.com'+p,path); } catch(e) { console.error('Metadata timeout',path,await page.evaluate(()=>({title:document.title,canonical:document.querySelector('link[rel=canonical]')?.outerHTML,body:document.body.innerText.slice(0,300)}))); throw e; }
   const m=await page.evaluate(()=>{
    const values=(selector,attr)=>[...document.querySelectorAll(selector)].map(x=>x.getAttribute(attr));
    return {title:document.title,description:values('meta[name=description]','content'),canonical:values('link[rel=canonical]','href'),robots:values('meta[name=robots]','content'),ogTitle:values('meta[property="og:title"]','content'),ogDescription:values('meta[property="og:description"]','content'),ogUrl:values('meta[property="og:url"]','content'),ogType:values('meta[property="og:type"]','content'),ogImage:values('meta[property="og:image"]','content'),twitterTitle:values('meta[name="twitter:title"]','content'),twitterDescription:values('meta[name="twitter:description"]','content'),twitterCard:values('meta[name="twitter:card"]','content'),twitterImage:values('meta[name="twitter:image"]','content'),ld:[...document.querySelectorAll('script[type="application/ld+json"]')].map(x=>JSON.parse(x.textContent))};
