@@ -221,7 +221,10 @@ test('Buyer FAQ retains approved submission paragraphs as separate paragraphs', 
 
 test('Contact FAQs answer customer uncertainty without inventing operating commitments', () => {
   const source = readFileSync('src/pages/ContactPage.tsx','utf8');
-  const [faqs] = loadTs('src/pages/ContactPage.tsx',['contactFaqs']);
+  const start=source.indexOf('const contactFaqs = ');
+  const end=source.indexOf('\n];',start);
+  assert.ok(start>=0 && end>start);
+  const faqs=vm.runInNewContext(source.slice(start+'const contactFaqs = '.length,end+2));
   assert.equal(faqs.length,6);
   assert.equal(new Set(Array.from(faqs,x=>x.question)).size,faqs.length);
   for(const item of faqs) { assert.ok(item.question.endsWith('?')); assert.ok(item.answer.length>40); }
