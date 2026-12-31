@@ -194,6 +194,15 @@ test('About service cards map all six offerings to existing service categories',
   assert.equal(mapping['Real Estate Consultancy'],'real-estate-consultancy');
   for(const id of Object.values(mapping)) assert.ok(services.includes('"id": "'+id+'"'));
   assert.ok(source.includes('serviceDestinations[name]'));
+
+test('Homepage source FAQ answers retain approved wording', () => {
+  const home = readFileSync('src/pages/HomePage.tsx','utf8');
+  assert.ok(home.includes("Yes. You can explore available property listings on our website or contact our team to discuss what you're looking for."));
+  assert.ok(home.includes("You can begin by exploring our available properties, learning about our services or telling us what you need through our enquiry form. Our team will review your request and get back to you."));
+  assert.ok(!home.includes('property opportunities currently presented on our website'));
+  assert.ok(!home.includes('property opportunities presented here, learning about our services'));
+});
+
 });
 
 test('Buyer content sections retain stable accessible landmarks', () => {
