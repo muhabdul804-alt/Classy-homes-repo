@@ -37,6 +37,13 @@ Status: OPEN. This is an evidence ledger, not a source amendment or a launch app
 - QA database architecture finding: buyer, seller and contact submission RPCs persist assessment/submission records and notification outboxes, not rows in public.leads. Seller/Buyer/Contact tables have no lead_id foreign key. public.leads source constraint only permits Website inspection request and Manual registration; its statuses are inspection lifecycle statuses. Therefore the canonical lead-creation conversion boundary is not currently implemented for these three journeys. Do not label receipt/assessment creation as canonical lead conversion or silently widen the leads source/status model. Reconcile approved CRM architecture and introduce explicit lead linkage, source taxonomy and atomic idempotent conversion before claiming closure.
 - Leasing source conflict remains open: approved Services letting service and De Rawlings proposed leasing arrangement exist, but DOC-002 only supports the existing corporate GDE card's acquiring-or-leasing wording. Individual tenant card, property leasing section and inspection qualification intent still require controlled source amendment; do not invent public copy.
 
+## Public-copy reconciliation — 31 December 2026, follow-up
+
+- Read approved COPY-HOME-001 v1.2 from Classy_Homes_Homepage_Source_Document_Package_v1.7.docx, section Property Solutions Built Around What You Need. All five implemented Homepage service-card titles, descriptions and CTA labels match the approved source verbatim and in order. No Homepage copy change was necessary. Current five destinations resolve to valid Services section IDs; the package's anchor names were explicitly pending final route/anchor confirmation, so no invalid source URLs were copied.
+- Read DOC-002 v1.1, CH-COPY-1033–1042. Programmatic comparison of all eight GDE cards found every narrative paragraph and CTA identical to source; the only eight differences were title capitalization. Changed all eight titles to the uppercase wording in DOC-002 (commit eabcd3d). Introduction and skip wording also match.
+- Added scripts/verify-public-copy.test.mjs with source-derived fixtures for all eight GDE cards and five Homepage service cards. Static verification workflow now runs these tests (commits 7e0110a, 1893b5a, 3b62bd8). Await latest workflow result; no claim of test pass until CI confirms.
+- This closes the identified Homepage service-card copy discrepancy and GDE title-case discrepancy at source level, subject to final rendered browser verification.
+
 ## Explicit source discrepancies
 
 | ID | Finding | Required resolution |
