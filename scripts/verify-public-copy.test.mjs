@@ -284,6 +284,14 @@ test('Preserved cross-page suitability and risk decisions are implemented', () =
   assert.ok(home.includes('Risk Management'));
   assert.ok(!filter.includes('For the family building its next chapter'));
   assert.ok(filter.includes('ownership, documentation, total costs'));
+  const [identity] = loadTs('src/content/property.ts', ['BUYER_IDENTITY']);
+  assert.deepEqual(Array.from(identity.cards, card => card.title), ['Solution','Convenience','Experience']);
+  const page = readFileSync('src/pages/PropertyPage.tsx','utf8');
+  assert.ok(page.includes('items={S.BUYER_IDENTITY.cards}'));
+  const sections = ['HERO','BUYER_IDENTITY','OVERVIEW','FEATURES','LOCATION','CONFIGURATIONS','PRICING','INVESTMENT','WHY_CLASSY_HOMES','INSPECTION_SECTION','AVAILABILITY','REFERRAL','FINAL_CONVERSION'];
+  const positions = sections.map(name => page.indexOf('S.'+name+'.eyebrow'));
+  assert.ok(positions.every((position,index)=>position>=0&&(index===0||position>positions[index-1])), 'Property section order changed');
+
 });
 
 test('Homepage and Services implement discovery strategy and suitability checkpoints', () => {
