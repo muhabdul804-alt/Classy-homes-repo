@@ -14,7 +14,7 @@ import InspectionModal from '@/components/InspectionModal';
 // - Section 4: image-led feature cards, single-open group.
 // - Section 5: single-open group + map directly beneath.
 // - Section 9: TWO independent single-open groups (Part A, Part B).
-// - Section 12: nested FAQ accordion (topic -> question).
+// - Section 12: referral; Section 13: nested FAQ accordion (topic -> question).
 
 function usePageView() {
   const location = useLocation();
