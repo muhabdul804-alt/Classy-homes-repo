@@ -17,7 +17,7 @@ export function ReviewCard({ review }: { review: { name: string; text: string } 
 export function HomeReviews() {
   const [active, setActive] = useState(0);
   const move = (delta: number) => setActive((active + delta + reviews.length) % reviews.length);
-  return <div className="mt-8 max-w-3xl"><ReviewCard review={reviews[active]}/><div className="mt-4 flex items-center gap-4"><button type="button" className="btn-ghost" aria-label="Previous review" onClick={() => move(-1)}>Previous</button><span aria-live="polite">{active + 1} / {reviews.length}</span><button type="button" className="btn-ghost" aria-label="Next review" onClick={() => move(1)}>Next</button></div><div className="mt-6 flex flex-wrap gap-4"><a className="btn-primary" href={allReviews} target="_blank" rel="noopener noreferrer">Read All Google Reviews</a><a className="btn-ghost" href={leaveReview} target="_blank" rel="noopener noreferrer">Leave a Google Review</a></div></div>;
+  return <div className="mt-8 max-w-3xl"><ReviewCard review={reviews[active]}/><div className="mt-4 flex items-center gap-4"><button type="button" className="btn-ghost" aria-label="Previous review" onClick={() => move(-1)}>Previous</button><span aria-live="polite">{active + 1} / {reviews.length}</span><button type="button" className="btn-ghost" aria-label="Next review" onClick={() => move(1)}>Next</button></div><div className="mt-6 flex flex-wrap gap-4"><a className="btn-primary" href={allReviews} target="_blank" rel="noopener noreferrer">Read More Customer Reviews</a><a className="btn-ghost" href={leaveReview} target="_blank" rel="noopener noreferrer">Leave a Google Review</a></div></div>;
 }
 
 export function AboutReview() {
