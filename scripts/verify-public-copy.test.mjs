@@ -165,14 +165,14 @@ test('Approved Homepage service destinations resolve to unique Services anchors'
 
 test('Contact page retains approved section order and shared qualification route', () => {
   const source = readFileSync('src/pages/ContactPage.tsx','utf8');
-  const headings = ['GET IN TOUCH',"WE'RE HERE TO HELP","LET'S GET STARTED","VISIT OUR OFFICE","WHAT TO EXPECT","YOUR NEXT STEP STARTS HERE"];
+  const headings = ['GET IN TOUCH',"WE'RE HERE TO HELP","LET'S GET STARTED","VISIT OUR OFFICE","WHAT TO EXPECT","FREQUENTLY ASKED QUESTIONS","YOUR NEXT STEP STARTS HERE"];
   let last = -1;
   for (const heading of headings) { const next = source.indexOf(heading); assert.ok(next > last, 'Missing or out-of-order Contact section: ' + heading); last = next; }
   assert.ok(source.includes('to={assessmentUrl('));
   assert.ok(source.includes('to="/services"'));
   assert.ok(source.includes('Prefer to Meet Us in Person?'));
   const sections = [...source.matchAll(/<section id="([^"]+)" aria-labelledby="([^"]+)"/g)];
-  assert.deepEqual(sections.map(m=>m[1]),['contact-introduction','contact-channels','contact-enquiry','contact-office','contact-next-steps','contact-final-cta']);
+  assert.deepEqual(sections.map(m=>m[1]),['contact-introduction','contact-channels','contact-enquiry','contact-office','contact-next-steps','contact-faqs','contact-final-cta']);
   assert.ok(sections.every(m=>m[2]===m[1]+'-heading' && source.includes('id="'+m[2]+'"')), 'Contact section headings must label their landmarks');
 
 });
@@ -219,6 +219,21 @@ test('Buyer FAQ retains approved submission paragraphs as separate paragraphs', 
   assert.ok(buyer >= 0 && buyer < active && active < faq);
 });
 
+test('Contact FAQs answer customer uncertainty without inventing operating commitments', () => {
+  const source = readFileSync('src/pages/ContactPage.tsx','utf8');
+  const [faqs] = loadTs('src/pages/ContactPage.tsx',['contactFaqs']);
+  assert.equal(faqs.length,6);
+  assert.equal(new Set(Array.from(faqs,x=>x.question)).size,faqs.length);
+  for(const item of faqs) { assert.ok(item.question.endsWith('?')); assert.ok(item.answer.length>40); }
+  assert.ok(source.includes('<details key={question}'));
+  assert.ok(source.includes('<summary'));
+  assert.ok(source.includes('contact-faqs-heading'));
+  assert.ok(source.includes('contactFaqs.map'));
+  for(const phrase of ['24/7','guaranteed response','response within','Monday–Friday','8:00 AM','mailto:','wa.me']) assert.ok(!faqs.some(x=>x.answer.includes(phrase)));
+  assert.ok(source.indexOf('WHAT TO EXPECT') < source.indexOf('FREQUENTLY ASKED QUESTIONS'));
+  assert.ok(source.indexOf('FREQUENTLY ASKED QUESTIONS') < source.indexOf('YOUR NEXT STEP STARTS HERE'));
+});
+
 test('Contact approved visible copy and publication boundaries remain intact', () => {
   const source = readFileSync('src/pages/ContactPage.tsx','utf8');
   const approved = [
@@ -241,8 +256,8 @@ test('Contact approved visible copy and publication boundaries remain intact', (
   ];
   for (const copy of approved) assert.ok(source.includes(copy), 'Missing approved Contact copy: '+copy);
   // COPY-CONTACT-001 requires verification before publishing operational channels,
-  // office details/directions, or final FAQ answers.
-  for (const forbidden of ['tel:','wa.me','mailto:','Get Directions','FREQUENTLY ASKED QUESTIONS']) {
+  // office details/directions or operational promises. FAQ copy is separately source-grounded.
+  for (const forbidden of ['tel:','wa.me','mailto:','Get Directions']) {
     assert.ok(!source.includes(forbidden), 'Unverified Contact content: '+forbidden);
   }
   const steps=['GET IN TOUCH',"WE'RE HERE TO HELP","LET'S GET STARTED","VISIT OUR OFFICE","WHAT TO EXPECT","YOUR NEXT STEP STARTS HERE"];
