@@ -6,7 +6,7 @@ const reviews = [
   { name: 'Umar Usman Abubakar', text: "I had a great experience working with them, can't say that for others I've worked with though, so I'm glad I chose to work with them this time around." },
 ] as const;
 
-const allReviews = 'https://www.google.com/maps/place/CLASSY+HOMES/data=!4m8!3m7!1s0x1069cde8e857480f:0x407b98d533d5580e!8m2!3d4.8485625!4d7.0515625!9m1!1b1!16s%2Fg%2F11_0j91dnt';
+export const allReviews = 'https://www.google.com/maps/place/CLASSY+HOMES/data=!4m8!3m7!1s0x1069cde8e857480f:0x407b98d533d5580e!8m2!3d4.8485625!4d7.0515625!9m1!1b1!16s%2Fg%2F11_0j91dnt';
 const leaveReview = 'https://g.page/r/CQ5Y1TPVmHtAEBM/review';
 const aboutReview = 'https://maps.app.goo.gl/mvqEr499wvHGm7FV9';
 
