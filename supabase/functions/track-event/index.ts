@@ -119,6 +119,9 @@ Deno.serve(async (req: Request) => {
     if (!GDE_EVENTS.has(eventName) && !PROPERTY_EVENTS.has(eventName)) {
       return json({ error: 'Unknown event' }, 400);
     }
+    if (!nonEmpty(body.event_id) || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.event_id)) {
+      return json({ error: 'Invalid event identifier' }, 400);
+    }
     if (!nonEmpty(body.visitor_key) || !nonEmpty(body.journey_key)) {
       return json({ error: 'Missing identifiers' }, 400);
     }
@@ -198,23 +201,21 @@ Deno.serve(async (req: Request) => {
       });
       const touch = toTouch(attr);
       const firstTouch = toTouch(sanitize(body.first_attribution ?? body.attribution) as Record<string, unknown>);
-      const { data: existingTouch } = await supabase
-        .from('attribution_touches')
-        .select('id, touch_type')
-        .eq('journey_id', journey.id)
-        .order('captured_at', { ascending: true });
-      const hasFirst = (existingTouch ?? []).some((t) => t.touch_type === 'first');
-      const last = (existingTouch ?? []).filter((t) => t.touch_type === 'last').at(-1);
-      if (!hasFirst) {
-        await supabase.from('attribution_touches').insert({ journey_id: journey.id, touch_type: 'first', ...firstTouch });
+      const { error: firstErr } = await supabase.from('attribution_touches').upsert(
+        { journey_id: journey.id, touch_type: 'first', ...firstTouch },
+        { onConflict: 'journey_id,touch_type', ignoreDuplicates: true }
+      );
+      if (firstErr) {
+        console.error('first touch upsert failed:', firstErr.message);
+        return json({ error: 'Tracking unavailable' }, 500);
       }
-      if (!last) {
-        await supabase.from('attribution_touches').insert({ journey_id: journey.id, touch_type: 'last', ...touch });
-      } else {
-        await supabase
-          .from('attribution_touches')
-          .update({ ...touch, captured_at: new Date().toISOString() })
-          .eq('id', last.id);
+      const { error: lastErr } = await supabase.from('attribution_touches').upsert(
+        { journey_id: journey.id, touch_type: 'last', ...touch, captured_at: new Date().toISOString() },
+        { onConflict: 'journey_id,touch_type' }
+      );
+      if (lastErr) {
+        console.error('last touch upsert failed:', lastErr.message);
+        return json({ error: 'Tracking unavailable' }, 500);
       }
     }
 
@@ -239,6 +240,7 @@ Deno.serve(async (req: Request) => {
       event_data: eventData,
       occurred_at: typeof body.occurred_at === 'string' ? body.occurred_at : new Date().toISOString(),
     });
+    if (eventErr?.code === '23505') return json({ ok: true, duplicate: true }, 200);
     if (eventErr) {
       console.error('event insert failed:', eventErr.message);
       return json({ error: 'Tracking unavailable', detail: eventErr.message }, 500);
