@@ -1,7 +1,6 @@
 // SEO metadata engine. All copy here is either taken verbatim from the
 // approved content files or is descriptive/neutral. No unverified property
-// facts are introduced. Canonical URLs are computed from the deployment
-// origin at runtime. Everything stays noindex until launch authorisation —
+// facts are introduced. Canonical URLs use the approved production origin. Everything stays noindex until launch authorisation —
 // the <meta name="robots"> directive in index.html plus per-route handling
 // here controls that.
 
@@ -36,7 +35,7 @@ export interface PageMeta {
   path: string;
   /** When true the route stays out of search engines (thank-you, admin). */
   noindex: boolean;
-  /** Optional JSON-LD structured data object (RealEstateListings etc.). */
+  /** Optional page-specific JSON-LD; public pages otherwise receive neutral WebPage data. */
   structuredData?: Record<string, unknown>;
   exactTitle?: boolean;
   canonicalOrigin?: string;
@@ -69,11 +68,22 @@ export function usePageMeta(meta: PageMeta): void {
 
     const existingLd = document.getElementById('ch-json-ld');
     if (existingLd) existingLd.remove();
-    if (meta.structuredData) {
+    // Functional and draft routes must not emit rich-result data.
+    const functional = ['/thank-you','/contact/assessment','/contact/assessment/thank-you','/services/buyer-page/thank-you','/privacy-policy','/terms-of-use'].includes(meta.path);
+    const schema = meta.structuredData ?? (!functional ? {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${url}#webpage`,
+      url,
+      name: title,
+      description: meta.description,
+      ...(meta.path === '/' ? { '@type': ['WebPage','WebSite'] } : {}),
+    } : undefined);
+    if (schema) {
       const script = document.createElement('script');
       script.id = 'ch-json-ld';
       script.type = 'application/ld+json';
-      script.textContent = JSON.stringify(meta.structuredData);
+      script.textContent = JSON.stringify(schema);
       document.head.appendChild(script);
     }
   }, [meta.title, meta.description, meta.path, meta.noindex, meta.structuredData, meta.exactTitle, meta.canonicalOrigin, meta.socialImage]);
