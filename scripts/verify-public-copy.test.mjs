@@ -245,14 +245,15 @@ test('Contact FAQs answer customer uncertainty without inventing operating commi
   const end=source.indexOf('\n];',start);
   assert.ok(start>=0 && end>start);
   const faqs=vm.runInNewContext(source.slice(start+'const contactFaqs = '.length,end+2));
-  assert.equal(faqs.length,6);
+  assert.equal(faqs.length,7);
   assert.equal(new Set(Array.from(faqs,x=>x.question)).size,faqs.length);
   for(const item of faqs) { assert.ok(item.question.endsWith('?')); assert.ok(item.answer.length>40); }
+  assert.ok(faqs.some(x=>x.answer.includes('Monday–Friday, 8:00 AM–5:30 PM.')));
   assert.ok(source.includes('<details key={question}'));
   assert.ok(source.includes('<summary'));
   assert.ok(source.includes('contact-faqs-heading'));
   assert.ok(source.includes('contactFaqs.map'));
-  for(const phrase of ['24/7','guaranteed response','response within','Monday–Friday','8:00 AM','mailto:','wa.me']) assert.ok(!faqs.some(x=>x.answer.includes(phrase)));
+  for(const phrase of ['24/7','guaranteed response','response within','mailto:','wa.me']) assert.ok(!faqs.some(x=>x.answer.includes(phrase)));
   assert.ok(source.indexOf('WHAT TO EXPECT') < source.indexOf('FREQUENTLY ASKED QUESTIONS'));
   assert.ok(source.indexOf('FREQUENTLY ASKED QUESTIONS') < source.indexOf('YOUR NEXT STEP STARTS HERE'));
 });
@@ -315,11 +316,11 @@ test('Contact source office details and seven FAQ topics are present without unv
 
 test('Buyer process and FAQ source paragraph boundaries remain separately rendered', () => {
   const buyer = readFileSync('src/pages/BuyerPage.tsx','utf8');
-  assert.ok(buyer.includes("Property Discovery Call.\\n\\nDuring the call"));
-  assert.ok(buyer.includes("opportunities and sources available to us.\\n\\nIf an appropriate opportunity is already available"));
-  assert.ok(buyer.includes("any limitations that deserve consideration.\\n\\nWhere additional discovery is appropriate"));
-  assert.ok(buyer.includes("applicable commercial terms.\\n\\nWhere we cannot establish"));
-  assert.ok(buyer.includes("{b.split('\\n\\n').map(p=><p key={p}>{p}</p>)}"));
+  assert.ok(buyer.includes(String.raw`Property Discovery Call.\\n\\nDuring the call`));
+  assert.ok(buyer.includes(String.raw`opportunities and sources available to us.\\n\\nIf an appropriate opportunity is already available`));
+  assert.ok(buyer.includes(String.raw`any limitations that deserve consideration.\\n\\nWhere additional discovery is appropriate`));
+  assert.ok(buyer.includes(String.raw`applicable commercial terms.\\n\\nWhere we cannot establish`));
+  assert.ok(buyer.includes(String.raw`{b.split('\\n\\n').map(p=><p key={p}>{p}</p>)}`));
 });
 
 test('About source transaction assurance CTA points to the existing explanation', () => {
