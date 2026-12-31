@@ -302,3 +302,9 @@ test('About distinguishes customer experience, risk management and transaction e
   assert.ok(source.includes('id="about_risk_management"'));
   for (const phrase of ['customer experience, risk management and transaction experience','does not eliminate every risk','independent professional representation']) assert.ok(source.includes(phrase),phrase);
 });
+
+test('buyer paid discovery is distinguished from the initial assessment', () => {
+  const source = readFileSync('src/pages/BuyerPage.tsx', 'utf8');
+  assert.match(source, /additional research, sourcing or investigation beyond the initial assessment/);
+  assert.match(source, /applicable fees before you decide whether to proceed/);
+});
