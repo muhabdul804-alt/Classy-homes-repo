@@ -219,6 +219,26 @@ test('Buyer FAQ retains approved submission paragraphs as separate paragraphs', 
   assert.ok(buyer >= 0 && buyer < active && active < faq);
 });
 
+test('Cross-page FAQ and landmark reconciliation remains intact', () => {
+  const home=readFileSync('src/pages/HomePage.tsx','utf8');
+  const buyer=readFileSync('src/pages/BuyerPage.tsx','utf8');
+  const seller=readFileSync('src/pages/SellerPage.tsx','utf8');
+  const services=readFileSync('src/pages/ServicesPage.tsx','utf8');
+  const gde=readFileSync('src/pages/GdePage.tsx','utf8');
+  const thank=readFileSync('src/pages/ThankYouPage.tsx','utf8');
+  for(const q of ['Who is Classy Homes suitable for?','Can I get help if I have more than one property need?','Does Classy Homes guarantee the outcome of a property decision?']) assert.ok(home.includes(q));
+  for(const q of ['What costs should I consider beyond the purchase price?','Should I inspect a property and obtain independent advice before buying?']) assert.ok(buyer.includes(q));
+  for(const q of ['What information should I prepare before discussing a sale?','What costs and obligations should I consider when selling?']) assert.ok(seller.includes(q));
+  assert.ok(services.includes('Can I enquire about more than one service?'));
+  assert.ok(services.includes('<h3 className="text-2xl sm:text-3xl font-semibold mt-3 mb-6">{item.q}</h3>'));
+  assert.ok(gde.includes('aria-labelledby="gde-introduction-heading"'));
+  assert.ok(gde.includes('aria-label="Property situations"'));
+  for(const id of ['inspection-next-steps','inspection-preferences','inspection-assistance']) {
+    assert.ok(thank.includes('id="'+id+'" aria-labelledby="'+id+'-heading"'));
+    assert.ok(thank.includes('id="'+id+'-heading"'));
+  }
+});
+
 test('Contact FAQs answer customer uncertainty without inventing operating commitments', () => {
   const source = readFileSync('src/pages/ContactPage.tsx','utf8');
   const start=source.indexOf('const contactFaqs = ');
