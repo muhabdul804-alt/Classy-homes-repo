@@ -16,6 +16,7 @@ const schema = {
   ],
 };
 const sectionIds = ['about_hero', 'about_philosophy', 'about_services', 'about_group', 'about_royal_treatment', 'about_transaction_assurance', 'about_future_vision', 'about_final_cta'];
+const serviceDestinations: Record<string, string> = {'Property Buying & Selling':'property-sales-acquisition','Property Development':'property-development-smart-homes','Developer Services':'property-development-smart-homes','Letting & Facility Management':'property-letting','Land Banking & Investment Consultancy':'property-investment-land-banking','Real Estate Consultancy':'real-estate-consultancy'};
 const stageIds = ['independent_legal_representation', 'property_ownership_verification', 'documented_agreements_obligations', 'controlled_payment_transfer', 'documented_handover'];
 
 function Copy({ lines }: { lines: readonly string[] }) {
@@ -36,7 +37,7 @@ export default function AboutPage() {
           {index === 0 ? <h1 className="text-4xl sm:text-5xl font-semibold mb-8">{section[0]}</h1> : <h2 className="mb-8 text-3xl sm:text-4xl font-semibold max-w-3xl">{section[0]}</h2>}
           <div className="max-w-3xl"><Copy lines={before}/></div>
           {index === 0 && <Link className="btn-primary inline-block mt-8" data-cta-id={index === 0 ? "about_hero_explore_properties" : "about_final_primary"} to="/gde">Explore Properties</Link>}
-          {index === 2 && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-8">{ABOUT.services.map(([name, text]) => <Link key={name} data-service-id={name} to={`/services#${["property-sales-acquisition","property-development-smart-homes","property-letting","property-investment-land-banking","real-estate-consultancy"][ABOUT.services.findIndex(([service]) => service === name)]}`} className="block bg-white border border-line p-6 hover:border-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2"><h3 className="font-semibold text-xl mb-3">{name}</h3><p className="text-ink-soft">{text}</p></Link>)}</div>}
+          {index === 2 && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-8">{ABOUT.services.map(([name, text]) => <Link key={name} data-service-id={name} to={`/services#${serviceDestinations[name]}`} className="block bg-white border border-line p-6 hover:border-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2"><h3 className="font-semibold text-xl mb-3">{name}</h3><p className="text-ink-soft">{text}</p></Link>)}</div>}
           {index === 4 && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-8">{ABOUT.principles.map(([name, text]) => <article key={name} className="bg-white border border-line p-6"><h3 className="font-semibold text-xl mb-3">{name}</h3><p className="text-ink-soft">{text}</p></article>)}</div>}
           {after.length > 0 && <div className="max-w-3xl mt-8"><Copy lines={after}/></div>}
           {index === 4 && <aside className="mt-10 border border-line bg-ivory p-6"><h3 className="text-2xl font-semibold mb-4">A Customer's Experience</h3><Copy lines={ABOUT.testimonial}/><AboutReview/></aside>}
