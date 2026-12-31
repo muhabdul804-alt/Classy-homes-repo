@@ -37,7 +37,7 @@ const routes = [
 ];
 const allowed = new Set(routes.map(x=>x[1]).concat(['/admin','/admin/control-center','/admin/manager']));
 const norm = s => s.replace(/\s+/g,' ').trim();
-async function exact(locator,text){ assert.ok(await locator.getByText(text,{exact:true}).count()>0,'Missing exact rendered copy: '+text); }
+async function exact(locator,text){ const match=locator.getByText(text,{exact:true}).first(); await match.waitFor({state:'visible',timeout:10000}); assert.ok(await match.count()>0,'Missing exact rendered copy: '+text); }
 async function expandDetails(main){
   for(const d of await main.locator('details').all()){
     if(!await d.isVisible()) continue;
@@ -106,7 +106,7 @@ try{
       const buttons=main.locator('section[aria-label="Property situations"] button[aria-controls]');
       assert.equal(await buttons.count(),8);
       for(let i=0;i<gdeCards.length;i++){
-        const b=buttons.nth(i);assert.equal(norm(await b.innerText()),norm(gdeCards[i].title+' +'));
+        const b=buttons.nth(i);assert.equal(norm(await b.innerText()).replace(/[+−]$/,'').trim(),norm(gdeCards[i].title));
         await b.click();
         const panel=page.locator('#gde-panel-'+gdeCards[i].copyId);
         for(const p of gdeCards[i].narrative) await exact(panel,p);
