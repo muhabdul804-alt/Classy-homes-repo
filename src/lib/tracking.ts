@@ -196,8 +196,12 @@ export async function trackEvent(input: TrackEventInput): Promise<void> {
   }
 }
 
+// A new click replaces any unconfirmed attempt for the same channel in this page.
+const pendingContactHandoffs = new Map<'whatsapp' | 'phone', () => void>();
+
 /** A click is intent only. A confirmed event means five seconds continuously hidden. */
 export function trackContactHandoff(channel: 'whatsapp' | 'phone', situationId?: string, propertyJourney = false): () => void {
+  pendingContactHandoffs.get(channel)?.();
   const prefix = channel === 'whatsapp' ? 'whatsapp' : 'phone';
   const options = { situationId, journeyType: propertyJourney ? 'de_rawlings_buyer' as const : null };
   void trackEvent({eventName: `${prefix}_handoff_clicked`, ...options});
@@ -208,6 +212,7 @@ export function trackContactHandoff(channel: 'whatsapp' | 'phone', situationId?:
     if (timer) clearTimeout(timer);
     document.removeEventListener('visibilitychange', changed);
     window.removeEventListener('pageshow', cleanup);
+    if (pendingContactHandoffs.get(channel) === cleanup) pendingContactHandoffs.delete(channel);
   };
   const changed = () => {
     if (document.visibilityState !== 'hidden') {
@@ -222,6 +227,7 @@ export function trackContactHandoff(channel: 'whatsapp' | 'phone', situationId?:
       }
     }, 5000);
   };
+  pendingContactHandoffs.set(channel, cleanup);
   document.addEventListener('visibilitychange', changed);
   window.addEventListener('pageshow', cleanup, {once:true});
   return cleanup;
