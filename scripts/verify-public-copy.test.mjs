@@ -247,7 +247,7 @@ test('Seller review uses the same active answers as submission and resets on con
 
 test('Homepage retains approved section sequence and transaction assurance destination', () => {
   const source = readFileSync('src/pages/HomePage.tsx','utf8');
-  const ids = ['home_hero','home_trust','home_journeys','home_services','home_properties','home_why','home_suitability','home_risk','home_reviews','home_experience','home_founder','home_location','home_faq','home_final'];
+  const ids = ['home_hero','home_trust','home_journeys','home_services','home_properties','home_why','home_suitability','home_risk','home_process','home_reviews','home_experience','home_founder','home_location','home_faq','home_final'];
   let previous = -1;
   for (const id of ids) {
     const position = source.indexOf('id="'+id+'"');
@@ -284,4 +284,15 @@ test('Preserved cross-page suitability and risk decisions are implemented', () =
   assert.ok(home.includes('Risk Management'));
   assert.ok(!filter.includes('For the family building its next chapter'));
   assert.ok(filter.includes('ownership, documentation, total costs'));
+});
+
+test('Homepage and Services implement discovery strategy and suitability checkpoints', () => {
+  const home = readFileSync('src/pages/HomePage.tsx','utf8');
+  const services = readFileSync('src/pages/ServicesPage.tsx','utf8');
+  const process = home.slice(home.indexOf('id="home_process"'),home.indexOf('id="home_reviews"'));
+  assert.ok(process.includes('Explore Existing Opportunities'));
+  assert.ok(process.includes('Assess Suitability'));
+  assert.ok(process.includes('additional costs'));
+  const serviceProcess = services.slice(services.indexOf('id="services-process"'),services.indexOf('FREQUENTLY ASKED QUESTIONS'));
+  for (const phrase of ['Discovery','Strategy Development','Suitability Assessment','Agree the Approach','paid discovery','additional costs']) assert.ok(serviceProcess.includes(phrase),phrase);
 });
