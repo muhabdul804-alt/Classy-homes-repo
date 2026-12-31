@@ -126,3 +126,12 @@ The complete release-branch inventory contains 41 migration files. QA contains 4
 QA privilege checks confirmed that Buyer, Seller and Contact notification claim/settlement RPCs deny anonymous and authenticated roles and grant service-role execution. Buyer and Seller assessment submission RPCs likewise deny public-facing roles; Buyer grants service role. Seller has three overloads: the six-argument legacy overload denies service-role execution, while seven- and eight-argument overloads grant it. The Netlify endpoint sends the eight named arguments including marketing consent; verify PostgREST resolves that exact signature in an isolated test before activation. Buyer and Seller queue/review RPCs grant authenticated execution, with previously verified capability guards.
 
 No database mutation, deployment, production activation, or external delivery occurred. Remaining gates include normalized comparison of the two differing migrations, recovery and versioning of QA-only SQL, clean replay, endpoint configuration reconciliation, provider delivery and production verification.
+
+
+## 31 December CI and repository-state supplement
+
+The earlier table is historical evidence and its duplicate-prefix observations are superseded for the current branch. The current repository contains uniquely versioned Contact, Buyer and Seller migration paths, including the previously unmapped Buyer source paths. The standalone `contact_category_trigger` migration is not present in the current migration directory; do not reintroduce it without proving that it is needed.
+
+At commit `a8ca65303a87ae5e9714c3b92820606bdf05b1ca`, the `Database migration verification` workflow passed. Its actual acceptance procedure starts an isolated local Supabase instance, runs `supabase db reset`, then executes every `supabase/tests/*.sql` suite with `ON_ERROR_STOP=1`. This verifies clean replay of the current repository migration chain and the committed SQL regression suites.
+
+The QA history-to-repository mapping remains a separate audit: the historical QA versions do not necessarily match the repository filenames, and semantic correspondence is not SQL byte equivalence. Do not repair or replay already-applied QA history merely to make version labels match. Production activation and live delivery verification are separate from clean-replay acceptance. External owner and legal review are not internal implementation or deployment gates under the owner's 31 December instruction.
