@@ -33,8 +33,7 @@ export default function GdePage() {
       eventName: via === 'skip' ? 'gde_skipped' : 'gde_situation_cta_clicked',
       situationId,
     });
-    trackEvent({ eventName: 'gde_property_page_entered' });
-    navigate(propertyDestination);
+    navigate(propertyDestination, { state: { gdeEntry: { via, situationId } } });
   };
 
   const selectCard = (index: number) => {
