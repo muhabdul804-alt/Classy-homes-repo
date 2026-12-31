@@ -46,9 +46,10 @@ export function usePageMeta(meta: PageMeta): void {
   useEffect(() => {
     const title = meta.exactTitle ? meta.title : `${meta.title} — ${SITE_NAME}`;
     const url = `${meta.canonicalOrigin ?? PRODUCTION_ORIGIN}${meta.path}`;
+    const functional = ['/thank-you','/contact/assessment','/contact/assessment/thank-you','/services/buyer-page/thank-you','/privacy-policy','/terms-of-use','/404'].includes(meta.path);
     document.title = title;
     setMeta('name', 'description', meta.description);
-    setMeta('name', 'robots', meta.noindex ? 'noindex, nofollow' : 'noindex');
+    setMeta('name', 'robots', meta.noindex && functional ? 'noindex, nofollow' : 'noindex');
     setCanonical(url);
 
     setMeta('property', 'og:title', title);
@@ -69,7 +70,6 @@ export function usePageMeta(meta: PageMeta): void {
     const existingLd = document.getElementById('ch-json-ld');
     if (existingLd) existingLd.remove();
     // Functional and draft routes must not emit rich-result data.
-    const functional = ['/thank-you','/contact/assessment','/contact/assessment/thank-you','/services/buyer-page/thank-you','/privacy-policy','/terms-of-use'].includes(meta.path);
     const schema = meta.structuredData ?? (!functional ? {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
