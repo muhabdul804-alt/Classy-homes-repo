@@ -740,3 +740,31 @@ The following remain controlled reconciliation items rather than reasons to over
 - Keep final SEO wording, legal approval, authentic media, external provider configuration and production deployment in their own release gates.
 
 This reconciliation is an implementation evidence update, not owner approval of CH-DEC-001. The register remains a draft until the remaining source inventory, conflicts and approval record are resolved. Existing WCD and CPD identifiers and historical dispositions remain intact.
+
+
+---
+
+## 16. Closure evidence and outstanding gates — 31 December 2026
+
+### 16.1 Verified implementation correction
+
+CON-004 is closed as a code discrepancy: App.tsx registers the approved /thank-you route and redirects the legacy nested confirmation URL to it while retaining query and hash. This does not change the governing route authority.
+
+### 16.2 Automated acceptance correction
+
+Push commit 2d7af8690a10eba64285bfd34da97ec7a58145c0: eight of nine workflows passed; SEO rendered verification failed. Run 53033183882, job 164214384740 reported a blank body, default document title and missing canonical metadata on /. This is a public-rendering failure, not evidence of a canonical mismatch.
+
+Root cause identified in src/lib/auth.tsx: createClient receives undefined build-time Supabase configuration in the SEO workflow. Commit 14a6708ff04f2b79226829217ed9ff776e587725 adds reserved inert CI-only build configuration. These values do not authorize or connect to QA/production. The new head must pass all workflows before automated acceptance is recorded.
+
+### 16.3 Closure boundaries
+
+The following cannot be declared closed without documentary or operational evidence:
+
+- CON-001–003: exact source and rendered journey reconciliation; do not infer approval from working links.
+- CON-007, CON-012 and CON-017: identify the thirteen Dashboard/CRM documents individually and reconcile their approved mappings against implemented events and records.
+- CON-008–009: reconcile Seller route authority and About QA approval evidence against exact standalone sources.
+- Services cumulative CONV integrity: preserve complete standalone content and record any package difference; do not overwrite source history.
+- Migration reproducibility: isolated clean replay and migration-to-QA mapping remain release gates.
+- Final approval: this draft remains subject to explicit owner approval; CI success is not documentary approval.
+
+No unresolved decision has been converted into an approved business rule. External configuration, live delivery and production acceptance remain separate release gates.
