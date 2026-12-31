@@ -831,3 +831,28 @@ Buyer v1.0 and Contact v1.1 independently require direct review of the original 
 ### 18.5 Evidence and limitations
 
 Current cumulative package inspection closes the direct source-reading portion of this pass, not the unavailable independent source comparisons. The confirmed Services package defect and individual Dashboard/CRM provenance remain open evidence limitations. No external owner/legal review is a prerequisite for continuing implementation.
+
+
+## 19. Exact source recovery and controlled correction — 31 December 2026
+
+### 19.1 Services CONV defect — corrected package artifact
+
+The approved standalone CONV-SERVICES-001 v0.2 was recovered directly from the Library: CONV-SERVICES-001_Services_Page_Conversion_Architecture_v0.2_APPROVED.docx. The prior integrity audit's 3/222 finding was independently confirmed against the available cumulative package history: v0.5, v0.6 and v1.0 contain the same condensed conversion reproduction, not the full standalone. Their condensed sections are identical to one another and are not substitutes for the standalone.
+
+A new Services cumulative package v1.1 integrity-correction artifact has been generated, preserving v1.0 and appending the complete approved standalone source verbatim as the authoritative annex. Programmatic ordered verification: 222/222 blocks, comprising 175 nonempty paragraphs and 47 table rows. Source SHA-256: f294bfa6b293b2a0b537daa85530d704b9347c9503655bf655aabaffebdbfd5d. The correction does not rewrite the historical source or override later controlling Contact route decisions. The existing v1.0 historical summary is retained and explicitly disqualified as an implementation source. This is an integrity correction, not a new conversion decision.
+
+### 19.2 Independent standalone comparison boundary
+
+The prior direct integrity audit established exact ordered source-to-package evidence for Buyer v0.8 and Contact v1.1, including the specific source-control exceptions. It did not establish exact equivalence for the current Buyer v1.0 or for unavailable Homepage, About and Seller standalone source sets. Current cumulative packages have been inspected, but a cumulative package cannot serve as its own independent comparator. No equivalence claim is made without the actual standalone files. The Services CONV source is now directly recovered and corrected as described above.
+
+### 19.3 Dashboard/CRM source provenance and implementation boundary
+
+The original five archived files SRC-001–005 were directly searched for thirteen-document identifiers. SRC-004 contains the historical CRM & Growth Intelligence Operating System Architecture prompt and broad design requirements; it does not identify the original thirteen individual design/production documents. The other archived files likewise do not establish their identities. Buyer v1.0 and Contact v1.1 explicitly require the original thirteen documents, not the five-file archive, as authoritative inputs to coordinated final mapping.
+
+Repository implementation inspected directly:
+- Buyer dedicated assessment queue and review RPC: assessment_id remains authoritative, capability-gated, with review status separate from notification delivery.
+- Contact, Seller and Buyer submission stores remain separate; operational reporting counts persisted records and notification outcomes without equating them to canonical CRM leads.
+- De Rawlings inspection-specific leads remain separate from general assessment submissions.
+- Existing Buyer CRM preparation explicitly prohibits insertion into inspection-specific leads, automatic contact merges, and unapproved status mapping.
+
+These are implemented operational boundaries, not certification of the final thirteen-document CRM mapping. No new canonical schema, event dictionary, identity linkage or status transition has been invented. Individual provenance remains unresolved because the actual thirteen source documents have not been located; this is not an owner-review gate. Continue source recovery and implement source-authorised mappings when their exact authority is available.
