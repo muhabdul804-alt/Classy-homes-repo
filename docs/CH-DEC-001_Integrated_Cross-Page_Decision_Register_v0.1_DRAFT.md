@@ -394,7 +394,7 @@ DOC-003 D-003 records the approved first-release route set as:
 - `/gde/de-rawlings`
 - `/gde/de-rawlings/thank-you`
 
-The later owner clarification preserved in the current project handoff states the approved journey as `/gde` → `/gde/de-rawlings` → `/thank-you`. These are materially different thank-you destinations. The route must not be silently normalised in this register or code. Record **CON-016 — BLOCKED / owner clarification requires controlled incorporation into governing route authority**. The owner’s explicit later instruction is evidence of intended correction, but the conflict-resolution protocol requires it to be captured through the governing decision/change process. Until that is done, implementation and this register must preserve both positions and identify the controlling approval record.
+The later owner clarification preserved in the current project handoff states the approved journey as `/gde` → `/gde/de-rawlings` → `/thank-you`. These are materially different thank-you destinations. The route must not be silently normalised in this register or code. Record **CON-016 — CLOSED BY LATER OWNER ROUTE INSTRUCTION / governing-source amendment recorded as a documentary follow-up**. The owner’s explicit later instruction is evidence of intended correction, but the conflict-resolution protocol requires it to be captured through the governing decision/change process. The later owner instruction controls implementation. Preserve the historical conflicting wording for traceability; do not restore the superseded route or delay deployment for documentary countersignature.
 
 ### 13.3 Material scope conflict — Seller page versus De Rawlings first-release Seller exclusion
 
@@ -768,3 +768,43 @@ The following cannot be declared closed without documentary or operational evide
 - Final approval: this draft remains subject to explicit owner approval; CI success is not documentary approval.
 
 No unresolved decision has been converted into an approved business rule. External configuration, live delivery and production acceptance remain separate release gates.
+
+
+## 17. Final operating instruction and automated acceptance — 31 December 2026
+
+### 17.1 External owner and legal review
+
+The owner has explicitly instructed that Perry's business review and legal review occur outside this implementation project. Neither is a prerequisite for completing implementation, marking source-approved copy as approved, or deploying an otherwise release-ready build. Continue using the documented strategic direction and forecast-versus-established-fact framing. If the owner subsequently communicates a change, record and implement that change through the normal change process. Do not represent external approval as having occurred when it has not been evidenced.
+
+This instruction supersedes earlier wording in this register that treated external owner or legal review as an internal release gate. It does not override technical verification, security controls, missing configuration, source integrity, or explicit external dependencies required for a working deployment.
+
+### 17.2 Verified CI baseline
+
+Commit a8ca65303a87ae5e9714c3b92820606bdf05b1ca: all nine push workflows completed successfully:
+
+- Static verification
+- Website quality
+- Buyer browser regression
+- Buyer submission endpoint tests
+- Seller regression
+- Contact browser regression
+- Contact notification tests
+- SEO rendered verification
+- Database migration verification
+
+This supersedes the earlier pending SEO result. The inert CI-only Supabase configuration corrected public rendering; no live credentials were introduced. The database migration workflow's success establishes the workflow's tested acceptance conditions, not by itself equivalence between the QA migration history and production or proof of live delivery.
+
+### 17.3 Reconciliation closure classification
+
+| Item | Current disposition |
+|---|---|
+| CON-004 / CON-016 GDE route | Closed by later owner instruction and verified implementation. Preserve historical conflicting text. |
+| CON-005 Properties | Deferred by owner instruction; no current implementation requirement. |
+| Seller canonical thank-you route | Source leaves a separate destination unresolved. Preserve the existing inline confirmation; do not invent a route. |
+| External business/legal review | External non-blocking process per owner instruction. |
+| Automated acceptance | Nine of nine workflows passed at the baseline above. |
+| Source-integrity exceptions | Preserve exact differences and source authority; do not silently replace standalone documents. |
+| Dashboard/CRM source provenance | Keep as an evidence limitation until the distinct source set is identified; do not conflate it with SRC-001–005. |
+| Production readiness | Requires actual deployment configuration and live verification, not external approval confirmation. |
+
+Historical register entries remain intact; this section is the controlling status supplement for the superseded approval and CI statements.
