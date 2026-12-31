@@ -111,6 +111,22 @@ export default function PropertyPage() {
   usePageView();
   const [modalOpen, setModalOpen] = useState(false);
   const [tourUnavailable, setTourUnavailable] = useState(false);
+  const tourStarted = useRef(false);
+  const tourCompleted = useRef(false);
+  const buyerIdentitySection = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const node = buyerIdentitySection.current;
+    if (!node || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        trackEvent({ eventName: 'buyer_identity_section_viewed' });
+        observer.disconnect();
+      }
+    }, { threshold: 0.1 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
   const [overviewExpanded, setOverviewExpanded] = useState(false);
 
   usePageMeta({
@@ -149,7 +165,7 @@ export default function PropertyPage() {
             ) : (
               <button type="button" className="btn-whatsapp" disabled>{S.HERO.secondaryCta}</button>
             )}
-            <a className="btn-outline-blue" href={`tel:${PERRY_PHONE}`}>{S.HERO.tertiaryCta}</a>
+            <a className="btn-outline-blue" href={`tel:${PERRY_PHONE}`} onClick={() => trackEvent({ eventName: 'phone_handoff_clicked' })}>{S.HERO.tertiaryCta}</a>
           </div>
           {!tourUnavailable && (
             <video
@@ -160,6 +176,18 @@ export default function PropertyPage() {
               poster="/media/de-rawlings/de-rawlings-tour-poster.webp"
               aria-label={S.HERO.heading}
               onError={() => setTourUnavailable(true)}
+              onPlay={() => {
+                if (!tourStarted.current) {
+                  tourStarted.current = true;
+                  trackEvent({ eventName: 'property_video_started' });
+                }
+              }}
+              onEnded={() => {
+                if (!tourCompleted.current) {
+                  tourCompleted.current = true;
+                  trackEvent({ eventName: 'property_video_completed' });
+                }
+              }}
             >
               <source src="/media/de-rawlings/de-rawlings-tour.mp4" type="video/mp4" />
             </video>
@@ -171,7 +199,7 @@ export default function PropertyPage() {
       </header>
 
       {/* 2. BUYER IDENTITY & ASPIRATION */}
-      <section className="section-pad border-t border-line">
+      <section ref={buyerIdentitySection} className="section-pad border-t border-line">
         <div className="container-content">
           <p className="eyebrow">{S.BUYER_IDENTITY.eyebrow}</p>
           <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink max-w-3xl">{S.BUYER_IDENTITY.heading}</h2>
