@@ -31,3 +31,22 @@ Do not include /privacy-policy, /terms-of-use, /services/buyer-page/thank-you, /
 
 ## Dependency boundary
 The Seller proposed role-08 bridge remains explicitly pending owner review in the locked source package. Legal pages require qualified legal approval. Authentic media must be supplied and verified. This document does not override those source or release controls.
+
+
+## Technical reconciliation and automated verification
+
+Prelaunch crawl policy: robots.txt disallows all and does not advertise a sitemap. The active sitemap contains no URLs because every route remains noindex. Functional and draft routes use noindex/nofollow and omit JSON-LD. Candidate public routes receive neutral WebPage data; the homepage also identifies the WebSite. About retains its source-specific Organization/WebPage graph. Do not publish a populated sitemap while the same routes remain blocked.
+
+Static CI checks route coverage, noindex, canonical/social implementation and robots/sitemap agreement. Dedicated rendered SEO CI checks all 14 public routes for unique metadata, canonical and social parity, JSON-LD page identity and stale structured data. Browser verification tests the hydrated SPA head; it does not establish that initial HTTP HTML contains route-specific metadata.
+
+## Source approval boundaries
+
+- Homepage: current title and description match the source candidate; that source makes them provisional pending keyword research and final approval.
+- About: title and description match SEO-001; the approved social image remains pending.
+- Contact: current title and description match the values in the locked Contact package, but its SEO section labels them proposed and subject to review.
+- Services: the approved SEO specification requires keyword research and approved copy before final title and description. Existing metadata is provisional.
+- Buyer: approved PAGE-BUYER-001 reserves final metadata for SEO-BUYER-001; existing neutral metadata remains provisional.
+- Seller: SEO-SELLER-001 v0.2 is complete review, not final approval. Its candidate metadata requires current research, copy approval and verified geography.
+- GDE and De Rawlings: existing source-derived descriptive metadata requires final reconciliation against the governing SEO source before publication.
+
+At authorised launch, reconcile final metadata against approved source documents, supply or explicitly approve a social-image fallback, verify crawler-visible production HTML, then change indexing directives, robots and sitemap together. Re-run all SEO tests on the release commit.
