@@ -308,3 +308,10 @@ test('buyer paid discovery is distinguished from the initial assessment', () => 
   assert.match(source, /additional research, sourcing or investigation beyond the initial assessment/);
   assert.match(source, /applicable fees before you decide whether to proceed/);
 });
+
+test('property risk philosophy distinguishes the three experience dimensions', () => {
+  const source = readFileSync('src/content/property.ts', 'utf8');
+  assert.match(source, /customer experience, risk management and transaction experience/);
+  assert.match(source, /does not mean that every risk can be eliminated/);
+  assert.match(source, /independent advice available before commitment/);
+});
