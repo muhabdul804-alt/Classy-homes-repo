@@ -686,3 +686,57 @@ Read-only inspection of the connected Classy Homes QA migration history found th
 Read-only QA trigger inspection confirmed one Contact category trigger, one Contact conversion enqueue trigger and one Seller notification enqueue trigger. This verifies current QA trigger state, not migration reproducibility.
 
 Remaining acceptance gates: exact approved source/copy reconciliation; clean database replay; production configuration and delivery verification; manual keyboard and screen-reader verification; controlled decision and legal approval. QA and CI success do not authorize production activation.
+
+
+---
+
+## 15. Controlled implementation and reconciliation — 31 December 2026
+
+### 15.1 Authoritative conversion semantics
+
+This section corrects any earlier wording that equated a persisted assessment receipt with a canonical CRM lead. It does not invent a CRM mapping or alter an approved page-specific conversion definition.
+
+| Journey | Controlling source | Measurement boundary | Implementation disposition |
+|---|---|---|---|
+| Buyer | Approved Buyer package v1.0, controlling journey decisions and Buyer Assessment §9 | Successful Buyer Assessment submission is the sole primary Buyer conversion; thank-you, email, Calendly and booking are supporting milestones. | Dedicated Buyer assessment persists idempotently. Do not relabel its receipt as a global CRM lead without approved mapping. |
+| Seller | Approved Seller package v1.0, Seller CONV/TRACK and dependency register | Seller owns its distinct assessment, ordinary/distress paths and operating model. Exact CRM fields, statuses and dashboard mapping are deferred to cross-page governance. | Dedicated Seller assessment persists separately. Require a confirmed receipt; retain Seller-specific semantics and do not copy Buyer booking/email logic. |
+| Contact | Contact v1.1 final locked package, cross-document route reconciliation and tracking semantics | Shared assessment is owned by Contact; canonical confirmation is /contact/assessment/thank-you. lead_id identifies an authoritative backend/CRM lead; a lead exists only after backend confirmation. | Dedicated Contact submission and outbox persist. The current receipt is not evidence of canonical lead creation. Keep submission reporting separate until approved CRM linkage exists. |
+| Services | Services v1.0, conversion boundaries, tracking specification and QA acceptance | CTA click, popup open, qualification start, successful submission, WhatsApp handoff and qualified lead are distinct. Services-origin conversion reporting distinguishes successful lead submissions from qualification starts, failures and qualified downstream outcomes. | Preserve Services origin, CTA, service and purpose context when entering Contact's shared mechanism. Do not count popup opens or confirmation views as leads. |
+| De Rawlings | CH-DOC-002 and governing inspection source; Services v1.0 cross-page letting requirements | Property-specific inspection qualification remains distinct. Purchase inspection and property-letting qualification are separate purposes. | Existing inspection atomic capture is distinct from Contact's property_letting/de_rawlings_leasing intake. Do not merge queues or report Contact leasing receipts as purchase inspection conversions. |
+
+Services v1.0 explicitly distinguishes a successful submission from a qualified lead and requires backend-confirmed lead creation, idempotency and separate notification outcomes. The shared Contact mechanism does not transfer ownership of Buyer or Seller assessments. The Contact package's historical popup language does not override its approved full-page assessment route.
+
+### 15.2 Route and ownership implementation crosswalk
+
+| Decision | Current implementation | Reconciliation |
+|---|---|---|
+| WCD-023–030 / CPD-020–025 | Buyer, Seller, Contact and inspection use separate forms/queues; Buyer and Contact have dedicated confirmation routes. | Retain separate journey ownership. Verify each CTA and server-confirmed success boundary; do not collapse queues into one form. |
+| WCD-059 / CPD-032–034 | Seller page uses /services/seller-page and its own assessment. | Retain Seller-specific ordinary/distress paths and form ownership; do not introduce Buyer confirmation or booking behavior. |
+| WCD-060–067 / CPD-039 | App retains /gde, /gde/de-rawlings and /thank-you. The legacy nested thank-you route redirects to /thank-you. No /properties route exists. | Retain owner-reconfirmed GDE architecture. Properties and portfolio inventory remain deferred, not a current implementation task. Update obsolete discrepancy CON-004: current route evidence supersedes its earlier code observation, not the source authority. |
+| CPD-009 | Homepage has five source-matched service cards; Services has six service categories. Current Homepage destinations resolve to existing Services anchors. | Retain five source-backed Homepage cards. The source itself marks anchor confirmation as pending; do not invent a sixth card or silently rewrite approved copy. Record any future taxonomy change through controlled revision. |
+| CPD-012–014 | Services De Rawlings letting CTAs enter /contact/assessment with property_letting and de_rawlings context. Contact endpoint derives the leasing subtype. GDE retains its eight approved source-backed cards. | Preserve distinct letting intake. A dedicated GDE tenant card or purchase-inspection intent change still requires exact governing wording/field authority; no ninth card or invented commercial terms. |
+| WCD-046–050 / CPD-025 | Behavioral tracking, operational submission counts and inspection lead records are separate. Buyer/Seller/Contact do not have verified canonical lead linkage. | Retain zero-PII analytics boundary and distinguish submission receipts, canonical lead creation, qualification and downstream status. Do not count thank-you views or email outcomes as lead creation. |
+
+### 15.3 CRM and reporting implementation boundary
+
+The current inspection-specific leads table and its lifecycle must not be repurposed for Buyer, Seller or Contact by silently widening source/status constraints. A controlled CRM integration decision must establish:
+
+1. The authoritative record type and creation boundary for each journey, including whether a canonical lead is created directly or linked after intake.
+2. Stable identifiers and idempotent linkage between intake records, canonical lead records and notification/outbox records.
+3. Approved source, purpose, subtype, status and transition mappings; ordinary and distress Seller paths must remain distinguishable where approved.
+4. Role-based access, audit history, failure/retry behavior, and dashboard definitions for unique records, successful submissions, canonical leads and qualified outcomes.
+5. Separation of acquisition attribution from CTA origin and exclusion of raw assessment answers and personal contact data from general analytics.
+
+Until those mappings are approved and verified, retain dedicated operational queues and separately labeled submission counts. Do not claim canonical CRM conversion closure from HTTP success, a receipt ID, a thank-you view or a notification delivery. The original thirteen Dashboard/CRM documents remain an inventory and source-authority dependency; the absence of a complete source set is not permission to invent a global schema.
+
+### 15.4 Documentary integrity and finalization status
+
+The following remain controlled reconciliation items rather than reasons to overwrite complete reviewed sources:
+
+- Compare standalone and cumulative Homepage, About, Services, Buyer, Seller and Contact packages against the governing document precedence and record paragraph/table discrepancies.
+- Preserve the complete standalone Services CONV source when cumulative package text is condensed; do not treat the condensed section as a replacement.
+- Reconcile Contact package opening/control metadata and About QA approval-status inconsistency against standalone approval evidence.
+- Preserve source-qualified Seller wording and separately attributed owner-directed additions; do not silently elevate pending review material to approved copy.
+- Keep final SEO wording, legal approval, authentic media, external provider configuration and production deployment in their own release gates.
+
+This reconciliation is an implementation evidence update, not owner approval of CH-DEC-001. The register remains a draft until the remaining source inventory, conflicts and approval record are resolved. Existing WCD and CPD identifiers and historical dispositions remain intact.
