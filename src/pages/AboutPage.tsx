@@ -55,6 +55,14 @@ export default function AboutPage() {
             </div>
             <h3 className="text-xl font-semibold mt-8 mb-4">Why This Matters</h3><div className="max-w-3xl"><Copy lines={ABOUT.why}/></div>
           </>}
+          {index === 5 && <div id="about_risk_management" className="mt-12 border-t border-line pt-8">
+            <h3 className="text-2xl font-semibold mb-4">Risk Management Is Part of a Better Property Experience.</h3>
+            <div className="max-w-3xl space-y-4 text-ink-soft">
+              <p>Feeling valued should not mean being asked to overlook the risks that come with a property decision. It should mean having your concerns taken seriously and having important uncertainties explained.</p>
+              <p>Our broader approach brings together customer experience, risk management and transaction experience. Each serves a different purpose: how you are treated, how relevant risks are identified and considered, and how the transaction is structured and documented.</p>
+              <p>The Transaction Assurance Framework supports that approach through relevant checks, independent professional representation, documented agreements and controlled transaction arrangements. It does not eliminate every risk or replace the customer's own judgement.</p>
+            </div>
+          </div>}
           {index === 7 && <><div className="mt-8 flex flex-wrap gap-4"><Link className="btn-primary" to="/gde">Explore Properties</Link><Link className="btn-ghost" to="/services/buyer-page">Buying a Property?</Link><Link className="btn-ghost" to="/services/seller-page">Looking to Sell?</Link><Link className="btn-ghost" to="/contact?origin=about&section=final&cta=speak-with-our-team">Speak With Our Team</Link></div><p className="mt-8 font-semibold">{ABOUT.closing}</p></>}
         </div>
       </section>;
