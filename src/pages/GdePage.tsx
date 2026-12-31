@@ -75,14 +75,15 @@ export default function GdePage() {
                 <button
                   type="button"
                   aria-expanded={open}
+                  aria-controls={`gde-panel-${card.copyId}`}
+                  id={`gde-trigger-${card.copyId}`}
                   onClick={() => selectCard(index)}
                   className="w-full text-left px-5 py-4 font-semibold text-ink hover:bg-ivory/60 transition-colors"
                 >
                   {card.title}
                   <span aria-hidden className="float-right text-ink-mute">{open ? '\u2212' : '+'}</span>
                 </button>
-                {open && (
-                  <div className="px-5 pb-5">
+                <div id={`gde-panel-${card.copyId}`} role="region" aria-labelledby={`gde-trigger-${card.copyId}`} hidden={!open} className="px-5 pb-5">
                     {card.narrative.map((p, i) => (
                       <p key={i} className="mt-3 text-[15px] leading-relaxed text-ink-soft">
                         {p}
@@ -92,7 +93,6 @@ export default function GdePage() {
                       {card.cta}
                     </button>
                   </div>
-                )}
               </div>
             );
           })}
