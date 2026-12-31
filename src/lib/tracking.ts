@@ -55,22 +55,23 @@ function uuid(): string {
   });
 }
 
-export function getOrCreateVisitorKey(): string {
-  let key = localStorage.getItem(VISITOR_KEY_STORAGE);
-  if (!key) {
-    key = `v_${uuid()}`;
-    localStorage.setItem(VISITOR_KEY_STORAGE, key);
-  }
+// The tracking endpoint requires canonical UUIDv4 identifiers. Migrate legacy
+// prefixed values in place so a returning browser keeps the same underlying ID.
+function trackingKey(storage: Storage, storageKey: string, legacyPrefix: string): string {
+  const stored = storage.getItem(storageKey);
+  const candidate = stored?.startsWith(legacyPrefix) ? stored.slice(legacyPrefix.length) : stored;
+  const key = candidate && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(candidate)
+    ? candidate : uuid();
+  if (stored !== key) storage.setItem(storageKey, key);
   return key;
 }
 
+export function getOrCreateVisitorKey(): string {
+  return trackingKey(localStorage, VISITOR_KEY_STORAGE, 'v_');
+}
+
 function getSessionKey(): string {
-  let key = sessionStorage.getItem(SESSION_KEY_STORAGE);
-  if (!key) {
-    key = `s_${uuid()}`;
-    sessionStorage.setItem(SESSION_KEY_STORAGE, key);
-  }
-  return key;
+  return trackingKey(sessionStorage, SESSION_KEY_STORAGE, 's_');
 }
 
 export interface Attribution {
@@ -136,17 +137,11 @@ export function persistAttribution(): void {
 }
 
 export function getJourneyKey(): string {
-  let key = sessionStorage.getItem(JOURNEY_KEY_STORAGE);
-  if (!key) {
-    key = `j_${uuid()}`;
-    sessionStorage.setItem(JOURNEY_KEY_STORAGE, key);
-  }
-  return key;
+  return trackingKey(sessionStorage, JOURNEY_KEY_STORAGE, 'j_');
 }
 
 export function newJourney(): void {
-  const key = `j_${uuid()}`;
-  sessionStorage.setItem(JOURNEY_KEY_STORAGE, key);
+  sessionStorage.setItem(JOURNEY_KEY_STORAGE, uuid());
 }
 
 let sequence = 0;
