@@ -162,3 +162,19 @@ test('Approved Homepage service destinations resolve to unique Services anchors'
   assert.equal(new Set(ids).size, ids.length);
   assert.equal(new Set(aliases).size, aliases.length);
 });
+
+test('Contact page retains approved section order and shared qualification route', () => {
+  const source = readFileSync('src/pages/ContactPage.tsx','utf8');
+  const headings = ['GET IN TOUCH',"WE'RE HERE TO HELP","LET'S GET STARTED","VISIT OUR OFFICE","WHAT TO EXPECT","YOUR NEXT STEP STARTS HERE"];
+  let last = -1;
+  for (const heading of headings) { const next = source.indexOf(heading); assert.ok(next > last, 'Missing or out-of-order Contact section: ' + heading); last = next; }
+  assert.ok(source.includes('to={assessmentUrl('));
+  assert.ok(source.includes('to="/services"'));
+  assert.ok(source.includes('Prefer to Meet Us in Person?'));
+});
+test('canonical public route and deferred Properties boundary remain intact', () => {
+  const source = readFileSync('src/App.tsx','utf8');
+  for (const route of ['/services/buyer-page','/services/seller-page','/contact/assessment','/gde','/gde/de-rawlings','/thank-you']) assert.ok(source.includes('path="'+route+'"'), 'Missing route: '+route);
+  assert.ok(!source.includes('path="/properties"'));
+  assert.ok(source.includes('pathname: "/thank-you"'));
+});
