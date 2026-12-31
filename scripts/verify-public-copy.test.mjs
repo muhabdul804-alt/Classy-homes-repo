@@ -296,3 +296,9 @@ test('Homepage and Services implement discovery strategy and suitability checkpo
   const serviceProcess = services.slice(services.indexOf('id="services-process"'),services.indexOf('FREQUENTLY ASKED QUESTIONS'));
   for (const phrase of ['Discovery','Strategy Development','Suitability Assessment','Agree the Approach','paid discovery','additional costs']) assert.ok(serviceProcess.includes(phrase),phrase);
 });
+
+test('About distinguishes customer experience, risk management and transaction experience', () => {
+  const source = readFileSync('src/pages/AboutPage.tsx','utf8');
+  assert.ok(source.includes('id="about_risk_management"'));
+  for (const phrase of ['customer experience, risk management and transaction experience','does not eliminate every risk','independent professional representation']) assert.ok(source.includes(phrase),phrase);
+});
