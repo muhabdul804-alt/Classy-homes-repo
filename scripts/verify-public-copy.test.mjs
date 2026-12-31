@@ -178,3 +178,14 @@ test('canonical public route and deferred Properties boundary remain intact', ()
   assert.ok(!source.includes('path="/properties"'));
   assert.ok(source.includes('pathname: "/thank-you"'));
 });
+
+test('Buyer FAQ retains approved submission paragraphs as separate paragraphs', () => {
+  const source = readFileSync('src/pages/BuyerPage.tsx','utf8');
+  const approved = "Our team will review your responses and reach out to confirm the call.\\n\\nDuring the conversation, we'll clarify your requirements and discuss an appropriate way forward.";
+  assert.ok(source.includes(approved));
+  assert.ok(source.includes("a.split('\\n\\n').map(p=><p key={p}>{p}</p>)"));
+  const buyer = source.indexOf('<Section title="BUYER ASSESSMENT">');
+  const active = source.indexOf('<Section title="ACTIVE PROPERTY OPPORTUNITIES">');
+  const faq = source.indexOf('<Section title="FREQUENTLY ASKED QUESTIONS">');
+  assert.ok(buyer >= 0 && buyer < active && active < faq);
+});
