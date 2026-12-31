@@ -5,8 +5,19 @@ export function isUuidV4(value: unknown): value is string {
   return typeof value === 'string' && UUID_V4.test(value);
 }
 
-export function isSituation(value: unknown): boolean {
-  return value == null || (typeof value === 'string' && SITUATIONS.has(value));
+const PROPERTY_CONTEXTS = new Set([
+  'General Property Conversation', 'Discuss Available Configurations',
+  'Enquire About Fully Fitted', 'Enquire About Fully Furnished',
+  'Fully Fitted', 'Fully Furnished', 'Ask Classy Homes a Question',
+  'Enquire About Referral Programme',
+]);
+
+export function isSituation(value: unknown, gde = true): boolean {
+  if (value == null) return true;
+  if (typeof value !== 'string') return false;
+  if (gde) return SITUATIONS.has(value);
+  return PROPERTY_CONTEXTS.has(value) ||
+    /^(buyer-identity|features|location|investment|why-part-a|why-part-b):[0-9]{1,3}$/.test(value);
 }
 
 export function boundedText(value: unknown): string | null {
