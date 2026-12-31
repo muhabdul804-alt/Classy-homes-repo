@@ -25,6 +25,14 @@ jobs:
       - run: npx wait-on http://127.0.0.1:4173/contact --timeout 30000
       - run: node scripts/contact-browser-regression.mjs
       - run: node scripts/privacy-browser-regression.mjs
+      - run: node scripts/public-copy-browser-audit.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-copy-rendered-audit
+          path: artifacts/public-copy-audit/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Build isolated mock submission preview
         run: VITE_CONTACT_SUBMISSION_URL=http://127.0.0.1:4174/mock-contact-intake VITE_CONTACT_TURNSTILE_SITE_KEY=mock-only npm run build
       - run: npm run preview -- --host 127.0.0.1 --port 4174 > /tmp/contact-mock-preview.log 2>&1 &
