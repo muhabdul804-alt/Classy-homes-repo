@@ -288,6 +288,46 @@ test('Contact approved visible copy and publication boundaries remain intact', (
 });
 
 
+test('Source reconciliation restores Homepage assurance and founder copy', () => {
+  const home = readFileSync('src/pages/HomePage.tsx','utf8');
+  for (const copy of [
+    "Confidence Should Come From a Process, Not Just a Promise.",
+    "That's why Classy Homes has established the Transaction Assurance Framework",
+    "The framework covers five important areas:",
+    "Together, these principles help move property transactions beyond verbal assurances",
+    "With this vision, Perry founded Classy Homes",
+    "As the founder and head developer, he has helped shape the brand",
+    "That same vision extends into the properties being developed.",
+    "The De Rawlings Smart Home project is one expression of this ambition:"
+  ]) assert.ok(home.includes(copy), 'Missing Homepage source copy: '+copy);
+  assert.ok(home.indexOf('A Customer Experience That Goes Beyond the Transaction') < home.indexOf('Confidence Should Come From a Process, Not Just a Promise.'));
+  assert.ok(home.indexOf('Confidence Should Come From a Process, Not Just a Promise.') < home.indexOf('Because the right property matters. But so does the experience'));
+});
+
+test('Contact source office details and seven FAQ topics are present without unverified directions', () => {
+  const contact = readFileSync('src/pages/ContactPage.tsx','utf8');
+  assert.ok(contact.includes('No. 3 Omoku Close, Off Nembe Close, Rumuibekwe Housing Estate, Port Harcourt, Rivers State, Nigeria.'));
+  assert.ok(contact.includes('Monday–Friday, 8:00 AM–5:30 PM.'));
+  assert.equal((contact.match(/\{question:/g)||[]).length, 7);
+  assert.ok(contact.includes('What are your normal office hours?'));
+  assert.ok(!contact.includes('Get Directions'));
+});
+
+test('Buyer process and FAQ source paragraph boundaries remain separately rendered', () => {
+  const buyer = readFileSync('src/pages/BuyerPage.tsx','utf8');
+  assert.ok(buyer.includes("Property Discovery Call.\\n\\nDuring the call"));
+  assert.ok(buyer.includes("opportunities and sources available to us.\\n\\nIf an appropriate opportunity is already available"));
+  assert.ok(buyer.includes("any limitations that deserve consideration.\\n\\nWhere additional discovery is appropriate"));
+  assert.ok(buyer.includes("applicable commercial terms.\\n\\nWhere we cannot establish"));
+  assert.ok(buyer.includes("{b.split('\\n\\n').map(p=><p key={p}>{p}</p>)}"));
+});
+
+test('About source transaction assurance CTA points to the existing explanation', () => {
+  const about = readFileSync('src/pages/AboutPage.tsx','utf8');
+  assert.ok(about.includes('href="#about_risk_management">Discover Our Transaction Assurance Framework</a>'));
+  assert.ok(about.includes('id="about_risk_management"'));
+});
+
 test('Seller operating modules retain source qualification and pending copy stays unpublished', () => {
 
   const source = readFileSync('src/pages/SellerPage.tsx','utf8');
