@@ -9,7 +9,7 @@ import InspectionModal from '@/components/InspectionModal';
 
 // The De Rawlings property page — all fourteen sections in locked order with
 // verbatim copy and the approved accordion arrangements:
-// - Section 2: single-open accordion group (4 cards), central message visible.
+// - Section 2: single-open suitability group (3 cards), central message visible.
 // - Section 3: standalone progressive-text read-more expansion.
 // - Section 4: image-led feature cards, single-open group.
 // - Section 5: single-open group + map directly beneath.
