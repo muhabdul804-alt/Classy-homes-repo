@@ -21,7 +21,7 @@ export interface GdeCard {
 export const GDE_CARDS: GdeCard[] = [
   {
     copyId: 'CH-COPY-1034',
-    title: 'Buying a Home for My Family',
+    title: 'BUYING A HOME FOR MY FAMILY',
     narrative: [
       'Finding a home for your family involves more than choosing a property that looks attractive.',
       "You need a place that suits your household's needs, gives everyone the right kind of space and supports the way your family wants to live. But when property descriptions, layouts and actual finishing don't always tell the full story, it becomes difficult to know whether a property is genuinely suitable.",
@@ -32,7 +32,7 @@ export const GDE_CARDS: GdeCard[] = [
   },
   {
     copyId: 'CH-COPY-1035',
-    title: 'Upgrading My Lifestyle',
+    title: 'UPGRADING MY LIFESTYLE',
     narrative: [
       'Sometimes, your current living environment no longer reflects the lifestyle you want.',
       'You may be looking for greater convenience, more functional spaces, better-integrated technology or a home that better supports your everyday routines.',
@@ -44,7 +44,7 @@ export const GDE_CARDS: GdeCard[] = [
   },
   {
     copyId: 'CH-COPY-1036',
-    title: 'Buying from Outside Nigeria',
+    title: 'BUYING FROM OUTSIDE NIGERIA',
     narrative: [
       'Buying property in Nigeria while living abroad can be challenging.',
       'You may not be able to visit whenever you want, independently observe every detail or coordinate each part of the transaction yourself.',
@@ -56,7 +56,7 @@ export const GDE_CARDS: GdeCard[] = [
   },
   {
     copyId: 'CH-COPY-1037',
-    title: 'Purchasing for Investment',
+    title: 'PURCHASING FOR INVESTMENT',
     narrative: [
       'When purchasing property as an investment, the decision should go beyond how attractive the property looks.',
       'You need to understand the acquisition cost, the potential rental market, recurring expenses and the financial implications of owning the property.',
@@ -68,7 +68,7 @@ export const GDE_CARDS: GdeCard[] = [
   },
   {
     copyId: 'CH-COPY-1038',
-    title: 'Relocating to Port Harcourt',
+    title: 'RELOCATING TO PORT HARCOURT',
     narrative: [
       'Relocating to a new city involves more than finding somewhere to live.',
       'You need to understand the neighbourhood, accessibility, property options and the practical arrangements that will shape your everyday experience.',
@@ -80,7 +80,7 @@ export const GDE_CARDS: GdeCard[] = [
   },
   {
     copyId: 'CH-COPY-1039',
-    title: 'Exploring Property for My Business',
+    title: 'EXPLORING PROPERTY FOR MY BUSINESS',
     narrative: [
       'When an organisation needs residential accommodation for employees or executives, the decision involves more than finding available houses.',
       'You may need to consider the number of units required, their location, furnishing, maintenance arrangements, occupancy requirements and the commercial terms of acquiring or leasing them.',
@@ -92,7 +92,7 @@ export const GDE_CARDS: GdeCard[] = [
   },
   {
     copyId: 'CH-COPY-1040',
-    title: 'Referring Someone Who May Be Interested',
+    title: 'REFERRING SOMEONE WHO MAY BE INTERESTED',
     narrative: [
       'Sometimes, you know someone who is looking for a property even when you\'re not looking to buy one yourself.',
       'They may be searching for a family home, considering a lifestyle upgrade or exploring a property purchase in Port Harcourt.',
@@ -103,7 +103,7 @@ export const GDE_CARDS: GdeCard[] = [
   },
   {
     copyId: 'CH-COPY-1041',
-    title: 'Something Else',
+    title: 'SOMETHING ELSE',
     narrative: [
       'Your reason for exploring a property doesn\'t always fit neatly into a predefined category.',
       'You may have a particular requirement, be considering several possibilities or simply want to understand what De Rawlings has to offer before deciding whether it\'s relevant to you.',
