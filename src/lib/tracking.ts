@@ -43,7 +43,7 @@ export function setConsent(state: ConsentState): void {
     for (const key of ['ch_first_touch', 'ch_last_touch', VISITOR_KEY_STORAGE]) localStorage.removeItem(key);
     sessionStorage.removeItem('ch_seller_acquisition');
     sessionStorage.removeItem('ch_buyer_acquisition_v1');
-    for (const key of [JOURNEY_KEY_STORAGE, SESSION_KEY_STORAGE]) sessionStorage.removeItem(key);
+    for (const key of [JOURNEY_KEY_STORAGE, SESSION_KEY_STORAGE, 'ch_last_acquisition_signature']) sessionStorage.removeItem(key);
   }
 }
 
@@ -92,7 +92,7 @@ function externalReferrer(): string {
   if (!document.referrer) return '';
   try {
     const url = new URL(document.referrer);
-    return url.origin === window.location.origin ? '' : url.origin + url.pathname;
+    return url.origin === window.location.origin ? '' : url.origin;
   } catch { return ''; }
 }
 
@@ -126,10 +126,13 @@ export function persistAttribution(): void {
     localStorage.setItem('ch_first_touch', JSON.stringify(attr));
   }
   const last = storedAttribution('ch_last_touch');
+  const touchSignature = JSON.stringify(attr);
+  if (sessionStorage.getItem('ch_last_acquisition_signature') === touchSignature) return;
   const hasCampaign = ACQUISITION_KEYS.some(key => Boolean(attr[key]));
   if (!last || hasCampaign || attr.referrer) {
-    localStorage.setItem('ch_last_touch', JSON.stringify(attr));
+    localStorage.setItem('ch_last_touch', touchSignature);
   }
+  sessionStorage.setItem('ch_last_acquisition_signature', touchSignature);
 }
 
 export function getJourneyKey(): string {
@@ -155,6 +158,14 @@ export interface TrackEventInput {
   navigationSource?: string;
 }
 
+function safeNavigationSource(value?: string): string | null {
+  if (!value) return null;
+  try {
+    const url = new URL(value, window.location.origin);
+    return url.origin === window.location.origin ? url.pathname : url.origin;
+  } catch { return null; }
+}
+
 export async function trackEvent(input: TrackEventInput): Promise<void> {
   const consent = readConsent();
   if (!consent.analytics) return;
@@ -171,7 +182,7 @@ export async function trackEvent(input: TrackEventInput): Promise<void> {
     situation_id: input.situationId ?? null,
     previous_situation_id: input.previousSituationId ?? null,
     interaction_sequence: sequence,
-    navigation_source: input.navigationSource ?? (document.referrer || null),
+    navigation_source: safeNavigationSource(input.navigationSource ?? document.referrer),
     consent_state: consent,
     attribution: storedAttribution('ch_last_touch') ?? readAttribution(),
     first_attribution: storedAttribution('ch_first_touch') ?? readAttribution(),
