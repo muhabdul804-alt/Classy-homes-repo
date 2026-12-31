@@ -476,3 +476,11 @@ test('SEO canonical and social metadata preserve route identity without leaking 
   assert.ok(about.includes("const origin = 'https://classyhomes.classygroups.com'"));
   assert.ok(about.includes("path: '/about', noindex: true"));
 });
+
+
+test('all route canonicals default to the approved production origin rather than preview origin', () => {
+  const seo = readFileSync('src/lib/seo.ts','utf8');
+  assert.ok(seo.includes("PRODUCTION_ORIGIN = 'https://classyhomes.classygroups.com'"));
+  assert.ok(seo.includes('meta.canonicalOrigin ?? PRODUCTION_ORIGIN'));
+  assert.ok(!seo.includes('meta.canonicalOrigin ?? window.location.origin'));
+});
