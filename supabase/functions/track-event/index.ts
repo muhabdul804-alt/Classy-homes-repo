@@ -73,6 +73,15 @@ function sanitize(obj: unknown): unknown {
   return obj;
 }
 
+function safeNavigationSource(value: unknown): string | null {
+  if (typeof value !== 'string' || !value) return null;
+  try {
+    const url = new URL(value, 'https://classyhomes.classygroups.com');
+    if (!['http:', 'https:'].includes(url.protocol)) return null;
+    return url.origin === 'https://classyhomes.classygroups.com' ? url.pathname : url.origin;
+  } catch { return null; }
+}
+
 function nonEmpty(v: unknown): v is string {
   return typeof v === 'string' && v.length > 0 && v.length <= 256;
 }
@@ -148,7 +157,7 @@ Deno.serve(async (req: Request) => {
       .maybeSingle();
 
     if (!journey) {
-      const { data: created, error: jErr } = await supabase
+      let { data: created, error: jErr } = await supabase
         .from('journeys')
         .insert({
           visitor_id: visitor.id,
@@ -158,6 +167,11 @@ Deno.serve(async (req: Request) => {
         })
         .select('id')
         .maybeSingle();
+      if (jErr?.code === '23505') {
+        const retry = await supabase.from('journeys').select('id').eq('journey_key', body.journey_key).maybeSingle();
+        created = retry.data;
+        jErr = retry.error;
+      }
       if (jErr || !created) {
         console.error('journey insert failed:', jErr?.message);
         return json({ error: 'Tracking unavailable', detail: jErr?.message ?? 'no row returned' }, 500);
@@ -179,8 +193,8 @@ Deno.serve(async (req: Request) => {
         utm_campaign: typeof attr.utm_campaign === 'string' ? attr.utm_campaign : null,
         utm_content: typeof attr.utm_content === 'string' ? attr.utm_content : null,
         utm_term: typeof attr.utm_term === 'string' ? attr.utm_term : null,
-        referrer: typeof attr.referrer === 'string' ? attr.referrer : null,
-        landing_path: typeof attr.landing_page === 'string' ? attr.landing_page : null,
+        referrer: safeNavigationSource(attr.referrer),
+        landing_path: typeof attr.landing_page === 'string' ? safeNavigationSource(attr.landing_page) : null,
       });
       const touch = toTouch(attr);
       const firstTouch = toTouch(sanitize(body.first_attribution ?? body.attribution) as Record<string, unknown>);
@@ -214,7 +228,7 @@ Deno.serve(async (req: Request) => {
       previous_situation_id: body.previous_situation_id ?? null,
       interaction_sequence:
         typeof body.interaction_sequence === 'number' ? body.interaction_sequence : null,
-      navigation_source: body.navigation_source ?? null,
+      navigation_source: safeNavigationSource(body.navigation_source),
       consent_granted: consent,
     });
 
