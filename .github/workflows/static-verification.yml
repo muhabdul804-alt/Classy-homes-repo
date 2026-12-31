@@ -16,6 +16,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Verify approved public copy
+        run: node --test scripts/verify-public-copy.test.mjs
       - run: npm run typecheck
       - run: npm run lint
         if: always()
