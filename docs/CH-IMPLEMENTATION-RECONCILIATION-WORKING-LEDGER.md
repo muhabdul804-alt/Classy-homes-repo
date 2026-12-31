@@ -103,3 +103,12 @@ Status: OPEN. This is an evidence ledger, not a source amendment or a launch app
 8. Keep production activation, authentic media, external notification credentials and legal approval separately identified.
 
 CI success is not source-conformance or deployment evidence. No row may be marked complete without its corresponding verification.
+
+## Backend conversion-boundary reconciliation — 31 December 2026
+
+- Buyer and Seller submissions persist to their own idempotent assessment records and staff queues; Contact persists to its dedicated submission table/outbox. None has an approved canonical `leads` mapping or lead lifecycle. De Rawlings inspection requests alone use `capture_inspection_atomic` to create the inspection-specific contact/lead/enquiry/inspection records. Do not merge these paths or count their receipts as business conversions.
+- Contact's consent-gated outbox previously defaulted to `lead_created`, although its source row is an assessment submission and no canonical lead is created. New migration `20261231111000_contact_assessment_event_semantics.sql` renames the outbox and emits `assessment_submitted`; unsent legacy entries are relabeled while dispatched history is retained. This is a measurement classification correction, not a CRM lead mapping.
+- Inspection submission payloads previously created and attached visitor/journey identifiers regardless of analytics consent. The client now attaches only the journey key when consent is currently granted, and the endpoint rejects malformed non-UUID journey keys. No visitor identifier is sent by that form.
+- Tracking now validates and stores the analytics policy version and decision timestamp alongside the event, and idempotently persists the analytics/marketing decision records. Attribution values that look like email or telephone contact details are excluded before tracking persistence.
+- Dashboard evidence: Growth Intelligence groups raw behavioral event names and explicitly says these are not unique visitors or conversion rates; lead counts remain a separate inspection-specific operational set. No global lead/conversion dashboard mapping is authorized pending the cross-page CRM decision and legal/privacy policy review.
+- QA migration replay, rollback SQL tests, endpoint HTTP integration, tracking consent withdrawal at the server, and external analytics dispatch remain unverified; no migration/function was deployed by this change.

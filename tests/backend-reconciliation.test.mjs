@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const read = path => readFileSync(new URL(path, import.meta.url), 'utf8');
+
+test('inspection requests only carry a journey identifier with analytics consent', () => {
+  const client = read('../src/lib/leads.ts');
+  const endpoint = read('../supabase/functions/submit-lead/index.ts');
+  assert.match(client, /getConsent\(\)\.analytics\s+\?\s+\{\s*journey_key:\s*getJourneyKey\(\)\s*\}\s*:\s*\{\}/);
+  assert.match(client, /\.\.\.trackingContext/);
+  assert.doesNotMatch(client, /getOrCreateVisitorKey|visitor_key/);
+  assert.match(endpoint, /body\.journey_key !== undefined && !UUID_V4\.test\(body\.journey_key\)/);
+});
+
+test('Contact tracking records assessment submission, not lead creation', () => {
+  const migration = read('../supabase/migrations/20261231111000_contact_assessment_event_semantics.sql');
+  const testSql = read('../supabase/tests/contact_intake.sql');
+  assert.match(migration, /rename to contact_assessment_submission_outbox/);
+  assert.match(migration, /set event_name = 'assessment_submitted'/);
+  assert.match(migration, /set default 'assessment_submitted'/);
+  assert.match(testSql, /event_name='assessment_submitted'/);
+});
+
+test('Contact, Buyer and Seller remain separate from inspection CRM leads', () => {
+  const contact = read('../supabase/functions/contact-assessment/index.ts');
+  const buyer = read('../netlify/functions/buyer-submit.mjs');
+  const seller = read('../netlify/functions/seller-submit.mjs');
+  const inspection = read('../supabase/functions/submit-lead/index.ts');
+  assert.match(contact, /rpc\('submit_contact_assessment'/);
+  assert.match(buyer, /rpc\/submit_buyer_assessment/);
+  assert.match(seller, /rpc\/submit_seller_assessment/);
+  assert.match(inspection, /capture_inspection_atomic/);
+  assert.doesNotMatch(contact + buyer + seller, /capture_inspection_atomic|capture_lead/);
+});

@@ -1,4 +1,4 @@
-import { boundedText, isSequence, isSituation, isTimestamp, isUuidV4 } from './validation.ts';
+import { boundedText, isSequence, isSituation, isTimestamp, isTrackingConsent, isUuidV4, safeAttributionText } from './validation.ts';
 
 function assert(value: boolean) { if (!value) throw new Error('Assertion failed'); }
 
@@ -21,4 +21,18 @@ Deno.test('timestamps, sequence and attribution values are bounded', () => {
   assert(boundedText('x'.repeat(256)) !== null);
   assert(boundedText('x'.repeat(257)) === null);
   assert(boundedText({ email: 'person@example.com' }) === null);
+});
+Deno.test('tracking consent requires a valid recorded choice', () => {
+  const consent = { analytics: true, marketing: false, version: 'CH-PRIVACY-001-v1.0-draft', decidedAt: '2026-12-31T12:00:00.000Z' };
+  assert(isTrackingConsent(consent));
+  assert(!isTrackingConsent({ ...consent, analytics: false }));
+  assert(!isTrackingConsent({ ...consent, decidedAt: '' }));
+  assert(!isTrackingConsent({ ...consent, version: 'person@example.com' }));
+});
+Deno.test('attribution values reject personal contact details', () => {
+  assert(safeAttributionText('winter_campaign-2026') === 'winter_campaign-2026');
+  assert(safeAttributionText('person@example.com') === null);
+  assert(safeAttributionText('+234 803 123 4567') === null);
+  assert(safeAttributionText('08031234567') === null);
+  assert(safeAttributionText('x'.repeat(101)) === null);
 });

@@ -4,7 +4,7 @@
 // the locked GDE taxonomy plus the approved property-page taxonomy, upserts
 // the visitor and journey, and records attribution touches (first/last).
 import { createClient } from 'npm:@supabase/supabase-js@2.57.4';
-import { boundedText, isSequence, isSituation, isTimestamp, isUuidV4 } from './validation.ts';
+import { isSequence, isSituation, isTimestamp, isTrackingConsent, isUuidV4, safeAttributionText } from './validation.ts';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -100,7 +100,7 @@ interface EventBody {
   previous_situation_id?: string | null;
   interaction_sequence?: number;
   navigation_source?: string | null;
-  consent_state?: { analytics?: boolean };
+  consent_state?: { analytics?: boolean; marketing?: boolean; version?: string; decidedAt?: string };
   attribution?: Record<string, unknown>;
   first_attribution?: Record<string, unknown>;
 }
@@ -135,13 +135,18 @@ Deno.serve(async (req: Request) => {
       return json({ error: 'Invalid tracking context' }, 400);
     }
 
+    if (body.consent_state?.analytics !== true) {
+      return json({ error: 'Analytics consent required' }, 403);
+    }
+    if (!isTrackingConsent(body.consent_state)) {
+      return json({ error: 'Invalid consent record' }, 400);
+    }
+    const consent = body.consent_state;
+
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL') ?? '',
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
     );
-
-    const consent = body.consent_state?.analytics === true;
-    if (!consent) return json({ error: 'Analytics consent required' }, 403);
 
     // Visitor upsert by stable key.
     const { data: visitor, error: visitorErr } = await supabase
@@ -159,6 +164,30 @@ Deno.serve(async (req: Request) => {
     if (visitorErr || !visitor) {
       console.error('visitor upsert failed:', visitorErr?.message);
       return json({ error: 'Tracking unavailable', detail: 'visitor record unavailable' }, 500);
+    }
+
+    const { error: consentErr } = await supabase.from('consent_records').upsert(
+      [
+        {
+          visitor_id: visitor.id,
+          consent_type: 'analytics',
+          consent_state: 'granted',
+          policy_version: consent.version,
+          decision_at: consent.decidedAt,
+        },
+        {
+          visitor_id: visitor.id,
+          consent_type: 'marketing',
+          consent_state: consent.marketing ? 'granted' : 'denied',
+          policy_version: consent.version,
+          decision_at: consent.decidedAt,
+        },
+      ],
+      { onConflict: 'visitor_id,consent_type,decision_at', ignoreDuplicates: true }
+    );
+    if (consentErr) {
+      console.error('consent record upsert failed:', consentErr.message);
+      return json({ error: 'Tracking unavailable', detail: 'consent record unavailable' }, 500);
     }
 
     // Journey upsert by stable key.
@@ -200,11 +229,11 @@ Deno.serve(async (req: Request) => {
     if (consent && body.attribution && typeof body.attribution === 'object') {
       const attr = sanitize(body.attribution) as Record<string, unknown>;
       const toTouch = (attr: Record<string, unknown>) => ({
-        utm_source: boundedText(attr.utm_source),
-        utm_medium: boundedText(attr.utm_medium),
-        utm_campaign: boundedText(attr.utm_campaign),
-        utm_content: boundedText(attr.utm_content),
-        utm_term: boundedText(attr.utm_term),
+        utm_source: safeAttributionText(attr.utm_source),
+        utm_medium: safeAttributionText(attr.utm_medium),
+        utm_campaign: safeAttributionText(attr.utm_campaign),
+        utm_content: safeAttributionText(attr.utm_content),
+        utm_term: safeAttributionText(attr.utm_term),
         referrer: safeNavigationSource(attr.referrer),
         landing_path: typeof attr.landing_page === 'string' ? safeNavigationSource(attr.landing_page) : null,
       });
@@ -240,6 +269,9 @@ Deno.serve(async (req: Request) => {
         typeof body.interaction_sequence === 'number' ? body.interaction_sequence : null,
       navigation_source: safeNavigationSource(body.navigation_source),
       consent_granted: consent,
+      consent_policy_version: consent.version,
+      consent_decided_at: consent.decidedAt,
+      marketing_consent: consent.marketing,
     });
 
     const { error: eventErr } = await supabase.from('tracking_events').insert({

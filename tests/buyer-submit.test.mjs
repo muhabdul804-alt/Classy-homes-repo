@@ -23,3 +23,4 @@ test('valid general submission reaches atomic persistence without exposing perso
 });
 
 test('rejects unapproved acquisition fields and query-string landing data',async()=>{const payload={pathway:'normal',answers:{},sourceContext:{page:'/services/buyer-page',cta:'hero',acquisition:{landing:'/services/buyer-page?email=x',term:'private'}},noticeVersion:'qa-v1',botToken:'test'};const r=await handler({...base,body:JSON.stringify(payload)});assert.equal(r.statusCode,400);});
+test('rejects personal contact details embedded in acquisition attribution',async()=>{const payload={pathway:'normal',answers:{},sourceContext:{page:'/services/buyer-page',cta:'hero',acquisition:{source:'08031234567'}},noticeVersion:'qa-v1',botToken:'test'};const r=await handler({...base,body:JSON.stringify(payload)});assert.equal(r.statusCode,400);});

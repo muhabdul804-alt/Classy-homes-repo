@@ -30,6 +30,12 @@ test('timestamps, sequences and attribution values are bounded', () => {
   assert.equal(api.boundedText('x'.repeat(256))!==null,true);
   assert.equal(api.boundedText('x'.repeat(257)),null);
   assert.equal(api.boundedText({email:'person@example.com'}),null);
+  assert.equal(api.safeAttributionText('spring_launch-2026'),'spring_launch-2026');
+  for(const value of ['person@example.com','+234 803 123 4567','08031234567','x'.repeat(101)]) assert.equal(api.safeAttributionText(value),null);
+  const consent={analytics:true,marketing:false,version:'CH-PRIVACY-001-v1.0-draft',decidedAt:'2026-12-31T12:00:00.000Z'};
+  assert.equal(api.isTrackingConsent(consent),true);
+  assert.equal(api.isTrackingConsent({...consent,decidedAt:''}),false);
+  assert.equal(api.isTrackingConsent({...consent,analytics:false}),false);
 });
 
 test('client tracking keys are canonical UUIDs and migrate legacy storage', () => {
@@ -46,10 +52,17 @@ test('client tracking keys are canonical UUIDs and migrate legacy storage', () =
   assert.equal(client.getOrCreateVisitorKey(),id);
   assert.equal(client.getJourneyKey(),id);
   assert.equal(localStorage.getItem('ch_visitor_key'),id);
-  client.setConsent({analytics:true,decidedAt:'2026-12-31'});
+  assert.equal(client.safeAttributionValue('08031234567'),undefined);
+  assert.equal(client.safeAttributionValue('person@example.com'),undefined);
+  assert.equal(client.safeAttributionValue('spring_campaign-2026'),'spring_campaign-2026');
+  client.setConsent({analytics:true,marketing:false,decidedAt:'2026-12-31T12:00:00.000Z'});
   return client.trackEvent({eventName:'whatsapp_handoff_clicked',situationId:'buyer_assessment',journeyType:null}).then(()=>{
     assert.equal(calls.length,1);
     for(const key of ['event_id','visitor_key','session_key','journey_key']) assert.equal(api.isUuidV4(calls[0][key]),true);
     assert.equal(api.isSituation(calls[0].situation_id,false),true);
+    assert.equal(calls[0].consent_state.version,'CH-PRIVACY-001-v1.0-draft');
+    assert.equal(calls[0].consent_state.marketing,false);
+    client.setConsent({analytics:true,marketing:false,decidedAt:'invalid'});
+    assert.equal(client.getConsent().analytics,false);
   });
 });
