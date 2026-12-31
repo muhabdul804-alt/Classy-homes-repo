@@ -24,6 +24,18 @@ Status: OPEN. This is an evidence ledger, not a source amendment or a launch app
 - Client changes prevent repeated campaign navigation from overwriting acquisition context and clear the acquisition signature when analytics consent is withdrawn.
 - Remaining: deploy migration before the revised edge function, verify real concurrent requests and duplicate retries, inspect consent withdrawal/regrant behavior, and reconcile dashboard conversion reporting. Do not deploy this edge revision ahead of the migration.
 
+## QA tracking deployment and cross-workstream audit (31 December 2026)
+
+- Applied tracking_idempotency to isolated QA project kcxpovmwipgbhfczphsj; verified both unique indexes directly in pg_indexes.
+- Deployed track-event QA version 2 with JWT verification disabled, matching existing config.toml and anonymous consent-gated client. Retrieved deployed function metadata and source.
+- Rollback-only SQL smoke test: first touch remained immutable, last touch updated, duplicate event ID raised unique_violation. No synthetic test rows retained.
+- HTTP endpoint smoke test not executed: available container DNS could not resolve the Supabase hostname. Database and deployment verification are not equivalent to an HTTP integration pass.
+- GitHub commit 83979d677a5caee1d0228d13fd050c1bae582f1a: all eight workflows passed.
+- Homepage route audit: all five current service-card anchors exist on Services (property-sales-acquisition, property-development-smart-homes, property-facility-management, property-investment-land-banking, real-estate-consultancy). Exact source-copy reconciliation remains open: current card labels differ from previously recorded Homepage v1.7 service-card wording; do not infer approval from route validity.
+- Seller QA schema: seller_assessments retains context, answers, origin and source_context; review and notification tables link by assessment_id. CRM queue/dashboard field-level acceptance remains open against governing package.
+- Conversion audit: Contact requires confirmed=true and a receipt before navigation; inspection requires result.ok and reference before submission event/thank-you redirect; Buyer requires successful HTTP response and received=true. Seller previously accepted any successful HTTP response even if no reference was returned; corrected in commit 73778a4 to require a non-empty reference before emitting success. Full endpoint-to-lead proof remains open for Buyer, Seller and Contact.
+- Leasing source conflict remains open: approved Services letting service and De Rawlings proposed leasing arrangement exist, but DOC-002 only supports the existing corporate GDE card's acquiring-or-leasing wording. Individual tenant card, property leasing section and inspection qualification intent still require controlled source amendment; do not invent public copy.
+
 ## Explicit source discrepancies
 
 | ID | Finding | Required resolution |
