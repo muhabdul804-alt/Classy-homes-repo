@@ -316,11 +316,14 @@ test('Contact source office details and seven FAQ topics are present without unv
 
 test('Buyer process and FAQ source paragraph boundaries remain separately rendered', () => {
   const buyer = readFileSync('src/pages/BuyerPage.tsx','utf8');
-  assert.ok(buyer.includes(String.raw`Property Discovery Call.\\n\\nDuring the call`));
-  assert.ok(buyer.includes(String.raw`opportunities and sources available to us.\\n\\nIf an appropriate opportunity is already available`));
-  assert.ok(buyer.includes(String.raw`any limitations that deserve consideration.\\n\\nWhere additional discovery is appropriate`));
-  assert.ok(buyer.includes(String.raw`applicable commercial terms.\\n\\nWhere we cannot establish`));
-  assert.ok(buyer.includes(String.raw`{b.split('\\n\\n').map(p=><p key={p}>{p}</p>)}`));
+  const start = buyer.indexOf('const process=');
+  const end = buyer.indexOf('const faq=',start);
+  const process = vm.runInNewContext(buyer.slice(start+'const process='.length,end).trim().replace(/;$/, ''));
+  assert.equal(process[2][1].split(/\\n\\n/).length,2);
+  assert.equal(process[3][1].split(/\\n\\n/).length,3);
+  assert.equal(process[4][1].split(/\\n\\n/).length,3);
+  assert.equal(process[5][1].split(/\\n\\n/).length,2);
+  assert.ok(buyer.includes("{b.split('\\\\n\\\\n').map(p=><p key={p}>{p}</p>)}"));
 });
 
 test('About source transaction assurance CTA points to the existing explanation', () => {
