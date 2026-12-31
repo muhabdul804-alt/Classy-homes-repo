@@ -149,3 +149,16 @@ test('Homepage service cards match approved COPY-HOME-001 v1.2', () => {
   const cards = vm.runInNewContext(source.slice(start + 'const services = '.length, end));
   assert.equal(JSON.stringify(cards), JSON.stringify(homeExpected));
 });
+
+test('Approved Homepage service destinations resolve to unique Services anchors', () => {
+  const home = readFileSync('src/pages/HomePage.tsx', 'utf8');
+  const services = readFileSync('src/pages/ServicesPage.tsx', 'utf8');
+  const approved = ['property-sales-acquisition','property-development','property-management','property-investment','real-estate-consultancy'];
+  const actual = [...home.matchAll(/\/services#([a-z-]+)/g)].map(m => m[1]);
+  const aliases = [...services.matchAll(/"property-[a-z-]+":"([a-z-]+)"/g)].map(m => m[1]);
+  const ids = [...services.matchAll(/"id":\s*"([a-z-]+)"/g)].map(m => m[1]);
+  for (const id of approved) assert.ok(ids.includes(id) || aliases.includes(id), 'Missing approved Services fragment: ' + id);
+  for (const id of actual) assert.ok(ids.includes(id) || aliases.includes(id), 'Unresolved Homepage fragment: ' + id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.equal(new Set(aliases).size, aliases.length);
+});
