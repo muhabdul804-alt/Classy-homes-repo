@@ -92,6 +92,7 @@ interface EventBody {
   navigation_source?: string | null;
   consent_state?: { analytics?: boolean };
   attribution?: Record<string, unknown>;
+  first_attribution?: Record<string, unknown>;
 }
 
 Deno.serve(async (req: Request) => {
@@ -119,6 +120,7 @@ Deno.serve(async (req: Request) => {
     );
 
     const consent = body.consent_state?.analytics === true;
+    if (!consent) return json({ error: 'Analytics consent required' }, 403);
 
     // Visitor upsert by stable key.
     const { data: visitor, error: visitorErr } = await supabase
@@ -171,7 +173,7 @@ Deno.serve(async (req: Request) => {
     // First-touch / last-touch attribution (only when consent granted).
     if (consent && body.attribution && typeof body.attribution === 'object') {
       const attr = sanitize(body.attribution) as Record<string, unknown>;
-      const touch = {
+      const toTouch = (attr: Record<string, unknown>) => ({
         utm_source: typeof attr.utm_source === 'string' ? attr.utm_source : null,
         utm_medium: typeof attr.utm_medium === 'string' ? attr.utm_medium : null,
         utm_campaign: typeof attr.utm_campaign === 'string' ? attr.utm_campaign : null,
@@ -179,7 +181,9 @@ Deno.serve(async (req: Request) => {
         utm_term: typeof attr.utm_term === 'string' ? attr.utm_term : null,
         referrer: typeof attr.referrer === 'string' ? attr.referrer : null,
         landing_path: typeof attr.landing_page === 'string' ? attr.landing_page : null,
-      };
+      });
+      const touch = toTouch(attr);
+      const firstTouch = toTouch(sanitize(body.first_attribution ?? body.attribution) as Record<string, unknown>);
       const { data: existingTouch } = await supabase
         .from('attribution_touches')
         .select('id, touch_type')
@@ -188,7 +192,7 @@ Deno.serve(async (req: Request) => {
       const hasFirst = (existingTouch ?? []).some((t) => t.touch_type === 'first');
       const last = (existingTouch ?? []).filter((t) => t.touch_type === 'last').at(-1);
       if (!hasFirst) {
-        await supabase.from('attribution_touches').insert({ journey_id: journey.id, touch_type: 'first', ...touch });
+        await supabase.from('attribution_touches').insert({ journey_id: journey.id, touch_type: 'first', ...firstTouch });
       }
       if (!last) {
         await supabase.from('attribution_touches').insert({ journey_id: journey.id, touch_type: 'last', ...touch });
