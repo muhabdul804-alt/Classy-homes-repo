@@ -19,14 +19,14 @@ function setMeta(attr: 'name' | 'property', key: string, content: string): void 
   el.setAttribute('content', content);
 }
 
-function setCanonical(path: string): void {
+function setCanonical(url: string): void {
   let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
   if (!link) {
     link = document.createElement('link');
     link.setAttribute('rel', 'canonical');
     document.head.appendChild(link);
   }
-  link.setAttribute('href', `${window.location.origin}${path}`);
+  link.setAttribute('href', url);
 }
 
 export interface PageMeta {
@@ -39,6 +39,7 @@ export interface PageMeta {
   structuredData?: Record<string, unknown>;
   exactTitle?: boolean;
   canonicalOrigin?: string;
+  socialImage?: string;
 }
 
 export function usePageMeta(meta: PageMeta): void {
@@ -48,13 +49,20 @@ export function usePageMeta(meta: PageMeta): void {
     document.title = title;
     setMeta('name', 'description', meta.description);
     setMeta('name', 'robots', meta.noindex ? 'noindex, nofollow' : 'noindex');
-    setCanonical(meta.canonicalOrigin ? url : meta.path);
+    setCanonical(url);
 
     setMeta('property', 'og:title', title);
     setMeta('property', 'og:description', meta.description);
     setMeta('property', 'og:type', 'website');
     setMeta('property', 'og:url', url);
-    setMeta('name', 'twitter:card', 'summary');
+    // Do not carry a previous route's image into a page with no approved asset.
+    document.head.querySelector('meta[property="og:image"]')?.remove();
+    document.head.querySelector('meta[name="twitter:image"]')?.remove();
+    if (meta.socialImage) {
+      setMeta('property', 'og:image', meta.socialImage);
+      setMeta('name', 'twitter:image', meta.socialImage);
+    }
+    setMeta('name', 'twitter:card', meta.socialImage ? 'summary_large_image' : 'summary');
     setMeta('name', 'twitter:title', title);
     setMeta('name', 'twitter:description', meta.description);
 
@@ -67,7 +75,7 @@ export function usePageMeta(meta: PageMeta): void {
       script.textContent = JSON.stringify(meta.structuredData);
       document.head.appendChild(script);
     }
-  }, [meta.title, meta.description, meta.path, meta.noindex, meta.structuredData, meta.exactTitle, meta.canonicalOrigin]);
+  }, [meta.title, meta.description, meta.path, meta.noindex, meta.structuredData, meta.exactTitle, meta.canonicalOrigin, meta.socialImage]);
 }
 
 // Neutral site-level structured data: organisation identity only. Property
