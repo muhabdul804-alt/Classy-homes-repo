@@ -460,3 +460,19 @@ test('Services draft metadata uses the approved source sentence', () => {
   assert.ok(services.includes('Explore our services to find the property solution that fits your situation—and a better way to approach what comes next.'));
   assert.ok(services.includes('noindex: true'));
 });
+
+
+test('SEO canonical and social metadata preserve route identity without leaking prior route assets', () => {
+  const seo = readFileSync('src/lib/seo.ts','utf8');
+  const about = readFileSync('src/pages/AboutPage.tsx','utf8');
+  assert.ok(seo.includes('link.setAttribute(\'href\', url)'));
+  assert.ok(seo.includes('setCanonical(url)'));
+  assert.ok(!seo.includes('setCanonical(meta.canonicalOrigin ? url : meta.path)'));
+  assert.ok(seo.includes("document.head.querySelector('meta[property=\"og:image\"]')?.remove()"));
+  assert.ok(seo.includes("document.head.querySelector('meta[name=\"twitter:image\"]')?.remove()"));
+  assert.ok(seo.includes("meta.socialImage ? 'summary_large_image' : 'summary'"));
+  assert.ok(about.includes('About Classy Homes | Our Story, Services & Property Experience'));
+  assert.ok(about.includes('Discover Classy Homes, its real estate services, customer-first philosophy and approach to helping people find, develop, manage and invest in property.'));
+  assert.ok(about.includes("const origin = 'https://classyhomes.classygroups.com'"));
+  assert.ok(about.includes("path: '/about', noindex: true"));
+});
