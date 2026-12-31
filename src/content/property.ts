@@ -329,6 +329,9 @@ export const WHY_CLASSY_HOMES = {
     'Classy Homes is involved in the marketing and sale of De Rawlings, helping prospective buyers explore the development and engage with the people responsible for the transaction.',
     'But confidence in a property purchase should not depend on a buyer simply trusting a seller or agent.',
     'It should be supported by clear information, appropriate independent advice and a properly documented transaction.',
+    'Our approach brings together three things: customer experience, risk management and transaction experience. You should have clear information and responsive communication while exploring the property.',
+    'Risk management means looking beyond the appearance and asking price to consider suitability, ownership, documentation, total costs and the independent professional checks required. It does not mean that every risk can be eliminated.',
+    'Transaction experience means understanding how the agreed purchase, payment, transfer and handover responsibilities are handled, with important terms documented and independent advice available before commitment.',
   ],
   partA: {
     heading: 'Why Classy Homes?',
