@@ -54,7 +54,7 @@ function AccordionGroup({
   items: readonly { visibleHeadline: string; expandable: readonly string[]; title: string }[];
   groupKey: string;
   eventNameOpen: string;
-  eventNameClose: string;
+  eventNameClose?: string;
 }) {
   const open = useSingleOpen();
   const groupRef = useRef<HTMLDivElement>(null);
@@ -81,7 +81,7 @@ function AccordionGroup({
           open={open.value === i}
           onToggle={() => {
             if (open.value === i) {
-              trackEvent({ eventName: eventNameClose, situationId: `${groupKey}:${i}` });
+              if (eventNameClose) trackEvent({ eventName: eventNameClose, situationId: `${groupKey}:${i}` });
               open.close();
             } else {
               trackEvent({ eventName: eventNameOpen, situationId: `${groupKey}:${i}` });
@@ -170,7 +170,7 @@ export default function PropertyPage() {
               items={S.BUYER_IDENTITY.cards}
               groupKey="buyer-identity"
               eventNameOpen="buyer_identity_card_opened"
-              eventNameClose="buyer_identity_card_opened"
+              eventNameClose={undefined}
             />
           </div>
         </div>
@@ -232,7 +232,7 @@ export default function PropertyPage() {
               items={S.LOCATION.cards}
               groupKey="location"
               eventNameOpen="location_category_opened"
-              eventNameClose="location_category_opened"
+              eventNameClose={undefined}
             />
           </div>
           <div className="mt-8 max-w-4xl">
@@ -350,7 +350,7 @@ export default function PropertyPage() {
               items={S.INVESTMENT.cards}
               groupKey="investment"
               eventNameOpen="investment_pathway_enquiry_clicked"
-              eventNameClose="investment_pathway_enquiry_clicked"
+              eventNameClose={undefined}
             />
           </div>
           <div className="mt-8 max-w-3xl">
@@ -378,7 +378,7 @@ export default function PropertyPage() {
                   items={S.WHY_CLASSY_HOMES.partA.cards}
                   groupKey="why-part-a"
                   eventNameOpen="general_enquiry_clicked"
-                  eventNameClose="general_enquiry_clicked"
+                  eventNameClose={undefined}
                 />
               </div>
             </div>
