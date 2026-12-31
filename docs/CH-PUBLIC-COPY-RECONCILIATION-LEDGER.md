@@ -34,3 +34,9 @@ CI is not source conformance. Do not mark pages closed until source version, exa
 | Thank-you | Reference, next steps, preferences and assistance identified. | Conditional state and exact copy comparison pending. |
 
 Source comparison is not approval of publication or operational readiness. Do not infer that a source archive's supplied wording has final authority where its status is explicitly qualified.
+
+## Interrupted public-copy continuation — 31 December 2026
+
+Resumed on the implementation branch. Contact: restored source office address, normal hours and seventh FAQ topic. Buyer: restored source paragraph boundaries in FAQs, process and assessment. About: restored transaction assurance CTA. Homepage: restored omitted five-area Transaction Assurance Framework explanation and four founder narrative paragraphs. Seller: restored source hero section title. Regression tests added and corrected to match the source-backed Contact hours and Buyer literal paragraph separators.
+
+Additional source comparison: all 49 qualifying GDE strings and all 113 About content strings checked were found in the respective sources. De Rawlings: 190 of 205 qualifying strings were found in the inspected DOC-002 archive range; 15 require provenance reconciliation, including user-directed suitability framing. These are string-presence checks, not proof of full paragraph fidelity or publication approval. Seller pending-owner-review copy remains withheld; legal governing approval remains unresolved. No production deployment was performed.
