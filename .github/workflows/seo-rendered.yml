@@ -17,7 +17,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run typecheck
+      # Reserved inert build values; no production or QA credentials are used.
       - run: npm run build
+        env:
+          VITE_SUPABASE_URL: https://seo-ci.invalid
+          VITE_SUPABASE_ANON_KEY: seo-ci-public-placeholder
       - run: npm install --no-save playwright
       - run: npx playwright install --with-deps chromium
       - run: npm run preview -- --host 127.0.0.1 > /tmp/seo-preview.log 2>&1 &
