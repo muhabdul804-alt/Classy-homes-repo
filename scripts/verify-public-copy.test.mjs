@@ -247,7 +247,7 @@ test('Seller review uses the same active answers as submission and resets on con
 
 test('Homepage retains approved section sequence and transaction assurance destination', () => {
   const source = readFileSync('src/pages/HomePage.tsx','utf8');
-  const ids = ['home_hero','home_trust','home_journeys','home_services','home_properties','home_why','home_reviews','home_experience','home_founder','home_location','home_faq','home_final'];
+  const ids = ['home_hero','home_trust','home_journeys','home_services','home_properties','home_why','home_suitability','home_risk','home_reviews','home_experience','home_founder','home_location','home_faq','home_final'];
   let previous = -1;
   for (const id of ids) {
     const position = source.indexOf('id="'+id+'"');
@@ -270,4 +270,18 @@ test('Homepage experience and reviews retain approved CTAs', () => {
   const reviews = readFileSync('src/components/CustomerReviews.tsx','utf8');
   assert.ok(reviews.includes('Read More Customer Reviews'));
   assert.ok(!reviews.includes('Read All Google Reviews'));
+});
+
+test('Preserved cross-page suitability and risk decisions are implemented', () => {
+  const home = readFileSync('src/pages/HomePage.tsx','utf8');
+  const property = readFileSync('src/content/property.ts','utf8');
+  const filter = property.slice(property.indexOf('export const BUYER_IDENTITY'),property.indexOf('export const OVERVIEW'));
+  for (const term of ['Solution','Convenience','Experience']) {
+    assert.ok(home.includes(term), 'Homepage missing '+term);
+    assert.ok(filter.includes(term), 'Property suitability filter missing '+term);
+  }
+  assert.ok(home.indexOf('id="home_suitability"') < home.indexOf('id="home_risk"'));
+  assert.ok(home.includes('Risk Management'));
+  assert.ok(!filter.includes('For the family building its next chapter'));
+  assert.ok(filter.includes('ownership, documentation, total costs'));
 });
