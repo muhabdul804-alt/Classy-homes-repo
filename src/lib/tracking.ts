@@ -126,11 +126,11 @@ export function persistAttribution(): void {
     localStorage.setItem('ch_first_touch', JSON.stringify(attr));
   }
   const last = storedAttribution('ch_last_touch');
-  const touchSignature = JSON.stringify(attr);
-  if (sessionStorage.getItem('ch_last_acquisition_signature') === touchSignature) return;
   const hasCampaign = ACQUISITION_KEYS.some(key => Boolean(attr[key]));
+  const touchSignature = JSON.stringify({ campaign: ACQUISITION_KEYS.map(key => attr[key] ?? ''), referrer: hasCampaign ? '' : attr.referrer });
+  if (sessionStorage.getItem('ch_last_acquisition_signature') === touchSignature) return;
   if (!last || hasCampaign || attr.referrer) {
-    localStorage.setItem('ch_last_touch', touchSignature);
+    localStorage.setItem('ch_last_touch', JSON.stringify(attr));
   }
   sessionStorage.setItem('ch_last_acquisition_signature', touchSignature);
 }
