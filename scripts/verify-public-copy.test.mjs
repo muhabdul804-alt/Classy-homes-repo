@@ -453,3 +453,10 @@ test('De Rawlings maintenance and inspection wording match DOC-002 verbatim', ()
   assert.ok(inspection.includes(String.raw`Tell us a little about what you\'re looking for and your preferred inspection arrangements.`));
   assert.ok(inspection.includes(String.raw`Let us know which arrangement you\'d like to explore.`));
 });
+
+
+test('Services draft metadata uses the approved source sentence', () => {
+  const services = readFileSync('src/pages/ServicesPage.tsx','utf8');
+  assert.ok(services.includes('Explore our services to find the property solution that fits your situation—and a better way to approach what comes next.'));
+  assert.ok(services.includes('noindex: true'));
+});
