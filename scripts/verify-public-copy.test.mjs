@@ -143,8 +143,9 @@ test('GDE card copy matches DOC-002 verbatim and in order', () => {
 
 test('Homepage service cards match approved COPY-HOME-001 v1.2', () => {
   const source = readFileSync('src/pages/HomePage.tsx','utf8');
-  const match = source.match(/const services = (\[[\s\S]*?\]) as const;/);
-  assert.ok(match);
-  const cards = vm.runInNewContext(match[1]);
+  const start = source.indexOf('const services = ');
+  const end = source.indexOf(' as const;', start);
+  assert.ok(start >= 0 && end > start);
+  const cards = vm.runInNewContext(source.slice(start + 'const services = '.length, end));
   assert.equal(JSON.stringify(cards), JSON.stringify(homeExpected));
 });
