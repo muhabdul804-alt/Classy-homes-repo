@@ -32,7 +32,7 @@ export const STAGE_1 = {
 export const STAGE_2 = {
   copyId: 'CH-COPY-1045',
   heading: 'What Brings You to De Rawlings?',
-  supportingText: 'Understanding what you're looking for helps us make your inspection more relevant.',
+  supportingText: 'Understanding what you\'re looking for helps us make your inspection more relevant.',
   selectLabel: 'Select one:',
   options: [
     'A Home for My Family',
