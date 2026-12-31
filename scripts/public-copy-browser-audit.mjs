@@ -23,7 +23,7 @@ const routes = [
   ['home','/','Make Better Property Decisions. Enjoy a Better Property Experience.'],
   ['about','/about',about.sections[0][0]],
   ['services','/services','Looking for the right property solution?'],
-  ['buyer','/services/buyer-page','Make your next property decision with a clearer plan.'],
+  ['buyer','/services/buyer-page','A BETTER WAY TO BUY PROPERTY'],
   ['seller','/services/seller-page','Make the decision with more clarity, less uncertainty and the right support.'],
   ['contact','/contact',"Let's Help You Take the Right Next Step."],
   ['contact-assessment','/contact/assessment',null],
