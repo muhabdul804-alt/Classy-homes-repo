@@ -21,7 +21,7 @@ function readConsent(): ConsentState {
     const raw = localStorage.getItem('ch_consent');
     if (raw) {
       const value = JSON.parse(raw) as Partial<ConsentState>;
-      if (value.version === CONSENT_VERSION && typeof value.decidedAt === 'string' && value.decidedAt) {
+      if (value.version === CONSENT_VERSION && typeof value.decidedAt === 'string' && Number.isFinite(Date.parse(value.decidedAt))) {
         return { analytics: value.analytics === true, marketing: value.marketing === true, version: CONSENT_VERSION, decidedAt: value.decidedAt };
       }
     }
@@ -98,6 +98,14 @@ function externalReferrer(): string {
   } catch { return ''; }
 }
 
+export function safeAttributionValue(value: string | null): string | undefined {
+  if (!value || value.length > 100 || !/^[\p{L}\p{N} ._~%+:-]+$/u.test(value)) return undefined;
+  if (/[^\s@]+@[^\s@]+\.[^\s@]+/.test(value)) return undefined;
+  const digitRuns = value.match(/\+?[\d][\d ().-]*\d/g) ?? [];
+  if (digitRuns.some(run => run.replace(/\D/g, '').length >= 7)) return undefined;
+  return value;
+}
+
 function storedAttribution(key: string): Attribution | null {
   try {
     const raw = localStorage.getItem(key);
@@ -114,7 +122,7 @@ export function readAttribution(): Attribution {
     referrer: externalReferrer(),
   };
   for (const key of ACQUISITION_KEYS) {
-    const value = params.get(key);
+    const value = safeAttributionValue(params.get(key));
     if (value) (attr as unknown as Record<string, string>)[key] = value;
   }
   return attr;

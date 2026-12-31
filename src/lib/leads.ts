@@ -1,6 +1,6 @@
 import { useState, useCallback, useRef } from 'react';
 import { supabase } from './auth';
-import { getJourneyKey, getOrCreateVisitorKey } from './tracking';
+import { getConsent, getJourneyKey } from './tracking';
 
 export interface LeadSubmission {
   fullName: string;
@@ -44,11 +44,11 @@ export function useLeadSubmission() {
         attempt.current = { payload, key: crypto.randomUUID() };
       }
       try {
+        const trackingContext = getConsent().analytics ? { journey_key: getJourneyKey() } : {};
         const { data, error } = await supabase.functions.invoke('submit-lead', {
           body: {
             ...lead,
-            journey_key: getJourneyKey(),
-            visitor_key: getOrCreateVisitorKey(),
+            ...trackingContext,
             dedupe_key: attempt.current.key,
           },
         });

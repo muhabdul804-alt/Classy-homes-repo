@@ -3,7 +3,7 @@ on:
   push:
     branches: [implementation/remaining-website-pages]
   pull_request:
-    branches: [main]
+    branches: [main, implementation/remaining-website-pages]
 jobs:
   quality:
     runs-on: ubuntu-latest

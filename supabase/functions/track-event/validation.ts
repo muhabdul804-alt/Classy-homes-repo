@@ -25,6 +25,31 @@ export function boundedText(value: unknown): string | null {
   return typeof value === 'string' && value.length > 0 && value.length <= 256 ? value : null;
 }
 
+export interface TrackingConsent {
+  analytics: true;
+  marketing: boolean;
+  version: string;
+  decidedAt: string;
+}
+
+export function isTrackingConsent(value: unknown): value is TrackingConsent {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  const consent = value as Record<string, unknown>;
+  return consent.analytics === true &&
+    typeof consent.marketing === 'boolean' &&
+    typeof consent.version === 'string' &&
+    /^[A-Za-z0-9._-]{1,100}$/.test(consent.version) &&
+    isTimestamp(consent.decidedAt);
+}
+
+export function safeAttributionText(value: unknown): string | null {
+  if (typeof value !== 'string' || value.length === 0 || value.length > 100) return null;
+  if (!/^[\p{L}\p{N} ._~%+:-]+$/u.test(value) || /[^\s@]+@[^\s@]+\.[^\s@]+/.test(value)) return null;
+  const digitRuns = value.match(/\+?[\d][\d ().-]*\d/g) ?? [];
+  if (digitRuns.some(run => run.replace(/\D/g, '').length >= 7)) return null;
+  return value;
+}
+
 export function isTimestamp(value: unknown): value is string {
   return typeof value === 'string' && value.length <= 64 && Number.isFinite(Date.parse(value));
 }
