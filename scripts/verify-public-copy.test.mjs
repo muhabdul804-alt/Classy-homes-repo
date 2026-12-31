@@ -179,6 +179,18 @@ test('canonical public route and deferred Properties boundary remain intact', ()
   assert.ok(source.includes('pathname: "/thank-you"'));
 });
 
+test('Buyer content sections retain stable accessible landmarks', () => {
+  const source = readFileSync('src/pages/BuyerPage.tsx','utf8');
+  assert.ok(source.includes('aria-labelledby={headingId}'));
+  assert.ok(source.includes('<h2 id={headingId}'));
+  assert.ok(source.includes('const headingId=\u0060\u0024{sectionId}-heading\u0060'));
+  const titles = [...source.matchAll(/<Section title="([^"]+)"/g)].map(match=>match[1]);
+  const ids = titles.map(title=>'buyer-section-'+title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,''));
+  assert.equal(new Set(ids).size,ids.length);
+  assert.ok(!ids.includes('buyer-assessment'));
+  assert.ok(source.includes('id="distress-buying"'));
+});
+
 test('Buyer FAQ retains approved submission paragraphs as separate paragraphs', () => {
   const source = readFileSync('src/pages/BuyerPage.tsx','utf8');
   const approved = "Our team will review your responses and reach out to confirm the call.\\n\\nDuring the conversation, we'll clarify your requirements and discuss an appropriate way forward.";
