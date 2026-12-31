@@ -143,6 +143,13 @@ try{
       assert.equal(await main.getByText('2030-01-02',{exact:true}).count(),0);
     }
     if(name.endsWith('confirmation')&&name!=='inspection-confirmation') assert.doesNotMatch(await main.innerText(),/successfully submitted|assessment received/i);
+    if(name==='seller') assert.doesNotMatch(await main.innerText(),/pending owner review/i);
+    if(name==='privacy'||name==='terms'){
+      assert.match(await main.innerText(),/Working draft.*Subject to legal review before publication/s);
+      await page.waitForFunction(()=>document.querySelector('meta[name="robots"]')?.content.includes('noindex'));
+      const expectedCount=name==='privacy'?12:13;
+      assert.equal(await main.locator('section[id]').count(),expectedCount);
+    }
     assert.deepEqual(errors,[],name+' page errors');
     const text=await main.innerText();
     await writeFile(out+'/'+name+'-'+viewport.width+'.txt',text+'\n\n--- EXPANDED CORPUS ---\n'+corpus);
