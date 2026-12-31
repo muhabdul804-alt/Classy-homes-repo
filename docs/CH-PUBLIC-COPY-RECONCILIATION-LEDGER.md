@@ -40,3 +40,49 @@ Source comparison is not approval of publication or operational readiness. Do no
 Resumed on the implementation branch. Contact: restored source office address, normal hours and seventh FAQ topic. Buyer: restored source paragraph boundaries in FAQs, process and assessment. About: restored transaction assurance CTA. Homepage: restored omitted five-area Transaction Assurance Framework explanation and four founder narrative paragraphs. Seller: restored source hero section title. Regression tests added and corrected to match the source-backed Contact hours and Buyer literal paragraph separators.
 
 Additional source comparison: all 49 qualifying GDE strings and all 113 About content strings checked were found in the respective sources. De Rawlings: 190 of 205 qualifying strings were found in the inspected DOC-002 archive range; 15 require provenance reconciliation, including user-directed suitability framing. These are string-presence checks, not proof of full paragraph fidelity or publication approval. Seller pending-owner-review copy remains withheld; legal governing approval remains unresolved. No production deployment was performed.
+
+
+## Source-level public-copy closure pass — 31 December 2026
+
+Baseline: implementation/remaining-website-pages after commit 183053d. This pass compares implementation source against the controlling page-copy packages and DOC-002, rather than treating CI or route validity as copy approval.
+
+### Governing sources used
+
+- Homepage: Classy_Homes_Homepage_Source_Document_Package_v1.7, COPY-HOME-001 v1.2, pages 11–20.
+- Buyer: Classy_Homes_Buyer_Page_Source_Document_Package_v1.0_APPROVED_LOCKED, COPY-BUYER-001 v1.1, pages 36–44.
+- About: Classy_Homes_About_Page_Final_Source_Document_Package_v2, COPY-001 v1.0, pages 13–18.
+- Services: Classy_Homes_Services_Page_Source_Document_Package_v1.0_FINAL_LOCKED, COPY-SERVICES-001 v0.2, pages 19–25.
+- Seller: Classy_Homes_Seller_Source_Document_Package_v1.0_APPROVED_LOCKED, COPY-SELLER-001 v0.3, pages 10–18, and CONV-SELLER-001 v0.3, pages 19–25.
+- Contact: Classy_Homes_Contact_Page_Source_Document_Package_v1.1_FINAL_APPROVED_LOCKED, COPY-CONTACT-001 v0.1, pages 36–39.
+- GDE, De Rawlings, inspection and inspection thank-you: CH-DOC-002 v1.1, SRC-003 complete property copy and SRC-004 GDE/inspection copy blocks.
+- Privacy/Terms: CH-LEGAL-001 v1.0 remains an implementation draft record, not an approved legal copy source.
+
+### Corrections completed
+
+| Page | Correction | Evidence |
+|---|---|---|
+| Homepage | Restored the two source FAQ answers that had been paraphrased: “available property listings on our website” and “our available properties.” | HomePage.tsx; COPY-HOME-001 v1.2, FAQ section; commit 8f07e82 |
+| Buyer regression | Corrected the static regression to evaluate actual newline separators after parsing the Buyer process data. The previous test incorrectly split on literal backslash-n text and falsely reported one paragraph. | scripts/verify-public-copy.test.mjs; commit dd71dd6 |
+| De Rawlings | Restored the maintenance FAQ paragraph verbatim: stated ₦250,000 per month, named services and the source instruction to confirm scope/application/additional charges. | property.ts; CH-COPY-0987; commit a731141 |
+| Inspection form | Restored source straight-apostrophe punctuation in the two inspection guidance sentences. | inspection-form.ts; DOC-002 SRC-004 inspection copy; commit d642ddc |
+| Regression coverage | Added exact Homepage FAQ and De Rawlings maintenance/inspection wording checks. | scripts/verify-public-copy.test.mjs; commits 7586329 and 183053d |
+
+### Source-to-implementation disposition
+
+| Page | Result |
+|---|---|
+| Homepage | Source service cards, hero/body, founder, assurance, location, source FAQs and closing copy compared. Two paraphrased source FAQ answers corrected. Three additional suitability/risk/service-overlap FAQs and the suitability/risk/process sections remain separately attributed to later owner direction; they are not falsely labelled as COPY-HOME-001 v1.2 text. |
+| Buyer | Controlling source body and 11 source FAQs compared. The additional paid-discovery paragraph and two cost/inspection FAQs are later owner-directed additions, preserved separately from COPY-BUYER-001 v1.1. Buyer process paragraph boundaries are now regression-tested using parsed data. |
+| About | All 81 qualifying public-copy strings checked against COPY-001 v1.0 were found. Service-card labels, Royal Treatment, Transaction Assurance, founder and CTA wording are source-aligned. Later risk-philosophy implementation remains separately attributable to the preserved cross-page direction. |
+| Services | Source service bodies, considerations, seven FAQs and closing copy compared. The additional combined-service FAQ is separately attributed to owner direction. SEO metadata is an implementation snippet candidate, not represented as approved final SEO copy. |
+| Seller | Source copy and section architecture compared. The pending owner-review decision-control paragraph remains withheld, as required by the source publication boundary. Two additional FAQs remain separately attributed. Form wording follows the CONV field/branch specification rather than being mislabelled as verbatim COPY-SELLER-001 text. |
+| Contact | Seven source FAQ topics, surrounding page copy, office address/hours and shared assessment CTAs compared. The seven FAQ answers are separately drafted under the source’s explicit instruction to confirm final answers; they are not falsely attributed to COPY-CONTACT-001. Unverified operational channels/directions remain unpublished. |
+| GDE | All 42 qualifying content strings checked against DOC-002 matched; eight cards and their order remain source-backed. |
+| De Rawlings | All source-backed property strings checked against DOC-002 matched after the maintenance correction. The 16 suitability/risk strings remain separately attributed to the preserved owner-directed cross-page strategy. |
+| Inspection form | Source-backed guidance, stage labels and option punctuation reconciled; no source paragraph is silently replaced by the later suitability copy. |
+| Inspection thank-you | CH-COPY-1052/1053 wording, labels, preferences and conditional reference rendering checked against DOC-002. The source remains recommended/pending-confirmation copy, not represented as independently approved publication copy. |
+| Privacy/Terms | Existing pages retain explicit working-draft and noindex status under CH-LEGAL-001. No legal approval, retention period or provider fact is inferred from implementation. |
+
+### Completion boundary
+
+The implementation copy corrections identified in this pass are complete. Source-level comparison is not a substitute for rendered-browser, screen-reader, operational-channel, legal or deployment verification. The following are deliberately not marked as copy-implementation defects: legal publication approval, authentic media/review verification, final SEO approval, production deployment and externally confirmed operating details. The source package’s pending-owner-review Seller wording remains withheld rather than published by inference.
