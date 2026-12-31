@@ -60,6 +60,14 @@ Status: OPEN. This is an evidence ledger, not a source amendment or a launch app
 - This proves durable assessment-record creation and idempotency as the backend-confirmed submission boundary. It does NOT prove canonical CRM lead creation: Buyer, Seller and Contact records remain separate assessment tables with no verified canonical leads linkage. Do not equate receipt IDs with CRM lead IDs or count thank-you views as leads.
 - Current master technical architecture distinguishes enquiry, lead, qualification and opportunity records; exact cross-page assessment-to-CRM mapping and Seller status taxonomy remain deferred in the Seller approved package. Further CRM schema changes require the governing cross-page mapping decision.
 
+## CI and CRM access-control cross-check — follow-up
+
+- Commit 732c6c830c136d1d07475387477db32abcc234f8: seven of eight workflows passed; Database migration verification failed before starting Supabase because setup-cli could not resolve latest release due to GitHub API rate limit.
+- Corrected .github/workflows/database-verification.yml to pin Supabase CLI 2.39.2 rather than latest (commit 44332a8). This removes latest-release API resolution dependency; migration replay result must still be verified.
+- QA schema confirms leads is an inspection-specific lifecycle: source limited to Website inspection request/Manual registration; status limited to eight inspection lifecycle values; required contact linkage. Buyer, Seller and Contact assessment tables have distinct records and no lead_id.
+- QA RLS enabled on all four tables and seller reviews. Buyer/Seller/Contact assessments and seller reviews grant no anon SELECT/INSERT. Leads has table-level anon grants but policies restrict SELECT/INSERT/UPDATE to authenticated capability holders (lead.view/create/advance/close); no anon policy found. Do not infer public access from grants alone.
+- Approved Seller tracking and Contact package confirm CRM/dashboard translation is reserved for canonical cross-page governance; do not silently reinterpret assessment IDs as inspection leads.
+
 ## Explicit source discrepancies
 
 | ID | Finding | Required resolution |
