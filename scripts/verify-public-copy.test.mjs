@@ -179,6 +179,19 @@ test('canonical public route and deferred Properties boundary remain intact', ()
   assert.ok(source.includes('pathname: "/thank-you"'));
 });
 
+test('About service cards map all six offerings to existing service categories', () => {
+  const source = readFileSync('src/pages/AboutPage.tsx','utf8');
+  const services = readFileSync('src/pages/ServicesPage.tsx','utf8');
+  const [about] = loadTs('src/content/about.ts',['ABOUT']);
+  const mapping = Object.fromEntries([...source.matchAll(/'([^']+)':'([^']+)'/g)].filter(m=>m[2].startsWith('property-')||m[2]==='real-estate-consultancy').map(m=>[m[1],m[2]]));
+  assert.deepEqual(Object.keys(mapping),Array.from(about.services,([name])=>name));
+  assert.equal(mapping['Developer Services'],'property-development-smart-homes');
+  assert.equal(mapping['Letting & Facility Management'],'property-letting');
+  assert.equal(mapping['Real Estate Consultancy'],'real-estate-consultancy');
+  for(const id of Object.values(mapping)) assert.ok(services.includes('"id": "'+id+'"'));
+  assert.ok(source.includes('serviceDestinations[name]'));
+});
+
 test('Buyer content sections retain stable accessible landmarks', () => {
   const source = readFileSync('src/pages/BuyerPage.tsx','utf8');
   assert.ok(source.includes('aria-labelledby={headingId}'));
