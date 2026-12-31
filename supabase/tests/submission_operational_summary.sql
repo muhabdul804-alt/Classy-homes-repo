@@ -13,6 +13,10 @@ declare
   v_inspection jsonb;
   v_before bigint;
   v_pending_before bigint;
+  v_processing_before bigint;
+  v_suppressed_before bigint;
+  v_failed_before bigint;
+  v_uncertain_before bigint;
   v_summary record;
 begin
   insert into auth.users(id, email, created_at, updated_at)
@@ -40,6 +44,23 @@ begin
   if v_summary.persisted_records <> v_before + 1
      or v_summary.notification_pending <> v_pending_before + 2 then
     raise exception 'Buyer receipt or notification counts are inaccurate';
+  end if;
+
+  select notification_failed, notification_uncertain into v_failed_before, v_uncertain_before
+  from public.get_submission_operational_summary()
+  where submission_type = 'Buyer assessment submissions';
+  update public.buyer_notification_outbox
+  set status = 'failed', failure_code = 'uncertain_delivery'
+  where assessment_id = v_buyer_id and notification_kind = 'internal';
+  update public.buyer_notification_outbox
+  set status = 'failed', failure_code = 'qa_failure'
+  where assessment_id = v_buyer_id and notification_kind = 'buyer';
+  select * into v_summary from public.get_submission_operational_summary()
+  where submission_type = 'Buyer assessment submissions';
+  if v_summary.notification_uncertain <> v_uncertain_before + 1
+     or v_summary.notification_failed <> v_failed_before + 1
+     or v_summary.notification_suppressed is not null then
+    raise exception 'Buyer uncertain, ordinary failed, or unavailable state is inaccurate';
   end if;
 
   select persisted_records, notification_pending
@@ -72,7 +93,12 @@ begin
     raise exception 'Contact receipt or notification counts are inaccurate';
   end if;
 
-  select persisted_records into v_before
+  if v_summary.notification_uncertain is not null or v_summary.notification_suppressed is not null then
+    raise exception 'Contact unsupported notification states must be unavailable';
+  end if;
+
+  select persisted_records, notification_pending, notification_processing, notification_suppressed
+    into v_before, v_pending_before, v_processing_before, v_suppressed_before
   from public.get_submission_operational_summary()
   where submission_type = 'De Rawlings inspection requests';
   v_inspection := public.capture_inspection_atomic(
@@ -99,9 +125,10 @@ begin
   select * into v_summary from public.get_submission_operational_summary()
   where submission_type = 'De Rawlings inspection requests';
   if v_summary.persisted_records <> v_before + 1
-     or v_summary.notification_pending <> 0
-     or v_summary.notification_processing <> 0
-     or v_summary.notification_suppressed <> 2 then
+     or v_summary.notification_pending <> v_pending_before
+     or v_summary.notification_processing <> v_processing_before
+     or v_summary.notification_suppressed <> v_suppressed_before + 2
+     or v_summary.notification_uncertain is not null then
     raise exception 'Inspection request was misclassified or counted as an outbox delivery';
   end if;
 

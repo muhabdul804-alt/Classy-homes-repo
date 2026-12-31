@@ -3,16 +3,18 @@ import { supabase } from '@/lib/auth';
 import type { LeadRow } from '@/lib/crm';
 
 // Internal first-release reporting foundation. No synthetic campaign or cost metrics.
+const notificationCount = (value: number | null) => value === null ? 'N/A' : value;
+
 type EventRow = { event_name: string; occurred_at: string };
 type SubmissionSummary = {
   submission_type: string;
   persisted_records: number;
-  notification_pending: number;
-  notification_processing: number;
-  notification_sent: number;
-  notification_failed: number;
-  notification_uncertain: number;
-  notification_suppressed: number;
+  notification_pending: number | null;
+  notification_processing: number | null;
+  notification_sent: number | null;
+  notification_failed: number | null;
+  notification_uncertain: number | null;
+  notification_suppressed: number | null;
 };
 export default function GrowthIntelligence({ leads }: { leads: LeadRow[] }) {
   const [events, setEvents] = useState<EventRow[] | null>(null);
@@ -58,10 +60,10 @@ export default function GrowthIntelligence({ leads }: { leads: LeadRow[] }) {
     {!events && !error && <p>Loading recorded events…</p>}
     {events && <><p>Latest {events.length} behavioral events, grouped by event name. These are not unique visitors, persisted submissions or business conversions.</p><ul>{[...counts].map(([name,count]) => <li key={name}>{name}: {count}</li>)}</ul></>}
     <h4 className="font-semibold">Persisted submission records and notification outboxes</h4>
-    <p>Each count comes from its authoritative source table. Buyer, Seller and Contact assessment receipts are not De Rawlings inspection leads. Notification delivery state does not change successful persistence; uncertain delivery requires reconciliation, not an automatic resend.</p>
+    <p>Each count comes from its authoritative source table. Buyer, Seller and Contact assessment receipts are not De Rawlings inspection leads. Notification delivery state does not change successful persistence; uncertain delivery requires reconciliation, not an automatic resend. N/A means the source does not support that state, not that its count is zero. Inspection processing includes queued notifications; Contact failed notifications may be retried under the existing worker policy.</p>
     {submissionError && <p role="alert" className="field-error">{submissionError}</p>}
     {!submissions && !submissionError && <p>Loading persisted submission summaries…</p>}
-    {submissions && <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr><th scope="col">Source record</th><th scope="col">Persisted</th><th scope="col">Pending</th><th scope="col">Processing</th><th scope="col">Sent</th><th scope="col">Failed</th><th scope="col">Uncertain</th><th scope="col">Suppressed</th></tr></thead><tbody>{submissions.map(row=><tr key={row.submission_type}><th scope="row">{row.submission_type}</th><td>{row.persisted_records}</td><td>{row.notification_pending}</td><td>{row.notification_processing}</td><td>{row.notification_sent}</td><td>{row.notification_failed}</td><td>{row.notification_uncertain}</td><td>{row.notification_suppressed}</td></tr>)}</tbody></table></div>}
+    {submissions && <div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr><th scope="col">Source record</th><th scope="col">Persisted</th><th scope="col">Pending</th><th scope="col">Processing</th><th scope="col">Sent</th><th scope="col">Failed</th><th scope="col">Uncertain</th><th scope="col">Suppressed</th></tr></thead><tbody>{submissions.map(row=><tr key={row.submission_type}><th scope="row">{row.submission_type}</th><td>{row.persisted_records}</td><td>{notificationCount(row.notification_pending)}</td><td>{notificationCount(row.notification_processing)}</td><td>{notificationCount(row.notification_sent)}</td><td>{notificationCount(row.notification_failed)}</td><td>{notificationCount(row.notification_uncertain)}</td><td>{notificationCount(row.notification_suppressed)}</td></tr>)}</tbody></table></div>}
     <h3 className="font-semibold">4. Individual Lead Profiles</h3>
     <ul>{leads.map(l => <li key={l.id}><button onClick={()=>setSelected(l.id)}>{l.reference} — {l.status}</button></li>)}</ul>
     <h3 className="font-semibold">5. Individual Journey Timeline</h3>

@@ -47,3 +47,17 @@ test('operational reporting uses separate receipt sources and labels event count
   assert.match(dashboard, /not unique visitors, persisted submissions or business conversions/);
   assert.match(dashboard, /not De Rawlings inspection leads/);
 });
+
+
+test('operational reporting distinguishes unavailable states and Buyer uncertainty', () => {
+  const migration = read('../supabase/migrations/20261231113000_submission_summary_state_semantics.sql');
+  const dashboard = read('../src/pages/admin/GrowthIntelligence.tsx');
+  const sql = read('../supabase/tests/submission_operational_summary.sql');
+  assert.match(migration, /failure_code is distinct from 'uncertain_delivery'/);
+  assert.match(migration, /failure_code = 'uncertain_delivery'/);
+  assert.match(migration, /null::bigint/);
+  assert.match(dashboard, /N\/A means the source does not support that state/);
+  assert.match(dashboard, /Contact failed notifications may be retried/);
+  assert.match(sql, /v_suppressed_before \+ 2/);
+  assert.match(sql, /notification_uncertain is not null/);
+});
