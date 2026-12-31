@@ -30,46 +30,37 @@ export const HERO = {
 } as const;
 
 export const BUYER_IDENTITY = {
-  eyebrow: 'MORE THAN A PROPERTY. A PLACE THAT REFLECTS WHAT MATTERS TO YOU.',
-  heading: "The home you choose should make sense for the life you're building.",
+  eyebrow: 'IS DE RAWLINGS RIGHT FOR YOU?',
+  heading: 'The right property decision depends on what you value.',
   body: [
-    'A home is part of how you experience everyday life. It shapes the moments you share with family, the comfort you return to after a demanding day, the privacy you enjoy and the standards you choose to live by.',
-    'For some people, buying a home is about giving their family more room to grow. For others, it\'s a reflection of how far they\'ve come, a place to return to in Nigeria, or a deliberate step towards building an investment portfolio.',
-    'De Rawlings brings together a range of residential features and living spaces for people who want their next property decision to mean more than simply acquiring another building.',
+    'Choosing a property is about more than finding a home you like. It is about understanding whether the property suits your purpose, what the decision involves and how you want the process handled.',
+    'The Classy Homes approach brings together three things: the solution you are looking for, the convenience you value and the experience you expect.',
   ],
-  instruction: 'Explore the different aspirations to discover the experiences that may matter most to you.',
+  instruction: 'Explore each dimension and consider which approach best reflects your priorities.',
   cards: [
     {
-      title: 'For the family building its next chapter',
-      visibleHeadline: 'Give your family more room to live, grow and feel at home.',
+      title: 'Solution',
+      visibleHeadline: 'Do you want to understand whether the property is right for you before deciding?',
       expandable: [
-        'As family life evolves, so do the things you need from a home. More room to spend time together, spaces that allow everyone a degree of privacy, and an environment where everyday routines can feel more comfortable.',
-        'A four-bedroom duplex offers room to organise family life around the people and activities that matter to you. From shared living spaces to individual rooms, the intention is to give your household more flexibility in how it uses its home.',
+        'You may value looking beyond the appearance of a property to consider its suitability, condition, ownership, documentation, total costs and other relevant commitments.',
+        'Or you may prefer to rely primarily on your own judgement and immediate preferences. The important thing is choosing an approach that matches the way you want to make the decision.',
       ],
     },
     {
-      title: 'For the professional whose home should reflect their standards',
-      visibleHeadline: "Let your home reflect the standards you've worked to establish.",
+      title: 'Convenience',
+      visibleHeadline: 'Do you want support that makes the process easier without taking away your decisions?',
       expandable: [
-        'The home you return to should feel consistent with the life you\'re building. A place where you can unwind after a demanding day, enjoy your privacy, receive guests and organise your personal life without compromising the standards you value.',
-        'De Rawlings combines contemporary residential spaces with smart-control installations and considered interior features to offer a home experience that goes beyond the basics.',
+        'You may value having agreed coordination and execution work handled for you, while retaining control over important decisions and approvals.',
+        'Or you may prefer to manage every part of the purchase independently. Consider how much support you want when arranging inspections, gathering information and navigating the relevant steps.',
       ],
     },
     {
-      title: 'For Nigerians abroad and those preparing to return',
-      visibleHeadline: 'Have a place of your own to return to in Nigeria.',
+      title: 'Experience',
+      visibleHeadline: 'Do you value clear communication and a considered transaction experience?',
       expandable: [
-        'Whether you\'re visiting regularly, preparing to relocate or simply want a personal home in Port Harcourt, owning a property in Nigeria can give you a place to call your own whenever life brings you back.',
-        'But buying from a distance requires more than attractive photographs. You need a clear view of the property, access to the relevant information and an opportunity to arrange proper inspection and independent legal checks.',
-        'De Rawlings offers an opportunity to explore a residential property in Rumuibekwe while taking the time to understand the purchase process before making a decision.',
-      ],
-    },
-    {
-      title: 'For the considered property investor',
-      visibleHeadline: 'Make your next property acquisition a deliberate decision.',
-      expandable: [
-        'A property purchase can serve more than one purpose. Beyond personal use, a residential property may offer opportunities for long-term letting or furnished accommodation, depending on the location, property specifications, operating arrangements and actual tenant demand.',
-        'If you\'re considering De Rawlings as an investment, explore the possible rental pathways and discuss the practicalities of marketing, tenant sourcing and property management with Classy Homes before making your decision.',
+        'You may value transparent communication, respect, reassurance and an organised process that gives attention to the details that matter.',
+        'Or you may prioritise speed, minimal interaction or the lowest immediate cost, even if that means accepting a different level of support.',
+        'The question is not which preference makes someone a better buyer. It is whether the experience you expect matches the approach being offered.',
       ],
     },
   ],
