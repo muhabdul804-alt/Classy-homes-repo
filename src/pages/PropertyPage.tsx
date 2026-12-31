@@ -146,7 +146,6 @@ export default function PropertyPage() {
   });
 
   const openModal = () => {
-    trackEvent({ eventName: 'inspection_modal_opened' });
     setModalOpen(true);
   };
 
