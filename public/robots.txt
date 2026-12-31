@@ -1,2 +1,4 @@
-user-agent: *
-disallow: /
+# Prelaunch: block crawling; page-level noindex is also set as defense in depth.
+# Do not advertise a sitemap until public indexing is authorised.
+User-agent: *
+Disallow: /
