@@ -1,3 +1,4 @@
+import { trackContactHandoff } from '@/lib/tracking';
 import { Link } from 'react-router-dom';
 
 export default function SiteFooter() {
@@ -21,8 +22,8 @@ export default function SiteFooter() {
         <h2 className="mb-3 font-semibold">Contact</h2>
         <div className="space-y-2 text-sm text-ink-soft">
           <p>inspection@classygroups.com</p>
-          <p><a href="tel:+2348036005330" className="hover:text-ink">+234 803 600 5330</a></p>
-          <p><a href="https://wa.me/2347063141555" target="_blank" rel="noreferrer" className="hover:text-ink">WhatsApp Classy Homes</a></p>
+          <p><a onClick={() => trackContactHandoff('phone')} href="tel:+2348036005330" className="hover:text-ink">+234 803 600 5330</a></p>
+          <p><a onClick={() => trackContactHandoff('whatsapp')} href="https://wa.me/2347063141555" target="_blank" rel="noreferrer" className="hover:text-ink">WhatsApp Classy Homes</a></p>
           <p className="max-w-xs">No. 3 Omoku Close, Off Nembe Close, Rumuibekwe Housing Estate, Port Harcourt, Rivers State, Nigeria.</p>
         </div>
       </div>
