@@ -33,3 +33,17 @@ test('Contact, Buyer and Seller remain separate from inspection CRM leads', () =
   assert.match(inspection, /capture_inspection_atomic/);
   assert.doesNotMatch(contact + buyer + seller, /capture_inspection_atomic|capture_lead/);
 });
+
+test('operational reporting uses separate receipt sources and labels event counts', () => {
+  const migration = read('../supabase/migrations/20261231112000_submission_reporting_summary.sql');
+  const dashboard = read('../src/pages/admin/GrowthIntelligence.tsx');
+  assert.match(migration, /has_cap\('attribution\.view'\)/);
+  assert.match(migration, /from public\.buyer_assessments/);
+  assert.match(migration, /from public\.seller_assessments/);
+  assert.match(migration, /from public\.contact_assessment_submissions/);
+  assert.match(migration, /where l\.source = 'Website inspection request'/);
+  assert.match(migration, /notification_uncertain bigint/);
+  assert.match(dashboard, /get_submission_operational_summary/);
+  assert.match(dashboard, /not unique visitors, persisted submissions or business conversions/);
+  assert.match(dashboard, /not De Rawlings inspection leads/);
+});
