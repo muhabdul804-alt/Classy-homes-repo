@@ -11,4 +11,6 @@ test('De Rawlings leasing CTAs enter Property Letting qualification with propert
   assert.ok(!services.includes('/gde/de-rawlings?origin=services&section=property-letting'));
   const contact=readFileSync('src/pages/ContactAssessmentPage.tsx','utf8');
   assert.ok(contact.includes("params.get('property')==='de_rawlings'&&service==='property_letting'?'de_rawlings'"));
+  const endpoint=readFileSync('supabase/functions/contact-assessment/index.ts','utf8');
+  assert.ok(endpoint.includes("b.service==='property_letting'&&b.source.property_context==='de_rawlings'?'de_rawlings_leasing'"));
 });
