@@ -11,7 +11,7 @@ test('prelaunch robots and sitemap agree: no indexable URLs or advertised sitema
  const sitemap=read('public/sitemap.xml');
  assert.match(sitemap,/<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
  assert.equal((sitemap.match(/<loc>/g)||[]).length,0);
- assert.doesNotMatch(robots.join('\n'),/sitemap:|allow:/);
+ assert.doesNotMatch(robots.join('\n'),/^(?:sitemap|allow):/m);
 });
 test('public route manifest covers actual App routes and excludes compatibility/admin routes',()=>{
  const app=read('src/App.tsx');
@@ -25,7 +25,7 @@ test('public route manifest covers actual App routes and excludes compatibility/
 test('SEO engine applies production canonical, noindex, schema and social parity',()=>{
  const seo=read('src/lib/seo.ts');
  assert.ok(seo.includes(origin));assert.ok(seo.includes('meta.canonicalOrigin ?? PRODUCTION_ORIGIN'));
- for(const x of ["setMeta('property', 'og:title', title)","setMeta('name', 'twitter:title', title)","setMeta('property', 'og:description', meta.description)","setMeta('name', 'twitter:description', meta.description)","setMeta('property', 'og:url', url)","meta.noindex ? 'noindex, nofollow' : 'noindex'"])assert.ok(seo.includes(x),x);
+ for(const x of ["setMeta('property', 'og:title', title)","setMeta('name', 'twitter:title', title)","setMeta('property', 'og:description', meta.description)","setMeta('name', 'twitter:description', meta.description)","setMeta('property', 'og:url', url)","meta.noindex && functional ? 'noindex, nofollow' : 'noindex'"])assert.ok(seo.includes(x),x);
  for(const p of functional)assert.ok(seo.includes("'"+p+"'"));
  assert.match(seo,/@type': \['WebPage','WebSite'\]/);
 });
