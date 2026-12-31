@@ -219,3 +219,15 @@ test('Contact approved visible copy and publication boundaries remain intact', (
   const steps=['GET IN TOUCH',"WE'RE HERE TO HELP","LET'S GET STARTED","VISIT OUR OFFICE","WHAT TO EXPECT","YOUR NEXT STEP STARTS HERE"];
   assert.deepEqual(steps.map(x=>source.indexOf(x)), [...steps.map(x=>source.indexOf(x))].sort((a,b)=>a-b));
 });
+
+
+test('Seller operating modules retain source qualification and pending copy stays unpublished', () => {
+  const source = readFileSync('src/pages/SellerPage.tsx','utf8');
+  for (const copy of [
+    'The proposed Seller risk-management approach should pay attention to matters such as:',
+    'A more considered Seller transaction process should account for:',
+    'Classy Homes’ proposed role is to support and coordinate the agreed process, not replace independent professional representation.'
+  ]) assert.ok(source.includes(copy), 'Missing qualified Seller copy: '+copy);
+  assert.ok(!source.includes('You retain the decision about whether to proceed. Classy Homes undertakes only the work agreed with you'));
+  assert.ok(!source.includes('The Seller risk-management approach addresses matters such as:'));
+});
