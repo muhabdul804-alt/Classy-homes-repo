@@ -273,9 +273,7 @@ export const PRICING = {
   maintenance: {
     heading: 'Property maintenance',
     body: [
-      'The stated monthly maintenance contribution is \u20A6250,000.',
-      'The services identified by the seller include security, car wash, inverter electricity, refuse-bin services and general external cleaning.',
-      'Before committing, ask the team to confirm the precise scope of the maintenance arrangement, what is covered, how it is administered and whether any additional charges apply.',
+      'The stated maintenance contribution is \u20A6250,000 per month. The services identified include security, car wash, inverter electricity, refuse-bin services and general external cleaning. Ask the team to confirm the precise scope, application and any additional charges.',
     ],
   },
   supportingCta: 'Ask Classy Homes a Question',
