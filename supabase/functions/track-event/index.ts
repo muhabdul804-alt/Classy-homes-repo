@@ -4,6 +4,7 @@
 // the locked GDE taxonomy plus the approved property-page taxonomy, upserts
 // the visitor and journey, and records attribution touches (first/last).
 import { createClient } from 'npm:@supabase/supabase-js@2.57.4';
+import { boundedText, isSequence, isSituation, isTimestamp, isUuidV4 } from './validation.ts';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -119,11 +120,18 @@ Deno.serve(async (req: Request) => {
     if (!GDE_EVENTS.has(eventName) && !PROPERTY_EVENTS.has(eventName)) {
       return json({ error: 'Unknown event' }, 400);
     }
-    if (!nonEmpty(body.event_id) || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.event_id)) {
+    if (!isUuidV4(body.event_id)) {
       return json({ error: 'Invalid event identifier' }, 400);
     }
-    if (!nonEmpty(body.visitor_key) || !nonEmpty(body.journey_key)) {
-      return json({ error: 'Missing identifiers' }, 400);
+    if (!isUuidV4(body.visitor_key) || !isUuidV4(body.session_key) || !isUuidV4(body.journey_key)) {
+      return json({ error: 'Invalid tracking identifiers' }, 400);
+    }
+    if ((body.journey_type != null && body.journey_type !== 'de_rawlings_buyer') ||
+        (body.property != null && body.property !== 'DE-RAWLINGS') ||
+        !isSituation(body.situation_id) || !isSituation(body.previous_situation_id) ||
+        !isSequence(body.interaction_sequence) ||
+        (body.occurred_at != null && !isTimestamp(body.occurred_at))) {
+      return json({ error: 'Invalid tracking context' }, 400);
     }
 
     const supabase = createClient(
@@ -149,7 +157,7 @@ Deno.serve(async (req: Request) => {
       .maybeSingle();
     if (visitorErr || !visitor) {
       console.error('visitor upsert failed:', visitorErr?.message);
-      return json({ error: 'Tracking unavailable', detail: visitorErr?.message ?? 'no row returned' }, 500);
+      return json({ error: 'Tracking unavailable', detail: 'visitor record unavailable' }, 500);
     }
 
     // Journey upsert by stable key.
@@ -177,7 +185,7 @@ Deno.serve(async (req: Request) => {
       }
       if (jErr || !created) {
         console.error('journey insert failed:', jErr?.message);
-        return json({ error: 'Tracking unavailable', detail: jErr?.message ?? 'no row returned' }, 500);
+        return json({ error: 'Tracking unavailable', detail: 'journey record unavailable' }, 500);
       }
       journey = created;
     } else {
@@ -191,11 +199,11 @@ Deno.serve(async (req: Request) => {
     if (consent && body.attribution && typeof body.attribution === 'object') {
       const attr = sanitize(body.attribution) as Record<string, unknown>;
       const toTouch = (attr: Record<string, unknown>) => ({
-        utm_source: typeof attr.utm_source === 'string' ? attr.utm_source : null,
-        utm_medium: typeof attr.utm_medium === 'string' ? attr.utm_medium : null,
-        utm_campaign: typeof attr.utm_campaign === 'string' ? attr.utm_campaign : null,
-        utm_content: typeof attr.utm_content === 'string' ? attr.utm_content : null,
-        utm_term: typeof attr.utm_term === 'string' ? attr.utm_term : null,
+        utm_source: boundedText(attr.utm_source),
+        utm_medium: boundedText(attr.utm_medium),
+        utm_campaign: boundedText(attr.utm_campaign),
+        utm_content: boundedText(attr.utm_content),
+        utm_term: boundedText(attr.utm_term),
         referrer: safeNavigationSource(attr.referrer),
         landing_path: typeof attr.landing_page === 'string' ? safeNavigationSource(attr.landing_page) : null,
       });
@@ -238,17 +246,17 @@ Deno.serve(async (req: Request) => {
       visitor_id: visitor.id,
       journey_id: journey.id,
       event_data: eventData,
-      occurred_at: typeof body.occurred_at === 'string' ? body.occurred_at : new Date().toISOString(),
+      occurred_at: isTimestamp(body.occurred_at) ? body.occurred_at : new Date().toISOString(),
     });
     if (eventErr?.code === '23505') return json({ ok: true, duplicate: true }, 200);
     if (eventErr) {
       console.error('event insert failed:', eventErr.message);
-      return json({ error: 'Tracking unavailable', detail: eventErr.message }, 500);
+      return json({ error: 'Tracking unavailable', detail: 'event record unavailable' }, 500);
     }
 
     return json({ ok: true }, 200);
   } catch (e) {
     console.error('track-event error:', e instanceof Error ? e.message : 'unknown');
-    return json({ error: 'Unexpected error', detail: e instanceof Error ? e.message : 'unknown' }, 500);
+    return json({ error: 'Unexpected error', detail: 'tracking request could not be processed' }, 500);
   }
 });
