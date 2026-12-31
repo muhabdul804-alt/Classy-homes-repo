@@ -18,3 +18,19 @@ Scope: implementation/remaining-website-pages. Baseline verified: 7827df613bdc3f
 | Cross-page | routes, CTA destinations, service names | CH-DEC-001 and WCD/CPD register | Open: full reconciliation |
 
 CI is not source conformance. Do not mark pages closed until source version, exact text, omissions, deviations, authorized additions, rendered order and CTA destinations are verified. Newly authored FAQ copy is an authorized direction, not silently treated as verbatim approved source. No production or main changes.
+
+## Source-comparison pass 31 December 2026
+
+| Group | Comparison evidence | Result |
+|---|---|---|
+| De Rawlings | DOC-002 CH-COPY-0677 onward, supplied complete property copy: 12 numbered source sections, including hero, buyer identity, overview, features, location, configurations, pricing, investment, assurance, inspection, availability and FAQs. Implementation includes separately authorized referral section. | Section inventory compared. Buyer identity has been superseded by user-directed suitability framing. Exact paragraph and placement comparison remains open; supplied archive wording is not uniformly approved. |
+| Homepage | Package v1.7 contains COPY-HOME-001 v1.2. Compared hero, trust, journeys, services, property discovery, why, reviews, experience, founder, location, FAQ, closing and footer inventory. Implementation adds suitability, risk and process sections. | Structural difference confirmed. Additions are user-directed, not silently attributed to COPY-HOME-001. Exact copy audit remains open. |
+| Buyer | COPY-BUYER-001 v1.1 contains 13 public sections and 11 approved FAQ entries. Implementation contains those 13 sections and 11 FAQ entries plus two user-authorized FAQs. Source FAQ wording for no matching property, fees, distress and legal boundaries checked against implementation. | FAQ inventory and selected exact wording reconciled; full body audit remains open. |
+| Seller | Locked package v1.0 incorporates COPY-SELLER-001 v0.3. Compared 14-role order, ordinary/distress separation, eight-stage process and nine proposed FAQ entries. Implementation omits source wording marked pending owner review and has two user-authorized additional FAQs. | Structural inventory reconciled. Source explicitly labels process and FAQ release conditions; do not classify as operational verification. Full exact copy remains open. |
+| Services | Package v0.9 incorporates approved COPY-SERVICES-001 v0.2. Compared six categories, individual service headings and all seven approved FAQ entries. Implementation has the seven source FAQs plus one user-authorized combined-service FAQ. | FAQ wording matches source. Full category/service copy remains open. |
+| About | Current implementation includes dynamic section/stage arrays and user-directed risk philosophy. | Source inventory established; exact comparison pending. |
+| GDE | Eight situation cards and introduction/CTA landmarks identified. | Exact copy and route comparison pending. |
+| Legal | Privacy has 12 numbered sections; Terms has 13. | Structure inventoried only; governing legal approval remains open. |
+| Thank-you | Reference, next steps, preferences and assistance identified. | Conditional state and exact copy comparison pending. |
+
+Source comparison is not approval of publication or operational readiness. Do not infer that a source archive's supplied wording has final authority where its status is explicitly qualified.
