@@ -171,6 +171,10 @@ test('Contact page retains approved section order and shared qualification route
   assert.ok(source.includes('to={assessmentUrl('));
   assert.ok(source.includes('to="/services"'));
   assert.ok(source.includes('Prefer to Meet Us in Person?'));
+  const sections = [...source.matchAll(/<section id="([^"]+)" aria-labelledby="([^"]+)"/g)];
+  assert.deepEqual(sections.map(m=>m[1]),['contact-introduction','contact-channels','contact-enquiry','contact-office','contact-next-steps','contact-final-cta']);
+  assert.ok(sections.every(m=>m[2]===m[1]+'-heading' && source.includes('id="'+m[2]+'"')), 'Contact section headings must label their landmarks');
+
 });
 test('canonical public route and deferred Properties boundary remain intact', () => {
   const source = readFileSync('src/App.tsx','utf8');
