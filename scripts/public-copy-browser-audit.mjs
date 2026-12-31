@@ -17,7 +17,7 @@ function load(path, names) {
 const [about] = load('src/content/about.ts', ['ABOUT']);
 const [gdeIntro, gdeCards] = load('src/content/gde.ts', ['GDE_INTRO','GDE_CARDS']);
 const [thank] = load('src/content/thank-you.ts', ['THANK_YOU']);
-const [modalIntro,inspectionStage1] = load('src/content/inspection-form.ts', ['MODAL_INTRO','STAGE_1']);
+const [modalIntro,inspectionStage1,inspectionStage2,inspectionStage3,inspectionStage4,inspectionStage5] = load('src/content/inspection-form.ts', ['MODAL_INTRO','STAGE_1','STAGE_2','STAGE_3','STAGE_4','STAGE_5']);
 const propertyNames = ['HERO','BUYER_IDENTITY','OVERVIEW','FEATURES','LOCATION','CONFIGURATIONS','PRICING','INVESTMENT','WHY_CLASSY_HOMES','INSPECTION_SECTION','AVAILABILITY','REFERRAL','FAQ_SECTION','FINAL_CONVERSION'];
 const property = load('src/content/property.ts', propertyNames);
 const routes = [
@@ -132,6 +132,21 @@ try{
       await dialog.getByRole('button',{name:modalIntro.button}).click();
       await exact(dialog,inspectionStage1.heading);
       assert.equal(await dialog.getByRole('button',{name:'Continue'}).count(),1);
+      await dialog.getByLabel(inspectionStage1.fields.fullName.label).fill('Audit Visitor');
+      await dialog.getByLabel(inspectionStage1.fields.phone.label).fill('+2348036005330');
+      await dialog.getByRole('radio',{name:inspectionStage1.fields.preferredContactMethod.options[0]}).check();
+      await dialog.getByRole('button',{name:'Continue'}).click();
+      await exact(dialog,inspectionStage2.heading);await exact(dialog,inspectionStage2.supportingText);
+      await dialog.getByRole('radio',{name:inspectionStage2.options[0]}).check();await dialog.getByRole('button',{name:'Continue'}).click();
+      await exact(dialog,inspectionStage3.heading);await exact(dialog,inspectionStage3.supportingText);
+      await dialog.getByRole('radio',{name:inspectionStage3.options[0]}).check();await dialog.getByRole('button',{name:'Continue'}).click();
+      await exact(dialog,inspectionStage4.heading);await exact(dialog,inspectionStage4.supportingText);
+      for(const q of inspectionStage4.questions) await dialog.getByRole('radio',{name:q.options[0]}).check();
+      await dialog.getByRole('button',{name:'Continue'}).click();await exact(dialog,inspectionStage5.heading);
+      for(const field of Object.values(inspectionStage5.fields)) await exact(dialog,field.label);
+      assert.equal(await dialog.getByRole('button',{name:'Edit'}).count(),4);
+      await dialog.getByRole('button',{name:'Edit'}).first().click();await exact(dialog,inspectionStage1.heading);
+      assert.equal(await dialog.getByLabel(inspectionStage1.fields.fullName.label).inputValue(),'Audit Visitor');
       await page.keyboard.press('Escape');
     }
     if(name==='inspection-confirmation'){
