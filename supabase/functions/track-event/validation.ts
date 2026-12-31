@@ -17,7 +17,8 @@ export function isSituation(value: unknown, gde = true): boolean {
   if (typeof value !== 'string') return false;
   if (gde) return SITUATIONS.has(value);
   return PROPERTY_CONTEXTS.has(value) ||
-    /^(buyer-identity|features|location|investment|why-part-a|why-part-b):[0-9]{1,3}$/.test(value);
+    /^(buyer-identity|features|location|investment|why-part-a|why-part-b):[0-9]{1,3}$/.test(value) ||
+    /^stage-[1-5]$/.test(value);
 }
 
 export function boundedText(value: unknown): string | null {
