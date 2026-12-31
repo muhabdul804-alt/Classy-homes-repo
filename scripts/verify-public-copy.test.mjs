@@ -189,3 +189,33 @@ test('Buyer FAQ retains approved submission paragraphs as separate paragraphs', 
   const faq = source.indexOf('<Section title="FREQUENTLY ASKED QUESTIONS">');
   assert.ok(buyer >= 0 && buyer < active && active < faq);
 });
+
+test('Contact approved visible copy and publication boundaries remain intact', () => {
+  const source = readFileSync('src/pages/ContactPage.tsx','utf8');
+  const approved = [
+    "Let's Help You Take the Right Next Step.",
+    "Whether you're looking to buy, sell, develop, invest in property, or need guidance with a property decision, we're here to help you get started. Tell us what you need, and we'll guide you towards the appropriate next step.",
+    "Choose How You'd Like to Reach Us.",
+    "We understand that everyone has a preferred way of getting in touch. Choose the contact option that works best for you, or tell us a little about what you need so we can guide you towards the right next step.",
+    "Not Sure Where to Start?",
+    "Tell us what you're looking for, and we'll guide you through the relevant enquiry process.",
+    "Every property decision is different. Whether you already know the service you're looking for or you're still figuring out your options, we'll help you take the next appropriate step. Start by telling us what you need.",
+    "We'll guide you through the relevant questions based on the service you're interested in.",
+    "You're welcome to visit the Classy Homes office during our normal office hours.",
+    "A Clearer Way to Get Started.",
+    "Getting in touch should be straightforward. Once you've shared what you need, the information you provide will help us understand your enquiry and identify the appropriate next step.",
+    "Share the service or property matter you're enquiring about.",
+    "We'll guide you through the information needed for your particular enquiry.",
+    "Your enquiry provides the context needed to determine how to proceed.",
+    "Whatever Your Property Needs, Let's Start With a Conversation.",
+    "You don't have to have everything figured out before getting in touch. Tell us what you're looking for, and we'll help you identify the appropriate next step."
+  ];
+  for (const copy of approved) assert.ok(source.includes(copy), 'Missing approved Contact copy: '+copy);
+  // COPY-CONTACT-001 requires verification before publishing operational channels,
+  // office details/directions, or final FAQ answers.
+  for (const forbidden of ['tel:','wa.me','mailto:','Get Directions','FREQUENTLY ASKED QUESTIONS']) {
+    assert.ok(!source.includes(forbidden), 'Unverified Contact content: '+forbidden);
+  }
+  const steps=['GET IN TOUCH',"WE'RE HERE TO HELP","LET'S GET STARTED","VISIT OUR OFFICE","WHAT TO EXPECT","YOUR NEXT STEP STARTS HERE"];
+  assert.deepEqual(steps.map(x=>source.indexOf(x)), [...steps.map(x=>source.indexOf(x))].sort((a,b)=>a-b));
+});
