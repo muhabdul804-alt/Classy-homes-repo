@@ -236,7 +236,7 @@ const leasing = "De Rawlings is also being considered for a leasing arrangement.
 export default function ServicesPage() {
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
   useEffect(() => { persistAttribution(); }, []);
-  usePageMeta({ title: 'Classy Homes | Services', description: 'Explore our property services to find the property solution that fits your situation.', path: '/services', noindex: true, exactTitle: true, canonicalOrigin: 'https://classyhomes.classygroups.com' });
+  usePageMeta({ title: 'Classy Homes | Services', description: 'Explore our services to find the property solution that fits your situation—and a better way to approach what comes next.', path: '/services', noindex: true, exactTitle: true, canonicalOrigin: 'https://classyhomes.classygroups.com' });
   const section = 'section-pad border-b border-line scroll-mt-32';
   return <main className="min-h-screen bg-ivory" data-page-id="services" data-page-version="CH-SERVICES-PKG-001-v1.0">
     <section className="section-pad border-b border-line"><div className="container-content">
