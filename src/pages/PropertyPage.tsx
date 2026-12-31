@@ -110,6 +110,7 @@ function useSingleOpen() {
 export default function PropertyPage() {
   usePageView();
   const [modalOpen, setModalOpen] = useState(false);
+  const [tourUnavailable, setTourUnavailable] = useState(false);
   const [overviewExpanded, setOverviewExpanded] = useState(false);
 
   usePageMeta({
@@ -150,6 +151,19 @@ export default function PropertyPage() {
             )}
             <a className="btn-outline-blue" href={`tel:${PERRY_PHONE}`}>{S.HERO.tertiaryCta}</a>
           </div>
+          {!tourUnavailable && (
+            <video
+              className="mt-8 w-full max-w-4xl aspect-video rounded-lg object-contain bg-ink"
+              controls
+              playsInline
+              preload="none"
+              poster="/media/de-rawlings/de-rawlings-tour-poster.webp"
+              aria-label={S.HERO.heading}
+              onError={() => setTourUnavailable(true)}
+            >
+              <source src="/media/de-rawlings/de-rawlings-tour.mp4" type="video/mp4" />
+            </video>
+          )}
           <ul className="mt-8 max-w-2xl list-disc pl-5 text-ink-soft space-y-1">
             {S.HERO.facts.map((f) => <li key={f}>{f}</li>)}
           </ul>
