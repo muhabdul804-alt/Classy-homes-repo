@@ -243,3 +243,20 @@ test('Seller review uses the same active answers as submission and resets on con
   assert.ok(source.includes("'deadline','deadlineDate','constraint','constraintDetails'"));
   assert.ok(source.includes("setContext(c);setStage(0);setReview(false);setError('');"));
 });
+
+
+test('Homepage retains approved section sequence and transaction assurance destination', () => {
+  const source = readFileSync('src/pages/HomePage.tsx','utf8');
+  const ids = ['home_hero','home_trust','home_journeys','home_services','home_properties','home_why','home_reviews','home_experience','home_founder','home_location','home_faq','home_final'];
+  let previous = -1;
+  for (const id of ids) {
+    const position = source.indexOf('id="'+id+'"');
+    assert.ok(position > previous, 'Missing or out-of-order Homepage section: '+id);
+    assert.equal(source.split('id="'+id+'"').length - 1, 1, 'Duplicate Homepage section: '+id);
+    previous = position;
+  }
+  assert.ok(source.includes('to="/about#about_transaction_assurance"'));
+  assert.ok(source.includes('Learn About Our Transaction Assurance Framework'));
+  const about = readFileSync('src/pages/AboutPage.tsx','utf8');
+  assert.ok(about.includes("'about_transaction_assurance'"));
+});
