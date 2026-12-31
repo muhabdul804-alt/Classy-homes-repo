@@ -174,6 +174,7 @@ export async function trackEvent(input: TrackEventInput): Promise<void> {
     navigation_source: input.navigationSource ?? (document.referrer || null),
     consent_state: consent,
     attribution: storedAttribution('ch_last_touch') ?? readAttribution(),
+    first_attribution: storedAttribution('ch_first_touch') ?? readAttribution(),
   };
   try {
     await supabase.functions.invoke('track-event', { body: payload });
