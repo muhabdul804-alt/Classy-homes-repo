@@ -224,6 +224,8 @@ test('Contact approved visible copy and publication boundaries remain intact', (
 test('Seller operating modules retain source qualification and pending copy stays unpublished', () => {
   const source = readFileSync('src/pages/SellerPage.tsx','utf8');
   for (const copy of [
+    'The intended Seller experience adapts the Classy Homes Royal Treatment around six principles:',
+    'The relevant Seller-service modules may support property information and positioning, buyer communication, offer clarification and agreed transaction coordination, within confirmed capability.',
     'The proposed Seller risk-management approach should pay attention to matters such as:',
     'A more considered Seller transaction process should account for:',
     'Classy Homes’ proposed role is to support and coordinate the agreed process, not replace independent professional representation.'
