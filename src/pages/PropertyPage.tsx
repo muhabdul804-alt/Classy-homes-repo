@@ -433,7 +433,7 @@ export default function PropertyPage() {
                   items={S.WHY_CLASSY_HOMES.partB.processes}
                   groupKey="why-part-b"
                   eventNameOpen="general_enquiry_clicked"
-                  eventNameClose="general_enquiry_clicked"
+                  eventNameClose={undefined}
                 />
               </div>
               <p className="mt-4 text-ink">{S.WHY_CLASSY_HOMES.partB.closing}</p>
