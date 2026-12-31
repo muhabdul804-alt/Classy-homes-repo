@@ -1,6 +1,8 @@
+import { usePageMeta } from '@/lib/seo';
 import { Link } from 'react-router-dom';
 
 export default function NotFoundPage() {
+  usePageMeta({ title: 'Page not found', description: 'The requested Classy Homes page could not be found.', path: '/404', noindex: true });
   return (
     <main className="min-h-screen bg-ivory flex items-center justify-center">
       <div className="text-center px-6">
