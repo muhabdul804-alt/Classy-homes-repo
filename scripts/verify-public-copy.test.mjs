@@ -260,3 +260,14 @@ test('Homepage retains approved section sequence and transaction assurance desti
   const about = readFileSync('src/pages/AboutPage.tsx','utf8');
   assert.ok(about.includes("'about_transaction_assurance'"));
 });
+
+
+test('Homepage experience and reviews retain approved CTAs', () => {
+  const home = readFileSync('src/pages/HomePage.tsx','utf8');
+  const experience = home.slice(home.indexOf('id="home_experience"'),home.indexOf('id="home_founder"'));
+  assert.ok(experience.includes('origin=homepage&section=experience&cta=tell-us-what-you-need'));
+  assert.ok(experience.includes('Tell Us What You Need'));
+  const reviews = readFileSync('src/components/CustomerReviews.tsx','utf8');
+  assert.ok(reviews.includes('Read More Customer Reviews'));
+  assert.ok(!reviews.includes('Read All Google Reviews'));
+});
