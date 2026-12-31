@@ -17,6 +17,7 @@ function load(path, names) {
 const [about] = load('src/content/about.ts', ['ABOUT']);
 const [gdeIntro, gdeCards] = load('src/content/gde.ts', ['GDE_INTRO','GDE_CARDS']);
 const [thank] = load('src/content/thank-you.ts', ['THANK_YOU']);
+const [modalIntro,inspectionStage1] = load('src/content/inspection-form.ts', ['MODAL_INTRO','STAGE_1']);
 const propertyNames = ['HERO','BUYER_IDENTITY','OVERVIEW','FEATURES','LOCATION','CONFIGURATIONS','PRICING','INVESTMENT','WHY_CLASSY_HOMES','INSPECTION_SECTION','AVAILABILITY','REFERRAL','FAQ_SECTION','FINAL_CONVERSION'];
 const property = load('src/content/property.ts', propertyNames);
 const routes = [
@@ -128,6 +129,8 @@ try{
       const cta=page.getByRole('button',{name:property[0].primaryCta}).first();await cta.click();
       const dialog=page.getByRole('dialog');await dialog.waitFor();
       await exact(dialog,'Arrange a Visit to De Rawlings');
+      await dialog.getByRole('button',{name:modalIntro.button}).click();
+      await exact(dialog,inspectionStage1.heading);
       assert.equal(await dialog.getByRole('button',{name:'Continue'}).count(),1);
       await page.keyboard.press('Escape');
     }
