@@ -244,7 +244,7 @@ export default function ServicesPage() {
       <div className="max-w-3xl space-y-4 text-ink-soft">{intro.map(p=><p key={p}>{p}</p>)}</div>
     </div></section>
     <nav aria-label="Service categories" className="sticky top-0 z-10 bg-ivory border-b border-line"><div className="container-content flex gap-4 overflow-x-auto py-4">{categories.map(c=><a key={c.id} href={`#${c.id}`} className="shrink-0 px-4 py-3 border border-line focus-visible:outline-2 focus-visible:outline-offset-2">{c.name}</a>)}</div></nav>
-    {categories.map((c,index)=><section key={c.id} id={c.id} className={`${section} ${index%2?'bg-white':''}`}><div className="container-content">
+    {categories.map((c,index)=><section key={c.id} id={c.id} className={`${section} ${index%2?'bg-white':''}`}><div className="container-content">{({"property-development-smart-homes":"property-development","property-facility-management":"property-management","property-investment-land-banking":"property-investment"} as Record<string,string>)[c.id] && <span id={({"property-development-smart-homes":"property-development","property-facility-management":"property-management","property-investment-land-banking":"property-investment"} as Record<string,string>)[c.id]} className="block scroll-mt-32" aria-hidden="true"/>}
       <h2 className="text-3xl sm:text-4xl font-semibold mb-8">{c.name}</h2>
       <div className="space-y-8">{c.services.map(i=>{const item=services[i];return <article key={item.name} className="border border-line p-6">
         <p className="eyebrow">{item.name}</p><h1 className="text-2xl sm:text-3xl font-semibold mt-3 mb-6">{item.q}</h1>
