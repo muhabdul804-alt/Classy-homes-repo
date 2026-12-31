@@ -40,6 +40,7 @@ export function setConsent(state: ConsentState): void {
   localStorage.setItem('ch_consent', JSON.stringify(value));
   if (value.analytics) persistAttribution();
   if (!value.analytics) {
+    cancelPendingContactHandoffs();
     for (const key of ['ch_first_touch', 'ch_last_touch', VISITOR_KEY_STORAGE]) localStorage.removeItem(key);
     sessionStorage.removeItem('ch_seller_acquisition');
     sessionStorage.removeItem('ch_buyer_acquisition_v1');
@@ -193,6 +194,11 @@ export async function trackEvent(input: TrackEventInput): Promise<void> {
 
 // A new click replaces any unconfirmed attempt for the same channel in this page.
 const pendingContactHandoffs = new Map<'whatsapp' | 'phone', () => void>();
+
+// A withdrawn consent decision invalidates every outstanding handoff attempt.
+function cancelPendingContactHandoffs(): void {
+  for (const cancel of [...pendingContactHandoffs.values()]) cancel();
+}
 
 /** A click is intent only. A confirmed event means five seconds continuously hidden. */
 export function trackContactHandoff(channel: 'whatsapp' | 'phone', situationId?: string, propertyJourney = false): () => void {
