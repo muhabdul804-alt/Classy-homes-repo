@@ -1,8 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- All routes disallowed by robots.txt and noindex while launch authorisation
-     is pending. This sitemap is prepared for the authorised public launch and
-     lists the canonical public routes only. -->
+<!-- No routes are authorised for indexing in this build. Publish only after release approval and policy reconciliation. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://classyhomes.classygroups.com/gde</loc></url>
-  <url><loc>https://classyhomes.classygroups.com/gde/de-rawlings</loc></url>
 </urlset>
