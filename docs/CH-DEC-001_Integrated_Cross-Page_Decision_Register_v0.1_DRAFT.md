@@ -808,3 +808,26 @@ This supersedes the earlier pending SEO result. The inert CI-only Supabase confi
 | Production readiness | Requires actual deployment configuration and live verification, not external approval confirmation. |
 
 Historical register entries remain intact; this section is the controlling status supplement for the superseded approval and CI statements.
+
+
+## 18. Direct current-package reconciliation evidence — 31 December 2026
+
+### 18.1 Source inspection boundary
+
+The current Homepage v1.7, About v2.0, Services v1.0, Buyer v1.0, Seller v1.0 and Contact v1.1 cumulative DOCX packages were directly inspected. This is not a claim of independent standalone-to-cumulative equivalence. The earlier integrity audit's confirmed Services CONV defect (3/222 standalone blocks matched) remains open. Do not replace complete standalone source content with the cumulative summary. Homepage and About standalone sets remain unverified; Buyer v1.0 expressly preserves full source documents and controlled revisions, but that statement is not independent byte comparison. Seller and Contact likewise require standalone comparison where available.
+
+### 18.2 Explicit Services/Contact route supersession
+
+Services v1.0 retains historical /contact/thank-you wording in CONV and QA. Contact v1.1 explicitly supersedes the earlier destination with /contact/assessment/thank-you and confirms /contact/assessment as the shared mechanism. Retain current implementation and historical text; do not revert to the obsolete route. Services-origin context must survive the shared journey.
+
+### 18.3 Seller and Buyer journey evidence
+
+Seller v1.0 explicitly keeps ordinary and distress Seller entry in its own assessment, preserving context and excluding Buyer, generic Contact assessment and inspection. Its canonical route, form destination and thank-you route remain source-level unresolved; existing inline confirmation is not proof of a source-approved route. Buyer v1.0 controls its separate assessment and /services/buyer-page/thank-you confirmation.
+
+### 18.4 Dashboard/CRM provenance
+
+Buyer v1.0 and Contact v1.1 independently require direct review of the original thirteen Dashboard/CRM design and production documents. Contact expressly prohibits pre-empting those documents with page-level tracking. Their individual IDs, filenames, versions and locations have not been established. SRC-001–SRC-005 are a distinct historical archive; src/content/gde.ts identifies SRC-004 lines 1–80 for GDE copy, not Dashboard/CRM provenance. Do not infer that the thirteen are absent, conflate them with the five, or invent canonical event/CRM mappings. Dedicated submission receipts remain separate from verified canonical CRM leads.
+
+### 18.5 Evidence and limitations
+
+Current cumulative package inspection closes the direct source-reading portion of this pass, not the unavailable independent source comparisons. The confirmed Services package defect and individual Dashboard/CRM provenance remain open evidence limitations. No external owner/legal review is a prerequisite for continuing implementation.
