@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import * as S from '@/content/property';
 import { AMENITIES } from '@/content/amenities';
 import { PERRY_PHONE, WHATSAPP_MESSAGES, whatsappHref, PERRY_PHONE_DISPLAY } from '@/content/whatsapp';
-import { trackEvent, persistAttribution } from '@/lib/tracking';
+import { trackEvent, persistAttribution, trackContactHandoff } from '@/lib/tracking';
 import { usePageMeta } from '@/lib/seo';
 import InspectionModal from '@/components/InspectionModal';
 
@@ -167,13 +167,13 @@ export default function PropertyPage() {
           <div className="mt-8 flex flex-wrap gap-3">
             <button type="button" className="btn-primary" onClick={openModal}>{S.HERO.primaryCta}</button>
             {whatsappHrefFor('General Property Conversation') ? (
-              <a className="btn-whatsapp" href={whatsappHrefFor('General Property Conversation')} onClick={() => trackEvent({ eventName: 'whatsapp_handoff_clicked', situationId: 'General Property Conversation' })} target="_blank" rel="noreferrer">
+              <a className="btn-whatsapp" href={whatsappHrefFor('General Property Conversation')} onClick={() => trackContactHandoff('whatsapp', 'General Property Conversation', true)} target="_blank" rel="noreferrer">
                 {S.HERO.secondaryCta}
               </a>
             ) : (
               <button type="button" className="btn-whatsapp" disabled>{S.HERO.secondaryCta}</button>
             )}
-            <a className="btn-outline-blue" href={`tel:${PERRY_PHONE}`} onClick={() => trackEvent({ eventName: 'phone_handoff_clicked' })}>{S.HERO.tertiaryCta}</a>
+            <a className="btn-outline-blue" href={`tel:${PERRY_PHONE}`} onClick={() => trackContactHandoff('phone', undefined, true)}>{S.HERO.tertiaryCta}</a>
           </div>
           {!tourUnavailable && (
             <video
@@ -315,7 +315,7 @@ export default function PropertyPage() {
           ))}
           {whatsappHrefFor('Discuss Available Configurations') ? (
             <a className="btn-primary mt-6" href={whatsappHrefFor('Discuss Available Configurations')} target="_blank" rel="noreferrer"
-              onClick={() => { trackEvent({ eventName: 'whatsapp_handoff_clicked', situationId: 'Discuss Available Configurations' }); trackEvent({ eventName: 'configuration_enquiry_clicked' }); }}>
+              onClick={() => { trackContactHandoff('whatsapp', 'Discuss Available Configurations', true); trackEvent({ eventName: 'configuration_enquiry_clicked' }); }}>
               {S.CONFIGURATIONS.cta}
             </a>
           ) : (
@@ -351,7 +351,7 @@ export default function PropertyPage() {
                 )}
                 {whatsappHrefFor(pkg.cta === 'Enquire About the Fully Fitted Package' ? 'Enquire About Fully Fitted' : 'Enquire About Fully Furnished') ? (
                   <a className="btn-ghost mt-5" href={whatsappHrefFor(pkg.cta === 'Enquire About the Fully Fitted Package' ? 'Enquire About Fully Fitted' : 'Enquire About Fully Furnished')} target="_blank" rel="noreferrer"
-                    onClick={() => { trackEvent({ eventName: 'whatsapp_handoff_clicked', situationId: pkg.cta === 'Enquire About the Fully Fitted Package' ? 'Enquire About Fully Fitted' : 'Enquire About Fully Furnished' }); trackEvent({ eventName: 'pricing_package_enquiry_clicked', situationId: pkg.name }); }}>
+                    onClick={() => { trackContactHandoff('whatsapp', pkg.cta === 'Enquire About the Fully Fitted Package' ? 'Enquire About Fully Fitted' : 'Enquire About Fully Furnished', true); trackEvent({ eventName: 'pricing_package_enquiry_clicked', situationId: pkg.name }); }}>
                     {pkg.cta}
                   </a>
                 ) : (
@@ -375,7 +375,7 @@ export default function PropertyPage() {
           </div>
           {whatsappHrefFor('Ask Classy Homes a Question') ? (
             <a className="btn-outline-blue mt-8" href={whatsappHrefFor('Ask Classy Homes a Question')} target="_blank" rel="noreferrer"
-              onClick={() => { trackEvent({ eventName: 'whatsapp_handoff_clicked', situationId: 'Ask Classy Homes a Question' }); trackEvent({ eventName: 'general_enquiry_clicked' }); }}>
+              onClick={() => { trackContactHandoff('whatsapp', 'Ask Classy Homes a Question', true); trackEvent({ eventName: 'general_enquiry_clicked' }); }}>
               {S.PRICING.supportingCta}
             </a>
           ) : (
@@ -461,7 +461,7 @@ export default function PropertyPage() {
           <button type="button" className="btn-primary mt-8" onClick={openModal}>{S.INSPECTION_SECTION.primaryCta}</button>
           <p className="mt-3 text-[13px] text-ink-mute">{S.INSPECTION_SECTION.supportingText}</p>
           {whatsappHrefFor('Ask Classy Homes a Question') ? (
-            <a className="btn-whatsapp mt-4" href={whatsappHrefFor('Ask Classy Homes a Question')} onClick={() => trackEvent({ eventName: 'whatsapp_handoff_clicked', situationId: 'Ask Classy Homes a Question' })} target="_blank" rel="noreferrer">
+            <a className="btn-whatsapp mt-4" href={whatsappHrefFor('Ask Classy Homes a Question')} onClick={() => trackContactHandoff('whatsapp', 'Ask Classy Homes a Question', true)} target="_blank" rel="noreferrer">
               {S.INSPECTION_SECTION.secondaryCta}
             </a>
           ) : (
@@ -480,7 +480,7 @@ export default function PropertyPage() {
           ))}
           <button type="button" className="btn-primary mt-8" onClick={openModal}>{S.AVAILABILITY.primaryCta}</button>
           {whatsappHrefFor('Ask Classy Homes a Question') ? (
-            <a className="btn-whatsapp mt-4" href={whatsappHrefFor('Ask Classy Homes a Question')} onClick={() => trackEvent({ eventName: 'whatsapp_handoff_clicked', situationId: 'Ask Classy Homes a Question' })} target="_blank" rel="noreferrer">
+            <a className="btn-whatsapp mt-4" href={whatsappHrefFor('Ask Classy Homes a Question')} onClick={() => trackContactHandoff('whatsapp', 'Ask Classy Homes a Question', true)} target="_blank" rel="noreferrer">
               {S.AVAILABILITY.secondaryCta}
             </a>
           ) : (
@@ -499,7 +499,7 @@ export default function PropertyPage() {
           ))}
           {whatsappHrefFor('Enquire About Referral Programme') ? (
             <a className="btn-ghost mt-8" href={whatsappHrefFor('Enquire About Referral Programme')} target="_blank" rel="noreferrer"
-              onClick={() => { trackEvent({ eventName: 'whatsapp_handoff_clicked', situationId: 'Enquire About Referral Programme' }); trackEvent({ eventName: 'referral_enquiry_clicked' }); }}>
+              onClick={() => { trackContactHandoff('whatsapp', 'Enquire About Referral Programme', true); trackEvent({ eventName: 'referral_enquiry_clicked' }); }}>
               {S.REFERRAL.cta}
             </a>
           ) : (
@@ -534,13 +534,13 @@ export default function PropertyPage() {
           ))}
           <button type="button" className="btn-primary mt-8" onClick={openModal}>{S.FINAL_CONVERSION.primaryCta}</button>
           {whatsappHrefFor('General Property Conversation') ? (
-            <a className="btn-whatsapp mt-4" href={whatsappHrefFor('General Property Conversation')} onClick={() => trackEvent({ eventName: 'whatsapp_handoff_clicked', situationId: 'General Property Conversation' })} target="_blank" rel="noreferrer">
+            <a className="btn-whatsapp mt-4" href={whatsappHrefFor('General Property Conversation')} onClick={() => trackContactHandoff('whatsapp', 'General Property Conversation', true)} target="_blank" rel="noreferrer">
               {S.FINAL_CONVERSION.secondaryCta}
             </a>
           ) : (
             <button type="button" className="btn-whatsapp mt-4" disabled>{S.FINAL_CONVERSION.secondaryCta}</button>
           )}
-          <a className="btn-outline-blue mt-4" href={`tel:${PERRY_PHONE}`}>{S.FINAL_CONVERSION.tertiaryCta}</a>
+          <a className="btn-outline-blue mt-4" href={`tel:${PERRY_PHONE}`} onClick={() => trackContactHandoff('phone', undefined, true)}>{S.FINAL_CONVERSION.tertiaryCta}</a>
           <p className="mt-6 text-[13px] text-ink-mute">
             {S.FINAL_CONVERSION.contactLabel} {PERRY_PHONE_DISPLAY}
           </p>
