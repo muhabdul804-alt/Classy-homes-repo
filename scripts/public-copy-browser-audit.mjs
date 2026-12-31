@@ -91,7 +91,7 @@ try{
       const expected=['home_hero','home_trust','home_journeys','home_services','home_properties','home_why','home_suitability','home_risk','home_process','home_reviews','home_experience','home_founder','home_location','home_faq','home_final'];
       const actual=await main.locator('section[id]').evaluateAll(es=>es.map(e=>e.id));
       assert.deepEqual(actual,expected);
-      for(const q of ['Who is Classy Homes suitable for?','Can I get help if I have more than one property need?','Does Classy Homes guarantee the outcome of a property decision?']) await exact(main,q);
+      for(const q of ['Who is Classy Homes suitable for?','Can I get help if I have more than one property need?','Does Classy Homes guarantee the outcome of a property decision?']) assert.equal(await main.getByRole('button',{name:q,exact:true}).count(),1);
     }
     if(name==='about'){
       const sections=main.locator('section[id]');
