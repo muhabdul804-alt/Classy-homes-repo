@@ -222,8 +222,9 @@ test('Contact approved visible copy and publication boundaries remain intact', (
 
 
 test('Seller operating modules retain source qualification and pending copy stays unpublished', () => {
-  assert.equal((source.match(/THE CLASSY HOMES SELLER EXPERIENCE/g)||[]).length, 1, 'Seller experience must not render twice');
+
   const source = readFileSync('src/pages/SellerPage.tsx','utf8');
+  assert.equal((source.match(/THE CLASSY HOMES SELLER EXPERIENCE/g)||[]).length, 1, 'Seller experience must not render twice');
   for (const copy of [
     'The intended Seller experience adapts the Classy Homes Royal Treatment around six principles:',
     'The relevant Seller-service modules may support property information and positioning, buyer communication, offer clarification and agreed transaction coordination, within confirmed capability.',
