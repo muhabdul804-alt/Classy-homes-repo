@@ -8,6 +8,7 @@
 import { useEffect } from 'react';
 
 const SITE_NAME = 'Classy Homes';
+export const PRODUCTION_ORIGIN = 'https://classyhomes.classygroups.com';
 
 function setMeta(attr: 'name' | 'property', key: string, content: string): void {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -45,7 +46,7 @@ export interface PageMeta {
 export function usePageMeta(meta: PageMeta): void {
   useEffect(() => {
     const title = meta.exactTitle ? meta.title : `${meta.title} — ${SITE_NAME}`;
-    const url = `${meta.canonicalOrigin ?? window.location.origin}${meta.path}`;
+    const url = `${meta.canonicalOrigin ?? PRODUCTION_ORIGIN}${meta.path}`;
     document.title = title;
     setMeta('name', 'description', meta.description);
     setMeta('name', 'robots', meta.noindex ? 'noindex, nofollow' : 'noindex');
