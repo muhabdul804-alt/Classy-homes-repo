@@ -156,6 +156,7 @@ export interface TrackEventInput {
   situationId?: string;
   previousSituationId?: string;
   navigationSource?: string;
+  journeyType?: 'de_rawlings_buyer' | null;
 }
 
 function safeNavigationSource(value?: string): string | null {
@@ -177,8 +178,8 @@ export async function trackEvent(input: TrackEventInput): Promise<void> {
     visitor_key: getOrCreateVisitorKey(),
     session_key: getSessionKey(),
     journey_key: getJourneyKey(),
-    journey_type: 'de_rawlings_buyer',
-    property: 'DE-RAWLINGS',
+    journey_type: input.journeyType === undefined ? 'de_rawlings_buyer' : input.journeyType,
+    property: input.journeyType === null ? null : 'DE-RAWLINGS',
     situation_id: input.situationId ?? null,
     previous_situation_id: input.previousSituationId ?? null,
     interaction_sequence: sequence,
@@ -193,4 +194,35 @@ export async function trackEvent(input: TrackEventInput): Promise<void> {
     // Event loss is acceptable over blocking the visitor experience; the
     // architecture requires fallback handling, not user-facing errors.
   }
+}
+
+/** A click is intent only. A confirmed event means five seconds continuously hidden. */
+export function trackContactHandoff(channel: 'whatsapp' | 'phone', situationId?: string, propertyJourney = false): () => void {
+  const prefix = channel === 'whatsapp' ? 'whatsapp' : 'phone';
+  const options = { situationId, journeyType: propertyJourney ? 'de_rawlings_buyer' as const : null };
+  void trackEvent({eventName: `${prefix}_handoff_clicked`, ...options});
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let finished = false;
+  const cleanup = () => {
+    finished = true;
+    if (timer) clearTimeout(timer);
+    document.removeEventListener('visibilitychange', changed);
+    window.removeEventListener('pageshow', cleanup);
+  };
+  const changed = () => {
+    if (document.visibilityState !== 'hidden') {
+      if (timer) clearTimeout(timer);
+      timer = undefined;
+      return;
+    }
+    if (!timer && !finished) timer = setTimeout(() => {
+      if (document.visibilityState === 'hidden' && !finished) {
+        void trackEvent({eventName: `${prefix}_handoff_confirmed`, ...options});
+        cleanup();
+      }
+    }, 5000);
+  };
+  document.addEventListener('visibilitychange', changed);
+  window.addEventListener('pageshow', cleanup, {once:true});
+  return cleanup;
 }
