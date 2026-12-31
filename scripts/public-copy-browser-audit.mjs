@@ -1,0 +1,156 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+import ts from 'typescript';
+
+const base = 'http://127.0.0.1:4173';
+const out = 'artifacts/public-copy-audit';
+await mkdir(out, { recursive: true });
+function load(path, names) {
+  const js = ts.transpileModule(readFileSync(path, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+  const exports = {};
+  vm.runInNewContext(js, { exports, require() { throw Error('Unexpected import'); } });
+  return names.map(name => exports[name]);
+}
+const [about] = load('src/content/about.ts', ['ABOUT']);
+const [gdeIntro, gdeCards] = load('src/content/gde.ts', ['GDE_INTRO','GDE_CARDS']);
+const [thank] = load('src/content/thank-you.ts', ['THANK_YOU']);
+const propertyNames = ['HERO','BUYER_IDENTITY','OVERVIEW','FEATURES','LOCATION','CONFIGURATIONS','PRICING','INVESTMENT','WHY_CLASSY_HOMES','INSPECTION_SECTION','AVAILABILITY','REFERRAL','FAQ_SECTION','FINAL_CONVERSION'];
+const property = load('src/content/property.ts', propertyNames);
+const routes = [
+  ['home','/','Make Better Property Decisions. Enjoy a Better Property Experience.'],
+  ['about','/about',about.sections[0][0]],
+  ['services','/services','Looking for the right property solution?'],
+  ['buyer','/services/buyer-page','Make your next property decision with a clearer plan.'],
+  ['seller','/services/seller-page','Make the decision with more clarity, less uncertainty and the right support.'],
+  ['contact','/contact',"Let's Help You Take the Right Next Step."],
+  ['contact-assessment','/contact/assessment',null],
+  ['gde','/gde',gdeIntro.headline],
+  ['property','/gde/de-rawlings',property[0].heading],
+  ['inspection-confirmation','/thank-you',thank.heading],
+  ['buyer-confirmation','/services/buyer-page/thank-you','Confirmation unavailable'],
+  ['contact-confirmation','/contact/assessment/thank-you','Confirmation unavailable'],
+  ['privacy','/privacy-policy',null],
+  ['terms','/terms-of-use',null],
+];
+const allowed = new Set(routes.map(x=>x[1]).concat(['/admin','/admin/control-center','/admin/manager']));
+const norm = s => s.replace(/\s+/g,' ').trim();
+async function exact(locator,text){ assert.ok(await locator.getByText(text,{exact:true}).count()>0,'Missing exact rendered copy: '+text); }
+async function expandDetails(main){
+  for(const d of await main.locator('details').all()){
+    if(!await d.isVisible()) continue;
+    const summary=d.locator('summary');
+    if(!await d.evaluate(e=>e.open)) await summary.click();
+    assert.equal(await d.evaluate(e=>e.open),true);
+    assert.ok((await d.innerText()).trim().length>0);
+  }
+}
+async function collectExpanded(main){
+  let corpus=await main.innerText();
+  // Exercise every initially visible accordion and then any newly exposed nested controls.
+  for(let round=0;round<3;round++){
+    const buttons=await main.locator('button[aria-expanded]').all();
+    for(const b of buttons){
+      if(!await b.isVisible()) continue;
+      if(await b.getAttribute('aria-expanded')==='false') await b.click();
+      corpus+='\n'+await main.innerText();
+    }
+  }
+  return corpus;
+}
+const browser=await chromium.launch();
+const report=[];
+try{
+ for(const viewport of [{width:390,height:844},{width:1280,height:800}]){
+  const page=await browser.newPage({viewport});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  for(const [name,path,h1] of routes){
+    await page.goto(base+path,{waitUntil:'domcontentloaded'});
+    const main=page.locator('main');
+    await main.waitFor({state:'visible',timeout:15000});
+    const consent=page.getByRole('button',{name:'Accept optional'});
+    if(await consent.isVisible().catch(()=>false)) await consent.click();
+    assert.equal(await main.locator('h1').count(),1,name+' must have exactly one h1');
+    if(h1) assert.equal(norm(await main.locator('h1').innerText()),norm(h1),name+' h1');
+    const ids=await main.locator('[id]').evaluateAll(es=>es.map(e=>e.id));
+    assert.equal(new Set(ids).size,ids.length,name+' duplicate IDs');
+    const links=await main.locator('a[href]').evaluateAll(es=>es.map(e=>({href:e.getAttribute('href'),text:e.textContent.trim()})));
+    for(const {href,text} of links){
+      assert.ok(text || href.startsWith('#'),name+' empty link '+href);
+      if(href.startsWith('/')&&!href.startsWith('//')){
+        const u=new URL(href,base);
+        assert.ok(allowed.has(u.pathname),name+' unresolved internal route '+href);
+        assert.notEqual(u.pathname,'/properties');
+      }
+    }
+    await expandDetails(main);
+    let corpus=await collectExpanded(main);
+    if(name==='home'){
+      const expected=['home_hero','home_trust','home_journeys','home_services','home_properties','home_why','home_suitability','home_risk','home_process','home_reviews','home_experience','home_founder','home_location','home_faq','home_final'];
+      const actual=await main.locator('section[id]').evaluateAll(es=>es.map(e=>e.id));
+      assert.deepEqual(actual,expected);
+      for(const q of ['Who is Classy Homes suitable for?','Can I get help if I have more than one property need?','Does Classy Homes guarantee the outcome of a property decision?']) await exact(main,q);
+    }
+    if(name==='about'){
+      const sections=main.locator('section[id]');
+      assert.equal(await sections.count(),8);
+      for(let i=0;i<about.sections.length;i++){
+        const section=sections.nth(i);
+        assert.equal(norm(await section.locator(i?'h2':'h1').first().innerText()),norm(about.sections[i][0]));
+        for(const p of about.sections[i].slice(1)) await exact(section,p);
+      }
+    }
+    if(name==='gde'){
+      const buttons=main.locator('section[aria-label="Property situations"] button[aria-controls]');
+      assert.equal(await buttons.count(),8);
+      for(let i=0;i<gdeCards.length;i++){
+        const b=buttons.nth(i);assert.equal(norm(await b.innerText()),norm(gdeCards[i].title+' +'));
+        await b.click();
+        const panel=page.locator('#gde-panel-'+gdeCards[i].copyId);
+        for(const p of gdeCards[i].narrative) await exact(panel,p);
+        assert.equal(norm(await panel.locator('button').innerText()),norm(gdeCards[i].cta));
+      }
+      await buttons.first().click();
+      await page.getByRole('button',{name:gdeCards[0].cta}).click();
+      assert.equal(new URL(page.url()).pathname,'/gde/de-rawlings');
+      await page.goto(base+path);await main.waitFor();
+      const skip=main.locator('button').last();await skip.click();
+      assert.equal(new URL(page.url()).pathname,'/gde/de-rawlings');
+      await page.goto(base+path);await main.waitFor();
+    }
+    if(name==='property'){
+      const headings=await main.locator('h1,h2').allTextContents();
+      let last=-1;
+      for(const item of property){const idx=headings.findIndex((h,i)=>i>last&&norm(h)===norm(item.heading));assert.ok(idx>last,'Missing/out-of-order property heading: '+item.heading);last=idx;}
+      for(const p of property[0].body) await exact(main,p);
+      const cta=page.getByRole('button',{name:property[0].primaryCta}).first();await cta.click();
+      const dialog=page.getByRole('dialog');await dialog.waitFor();
+      await exact(dialog,'Arrange a Visit to De Rawlings');
+      assert.equal(await dialog.getByRole('button',{name:'Continue'}).count(),1);
+      await page.keyboard.press('Escape');
+    }
+    if(name==='inspection-confirmation'){
+      for(const p of thank.intro) await exact(main,p);
+      for(const p of thank.nextSteps.paragraphs) await exact(main,p);
+      await exact(main,thank.preferences.note);
+      assert.equal(await main.getByText('Request Reference:',{exact:true}).count(),0);
+      await page.evaluate(()=>sessionStorage.setItem('ch_last_submission',JSON.stringify({reference:'AUDIT-123',preferred_date:'2030-01-02',preferred_time:'10:00',attendee_count:2})));
+      await page.goto(base+'/thank-you?ref=AUDIT-123');await main.waitFor();
+      await exact(main,'AUDIT-123');await exact(main,'2030-01-02');await exact(main,'10:00');
+      await page.goto(base+'/thank-you?ref=OTHER');await main.waitFor();
+      assert.equal(await main.getByText('2030-01-02',{exact:true}).count(),0);
+    }
+    if(name.endsWith('confirmation')&&name!=='inspection-confirmation') assert.doesNotMatch(await main.innerText(),/successfully submitted|assessment received/i);
+    assert.deepEqual(errors,[],name+' page errors');
+    const text=await main.innerText();
+    await writeFile(out+'/'+name+'-'+viewport.width+'.txt',text+'\n\n--- EXPANDED CORPUS ---\n'+corpus);
+    await page.screenshot({path:out+'/'+name+'-'+viewport.width+'.png',fullPage:true});
+    report.push({name,path,viewport:viewport.width,headings:await main.locator('h1,h2').allTextContents(),links:links.length,details:await main.locator('details').count()});
+  }
+  await page.close();
+ }
+ await writeFile(out+'/report.json',JSON.stringify(report,null,2));
+} finally {await browser.close();}
+console.log('Rendered public copy audit passed for '+report.length+' route/viewport combinations.');
