@@ -466,10 +466,10 @@ test('De Rawlings owner-directed copy amendment is reflected in property content
 });
 
 
-test('Services draft metadata uses the approved source sentence', () => {
+test('Services metadata retains the approved source sentence and is indexable', () => {
   const services = readFileSync('src/pages/ServicesPage.tsx','utf8');
   assert.ok(services.includes('Explore our services to find the property solution that fits your situation—and a better way to approach what comes next.'));
-  assert.ok(services.includes('noindex: true'));
+  assert.ok(!services.includes('noindex: true'));
 });
 
 
@@ -487,7 +487,8 @@ test('SEO canonical and social metadata preserve route identity without leaking 
   assert.ok(about.includes('About Classy Homes | Our Story, Services & Property Experience'));
   assert.ok(about.includes('Discover Classy Homes, its real estate services, customer-first philosophy and approach to helping people find, develop, manage and invest in property.'));
   assert.ok(about.includes("const origin = 'https://classyhomes.classygroups.com'"));
-  assert.ok(about.includes("path: '/about', noindex: true"));
+  assert.ok(about.includes("path: '/about'"));
+  assert.ok(!about.includes('noindex: true'));
 });
 
 
