@@ -21,7 +21,7 @@ const active=(f:Field,a:Answers,path:string)=>{
  return true;
 };
 export default function BuyerAssessment({distressIntent=false,entryKey=0,sourceContext={page:'/services/buyer-page',cta:'',acquisition:{}}}:{distressIntent?:boolean;entryKey?:number;sourceContext?:{page:string;cta:string;acquisition:BuyerAcquisition}}){
- const [step,setStep]=useState(0),[path,setPath]=useState('normal'),[a,setA]=useState<Answers>({}),[errors,setErrors]=useState<string[]>([]);
+ const [step,setStep]=useState(0),[path,setPath]=useState(distressIntent?'distress':'normal'),[a,setA]=useState<Answers>({}),[errors,setErrors]=useState<string[]>([]);
  const heading=useRef<HTMLHeadingElement>(null),request=useRef<{fingerprint:string;key:string}|null>(null);const navigate=useNavigate();const [token,setToken]=useState(''),[privacyAccepted,setPrivacyAccepted]=useState(false),[submitting,setSubmitting]=useState(false),[submitError,setSubmitError]=useState(''),[verificationAttempt,setVerificationAttempt]=useState(0);
  useEffect(()=>{heading.current?.focus()},[step]);
  useEffect(()=>{if(entryKey){setPath(distressIntent?'distress':'normal');setStep(0)}},[entryKey,distressIntent]);
