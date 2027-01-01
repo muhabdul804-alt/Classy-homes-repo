@@ -13,7 +13,7 @@ const CORS_HEADERS = {
 
 const APPROVED_VISITOR_SUBJECT = "We've Received Your De Rawlings Inspection Request";
 const APPROVED_INTERNAL_SUBJECT_TEMPLATE = 'New De Rawlings Inspection Request — {{lead_reference}}';
-const INTERNAL_RECIPIENT = 'classyroofing.co@gmail.com';
+const INTERNAL_RECIPIENT = Deno.env.get('INSPECTION_INTERNAL_RECIPIENT')?.trim() ?? '';
 
 const CONTACT_METHODS: Record<string, string> = {
   'Phone Call': 'phone',
