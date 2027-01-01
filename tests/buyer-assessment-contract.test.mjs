@@ -9,7 +9,7 @@ test('new fields are accepted by server and unknown budget is consistent',()=>{f
 test('submission remains disabled until controls are configured',()=>{assert.match(ui,/disabled=\{!buyerSubmissionReady\|\|!privacyAccepted\|\|!token\|\|submitting\}/);assert.match(endpoint,/BUYER_SUBMISSION_ENABLED/);});
 
 const page=readFileSync(new URL('../src/pages/BuyerPage.tsx',import.meta.url),'utf8');
-test('entry CTA attribution is retained separately from selectable pathway',()=>{for(const cta of ['hero','distress','closing'])assert.ok(page.includes("'"+cta+"'"));assert.match(page,/sourceContext=\{\{page:/);assert.match(ui,/data-source-cta/);assert.match(ui,/setPath\(distressIntent\?'distress':'normal'\)/);assert.match(ui,/onChange=\{e=>setPath\(e.target.value\)\}/);});
+test('entry CTA attribution is retained separately from selectable pathway',()=>{for(const cta of ['hero','distress','assessment_section'])assert.ok(page.includes("'"+cta+"'"));assert.match(page,/sourceContext=\{\{page:/);assert.match(ui,/data-source-cta/);assert.match(ui,/setPath\(distressIntent\?'distress':'normal'\)/);assert.match(ui,/onChange=\{e=>setPath\(e.target.value\)\}/);});
 test('unknown price and budget clear stale values and hide controls',()=>{assert.match(ui,/delete next\[k\]/);assert.match(ui,/a\.priceUnknown\)return false/);assert.match(ui,/a\.budgetUnknown\)return false/);});
 test('general property-led assessment retains voluntary source context',()=>{assert.match(ui,/Seller, agent or developer contact or source, if voluntarily available/);});
 test('review and submission model exclude inactive pathway values',()=>{assert.match(ui,/const selectedAnswers=Object\.fromEntries\(all\.filter/);assert.match(ui,/selectedAnswers\[f\[0\]\]/);});
