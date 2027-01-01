@@ -241,9 +241,9 @@ export default function ServicesPage() {
   return <main className="min-h-screen bg-ivory" data-page-id="services" data-page-version="CH-SERVICES-PKG-001-v1.0">
     <section className="section-pad border-b border-line relative isolate overflow-hidden text-white">
       <img src="/homepage%20hero%20fall%20back%20pic.jpeg" alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover"/><div className="absolute inset-0 -z-10 bg-black/65" aria-hidden="true"/>
-      <div className="container-content relative z-10">
+      <div className="container-content relative z-10 hero-copy">
       <p className="eyebrow">PROPERTY SOLUTIONS BUILT AROUND WHAT MATTERS TO YOU</p>
-      <h1 className="text-4xl sm:text-5xl font-semibold mt-4 mb-8">Looking for the right property solution?</h1>
+      <h1 className="text-4xl sm:text-5xl mt-4 mb-8">Looking for the right property solution?</h1>
       <div className="max-w-3xl space-y-4 text-white/90">{intro.map(p=><p key={p}>{p}</p>)}</div>
     </div></section>
     <nav aria-label="Service categories" className="sticky top-0 z-10 bg-ivory border-b border-line"><div className="container-content flex gap-4 overflow-x-auto py-4">{categories.map(c=><a key={c.id} href={`#${c.id}`} className="shrink-0 px-4 py-3 border border-line focus-visible:outline-2 focus-visible:outline-offset-2">{c.name}</a>)}</div></nav>
