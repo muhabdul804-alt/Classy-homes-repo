@@ -475,7 +475,8 @@ test('De Rawlings owner-directed copy amendment is reflected in property content
   assert.ok(page.includes('Discuss a possible leasing arrangement'));
   assert.ok(page.includes('See how Classy Homes supports property leasers'));
   assert.ok(amendment.includes('CH-DE-RAWLINGS-COPY-UPDATE-001'));
-  assert.ok(amendment.includes('De Rawlings is available for lease, subject to a suitable offer and agreed terms.'));\n  assert.ok(property.includes('A leasing arrangement is being considered, subject to suitability and agreed terms.'));
+  assert.ok(amendment.includes('De Rawlings is available for lease, subject to a suitable offer and agreed terms.'));
+  assert.ok(property.includes('A leasing arrangement is being considered, subject to suitability and agreed terms.'));
   assert.ok(inspection.includes(String.raw`Tell us a little about what you\'re looking for and your preferred inspection arrangements.`));
   assert.ok(inspection.includes(String.raw`Let us know which arrangement you\'d like to explore.`));
 });
