@@ -89,6 +89,15 @@ try{
     await expandDetails(main);
     let corpus=await collectExpanded(main);
     if(name==='home'){
+      await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
+      if(viewport.width===390){
+        await page.getByRole('button',{name:'Open navigation menu'}).click();
+        await page.getByRole('link',{name:'About',exact:true}).last().click();
+      } else {
+        await page.getByRole('link',{name:'About',exact:true}).first().click();
+      }
+      await page.waitForFunction(()=>location.pathname==='/about'&&window.scrollY===0);
+      await page.goto(base+path);await main.waitFor();
       const expected=['home_hero','home_trust','home_journeys','home_services','home_properties','home_why','home_suitability','home_risk','home_process','home_reviews','home_experience','home_founder','home_location','home_faq','home_final'];
       const actual=await main.locator('section[id]').evaluateAll(es=>es.map(e=>e.id));
       assert.deepEqual(actual,expected);
