@@ -1,4 +1,5 @@
 import { Routes, Route, useLocation, Navigate } from 'react-router-dom';
+import { useLayoutEffect } from 'react';
 import HomePage from '@/pages/HomePage';
 import AboutPage from '@/pages/AboutPage';
 import BuyerPage from '@/pages/BuyerPage';
@@ -21,11 +22,20 @@ import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import ConsentManager from '@/components/ConsentManager';
 
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
+  useLayoutEffect(() => {
+    if (!hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+  }, [pathname, hash]);
+  return null;
+}
+
 export default function App() {
   const location = useLocation();
   const publicRoute = !location.pathname.startsWith('/admin');
   return (
     <>
+    <ScrollToTop />
     {publicRoute && <SiteHeader />}
     <Routes>
       <Route path="/" element={<HomePage />} />
