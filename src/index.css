@@ -77,3 +77,8 @@
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 }
+
+/* Make every inline text link visibly distinguishable; button-style links retain their button treatment. */
+a:not(.btn):not([class*="btn-"]) { color: #1d4f91; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:not(.btn):not([class*="btn-"]):hover { color: #123967; text-decoration-thickness: 2px; }
+a:not(.btn):not([class*="btn-"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
