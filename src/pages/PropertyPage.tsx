@@ -126,7 +126,7 @@ const OVERVIEW_GALLERY_MEDIA = [
   { src: 'https://drive.google.com/file/d/1dPyWFttPbU-ISAFZ5Ctu5YsNlRoF-nXx/preview', type: 'embed', title: 'Development journey · 02' },
   { src: 'https://drive.google.com/file/d/1P0GnOwoFDJHILTT4aDMBjvbfYqN9BgSy/preview', type: 'embed', title: 'Development journey · 03' },
   { src: 'https://drive.google.com/file/d/1o3TjrHuxXWBRytM8SrGiUSxzr9Kgk-MF/preview', type: 'embed', title: 'Development journey · 04' },
-  { src: 'https://drive.google.com/file/d/1Iaf7YFVkr0INnx14bKGc3gnqzzqlv2Dj/preview', type: 'embed', title: 'Development journey · 05' } },
+  { src: 'https://drive.google.com/file/d/1Iaf7YFVkr0INnx14bKGc3gnqzzqlv2Dj/preview', type: 'embed', title: 'Development journey · 05' },
   { src: 'https://drive.google.com/file/d/1-qDsilvyqRc7iD2OzAbLjcY5ET9pvI7I/preview', type: 'embed', title: 'Property photograph · 06' },
   { src: 'https://drive.google.com/file/d/19COft82yThxbw6EGsVBK_hQmG8Hqrud0/preview', type: 'embed', title: 'Property photograph · 07' },
   { src: 'https://drive.google.com/file/d/1sr1_7SXAWUWS8Etw9-UuIIaXqBxoNhQm/preview', type: 'embed', title: 'Property photograph · 08' },
