@@ -150,17 +150,18 @@ test('Homepage service cards match approved COPY-HOME-001 v1.2', () => {
   assert.equal(JSON.stringify(cards), JSON.stringify(homeExpected));
 });
 
-test('Approved Homepage service destinations resolve to unique Services anchors', () => {
+test('Cross-page service CTAs open destination pages directly at the top', () => {
   const home = readFileSync('src/pages/HomePage.tsx', 'utf8');
   const services = readFileSync('src/pages/ServicesPage.tsx', 'utf8');
-  const approved = ['property-sales-acquisition','property-development','property-management','property-investment','real-estate-consultancy'];
-  const actual = [...home.matchAll(/\/services#([a-z-]+)/g)].map(m => m[1]);
-  const aliases = [...new Set([...services.matchAll(/"property-[a-z-]+":"([a-z-]+)"/g)].map(m => m[1]))];
-  const ids = [...services.matchAll(/"id":\s*"([a-z-]+)"/g)].map(m => m[1]);
-  for (const id of approved) assert.ok(ids.includes(id) || aliases.includes(id), 'Missing approved Services fragment: ' + id);
-  for (const id of actual) assert.ok(ids.includes(id) || aliases.includes(id), 'Unresolved Homepage fragment: ' + id);
-  assert.equal(new Set(ids).size, ids.length);
-  assert.equal(new Set(aliases).size, aliases.length);
+  const property = readFileSync('src/pages/PropertyPage.tsx', 'utf8');
+  assert.ok(home.includes('destinations={["/services","/services","/services","/services","/services"]}'));
+  assert.ok(home.includes('to="/about" className="btn-ghost">Learn About Our Transaction Assurance Framework'));
+  assert.ok(!home.includes('/services#'));
+  assert.ok(services.includes('to="/gde/de-rawlings"'));
+  assert.ok(!services.includes('/gde/de-rawlings#'));
+  assert.ok(property.includes('href="/services"'));
+  assert.ok(!property.includes('/services#'));
+  assert.ok(home.includes('window.scrollTo({ top: 0, left: 0'));
 });
 
 test('Contact page retains approved section order and shared qualification route', () => {
