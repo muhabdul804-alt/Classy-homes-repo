@@ -15,12 +15,12 @@ const journeys = [
 ] as const;
 const faqs = [
   ["What does Classy Homes do?", "Classy Homes provides real estate services spanning property buying and selling, property development, property management, investment opportunities and real estate consultancy.\n\nThe specific services available depend on the nature and location of your requirements."],
-  ["Can Classy Homes help me find a property?", "Yes. You can explore available property listings on our website or contact our team to discuss what you're looking for."],
+  ["Can Classy Homes help me find a property?", "Yes. You can explore De Rawlings through our guided property experience or contact our team to discuss what you're looking for."],
   ["Does Classy Homes work with property sellers?", "Yes. If you're considering selling a property, you can contact our team to discuss your property and explore the available options."],
   ["Does Classy Homes offer property management?", "Property management is part of our service offering. Contact our team to discuss your property, requirements and the scope of support available."],
   ["Can I approach Classy Homes about a property investment opportunity?", "Yes. You can contact our team to discuss your investment interests and explore relevant opportunities. Individual opportunities should be assessed carefully before making a decision."],
   ["Where is Classy Homes located?", "Classy Homes is based in Port Harcourt, Rivers State. You can find our confirmed office location and contact details on this page."],
-  ["How do I get started?", "You can begin by exploring our available properties, learning about our services or telling us what you need through our enquiry form. Our team will review your request and get back to you."],
+  ["How do I get started?", "You can begin by exploring De Rawlings, learning about our services or telling us what you need through our enquiry form. Our team will review your request and get back to you."],
   ["Who is Classy Homes suitable for?", "Our approach is for people who value a property solution that fits their needs, clear guidance and a better experience throughout the decision. If you already know what you want or are still working it out, tell us what matters to you so we can identify the relevant next step."],
   ["Can I get help if I have more than one property need?", "Yes. Explain the needs that overlap, such as buying, letting, developing or managing a property. The team can consider them together and discuss which service or next step is relevant."],
   ["Does Classy Homes guarantee the outcome of a property decision?", "No. Property decisions involve uncertainty and depend on the specific circumstances. The aim is to help you understand your options, relevant risks and the scope of any agreed support before deciding how to proceed."],
