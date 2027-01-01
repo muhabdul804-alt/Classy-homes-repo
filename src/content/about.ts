@@ -21,7 +21,11 @@ export const ABOUT = {
       "When we talk about the Feeling of Royalty, we are not talking about expensive properties, extravagant lifestyles or how much someone can afford. We mean being treated with respect, having your time and priorities taken seriously, and receiving guidance that considers your needs.",
       "Your questions should matter, your concerns deserve attention and your experience should never feel like an afterthought.",
       "That is the customer experience we want people to associate with Classy Homes. It is built around six principles:",
-      "These principles represent the kind of experience we want every customer to receive, from the first conversation through the relationship that follows."
+      "These principles represent the kind of experience we want every customer to receive, from the first conversation through the relationship that follows.",
+      "Your home should feel like it belongs to you.",
+      "A home is more than a property. It is part of how you live, the standards you value and the future you are working towards.",
+      "Whether you are looking for your first home, a place that better reflects your lifestyle or a property investment, the experience matters as much as the decision.",
+      "That is what we mean by the Feeling of Royalty: an experience that makes you feel valued, informed and confident in the choices ahead."
     ],
     [
       "Confidence should come from a process, not just a promise.",
@@ -33,12 +37,6 @@ export const ABOUT = {
       "Our vision for real estate extends beyond helping people find or acquire properties. We see opportunities to make the places people live more responsive to their needs, more convenient to manage and better aligned with the way they want to live.",
       "Smart homes and intelligent living environments are an important part of the direction we are exploring: connecting useful technology with spaces that support everyday routines.",
       "It is part of a broader ambition to keep exploring better ways to connect people with properties and experiences that improve how they live."
-    ],
-    [
-      "Your home should feel like it belongs to you.",
-      "A home is more than a property. It is part of how you live, the standards you value and the future you are working towards.",
-      "Whether you are looking for your first home, a place that better reflects your lifestyle or a property investment, the experience matters as much as the decision.",
-      "That is what we mean by the Feeling of Royalty: an experience that makes you feel valued, informed and confident in the choices ahead."
     ],
     [
       "Ready for a property experience that reflects your standards?",
