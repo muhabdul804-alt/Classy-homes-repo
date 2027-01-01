@@ -110,3 +110,8 @@ Source authority boundary: the source-level corrections already recorded above a
 - The implementation branch contains a preview of the v0.3 additions. The draft remains unapproved and does not authorise production publication or convert CH-OPS-001 paid discovery into an adopted operating service.
 - Service-specific identity filters carried by WCD-002, service-specific proof, semantic heading requirements and operational adoption remain explicit reconciliation items; they have not been silently marked approved.
 - Final tested head for this extension pass: `71e81fc8a8c106bd7407649f8431c2e1ca0af584`. All nine CI workflows passed, including Static verification, Website quality, SEO rendered verification, Buyer browser regression, Seller regression, Contact browser regression, submission/notification tests and database migration verification. Rendered public-copy audit passed 28 route/viewport combinations. CI verifies the implementation branch; it does not approve copy or establish production deployment.
+
+
+## Services COPY-SERVICES-001 v0.3 — owner approval 1 January 2027
+
+The owner approved the Services extension. The complete v0.3 approved source is `docs/services/COPY-SERVICES-001_v0.3_APPROVED.md`; the full v0.2 baseline is preserved within it, with all v0.3 additions and the controlled reconciliations for WCD-002, proof, heading semantics and CH-OPS-001. Public-copy source reconciliation for Services now has an approved target; final rendered/browser verification and the full cross-page Buyer/Seller WCD-002 audit remain open.
