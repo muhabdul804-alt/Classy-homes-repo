@@ -33,6 +33,8 @@ export interface PageMeta {
   title: string;
   description: string;
   path: string;
+  /** Legacy caller compatibility only; indexing is controlled by the functional-route allowlist below. */
+  noindex?: boolean;
   /** When true the route stays out of search engines (thank-you, admin). */
   /** Optional page-specific JSON-LD; public pages otherwise receive neutral WebPage data. */
   structuredData?: Record<string, unknown>;
