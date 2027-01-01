@@ -176,7 +176,8 @@ test('Contact page presents direct contact channels and a single clear enquiry p
   assert.ok(source.includes('to="/services"'));
   assert.ok(source.includes('href={generalWhatsApp}'));
   assert.ok(source.includes('href={`tel:${PERRY_PHONE}`}'));
-  assert.ok(source.includes('mailto:inspection@classygroups.com'));
+  assert.ok(source.includes("to={assessmentUrl('contact-channel-form')}"));
+  assert.ok(!source.includes('mailto:inspection@classygroups.com'));
   const sections = [...source.matchAll(/<section id="([^"]+)" aria-labelledby="([^"]+)"/g)];
   assert.deepEqual(sections.map(m=>m[1]),['contact-introduction','contact-channels','contact-office','contact-next-steps','contact-faqs']);
   assert.ok(sections.every(m=>m[2]===m[1]+'-heading' && source.includes('id="'+m[2]+'"')));
@@ -274,12 +275,13 @@ test('Contact page copy matches its revised visitor journey and confirmed contac
     'Reach Us in the Way That Works for You.',
     'Send a message about your property or service enquiry.',
     'Speak with Classy Homes directly.',
-    'Send your enquiry in writing.',
+    'Share your requirements in a structured form so we can prepare for the conversation.',
     'Meet Us in Port Harcourt.',
     'A Straightforward Start.',
     'Discuss the Next Step'
   ]) assert.ok(source.includes(copy), 'Missing revised Contact copy: '+copy);
-  for (const required of ['mailto:inspection@classygroups.com','tel:','wa.me']) assert.ok(source.includes(required), 'Missing confirmed contact route: '+required);
+  for (const required of ['tel:','wa.me',"to={assessmentUrl('contact-channel-form')}"]) assert.ok(source.includes(required), 'Missing confirmed contact route: '+required);
+  assert.ok(!source.includes('mailto:inspection@classygroups.com'));
   const steps=['CONTACT CLASSY HOMES','CHOOSE YOUR CONTACT METHOD','VISIT OUR OFFICE','WHAT HAPPENS NEXT','FREQUENTLY ASKED QUESTIONS'];
   assert.deepEqual(steps.map(x=>source.indexOf(x)), [...steps.map(x=>source.indexOf(x))].sort((a,b)=>a-b));
 });
@@ -300,7 +302,8 @@ test('Contact office details and five focused FAQs are present', () => {
   assert.ok(contact.includes('Monday–Friday, 8:00 AM–5:30 PM.'));
   assert.equal((contact.match(/\{ question:/g)||[]).length,5);
   assert.ok(contact.includes('Can I visit the office?'));
-  assert.ok(contact.includes('mailto:inspection@classygroups.com'));
+  assert.ok(contact.includes("to={assessmentUrl('contact-channel-form')}"));
+  assert.ok(!contact.includes('mailto:inspection@classygroups.com'));
   assert.ok(contact.includes('tel:'));
 });
 test('Buyer process is concise and follows a six-stage progression', () => {
