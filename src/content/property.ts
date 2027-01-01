@@ -80,7 +80,7 @@ export const OVERVIEW = {
   expandable: [
 'The development\'s smart-home controls, solar lighting arrangement, generator backup and water-treatment installations form part of the way each home is used and maintained.',
     'The external works were completed within 24 months, and the De Rawlings project has been commissioned.',
-    'The external works are complete. In four units, selected interior finishing has been intentionally left open so a buyer can choose preferred designs and colours. The agreed interior finishing is scheduled to be completed within three months of the purchase arrangement.',
+    'The external works are complete. Two units are fully completed internally. In the remaining four, selected interior finishing has been intentionally left open so buyers can choose their preferred designs and colours. The agreed interior finishing is scheduled to be completed within three months of the purchase arrangement.',
     'De Rawlings is not a decision to make from photographs alone. Explore the property, ask questions, examine the installations and have the relevant documentation independently reviewed before committing to a purchase.',
   ],
 } as const;
