@@ -41,6 +41,7 @@ const categories = [
   },
   {
     "name": "PROPERTY LETTING",
+    "identity": {"solution":"A rental or leasing direction considered against intended use, occupancy, location, total cost and proposed terms.","convenience":"A more organised way to clarify requirements and discuss suitable opportunities and next steps, subject to verified availability and scope.","experience":"A letting journey where practical suitability, costs and responsibilities are explained rather than reduced to advertised rent."},
     "id": "property-letting",
     "services": [
       9
@@ -48,6 +49,7 @@ const categories = [
   },
   {
     "name": "REAL ESTATE CONSULTANCY",
+    "identity": {"solution":"A more structured understanding of a property question, the information available and the decisions it may affect.","convenience":"A focused way to organise relevant information, compare options and identify matters needing further investigation.","experience":"A clear, honest discussion that distinguishes general property guidance from legal, tax, valuation or other specialist advice."},
     "id": "real-estate-consultancy",
     "services": [
       10
@@ -57,6 +59,7 @@ const categories = [
 const services = [
   {
     "name": "PROPERTY BUYING",
+    "identity": {"solution":"A property decision aligned with your intended use, requirements and financial constraints—not simply a property that looks attractive.","convenience":"A clearer search and decision path, with relevant information and agreed next steps brought together so you can focus on the choices that remain yours.","experience":"A buying journey where your priorities are understood, uncertainties are made visible and you are treated with consideration throughout."},
     "q": "Looking to buy a home or property?",
     "body": "Finding a property you like is one thing. Finding one that genuinely suits your needs, budget and expectations is another. Before you commit, you should understand what you're buying—not just what it looks like or what the asking price says. With the right guidance, you can approach your search with greater clarity and make a decision based on more than first impressions.",
     "bullets": [
@@ -72,6 +75,7 @@ const services = [
   },
   {
     "name": "PROPERTY SELLING",
+    "identity": {"solution":"A selling direction that considers your objectives, the property's position, suitable buyers and the terms of a possible transaction.","convenience":"A more coordinated route through property information, buyer enquiries, inspections and offers, within an agreed scope and authority.","experience":"A seller experience built around clear communication, respect for your authority and informed decisions—not enquiry volume alone."},
     "q": "Looking to sell your property?",
     "body": "Putting your property on the market is only the beginning. You also want to attract serious interest, understand the offers you receive and know what's happening throughout the selling process. A successful sale is about more than getting enquiries. It's about finding a suitable buyer and moving towards an agreement that works for you.",
     "bullets": [
@@ -88,6 +92,7 @@ const services = [
   },
   {
     "name": "DISTRESS PROPERTY BUYING",
+    "identity": {"solution":"An opportunity worth investigating on its merits, with urgency and discount tested against condition, authority, costs and risk.","convenience":"A structured way to organise the available information and identify which questions require further investigation before commitment.","experience":"A measured acquisition journey that does not use pressure or a low asking price as a substitute for careful consideration."},
     "q": "Looking for a property being sold urgently or below its usual market value?",
     "body": "A property offered at a discount may look like an opportunity. But a lower asking price doesn't automatically make it a good deal. You need to understand why the property is being sold, what it is actually worth and whether the full cost of acquiring it makes sense. The goal is not simply to find a cheap property. It's to recognise an opportunity worth pursuing.",
     "bullets": [
@@ -104,6 +109,7 @@ const services = [
   },
   {
     "name": "DISTRESS PROPERTY SELLING",
+    "identity": {"solution":"A realistic route to consider the available selling options, offers and terms in light of your circumstances and timeframe.","convenience":"Support in bringing together the relevant property information, buyer discussions and transaction steps that are agreed.","experience":"A respectful process that recognises urgency without pressuring you to accept an offer before you understand it."},
     "q": "Need to sell your property quickly because of a pressing situation?",
     "body": "Sometimes circumstances make selling sooner more important than waiting for the ideal market conditions. But urgency doesn't mean you should be left without a clear understanding of your options—or feel pressured into accepting the first offer. A considered approach helps you understand your property's position, the buyers you can reach and the terms available to you.",
     "bullets": [
@@ -120,6 +126,7 @@ const services = [
   },
   {
     "name": "PROPERTY DEVELOPMENT",
+    "identity": {"solution":"A development direction shaped around how the property is intended to function and serve the people who will use it.","convenience":"A clearer way to consider design, layout, functionality and relevant project dependencies before decisions are made.","experience":"A development experience that values practical living outcomes and transparent assumptions over appearance alone."},
     "q": "Looking to develop a property or invest in a new development?",
     "body": "A property should offer more than a completed structure. Its design, layout, functionality and surroundings all influence how well it serves the people who will live in it. The decisions made during development shape the experience long after construction is complete. Our development direction places the experience of living in the property at the centre—with smart-home living as an important part of that vision.",
     "bullets": [
@@ -136,6 +143,7 @@ const services = [
   },
   {
     "name": "SMART HOMES",
+    "identity": {"solution":"Smart-home features evaluated by their usefulness, compatibility, reliability and contribution to everyday living.","convenience":"A more understandable view of how relevant home functions may work together, subject to the features and support actually available.","experience":"Technology considered around occupants' needs, comfort and confidence—not novelty or an unverified list of devices."},
     "q": "Looking for a home that makes everyday living easier?",
     "body": "A smart home should do more than give you devices and technology to operate. It should make everyday activities more convenient, comfortable and manageable. The real value is not how many features a home has. It's how well those features work together to improve the way you live. Explore developments designed with smarter, more convenient living in mind.",
     "bullets": [
@@ -152,6 +160,7 @@ const services = [
   },
   {
     "name": "FACILITY MANAGEMENT",
+    "identity": {"solution":"A facility-management direction based on the building's needs, agreed responsibilities and the work required to maintain intended function.","convenience":"Clearer coordination of agreed maintenance activities, issues and responsibilities, without implying an unconfirmed response standard.","experience":"A more considered relationship where owners understand what is included, what is outstanding and who is responsible."},
     "q": "Do you need help keeping your building or facilities properly maintained?",
     "body": "A building can look impressive and still become difficult to manage when maintenance is neglected, problems keep recurring or issues take too long to resolve. What matters is not simply whether maintenance activities happen. It's whether the facilities continue to function as they should.",
     "bullets": [
@@ -168,6 +177,7 @@ const services = [
   },
   {
     "name": "LAND BANKING",
+    "identity": {"solution":"A land decision assessed against your purpose, the land's present characteristics, holding costs and possible exit considerations.","convenience":"A structured way to bring relevant land information and unresolved checks together before you decide whether to proceed.","experience":"An investment discussion that treats uncertainty honestly and does not present appreciation or liquidity as guaranteed."},
     "q": "Considering buying land to hold as a long-term investment?",
     "body": "Land banking can be an attractive investment idea, but buying land and waiting for its value to increase is not a complete investment strategy. The location, ownership, accessibility, development potential and demand for the area all matter. So do the costs and uncertainties involved in holding the land. A better land investment decision starts with understanding the land itself, not relying on promises about future appreciation.",
     "bullets": [
@@ -184,6 +194,7 @@ const services = [
   },
   {
     "name": "INVESTMENT CONSULTANCY",
+    "identity": {"solution":"A clearer assessment of an investment opportunity, its assumptions, costs, risks and possible routes forward.","convenience":"Relevant information organised around the decision you need to make, with specialist boundaries identified where necessary.","experience":"A considered advisory experience that respects your circumstances and avoids presenting projections as promises."},
     "q": "Looking for guidance before investing in property?",
     "body": "A property may look attractive and still be the wrong investment for your financial goals. You need to understand what you're investing in, what the numbers assume, what could affect the outcome and how the investment fits your plans. The aim is to help you assess the opportunity more clearly—not to promise returns or treat every property as the right investment.",
     "bullets": [
@@ -271,7 +282,7 @@ export default function ServicesPage() {
   useEffect(() => { persistAttribution(); }, []);
   usePageMeta({ title: 'Classy Homes | Services', description: 'Explore our services to find the property solution that fits your situation—and a better way to approach what comes next.', path: '/services', exactTitle: true });
   const section = 'section-pad border-b border-line scroll-mt-32';
-  return <main className="min-h-screen bg-ivory" data-page-id="services" data-page-version="CH-SERVICES-PKG-001-v1.0+COPY-SERVICES-001-v0.3-DRAFT">
+  return <main className="min-h-screen bg-ivory" data-page-id="services" data-page-version="CH-SERVICES-PKG-001-v1.0+COPY-SERVICES-001-v0.3-APPROVED">
     <section className="section-pad border-b border-line relative isolate overflow-hidden text-white">
       <img src="/homepage%20hero%20fall%20back%20pic.jpeg" alt="" aria-hidden="true" className="absolute inset-0 z-0 h-full w-full object-cover"/><div className="absolute inset-0 z-10 bg-black/75" aria-hidden="true"/>
       <div className="container-content relative z-20 hero-copy">
@@ -283,8 +294,9 @@ export default function ServicesPage() {
     {categories.map((c,index)=><section key={c.id} id={c.id} className={`${section} ${index%2?'bg-white':''}`}><div className="container-content">{({"property-development-smart-homes":"property-development","property-facility-management":"property-management","property-investment-land-banking":"property-investment"} as Record<string,string>)[c.id] && <span id={({"property-development-smart-homes":"property-development","property-facility-management":"property-management","property-investment-land-banking":"property-investment"} as Record<string,string>)[c.id]} className="block scroll-mt-32" aria-hidden="true"/>}
       <h2 className="text-3xl sm:text-4xl font-semibold mb-8">{c.name}</h2>
       <div className="space-y-8">{c.services.map(i=>{const item=services[i];return <article key={item.name} className="border border-line p-6">
-        <p className="eyebrow">{item.name}</p><h3 className="text-2xl sm:text-3xl font-semibold mt-3 mb-6">{item.q}</h3>
+        <p className="eyebrow">{item.name}</p><h1 className="text-2xl sm:text-3xl font-semibold mt-3 mb-6">{item.q}</h1>
         <div className="grid gap-6 lg:grid-cols-2"><p className="text-ink-soft">{item.body}</p><div><p className="font-semibold mb-3">Considerations:</p><ul className="list-disc pl-5 space-y-2 text-ink-soft">{item.bullets.map(b=><li key={b}>{b}</li>)}</ul></div></div>
+        <div className="mt-6 grid gap-4 md:grid-cols-3" aria-label={`Service-specific identity: ${item.name}`}>{Object.entries(item.identity).map(([key,value])=><div key={key} className="border border-line bg-white p-4"><p className="eyebrow">{key}</p><p className="mt-2 text-sm text-ink-soft">{value}</p></div>)}</div>
         <div className="mt-7 border-t border-line pt-6">
           <p className="eyebrow">WHY CLASSY HOMES</p>
           <h4 className="text-xl font-semibold mt-2">A more considered approach to {item.name.toLowerCase()}.</h4>
