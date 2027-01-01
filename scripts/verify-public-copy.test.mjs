@@ -98,7 +98,7 @@ const gdeExpected = [
       "Explore the property at your own pace, examine the available information and contact Classy Homes if you have a question or a specific requirement."
     ],
     "cta": "Explore the Property"
-  ,
+  },
   {
     "id": "CPD-013",
     "title": "LOOKING TO LEASE A PROPERTY",
