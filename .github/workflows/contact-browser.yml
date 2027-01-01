@@ -28,7 +28,10 @@ jobs:
           set -o pipefail
           node scripts/contact-browser-regression.mjs 2>&1 | tee artifacts/contact-browser/contact-run.log
       - run: node scripts/privacy-browser-regression.mjs
-      - run: node scripts/public-copy-browser-audit.mjs
+      - run: |
+          mkdir -p artifacts/public-copy-audit
+          set -o pipefail
+          node scripts/public-copy-browser-audit.mjs 2>&1 | tee artifacts/public-copy-audit/run.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
