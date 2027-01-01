@@ -41,7 +41,9 @@ test('timestamps, sequences and attribution values are bounded', () => {
 
 test('client tracking keys are canonical UUIDs and migrate legacy storage', () => {
   const source = readFileSync('src/lib/tracking.ts','utf8');
-  const js = ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
+  assert.match(source, /VITE_DEPLOY_PREVIEW_READ_ONLY/);
+  const testableSource = source.replaceAll('import.meta.env.VITE_DEPLOY_PREVIEW_READ_ONLY', "'false'");
+  const js = ts.transpileModule(testableSource,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
   const storage = () => { const values = new Map(); return { getItem:k=>values.get(k)??null, setItem:(k,v)=>values.set(k,v), removeItem:k=>values.delete(k) }; };
   const localStorage=storage(), sessionStorage=storage(), client={};
   const id='550e8400-e29b-41d4-a716-446655440000';
