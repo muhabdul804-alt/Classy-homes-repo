@@ -12,6 +12,7 @@ const validSource=s=>{
 };
 const present=v=>typeof v==='string'&&v.trim().length>0;
 export async function handler(event){
+ if(process.env.CONTEXT==='deploy-preview'||process.env.PULL_REQUEST==='true')return json(503,{error:'Review preview — submissions are disabled.'});
  if(process.env.BUYER_SUBMISSION_ENABLED!=='true')return json(503,{error:'Submission unavailable'});
  if(event.httpMethod!=='POST')return json(405,{error:'Method not allowed'});
  const origin=event.headers.origin||event.headers.Origin;
