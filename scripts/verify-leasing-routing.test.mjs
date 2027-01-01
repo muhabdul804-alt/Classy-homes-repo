@@ -16,7 +16,7 @@ test('De Rawlings leasing CTAs route directly to the dedicated Property Letting 
   assert.ok(property.includes('View the property tour'));
   assert.ok(property.includes('href="#property-tour"'));
   assert.ok(property.includes('id="property-tour"'));
-  assert.ok(gde.includes('/media/de-rawlings/de-rawlings-tour.mp4'));
-  assert.ok(gde.includes('/media/de-rawlings/de-rawlings-tour-poster.webp'));
+  assert.ok(gde.includes('/Property%20tour%20video.mp4'));
+  assert.ok(gde.includes('/property%20tour%20video%20thumbnail%20.png'));
   assert.ok(!services.includes('/contact/assessment?service=property_letting&property=de_rawlings&origin=services'));
 });
