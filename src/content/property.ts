@@ -276,7 +276,6 @@ export const MAINTENANCE = {
     'The monthly maintenance contribution is ₦250,000 per unit. It supports general facilities and routine upkeep, including security, car wash, inverter electricity, refuse collection and external cleaning.',
     'Routine oversight includes checks of shared areas, cleaning and waste coordination, monitoring of security and common systems, logging maintenance issues and coordinating minor repairs from unit contributions.',
     'Minor repairs costing below ₦50,000 are handled by Classy Homes from the unit contribution. Major damage or repairs above ₦50,000 are the unit holder’s responsibility.',
-    'Owners interested in Airbnb or shortlet use can discuss after-sales support separately, subject to the team, operating conditions and agreed service arrangements.'
   ]
 } as const;
 
@@ -325,8 +324,6 @@ export const WHY_CLASSY_HOMES = {
     'But confidence in a property purchase should not depend on a buyer simply trusting a seller or agent.',
     'It should be supported by clear information, appropriate independent advice and a properly documented transaction.',
     'Our approach brings together three things: customer experience, risk management and transaction experience. You should have clear information and responsive communication while exploring the property.',
-    'Risk management means looking beyond the appearance and asking price to consider suitability, ownership, documentation, total costs and the independent professional checks required. It does not mean that every risk can be eliminated.',
-    'Transaction experience means understanding how the agreed purchase, payment, transfer and handover responsibilities are handled, with important terms documented and independent advice available before commitment.',
   ],
   partA: {
     heading: 'Why Classy Homes?',
