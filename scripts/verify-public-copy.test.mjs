@@ -185,18 +185,16 @@ test('canonical public route and deferred Properties boundary remain intact', ()
   assert.ok(source.includes('pathname: "/thank-you"'));
 });
 
-test('About service cards map all six offerings to existing service categories', () => {
+test('About service cards navigate directly to the Services page top', () => {
   const source = readFileSync('src/pages/AboutPage.tsx','utf8');
-  const services = readFileSync('src/pages/ServicesPage.tsx','utf8');
   const [about] = loadTs('src/content/about.ts',['ABOUT']);
-  const mapping = Object.fromEntries([...source.matchAll(/'([^']+)':'([^']+)'/g)].filter(m=>m[2].startsWith('property-')||m[2]==='real-estate-consultancy').map(m=>[m[1],m[2]]));
-  assert.deepEqual(Object.keys(mapping),Array.from(about.services,([name])=>name));
-  assert.equal(mapping['Developer Services'],'property-development-smart-homes');
-  assert.equal(mapping['Letting & Facility Management'],'property-letting');
-  assert.equal(mapping['Real Estate Consultancy'],'real-estate-consultancy');
-  for(const id of Object.values(mapping)) assert.ok(services.includes('"id": "'+id+'"'));
-  assert.ok(source.includes('serviceDestinations[name]'));
+  assert.equal(about.services.length,6);
+  assert.ok(source.includes('to="/services"'));
+  assert.ok(!source.includes('serviceDestinations'));
+  assert.ok(!source.includes('to={`/services#'));
+  assert.ok(!source.includes('to="/services#'));
 });
+
 
 test('Homepage source FAQ answers retain approved wording', () => {
   const home = readFileSync('src/pages/HomePage.tsx','utf8');
