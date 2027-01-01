@@ -162,3 +162,21 @@ All nine GitHub Actions workflows passed on this code head:
 The first test iteration exposed a TypeScript union issue because two service records lacked the identity object; all eleven service records were corrected to carry the same identity shape. The next rendered audit exposed an obsolete one-H1 global assertion; the audit now expects 12 H1s on Services only and one H1 on other public routes, and confirms eleven article-level service H1s. Final run passed. No production deploy or merge is implied by CI success.
 
 Buyer and Seller link/action classes were checked in source: all eight Seller buttons and all five Buyer buttons now have explicit classes; Seller and Buyer text links use the explicit underlined/high-contrast `.text-link` treatment. Browser tests passed, but live Netlify verification remains open.
+
+
+## Public journey copy review implementation — 1 January 2027
+
+Implemented owner-authorised editorial consolidation across Home, About, Buyer, Seller, Contact, Services and De Rawlings. Detailed findings and route-by-route sequence are recorded in docs/copy-review/CH-PUBLIC-JOURNEY-COPY-REVIEW-001_v1.0.md.
+
+- Home: goal-led journey selector replaces duplicate service/journey cards; empty trust, separate risk and experience sections removed; concise 3-stage process; six Royal Treatment principles summarised with About as the canonical explanation; hero secondary buttons explicitly styled and browser assertions added.
+- About: company identity now leads; Group/founder follows; philosophy merged into Royal Treatment; duplicate risk block removed; company/transaction CTAs aligned to visitor intent.
+- Buyer: repeated decision/risk sections merged; active property opportunities moved earlier; process reduced to six stages; repeated principles list removed in favour of buyer-specific summary.
+- Seller: decision/authority/risk copy consolidated; process reduced to five stages; urgent-sale and assessment copy shortened; general reviews labelled as general feedback, not sale proof.
+- Contact: direct WhatsApp, telephone and email routes; one structured assessment route; office and next-step sections; focused FAQs; redundant closing CTA removed.
+- Services: v0.3 baseline preserved; v0.4 editorial review draft reduces page-level repetition and simplifies process copy; v0.4 remains review-only.
+- De Rawlings: property information now precedes buyer-fit filter; availability precedes purchase pricing; maintenance separated; conditional lease wording; duplicate FAQs removed; page version tagged v1.1 review.
+- GDE, Contact Assessment, Thank You and legal pages reviewed; GDE/form flow retained; legal copy not changed without counsel.
+
+Media implementation: guided-tour video now used as Homepage/GDE hero video; Buyer hero image now backgrounds De Rawlings hero; owner-committed gallery image used for item 11; mobile gallery uses two full-width items per slide and desktop retains four items per slide. The committed image is an exterior photograph and is not a solar-installation replacement.
+
+Verification status: regression assertions added for media placement, responsive gallery card count/columns, page section order, CTA/links and Homepage hero computed button styles. CI and rendered browser results must be recorded against the final code head; production deployment SHA, live comparison and manual screen-reader checks remain open.
