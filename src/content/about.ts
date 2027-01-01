@@ -2,69 +2,47 @@
 export const ABOUT = {
   "sections": [
     [
-      "Your home should feel like it belongs to you.",
-      "A home is more than a property. It's where your life unfolds, where your standards take shape, and where the future you're working towards becomes part of your everyday reality.",
-      "Whether you're searching for your first home, looking for a place that better reflects your lifestyle, or exploring a property investment, the experience matters just as much as the decision itself.",
-      "At Classy Homes, we believe finding, acquiring or managing property should feel rewarding, reassuring and aligned with what matters to you.",
-      "Because you deserve more than just a property. You deserve an experience that makes you feel valued, confident and proud of your choice.",
-      "That's what we mean by the Feeling of Royalty."
-    ],
-    [
-      "Because the experience should be as valuable as the property itself.",
-      "When we talk about royalty, we're not talking about expensive properties, extravagant lifestyles or how much someone can afford.",
-      "We're talking about how people should feel when they choose to work with us.",
-      "It means being treated with respect. Having your time, resources and aspirations taken seriously. Receiving guidance that considers your needs, rather than simply being pushed towards an available option.",
-      "It means knowing that your questions matter, your concerns deserve attention, and your experience should never feel like an afterthought.",
-      "You are valued. Your standards matter. And your experience deserves to be exceptional.",
-      "Because the right property should do more than meet a requirement. It should serve the life you're building."
-    ],
-    [
       "More than real estate. A better property experience.",
       "Classy Homes is the real-estate arm of Classy Group, bringing together property opportunities and services to help individuals, families, investors and organisations make meaningful property decisions.",
       "Our work spans different aspects of the property journey, including:",
       "Different customers come to us with different priorities. Some are looking for a place to call home. Others are pursuing an investment, managing a property or exploring a development opportunity.",
-      "Our aim is to bring the right services, guidance and experience together around what each customer actually needs.",
-      "Because real estate should be about more than completing a transaction. It should be about helping people make decisions they can feel confident about."
+      "Our aim is to bring the right services, guidance and experience together around what each customer actually needs."
     ],
     [
       "One philosophy. Different ways of making you feel valued.",
       "Classy Homes is part of a wider vision under Classy Group, founded by Perry Agada.",
       "Across its different business interests, the Group operates in areas including roofing, building materials, logistics and real estate.",
-      "While each business serves a different need, they are connected by one belief:",
-      "Every customer deserves to feel like royalty.",
-      "For us, that means the quality of an experience shouldn't depend on how much someone spends or which service they choose.",
-      "Whether someone is improving their home, sourcing building materials, moving goods or exploring a property opportunity, they should feel respected, considered and genuinely valued.",
-      "It's one philosophy expressed through different businesses, different services and different customer experiences.",
-      "Because the Classy experience shouldn't end when a transaction is completed. It should give people a reason to remember us, trust us and want to return."
+      "While each business serves a different need, they are connected by one belief: every customer deserves to feel valued, respected and properly considered.",
+      "For us, the quality of an experience should not depend on how much someone spends or which service they choose.",
+      "It is one philosophy expressed through different businesses, services and customer experiences — and one that should give people a reason to remember us and want to return."
     ],
     [
       "Royal treatment should be something you experience, not just something we say.",
-      "Feeling valued shouldn't be left to chance.",
-      "We believe it should be reflected in how customers are understood, guided and treated throughout their experience with us.",
-      "That's why our approach to customer experience is built around six principles:",
-      "These principles represent the kind of experience we want every customer to associate with Classy Homes.",
-      "Because you shouldn't have to compromise on how you're treated to get where you want to be."
+      "When we talk about the Feeling of Royalty, we are not talking about expensive properties, extravagant lifestyles or how much someone can afford. We mean being treated with respect, having your time and priorities taken seriously, and receiving guidance that considers your needs.",
+      "Your questions should matter, your concerns deserve attention and your experience should never feel like an afterthought.",
+      "That is the customer experience we want people to associate with Classy Homes. It is built around six principles:",
+      "These principles represent the kind of experience we want every customer to receive, from the first conversation through the relationship that follows."
     ],
     [
       "Confidence should come from a process, not just a promise.",
-      "Buying or selling property involves important decisions, documents and financial commitments.",
-      "And for many people, one of the most stressful parts of the process is knowing whether the property, documentation and transaction are being handled properly.",
-      "We believe customers deserve more than verbal assurances.",
-      "That's why our approach includes the Classy Homes Transaction Assurance Framework - a process designed to make important parts of a property transaction more transparent, examinable and properly documented."
+      "Buying or selling property involves important decisions, documents and financial commitments. Customers deserve more than verbal assurances about how those matters will be handled.",
+      "The Classy Homes Transaction Assurance Framework is designed to make important parts of a property transaction more transparent, examinable and properly documented. The checks and responsibilities depend on the property and transaction, and appropriate independent professionals remain responsible for their advice and work."
     ],
     [
       "The future of homeownership should offer more than four walls and a roof.",
-      "Our vision for real estate extends beyond helping people find or acquire properties.",
-      "We see opportunities to make the places people live more responsive to their needs, more convenient to manage and better aligned with the way they want to live.",
-      "That's one reason smart homes and intelligent living environments are an exciting part of the direction we're exploring.",
-      "Imagine living spaces that can adapt to your routines, respond to your preferences and make everyday living more convenient.",
-      "It's part of a broader ambition: to keep exploring better ways to connect people with properties and experiences that improve how they live.",
-      "Because the future of real estate should be about more than owning a property. It should be about what that property makes possible."
+      "Our vision for real estate extends beyond helping people find or acquire properties. We see opportunities to make the places people live more responsive to their needs, more convenient to manage and better aligned with the way they want to live.",
+      "Smart homes and intelligent living environments are an important part of the direction we are exploring: connecting useful technology with spaces that support everyday routines.",
+      "It is part of a broader ambition to keep exploring better ways to connect people with properties and experiences that improve how they live."
+    ],
+    [
+      "Your home should feel like it belongs to you.",
+      "A home is more than a property. It is part of how you live, the standards you value and the future you are working towards.",
+      "Whether you are looking for your first home, a place that better reflects your lifestyle or a property investment, the experience matters as much as the decision.",
+      "That is what we mean by the Feeling of Royalty: an experience that makes you feel valued, informed and confident in the choices ahead."
     ],
     [
       "Ready for a property experience that reflects your standards?",
-      "Whether you're looking to buy, sell, invest, develop or explore a property opportunity, we'd love to understand what you're looking for.",
-      "Tell us what matters to you, and let's explore how Classy Homes can help you take the next step."
+      "Whether you are looking to buy, sell, invest, develop or explore a property opportunity, tell us what matters to you and we can discuss the next step."
     ]
   ],
   "services": [
