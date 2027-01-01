@@ -63,14 +63,11 @@ export default function GdePage() {
     <main className="min-h-screen bg-ivory">
       <div className="relative isolate overflow-hidden bg-ink text-white">
         <img src="/property%20tour%20video%20thumbnail%20.png" alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover" />
-        <video className="absolute inset-0 -z-10 h-full w-full object-cover" autoPlay muted loop playsInline preload="metadata" poster="/property%20tour%20video%20thumbnail%20.png" aria-hidden="true" onError={(event) => { event.currentTarget.style.display = "none"; }}>
-          <source src="/Property%20tour%20video.mp4" type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 -z-10 bg-black/60" aria-hidden="true" />
-        <div className="container-content section-pad max-w-3xl relative z-10"><section aria-labelledby="gde-introduction-heading">
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/75 to-black/45" aria-hidden="true" />
+        <div className="container-content section-pad max-w-3xl relative z-10 hero-copy"><section aria-labelledby="gde-introduction-heading">
         <p className="eyebrow">{GDE_INTRO.eyebrow}</p>
-        <h1 id="gde-introduction-heading" className="mt-4 text-4xl sm:text-5xl font-semibold text-white">{GDE_INTRO.headline}</h1>
-        <p className="mt-6 text-lg text-white/90 leading-relaxed">{GDE_INTRO.subheadline}</p>
+        <h1 id="gde-introduction-heading" className="mt-4 text-4xl sm:text-5xl text-white">{GDE_INTRO.headline}</h1>
+        <p className="mt-6 text-lg text-white/95 leading-relaxed">{GDE_INTRO.subheadline}</p>
         <p className="mt-3 text-white/90">{GDE_INTRO.supportingText}</p>
 
         </section></div>
