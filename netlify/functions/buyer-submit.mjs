@@ -6,7 +6,7 @@ const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]
 const json=(statusCode,body)=>({statusCode,headers:{'content-type':'application/json','cache-control':'no-store'},body:JSON.stringify(body)});
 const safeAttribution=value=>typeof value==='string'&&value.length<=100&&/^[\p{L}\p{N} ._~%+:-]+$/u.test(value)&&!(/[^\s@]+@[^\s@]+\.[^\s@]+/.test(value))&&!(value.match(/\+?[\d][\d ().-]*\d/g)??[]).some(run=>run.replace(/\D/g,'').length>=7);
 const validSource=s=>{
- if(typeof s.page!=='string'||s.page!=='/services/buyer-page'||typeof s.cta!=='string'||!['','hero','distress','closing'].includes(s.cta))return false;
+ if(typeof s.page!=='string'||s.page!=='/services/buyer-page'||typeof s.cta!=='string'||!['','hero','distress','closing','assessment_section'].includes(s.cta))return false;
  const a=s.acquisition;if(!a||typeof a!=='object'||Array.isArray(a)||Object.keys(a).some(k=>!['source','medium','campaign','content','referrer','landing','capturedAt'].includes(k)))return false;
  return Object.entries(a).every(([k,v])=>typeof v==='string'&&(k==='landing'?v.length<=200&&v.startsWith('/')&&!v.includes('?')&&!v.includes('#'):k==='capturedAt'?Number.isFinite(Date.parse(v)):safeAttribution(v)));
 };
