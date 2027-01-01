@@ -172,7 +172,7 @@ Implemented owner-authorised editorial consolidation across Home, About, Buyer, 
 - About: company identity now leads; Group/founder follows; philosophy merged into Royal Treatment; duplicate risk block removed; company/transaction CTAs aligned to visitor intent.
 - Buyer: repeated decision/risk sections merged; active property opportunities moved earlier; process reduced to six stages; repeated principles list removed in favour of buyer-specific summary.
 - Seller: decision/authority/risk copy consolidated; process reduced to five stages; urgent-sale and assessment copy shortened; general reviews labelled as general feedback, not sale proof.
-- Contact: direct WhatsApp, telephone and email routes; one structured assessment route; office and next-step sections; focused FAQs; redundant closing CTA removed.
+- Contact: direct WhatsApp and telephone routes plus one structured assessment route; office and next-step sections; focused FAQs; redundant closing CTA removed.
 - Services: v0.3 baseline preserved; v0.4 editorial review draft reduces page-level repetition and simplifies process copy; v0.4 remains review-only.
 - De Rawlings: property information now precedes buyer-fit filter; availability precedes purchase pricing; maintenance separated; conditional lease wording; duplicate FAQs removed; page version tagged v1.1 review.
 - GDE, Contact Assessment, Thank You and legal pages reviewed; GDE/form flow retained; legal copy not changed without counsel.
