@@ -41,7 +41,6 @@ const categories = [
   },
   {
     "name": "PROPERTY LETTING",
-    "identity": {"solution":"A rental or leasing direction considered against intended use, occupancy, location, total cost and proposed terms.","convenience":"A more organised way to clarify requirements and discuss suitable opportunities and next steps, subject to verified availability and scope.","experience":"A letting journey where practical suitability, costs and responsibilities are explained rather than reduced to advertised rent."},
     "id": "property-letting",
     "services": [
       9
@@ -49,7 +48,6 @@ const categories = [
   },
   {
     "name": "REAL ESTATE CONSULTANCY",
-    "identity": {"solution":"A more structured understanding of a property question, the information available and the decisions it may affect.","convenience":"A focused way to organise relevant information, compare options and identify matters needing further investigation.","experience":"A clear, honest discussion that distinguishes general property guidance from legal, tax, valuation or other specialist advice."},
     "id": "real-estate-consultancy",
     "services": [
       10
@@ -211,6 +209,7 @@ const services = [
   },
   {
     "name": "PROPERTY LETTING",
+    "identity": {"solution":"A rental or leasing direction considered against intended use, occupancy, location, total cost and proposed terms.","convenience":"A more organised way to clarify requirements and discuss suitable opportunities and next steps, subject to verified availability and scope.","experience":"A letting journey where practical suitability, costs and responsibilities are explained rather than reduced to advertised rent."},
     "q": "Looking to rent or lease a home or property?",
     "body": "Finding a property is only part of the decision. You also want to know whether it suits your needs, what it will really cost and whether the terms work for your circumstances. The advertised rent is important, but it shouldn't be the only thing you consider.",
     "bullets": [
@@ -227,6 +226,7 @@ const services = [
   },
   {
     "name": "REAL ESTATE CONSULTANCY",
+    "identity": {"solution":"A more structured understanding of a property question, the information available and the decisions it may affect.","convenience":"A focused way to organise relevant information, compare options and identify matters needing further investigation.","experience":"A clear, honest discussion that distinguishes general property guidance from legal, tax, valuation or other specialist advice."},
     "q": "Need help making sense of a property decision?",
     "body": "Property decisions can involve several moving parts—market conditions, property value, documentation, investment considerations and the options available to you. When you don't have the right information, it's easy to make assumptions or overlook something important. Real estate consultancy provides a way to approach those decisions with more structure and a clearer understanding of the issues involved.",
     "bullets": [
