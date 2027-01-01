@@ -274,7 +274,7 @@ export const PRICING = {
       'The monthly maintenance contribution is ₦250,000 per unit. It supports the general facilities and routine upkeep, including security, car wash, inverter electricity, refuse collection and external cleaning.',
       'Routine facility oversight also includes scheduled checks of shared areas and common facilities; coordinating cleaning, waste collection and external upkeep; monitoring security, CCTV, gate and fire-safety systems; logging maintenance issues; and coordinating minor repairs from the unit contributions.',
       'Minor repairs costing below ₦50,000 are handled by Classy Homes from the unit contribution. Major damage or repairs above ₦50,000 are the responsibility of the unit holders.',
-      'Owners interested in operating their property for Airbnb or shortlet accommodation can also discuss after-sales support, subject to the agreed team, operating conditions and service arrangements.',
+      'Investors interested in operating their property for Airbnb or shortlet accommodation can also discuss after-sales support, subject to the agreed team, operating conditions and service arrangements.',
     ],
   },
   supportingCta: 'Ask Classy Homes a Question',
@@ -282,16 +282,16 @@ export const PRICING = {
 
 export const INVESTMENT = {
   eyebrow: 'PROPERTY INVESTMENT PATHWAYS',
-  heading: 'Consider how ownership could support your longer-term property plans.',
+  heading: 'Consider how this investment could support your longer-term property plans.',
   body: [
     'De Rawlings may appeal to buyers considering the property for personal occupation or as an investment. If you are exploring it as an investment, think about the way you intend to use the property, the occupants you hope to serve and the operating arrangements that would support that plan.',
-    'Potential owner-led pathways include long-term residential letting and furnished executive or corporate accommodation. The suitability of each depends on the property, tenant demand, operating costs and the terms agreed with occupants.',
+    'Potential investor-led pathways include long-term residential letting and furnished executive or corporate accommodation. The suitability of each depends on the property, tenant demand, operating costs and the terms agreed with occupants.',
   ],
-  instruction: 'Explore the ownership pathways below if you are considering purchasing De Rawlings for rental or shortlet use.',
+  instruction: 'Explore the investment pathways below if you are considering purchasing De Rawlings for rental or shortlet use.',
   cards: [
     {
       title: 'Long-term residential letting',
-      visibleHeadline: 'Consider owning a home that can be offered to a household for a longer stay.',
+      visibleHeadline: 'Consider an investment property that can be offered to a household for a longer stay.',
       expandable: [
         'A four-bedroom duplex may suit households looking for a larger residential property in Port Harcourt. Before choosing this route, consider the tenant profile, rental terms, property upkeep and the costs of maintaining the home.',
         'Classy Homes can discuss marketing and tenant-sourcing support under an agreed service arrangement.',
@@ -307,9 +307,9 @@ export const INVESTMENT = {
     },
   ],
   support: {
-    heading: 'Support for owners exploring rental or shortlet use',
+    heading: 'Support for investors exploring rental or shortlet use',
     body: [
-      'Owners interested in renting or letting their unit, including through Airbnb or shortlet arrangements, can discuss marketing, tenant or guest sourcing and after-sales support with Classy Homes.',
+      'Investors interested in renting or letting their unit, including through Airbnb or shortlet arrangements, can discuss marketing, tenant or guest sourcing and after-sales support with Classy Homes.',
       'The specific services, team responsibilities, fees and operating conditions will be agreed separately before the arrangement begins.',
     ],
   },
