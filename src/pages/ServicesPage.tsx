@@ -240,7 +240,7 @@ export default function ServicesPage() {
   const section = 'section-pad border-b border-line scroll-mt-32';
   return <main className="min-h-screen bg-ivory" data-page-id="services" data-page-version="CH-SERVICES-PKG-001-v1.0">
     <section className="section-pad border-b border-line relative isolate overflow-hidden text-white">
-      <img src="/media/buyer/buyer-hero.webp" alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover"/><div className="absolute inset-0 -z-10 bg-black/65" aria-hidden="true"/>
+      <img src="/homepage%20hero%20fall%20back%20pic.jpeg" alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover"/><div className="absolute inset-0 -z-10 bg-black/65" aria-hidden="true"/>
       <div className="container-content relative z-10">
       <p className="eyebrow">PROPERTY SOLUTIONS BUILT AROUND WHAT MATTERS TO YOU</p>
       <h1 className="text-4xl sm:text-5xl font-semibold mt-4 mb-8">Looking for the right property solution?</h1>
