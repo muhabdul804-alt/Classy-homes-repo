@@ -27,7 +27,7 @@ export default function ContactPage() {
   });
 
   return (
-    <main className="min-h-screen bg-ivory" data-page-id="contact" data-page-version="v1.2">
+    <main className="min-h-screen bg-ivory" data-page-id="contact" data-page-version="COPY-CONTACT-001-v1.2-REVIEW">
       <section id="contact-introduction" aria-labelledby="contact-introduction-heading" className="section-pad border-b border-line">
         <div className="container-content hero-copy">
           <p className="eyebrow text-ink-soft">CONTACT CLASSY HOMES</p>
