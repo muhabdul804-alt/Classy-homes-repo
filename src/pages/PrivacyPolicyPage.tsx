@@ -22,7 +22,7 @@ export default function PrivacyPolicyPage() {
       <div className="container-content max-w-4xl">
         <p className="eyebrow">LEGAL INFORMATION</p>
         <h1 className="mt-3 text-4xl font-semibold">Privacy Policy</h1>
-        <p className="mt-4 text-sm text-ink-mute">Version 1.0 · Effective 1 January 2027 · Last updated {updated}</p>
+        <p className="mt-4 text-sm text-ink-mute">Version {version} · Effective 1 January 2027 · Last updated {updated}</p>
         <div className="mt-10 space-y-8 leading-relaxed text-ink-soft">
           <PolicySection id="privacy-section-1" title="1. Who we are and what this policy covers">
             <p>This Privacy Policy explains how Classy Homes (“Classy Homes”, “we”, “us” or “our”) collects, uses, stores, shares and protects personal information when you visit our website, make an enquiry, complete an assessment, request a property inspection, use our services or communicate with our team.</p>
