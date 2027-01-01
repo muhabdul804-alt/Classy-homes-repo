@@ -9,8 +9,9 @@ try{
  assert.equal(await page.evaluate(()=>sessionStorage.getItem('ch_buyer_acquisition_v1')),null);
  await page.getByRole('button',{name:'Accept optional'}).click();
  await page.reload();
- try{await section.waitFor({state:'visible',timeout:10000});}catch(e){console.error('URL:',page.url(),'BODY:',(await page.locator('body').innerText()).slice(0,2000));throw e;}
- await page.getByRole('link',{name:'Start Your Buyer Assessment',exact:true}).first().click();
+ assert.equal(await section.count(),0,'Buyer Assessment should open as a popup, not render inline');
+ await page.getByRole('button',{name:'Start Your Buyer Assessment',exact:true}).first().click();
+ await section.waitFor({state:'visible',timeout:10000});
  assert.equal(await section.getAttribute('data-source-cta'),'hero');
  assert.equal(await section.getAttribute('data-source-acquisition'),'google');
  const attribution=JSON.parse(await page.evaluate(()=>sessionStorage.getItem('ch_buyer_acquisition_v1')));assert.equal(attribution.campaign,'buyer-test');assert.equal(attribution.term,undefined);assert.equal(attribution.landing,'/services/buyer-page');
@@ -36,7 +37,7 @@ try{
  assert.equal(await page.getByRole('button',{name:'Submit Buyer Assessment'}).isDisabled(),true);
  await page.getByRole('button',{name:'Back'}).click();
  assert.equal(await page.getByLabel('Full name').inputValue(),'Test Buyer');
- await page.getByRole('link',{name:'Start a Distress Property Buyer Assessment'}).click();
+ await page.getByRole('button',{name:'Start a Distress Property Buyer Assessment'}).click();
  assert.equal(await section.getAttribute('data-source-cta'),'distress');
  assert.equal(await page.getByLabel("What best describes the property purchase you're considering?").inputValue(),'distress');
  assert.deepEqual(errors,[]);
