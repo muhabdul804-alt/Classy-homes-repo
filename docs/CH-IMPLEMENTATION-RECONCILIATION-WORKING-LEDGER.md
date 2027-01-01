@@ -142,3 +142,23 @@ CI success is not source-conformance or deployment evidence. No row may be marke
 - Buyer/Seller visible-link and action corrections: explicit `.text-link` class for text links; Seller page action buttons use shared `.btn-primary` / `.btn-ghost` treatments; CSS now enforces red primary actions and underlined/high-contrast links. Browser verification still required.
 - Perry's CH-OPS-001 adoption decision is not inferred. The 19 business questions remain open; paid discovery remains conditional and no pricing, expenditure authority, SLA, staffing or service coverage claim is approved.
 - Deployed Netlify SHA is not established. Branch remains separate from production; no merge or production deployment was performed by this pass.
+
+
+## Services v0.3 implementation — final CI evidence (1 January 2027)
+
+Code/test head: `d312e1fd4df6d89879723bf2855cca3e6f4de224` (subsequent commits changed only reconciliation ledgers/documentation).
+
+All nine GitHub Actions workflows passed on this code head:
+- Static verification — PASS (includes `npm run typecheck`, lint and build; existing non-blocking lint/build warnings remain in unrelated modules).
+- Website quality — PASS.
+- SEO rendered verification — PASS.
+- Buyer browser regression — PASS.
+- Seller regression — PASS.
+- Contact browser regression — PASS, including the public-copy rendered audit after updating the H1 acceptance logic to match the approved Services requirement (page H1 plus eleven service H1 headlines).
+- Buyer submission endpoint tests — PASS.
+- Contact notification tests — PASS.
+- Database migration verification — PASS.
+
+The first test iteration exposed a TypeScript union issue because two service records lacked the identity object; all eleven service records were corrected to carry the same identity shape. The next rendered audit exposed an obsolete one-H1 global assertion; the audit now expects 12 H1s on Services only and one H1 on other public routes, and confirms eleven article-level service H1s. Final run passed. No production deploy or merge is implied by CI success.
+
+Buyer and Seller link/action classes were checked in source: all eight Seller buttons and all five Buyer buttons now have explicit classes; Seller and Buyer text links use the explicit underlined/high-contrast `.text-link` treatment. Browser tests passed, but live Netlify verification remains open.
