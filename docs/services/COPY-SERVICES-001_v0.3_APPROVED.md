@@ -610,7 +610,7 @@ The approved SEO-SERVICES-001 v0.2 and QA-SERVICES-001 v0.1 expressly require ea
 
 ## 12. CH-OPS-001 — Perry's operational adoption decisions
 
-CH-OPS-001 v0.1 is a **Review Draft / Proposed — subject to business validation**, with Perry / Classy Homes management named as decision owner. Its “APPROVED” filename is not evidence of operational adoption. The source contains nineteen explicit questions for Perry and states that it approves nothing operationally. No completed Perry decision record or management adoption instrument was located in the governing Services source package or recovered CH-OPS-001 text reviewed for this revision. Accordingly, this copy revision does not claim that paid discovery is an existing standard service.
+CH-OPS-001 v0.1 is a **Review Draft / Proposed — subject to business validation**, with Perry / Classy Homes management named as decision owner. Its “APPROVED” filename is not evidence of operational adoption. The source contains nineteen explicit questions for Perry and states that it approves nothing operationally. The recovered project record from 25 December 2026 also confirms that no specific Perry answers or approvals were recorded; it identifies the same funding, advertising-cost, fee, recovery, eligibility, agreement, approval, capacity and reporting questions as open. No completed Perry decision record or management adoption instrument was located in the governing Services source package, CH-OPS-001 text or recovered prior-conversation record. Accordingly, this copy revision does not claim that paid discovery is an existing standard service.
 
 | Decision area requiring Perry / management determination | Current controlled position pending decision |
 |---|---|
