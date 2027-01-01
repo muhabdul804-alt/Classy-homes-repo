@@ -147,7 +147,7 @@ function loadTs(path, names) {
   return names.map(name => exports[name]);
 }
 
-test('GDE card copy matches DOC-002 verbatim and in order', () => {
+test('GDE DOC-002 cards and owner-directed leasing extension match their fixtures in order', () => {
   const [cards] = loadTs('src/content/gde.ts', ['GDE_CARDS']);
   assert.equal(JSON.stringify(cards), JSON.stringify(gdeExpected.map(({id,title,narrative,cta}) => ({copyId:id,title,narrative,cta}))));
 });
@@ -575,9 +575,18 @@ test('De Rawlings owner-directed copy amendment is reflected in property content
   assert.ok(page.includes('See how Classy Homes supports property leasers'));
   assert.ok(amendment.includes('CH-DE-RAWLINGS-COPY-UPDATE-001'));
   assert.ok(amendment.includes('De Rawlings is available for lease, subject to a suitable offer and agreed terms.'));
-  assert.ok(property.includes('A leasing arrangement is being considered, subject to suitability and agreed terms.'));
+  assert.ok(property.includes('De Rawlings is available for lease, subject to a suitable offer and agreed terms.'));
   assert.ok(inspection.includes(String.raw`Tell us a little about what you\'re looking for and your preferred inspection arrangements.`));
   assert.ok(inspection.includes(String.raw`Let us know which arrangement you\'d like to explore.`));
+  assert.ok(inspection.includes('Looking to Lease a Property'));
+  assert.ok(inspection.includes('leasingOptions'));
+  assert.ok(inspection.includes('preferred lease period and proposed offer'));
+  const modal = readFileSync('src/components/InspectionModal.tsx','utf8');
+  const endpoint = readFileSync('supabase/functions/submit-lead/index.ts','utf8');
+  assert.ok(modal.includes("form.lookingFor === 'Looking to Lease a Property'"));
+  assert.ok(modal.includes("set('leaseRequirements', e.target.value)"));
+  assert.ok(endpoint.includes('body.leaseRequirements'));
+  assert.ok(endpoint.includes('lease_requirements: body.leaseRequirements?.trim() || null'));
 });
 
 
