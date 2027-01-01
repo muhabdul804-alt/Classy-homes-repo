@@ -30,9 +30,9 @@ The GDE uses the video as a muted, looping hero background with the poster as it
 
 ## De Rawlings overview gallery
 
-The gallery is directly below the Property Overview section. It shows four media cards at a time in a fixed two-column grid, including on mobile. The first four items are videos; subsequent items are still photographs. Each card has its own controls and fullscreen action. The arrows below the grid move between groups of four.
+The gallery is directly below the Property Overview section. It shows four media cards at a time in a fixed two-column grid, including on mobile. The first five items are videos; subsequent items are still photographs. Each card has its own controls and fullscreen action. The arrows below the grid move between groups of four.
 
-The 18 gallery items are currently embedded from owner-supplied Google Drive share links in `src/pages/PropertyPage.tsx`, preserving this order: items 1–4 are development videos; items 5–18 are property photographs. The gallery uses Drive preview iframes, lazy loading, four items per slide and a two-column layout. Each Drive file must be shared as **Anyone with the link — Viewer**. Playback/preview is subject to Google's sharing, bandwidth and embedding limits. The repository does not need local copies of these 18 large gallery files while the Drive embeds are in use.
+The 18 gallery items are currently embedded from owner-supplied Google Drive share links in `src/pages/PropertyPage.tsx`, preserving this order: items 1–5 are development videos; items 6–18 are property photographs. The gallery uses Drive preview iframes, lazy loading, four items per slide and a two-column layout. Each Drive file must be shared as **Anyone with the link — Viewer**. Playback/preview is subject to Google's sharing, bandwidth and embedding limits. The repository does not need local copies of these 18 large gallery files while the Drive embeds are in use.
 
 ## Property feature photographs
 
