@@ -172,6 +172,9 @@ try{
       const buyerDialog=page.getByRole('dialog',{name:'Buyer Assessment'});
       await buyerDialog.waitFor();
       assert.equal(await buyerDialog.getAttribute('aria-modal'),'true');
+      await buyerDialog.getByRole('button',{name:'Continue'}).click();
+      await buyerDialog.getByRole('alert').waitFor();
+      assert.match(await buyerDialog.getByRole('alert').innerText(),/Please correct the following/,'Buyer required-field validation must be visible');
       const buyerFocusables=buyerDialog.locator('button:not([disabled]),select:not([disabled]),input:not([disabled]),textarea:not([disabled]),a[href]');
       const buyerFocusCount=await buyerFocusables.count();assert.ok(buyerFocusCount>1);
       assert.equal(await buyerDialog.locator('[data-dialog-initial-focus]').evaluate(e=>e===document.activeElement),true,'Buyer dialog should initially focus its heading');
