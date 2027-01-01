@@ -52,7 +52,7 @@ export const WHATSAPP_MESSAGES: WhatsAppMessage[] = [
     copyId: 'CH-COPY-1057-08',
     context: 'Discuss Leasing De Rawlings',
     message:
-      'Hello Classy Homes, I\\u2019m interested in leasing De Rawlings Smart Home rather than purchasing. I\\u2019d like to discuss my intended use, the number of units or occupants, my preferred lease period and the offer I have in mind. Please let me know how we can discuss the arrangements.',
+      'Hello Classy Homes, I’m interested in leasing De Rawlings Smart Home rather than purchasing. I’d like to discuss my intended use, the number of units or occupants, my preferred lease period and the offer I have in mind. Please let me know how we can discuss the arrangements.',
   },
   {
     copyId: 'CH-COPY-1057-06',
