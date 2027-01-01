@@ -515,11 +515,15 @@ test('About page explains the customer experience and Transaction Assurance Fram
   assert.ok(!source.includes('Risk Management Is Part of a Better Property Experience.'));
 });
 test('Buyer and Seller Discovery Call links are available after successful assessment', () => {
-  const confirmation = readFileSync('src/pages/BuyerThankYouPage.tsx','utf8');\n  assert.ok(confirmation.includes('https://calendly.com/classy_homes/property-buyer-discovery-call'));
+  const confirmation = readFileSync('src/pages/BuyerThankYouPage.tsx','utf8');
+  assert.ok(confirmation.includes('https://calendly.com/classy_homes/property-buyer-discovery-call'));
   assert.ok(confirmation.includes('Book Your Property Discovery Call'));
   const seller = readFileSync('src/pages/SellerPage.tsx','utf8');
   assert.ok(seller.includes('https://calendly.com/classy_homes/property-seller-discovery-call'));
-  assert.ok(seller.includes('Book Your Property Seller Discovery Call'));\n  assert.ok(confirmation.includes("confirmed?<><h1"));\n});\ntest('buyer paid discovery is distinguished from the initial assessment', () => {
+  assert.ok(seller.includes('Book Your Property Seller Discovery Call'));
+  assert.ok(confirmation.includes("confirmed?<><h1"));
+});
+test('buyer paid discovery is distinguished from the initial assessment', () => {
   const source = readFileSync('src/pages/BuyerPage.tsx', 'utf8');
   assert.match(source, /use the Property Discovery Call to clarify priorities/);
   assert.match(source, /applicable costs before you decide whether to proceed/);
