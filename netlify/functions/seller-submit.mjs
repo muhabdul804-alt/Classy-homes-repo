@@ -6,6 +6,7 @@ const present=x=>typeof x==='string'&&x.trim().length>0;
 const validPhone=x=>!present(x)||(/^[+()\d .-]+$/.test(x)&&x.replace(/\D/g,'').length>=7&&x.replace(/\D/g,'').length<=15);
 const safeAttribution=value=>typeof value==='string'&&value.length<=100&&/^[\p{L}\p{N} ._~%+:-]+$/u.test(value)&&!(/[^\s@]+@[^\s@]+\.[^\s@]+/.test(value))&&!(value.match(/\+?[\d][\d ().-]*\d/g)??[]).some(run=>run.replace(/\D/g,'').length>=7);
 export async function handler(event){
+ if(process.env.CONTEXT==='deploy-preview'||process.env.PULL_REQUEST==='true')return json(503,{message:'Review preview — submissions are disabled.'});
  if(process.env.SELLER_SUBMISSION_ENABLED!=='true')return json(503,{message:'Submission unavailable'});
  if(event.httpMethod!=='POST')return json(405,{message:'Method not allowed'});
  const origin=event.headers.origin||event.headers.Origin;
