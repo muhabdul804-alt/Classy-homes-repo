@@ -41,9 +41,9 @@ export const BUYER_IDENTITY = {
       title: 'You may be a Classy Homes person if…',
       visibleHeadline: 'You want to understand whether De Rawlings genuinely fits your needs before deciding.',
       expandable: [
-        'You look beyond appearance and asking price. You want to understand the property, its features, condition, documentation, total costs and whether it fits your intended use.',
-        'You value having the relevant information explained, questions addressed and agreed steps coordinated, while retaining control over your decisions and approvals.',
-        'You appreciate clear communication, considered guidance and a more organised experience from the first enquiry through the relevant purchase steps.',
+        'Solution — You look beyond appearance and asking price. You want to understand the property, its features, suitability, condition, ownership, documentation, total costs and whether it fits your intended use.',
+        'Convenience — You value having the relevant information explained, questions addressed and agreed steps coordinated, while retaining control over your decisions and approvals.',
+        'Experience — You appreciate clear communication, considered guidance and a more organised experience from the first enquiry through the relevant purchase steps.',
       ],
     },
     {
