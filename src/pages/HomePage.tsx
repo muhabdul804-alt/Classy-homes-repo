@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { persistAttribution } from '@/lib/tracking';
 import { useEffect } from 'react';
 import { usePageMeta } from '@/lib/seo';
+import { whatsappHref } from '@/content/whatsapp';
 
 const journeys = [
   ["I'm Looking to Buy", "Find a property that meets your needs, reflects your standards and makes sense for the future you're planning.", "Explore the Buying Experience"],
@@ -65,7 +66,7 @@ export default function HomePage() {
         <p>Buying, selling, developing or investing in property shouldn't mean having to choose between getting the right outcome and receiving the experience you deserve.</p>
         <p>At Classy Homes, we bring together property solutions, thoughtful guidance and a customer experience designed around what matters to you — helping you make more informed decisions and move forward with greater clarity and confidence.</p>
         <p>Whether you're looking to buy a home, sell a property, explore investment opportunities or develop a property, you deserve both a better outcome and a better experience getting there.</p>
-      </div><div className="mt-8 flex flex-wrap gap-4"><Link className="btn-primary" to="/contact/assessment?origin=homepage&section=hero&cta=tell-us-what-you-need">Tell Us What You Need</Link><Link className="btn-ghost" to="/gde">Explore Properties</Link><a className="btn-ghost" href="https://wa.me/2347063141555" target="_blank" rel="noreferrer">Chat With Us on WhatsApp</a></div>
+      </div><div className="mt-8 flex flex-wrap gap-4"><Link className="btn-primary" to="/contact/assessment?origin=homepage&section=hero&cta=tell-us-what-you-need">Tell Us What You Need</Link><Link className="btn-ghost" to="/gde">Explore Properties</Link><a className="btn-ghost" href={whatsappHref("Hello Classy Homes, I would like to make an enquiry.") ?? undefined} target="_blank" rel="noreferrer">Chat With Us on WhatsApp</a></div>
     </div></section>
     <section id="home_trust" className={section}><div className={wrap}><p className="eyebrow">THE PEOPLE AND EXPERIENCE BEHIND CLASSY HOMES</p><p className="mt-4 text-ink-soft">A property decision deserves a company you can learn about, evaluate and engage with confidently.</p></div></section>
     <section id="home_journeys" className={section}><div className={wrap}><h2 className="text-3xl font-semibold">What Are You Looking to Achieve?</h2><p className="mt-4 text-ink-soft">Every property journey is different. Whether you already know what you want or you're still exploring your options, start with the journey that best describes your situation.</p><Cards items={journeys} destinations={["/services/buyer-page","/services/seller-page","/services#property-investment-land-banking","/services#property-development-smart-homes","/services#property-facility-management"]}/></div></section>
