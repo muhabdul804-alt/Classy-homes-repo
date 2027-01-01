@@ -105,6 +105,65 @@ No real emails are being sent by the currently deployed inspection endpoint; not
 6. Trigger a production deploy after the variables are saved.
 7. Verify the deployed bundle uses the production Supabase project and test each endpoint with synthetic data. Do not submit real customer data during QA.
 
+
+## Plain-language owner setup: where each value comes from
+
+You do not need to send any secret values to ChatGPT. Enter them directly into the relevant provider dashboard and tell me when the setup is complete. I can then test the endpoints without seeing the secrets.
+
+### A. Cloudflare Turnstile keys
+
+1. Sign in to Cloudflare.
+2. Open Turnstile and choose **Add widget**.
+3. Name it `Classy Homes Production`.
+4. Add the hostname `classyhomes.classygroups.com` (add any other production hostname only if the site will actually use it).
+5. Choose the **Rest of World** region for the Nigerian audience and use Managed mode unless the owner has a reason to choose another mode.
+6. Create the widget and copy its **Sitekey** and **Secret key**.
+7. Put the Sitekey into the public `VITE_...` build variables in Netlify. Put the Secret key into server-side Netlify variables and Supabase Edge Function secrets as specified above. Never put the Secret key in a `VITE_` variable or in GitHub.
+
+Cloudflare explains the distinction: the Sitekey is public and the Secret key is used by the server to validate visitor tokens.
+
+### B. Upstash Redis credentials
+
+1. Sign in to the Upstash Console.
+2. Open Redis and choose **Create Database**.
+3. Name it `classy-homes-production-rate-limit`.
+4. Choose a production region appropriate for the Netlify function runtime; keep the database in the same broad region as the app's server-side workload where practical.
+5. Open the new database and go to **Connect → REST**.
+6. Copy the HTTPS REST endpoint and the Standard token.
+7. Add them as `BUYER_RATE_LIMIT_URL`, `BUYER_RATE_LIMIT_TOKEN`, `SELLER_RATE_LIMIT_URL` and `SELLER_RATE_LIMIT_TOKEN` in Netlify Production. Both functions can share the same database because their key prefixes are separate.
+
+Do not use the Read Only token: the rate limiter needs to increment and expire counters.
+
+### C. Production Supabase service-role key
+
+1. Open the Classy Homes Production project in Supabase.
+2. Go to **Project Settings → API Keys** (or the API settings page, depending on the dashboard layout).
+3. Find the server-side `service_role` secret key.
+4. Copy it directly into Netlify as `SUPABASE_SERVICE_ROLE_KEY`.
+5. Do not paste it into chat, commit it to GitHub, or place it in a browser-visible `VITE_` variable.
+
+The project URL is already known and is listed above; you do not need to find it again.
+
+### D. Supabase Edge Function secrets
+
+For Contact assessment, open the production project's **Edge Function Secrets** page and add the Contact-specific secrets listed above. The shared Turnstile secret must be available to the Contact function. Generate a separate long random value for `CONTACT_RATE_LIMIT_PEPPER`; it is not a password you receive from a provider.
+
+### E. Netlify variables
+
+1. Open the Classy Homes site in Netlify.
+2. Go to **Site configuration → Environment variables**.
+3. Add the server-only values under the **Production** deploy context.
+4. Add the public `VITE_` site keys and configuration values as build variables under **Production**.
+5. Save the values and trigger a new production deploy only when the owner is ready for the controlled production test.
+
+You do not need to share screenshots containing secrets. If you want me to check the setup, share only the variable names that you added (not their values) and confirm that the production deploy has completed.
+
+Official setup guides:
+- Cloudflare Turnstile widget creation: https://developers.cloudflare.com/turnstile/get-started/widget-management/dashboard/
+- Upstash REST endpoint and token: https://upstash.com/docs/redis/features/restapi
+- Supabase Edge Function secrets: https://supabase.com/docs/guides/functions/secrets
+- Netlify environment variables and deploy contexts: https://docs.netlify.com/build/environment-variables/overview/
+
 ## Current blockers
 
 The following values/actions must come from the account owner or the relevant provider dashboards:
