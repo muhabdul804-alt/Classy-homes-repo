@@ -78,7 +78,7 @@ export const OVERVIEW = {
   ],
   readMoreControl: 'Continue exploring the De Rawlings story',
   expandable: [
-    'The development\'s smart-home controls, solar lighting arrangement, generator backup and water-treatment installations form part of the way each home is used and maintained.',
+'The development\'s smart-home controls, solar lighting arrangement, generator backup and water-treatment installations form part of the way each home is used and maintained.',\n    'The external works were completed within 24 months, and the De Rawlings project has been commissioned.',
     'The external works are complete. In four units, selected interior finishing has been intentionally left open so a buyer can choose preferred designs and colours. The agreed interior finishing is scheduled to be completed within three months of the purchase arrangement.',
     'De Rawlings is not a decision to make from photographs alone. Explore the property, ask questions, examine the installations and have the relevant documentation independently reviewed before committing to a purchase.',
   ],
@@ -456,7 +456,7 @@ export const FAQ_SECTION = {
       faqs: [
         {
           q: 'How many units make up De Rawlings?',
-          a: 'De Rawlings is a development of six four-bedroom duplexes. The latest information supplied by the property manager indicates that two units are occupied and four remain available. Please confirm current availability with Classy Homes.',
+a: 'De Rawlings is a development of six four-bedroom duplexes. Unit 001 is occupied and Unit 002 is used as the showroom. Three of Units 003–006 are being offered for purchase; the remaining unit is intended to become the third utility apartment if it is not allocated to a buyer.',
         },
         {
           q: 'Where is De Rawlings located?',
@@ -464,7 +464,7 @@ export const FAQ_SECTION = {
         },
         {
           q: 'What are the main features of the property?',
-          a: 'The supplied property information includes solar installations across all units, smart-control installations, Alexa-enabled functions, an automated garage, a smart kitchen, walk-in closets, water-treatment arrangements and interior finishes. The exact installations and inclusions should be examined and confirmed for the unit you\'re considering.',
+a: 'The home automation controls cover lighting, sitting-room curtains, television and the water heater. Solar power supports the lighting points, with a generator providing backup when public electricity goes off. The development has a general water-treatment plant and an individual kitchen water-treatment installation in each unit. Front-end automated garage operation is optional where a unit has a front garage; a back-end manual garage is installed for all units.',
         },
         {
           q: 'How is electricity provided?',
@@ -485,7 +485,7 @@ export const FAQ_SECTION = {
       faqs: [
         {
           q: 'What title does the property have?',
-          a: 'The seller has presented the property as having a Certificate of Occupancy (C of O). You should have your independent property lawyer review the actual title and ownership documentation and advise on the legal position before committing to the purchase.',
+a: 'The Certificate of Occupancy identifies Mr and Mrs Perry Agada as the title holders and is available for review. Have your independent property lawyer examine the actual document and advise on the ownership and transfer position before committing.',
         },
         {
           q: 'How is ownership transferred?',
@@ -531,11 +531,11 @@ export const FAQ_SECTION = {
         },
         {
           q: 'Can I agree on finishing options before purchase?',
-          a: 'Potential finishing arrangements should be discussed with the seller and recorded in writing. The available options depend on the specific unit and what can be accommodated at its current stage.',
+a: 'For the four units with interior finishing left open, buyers can choose their preferred designs and colours. The agreed interior finishing is scheduled to be completed within three months of the purchase arrangement.',
         },
         {
           q: 'Who handles maintenance after purchase?',
-          a: 'The property information supplied identifies facility-management support for fittings and repairs. Ask the team to explain the actual service scope, fees, exclusions, responsibilities and procedures before relying on this arrangement.',
+a: 'The monthly contribution supports shared-facility upkeep, security, car wash, inverter electricity, refuse collection and external cleaning. Routine oversight includes shared-area upkeep, cleaning and waste coordination, routine maintenance requests and minor-repair coordination. Minor repairs below ₦50,000 are handled by Classy Homes from unit contributions; major damage or repairs above ₦50,000 are the unit holders’ responsibility.',
         },
       ],
     },
