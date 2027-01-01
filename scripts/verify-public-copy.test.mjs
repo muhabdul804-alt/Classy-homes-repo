@@ -422,7 +422,7 @@ test('Homepage and Services implement discovery strategy and suitability checkpo
   assert.ok(process.includes('Assess Suitability'));
   assert.ok(process.includes('additional costs'));
   const serviceProcess = services.slice(services.indexOf('id="services-process"'),services.indexOf('FREQUENTLY ASKED QUESTIONS'));
-  for (const phrase of ['Understand the requirement','Explore existing opportunities','Assess suitability and uncertainty','Expand discovery where justified','Agree the scope before proceeding','Proceed with the agreed service','paid discovery','additional costs']) assert.ok(serviceProcess.includes(phrase),phrase);
+  for (const phrase of ['Understand the requirement','Explore existing opportunities','Assess suitability and uncertainty','Expand discovery where justified','Agree the scope before proceeding','Proceed with the agreed service','paid discovery','agreed scope and costs']) assert.ok(serviceProcess.includes(phrase),phrase);
 });
 
 test('Services v0.3 extension preserves service-specific approach, risk and outcome copy', () => {
