@@ -65,6 +65,12 @@
   .section-pad {
     @apply py-12 sm:py-16;
   }
+  .hero-copy h1 {
+    @apply font-extrabold tracking-tight;
+  }
+  .hero-copy p:not(.eyebrow) {
+    @apply font-medium;
+  }
 }
 
 @layer utilities {
