@@ -101,3 +101,15 @@ Acceptance requires both keyboard and screen-reader passes to be completed and s
 The nine supplied authentic assets have been packaged with the intended public/media paths in classy-homes-public-media.zip. The assets are not yet committed to GitHub because the available GitHub connector supports text-file operations only and exposes no binary upload operation. The media-referencing page changes must not be considered fully verified until those exact files are committed and the resulting browser checks confirm successful media loading.
 
 Intentional repeated source assets are retained. The Buyer hero asset is also the Services hero background as requested.
+
+
+## Pass 4 correction — current release evidence, 1 January 2027
+
+This section supersedes stale statements above where they conflict with the current release branch and owner-confirmed details.
+
+- The production Supabase project kmknrjiybqvtagqxkywt exists. Its project URL and publishable browser key are present in .env.production.example; this is not evidence that every hosting environment variable or external function secret is configured.
+- The owner-confirmed receiving inbox for property inspection notifications is classyroofing.co@gmail.com. The production INSPECTION_INTERNAL_RECIPIENT secret/configuration and actual delivery must be verified separately; do not describe the recipient identity as unknown or claim delivery is active.
+- The authentic public media files are committed in the release branch under public/, including the supplied video, hero, review and property feature assets. The solar feature mapping uses overview-gallery-111.png as a URL-safe identical alias for overview-gallery #111.png. This image is not gallery item 11. The Drive-provided gallery item 11 remains absent from the current gallery source.
+- The GDE hero is a static image; the guided-tour video remains on the De Rawlings property page. The first five gallery entries are videos and the current gallery is being reconciled to four visible cards in a two-column grid at mobile and desktop widths.
+- The automated nine-workflow PR verification is confirmed on the exact Pass 4 head recorded in PR #5. Automated axe/browser checks are not manual keyboard or screen-reader certification.
+- The hosting preview/deployment tied to the exact PR head is not yet evidenced. Do not merge or claim live production verification until that preview is identified and reviewed. External provider secrets, email delivery and human accessibility sign-off remain separate release gates.
