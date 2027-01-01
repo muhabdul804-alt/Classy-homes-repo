@@ -409,6 +409,37 @@ test('Committed property media is used in the requested hero and gallery placeme
   assert.ok(!property.includes('four items per carousel slide, two columns at every viewport'));
 });
 
+test('De Rawlings page follows the property-information journey and separates financial topics', () => {
+  const page = readFileSync('src/pages/PropertyPage.tsx','utf8');
+  const property = readFileSync('src/content/property.ts','utf8');
+  const markers = [
+    'id="property-tour"',
+    'PROPERTY OVERVIEW',
+    'PROPERTY OVERVIEW GALLERY',
+    'PROPERTY EXPERIENCE & FEATURES',
+    'LOCATION & NEIGHBOURHOOD',
+    'PROPERTY CONFIGURATIONS & CUSTOMISATION',
+    'CURRENT PROPERTY AVAILABILITY',
+    'PURCHASE PACKAGES & PAYMENT',
+    'ONGOING MAINTENANCE & PROPERTY CARE',
+    'DE RAWLINGS LEASING',
+    'INVESTMENT OPPORTUNITIES',
+    'IS DE RAWLINGS RIGHT FOR YOU?',
+    'WHY CLASSY HOMES & TRANSACTION ASSURANCE',
+    'GUIDED PROPERTY INSPECTION',
+    'REFERRAL PARTNER PROGRAMME',
+    'FREQUENTLY ASKED QUESTIONS',
+    'FINAL CONVERSION'
+  ];
+  let previous=-1;
+  for(const marker of markers){const index=page.indexOf(marker);assert.ok(index>previous,'Missing or out-of-order property section: '+marker);previous=index;}
+  assert.ok(page.includes('S.MAINTENANCE.heading'));
+  assert.ok(!page.includes('S.PRICING.maintenance'));
+  assert.ok(property.includes('A leasing arrangement is being considered, subject to suitability and agreed terms.'));
+  assert.ok(!property.includes("q: 'How is electricity provided?'"));
+  assert.ok(!property.includes("q: 'Can I inspect the property before buying?'"));
+});
+
 test('Services v0.4 editorial review preserves v0.3 baseline and all eleven service-specific additions', () => {
   const services = readFileSync('src/pages/ServicesPage.tsx','utf8');
   const copy = readFileSync('docs/services/COPY-SERVICES-001_v0.4_REVIEW_DRAFT.md','utf8');
