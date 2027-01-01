@@ -27,7 +27,7 @@ export default function AboutPage() {
   useEffect(() => { persistAttribution(); }, []);
   usePageMeta({ title, description, path: '/about', structuredData: schema, exactTitle: true, canonicalOrigin: origin });
 
-  return <main className="min-h-screen bg-ivory" data-page-id="about" data-page-version="COPY-ABOUT-001-v1.1-REVIEW">
+  return <main className="min-h-screen bg-ivory" data-page-id="about" data-page-version="COPY-ABOUT-001-v1.2-EDITORIAL-REVIEW">
     {ABOUT.sections.map((section, index) => {
       const before = index === 0 ? section.slice(1, 3) : index === 2 ? section.slice(1, 4) : section.slice(1);
       const after = index === 0 ? section.slice(3) : index === 2 ? section.slice(4) : [];
