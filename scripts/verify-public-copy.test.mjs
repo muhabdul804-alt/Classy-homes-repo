@@ -155,7 +155,7 @@ test('Cross-page service CTAs open destination pages directly at the top', () =>
   const services = readFileSync('src/pages/ServicesPage.tsx', 'utf8');
   const property = readFileSync('src/pages/PropertyPage.tsx', 'utf8');
   const app = readFileSync('src/App.tsx', 'utf8');
-  assert.ok(home.includes('destinations={["/services","/services","/services","/services","/services"]}'));
+  assert.ok(home.includes('destinations={["/services/buyer-page","/services/seller-page","/services","/services","/services"]}'));
   assert.ok(home.includes('to="/about" className="btn-ghost">Learn About Our Transaction Assurance Framework'));
   assert.ok(!home.includes('/services#'));
   assert.ok(services.includes('to="/gde/de-rawlings"'));
