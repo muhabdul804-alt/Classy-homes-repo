@@ -15,7 +15,7 @@ const schema = {
     { '@type': 'WebPage', '@id': `${origin}/about#webpage`, url: `${origin}/about`, name: title, description, about: { '@id': `${origin}/#organization` } },
   ],
 };
-const sectionIds = ['about_hero', 'about_philosophy', 'about_services', 'about_group', 'about_royal_treatment', 'about_transaction_assurance', 'about_future_vision', 'about_final_cta'];
+const sectionIds = ['about_services', 'about_group', 'about_royal_treatment', 'about_transaction_assurance', 'about_future_vision', 'about_feeling_of_royalty', 'about_final_cta'];
 const stageIds = ['independent_legal_representation', 'property_ownership_verification', 'documented_agreements_obligations', 'controlled_payment_transfer', 'documented_handover'];
 
 function Copy({ lines }: { lines: readonly string[] }) {
@@ -27,20 +27,20 @@ export default function AboutPage() {
   useEffect(() => { persistAttribution(); }, []);
   usePageMeta({ title, description, path: '/about', structuredData: schema, exactTitle: true, canonicalOrigin: origin });
 
-  return <main className="min-h-screen bg-ivory" data-page-id="about" data-page-version="COPY-001-v1.0">
+  return <main className="min-h-screen bg-ivory" data-page-id="about" data-page-version="COPY-ABOUT-001-v1.1-REVIEW">
     {ABOUT.sections.map((section, index) => {
-      const before = index === 2 ? section.slice(1, 3) : index === 4 ? section.slice(1, 4) : section.slice(1);
-      const after = index === 2 ? section.slice(3) : index === 4 ? section.slice(4) : [];
+      const before = index === 0 ? section.slice(1, 3) : index === 2 ? section.slice(1, 4) : section.slice(1);
+      const after = index === 0 ? section.slice(3) : [];
       return <section key={sectionIds[index]} id={sectionIds[index]} className={`section-pad border-b border-line ${index % 2 ? 'bg-white' : ''}`}>
         <div className={index === 0 ? "container-content hero-copy" : "container-content"}>
           {index === 0 ? <h1 className="text-4xl sm:text-5xl mb-8">{section[0]}</h1> : <h2 className="mb-8 text-3xl sm:text-4xl font-semibold max-w-3xl">{section[0]}</h2>}
-          {index === 3 && <div className="mb-8 max-w-3xl"><img src="/CAPT-PERRY-AGADA-FOUNDER-CEO-OF-CLASSY.gif" alt="Perry Agada, founder of Classy Homes" loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} className="w-full max-h-[30rem] object-cover object-center rounded-sm"/></div>}<div className="max-w-3xl"><Copy lines={before}/></div>
+          {index === 1 && <div className="mb-8 max-w-3xl"><img src="/CAPT-PERRY-AGADA-FOUNDER-CEO-OF-CLASSY.gif" alt="Perry Agada, founder of Classy Homes" loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} className="w-full max-h-[30rem] object-cover object-center rounded-sm"/></div>}<div className="max-w-3xl"><Copy lines={before}/></div>
           {index === 0 && <Link className="btn-primary inline-block mt-8" data-cta-id={index === 0 ? "about_hero_explore_properties" : "about_final_primary"} to="/gde">Explore Properties</Link>}
-          {index === 2 && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-8">{ABOUT.services.map(([name, text]) => <Link key={name} data-service-id={name} to="/services" className="block bg-white border border-line p-6 hover:border-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2"><h3 className="font-semibold text-xl mb-3">{name}</h3><p className="text-ink-soft">{text}</p></Link>)}</div>}
-          {index === 4 && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-8">{ABOUT.principles.map(([name, text]) => <article key={name} className="bg-white border border-line p-6"><h3 className="font-semibold text-xl mb-3">{name}</h3><p className="text-ink-soft">{text}</p></article>)}</div>}
+          {index === 0 && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-8">{ABOUT.services.map(([name, text]) => <Link key={name} data-service-id={name} to="/services" className="block bg-white border border-line p-6 hover:border-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2"><h3 className="font-semibold text-xl mb-3">{name}</h3><p className="text-ink-soft">{text}</p></Link>)}</div>}
+          {index === 2 && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-8">{ABOUT.principles.map(([name, text]) => <article key={name} className="bg-white border border-line p-6"><h3 className="font-semibold text-xl mb-3">{name}</h3><p className="text-ink-soft">{text}</p></article>)}</div>}
           {after.length > 0 && <div className="max-w-3xl mt-8"><Copy lines={after}/></div>}
-          {index === 4 && <aside className="mt-10 border border-line bg-ivory p-6"><h3 className="text-2xl font-semibold mb-4">A Customer's Experience</h3><Copy lines={ABOUT.testimonial}/><AboutReview/></aside>}
-          {index === 5 && <>
+          {index === 2 && <aside className="mt-10 border border-line bg-ivory p-6"><h3 className="text-2xl font-semibold mb-4">A Customer's Experience</h3><Copy lines={ABOUT.testimonial}/><AboutReview/></aside>}
+          {index === 3 && <>
             <div className="grid gap-4 lg:grid-cols-5 mt-8">
               {ABOUT.stages.map(([name, summary, ...details], i) => {
                 const open = active === i;
@@ -55,7 +55,7 @@ export default function AboutPage() {
             </div>
             <h3 className="text-xl font-semibold mt-8 mb-4">Why This Matters</h3><div className="max-w-3xl"><Copy lines={ABOUT.why}/></div><a className="btn-primary inline-block mt-8" href="#about_risk_management">Discover Our Transaction Assurance Framework</a>
           </>}
-          {index === 5 && <div id="about_risk_management" className="mt-12 border-t border-line pt-8">
+          {index === 3 && <div id="about_risk_management" className="mt-12 border-t border-line pt-8">
             <h3 className="text-2xl font-semibold mb-4">Risk Management Is Part of a Better Property Experience.</h3>
             <div className="max-w-3xl space-y-4 text-ink-soft">
               <p>Feeling valued should not mean being asked to overlook the risks that come with a property decision. It should mean having your concerns taken seriously and having important uncertainties explained.</p>
@@ -63,7 +63,7 @@ export default function AboutPage() {
               <p>The Transaction Assurance Framework supports that approach through relevant checks, independent professional representation, documented agreements and controlled transaction arrangements. It does not eliminate every risk or replace the customer's own judgement.</p>
             </div>
           </div>}
-          {index === 7 && <><div className="mt-8 flex flex-wrap gap-4"><Link className="btn-primary" to="/gde">Explore Properties</Link><Link className="btn-ghost" to="/services/buyer-page">Buying a Property?</Link><Link className="btn-ghost" to="/services/seller-page">Looking to Sell?</Link><Link className="btn-ghost" to="/contact?origin=about&section=final&cta=speak-with-our-team">Speak With Our Team</Link></div><p className="mt-8 font-semibold">{ABOUT.closing}</p></>}
+          {index === 6 && <><div className="mt-8 flex flex-wrap gap-4"><Link className="btn-primary" to="/gde">Explore Properties</Link><Link className="btn-ghost" to="/services/buyer-page">Buying a Property?</Link><Link className="btn-ghost" to="/services/seller-page">Looking to Sell?</Link><Link className="btn-ghost" to="/contact?origin=about&section=final&cta=speak-with-our-team">Speak With Our Team</Link></div><p className="mt-8 font-semibold">{ABOUT.closing}</p></>}
         </div>
       </section>;
     })}
