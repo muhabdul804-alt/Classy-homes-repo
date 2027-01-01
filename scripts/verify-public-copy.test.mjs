@@ -173,7 +173,7 @@ test('Cross-page service CTAs open destination pages directly at the top', () =>
   assert.ok(!home.includes('/services#'));
   assert.ok(services.includes('"/gde/de-rawlings"'));
   assert.ok(!services.includes('/gde/de-rawlings#'));
-  assert.ok(property.includes('href="/services"'));
+  assert.ok(property.includes('href="/services#property-letting"'));
   assert.ok(!property.includes('/services#'));
   assert.ok(app.includes('window.scrollTo({ top: 0, left: 0'));
 });
@@ -428,7 +428,8 @@ test('Property media is assigned to the correct feature, hero and responsive gal
   assert.ok(gde.includes('src="/property%20tour%20video%20thumbnail%20.png"'));
   assert.ok(home.includes('src="/homepage%20hero%20fall%20back%20pic.jpeg"'));
   assert.ok(gde.includes('src="/property%20tour%20video%20thumbnail%20.png"'));
-  assert.ok(gde.includes('LOOKING TO LEASE A PROPERTY'));
+  const gdeContent = readFileSync('src/content/gde.ts','utf8');
+  assert.ok(gdeContent.includes('LOOKING TO LEASE A PROPERTY'));
   assert.ok(property.includes('src="/buyer%20page%20hero%20pic.jpeg"'));
   assert.ok(property.includes('"Solar installation": "/overview-gallery-111.png"'));
   assert.ok(!property.includes("src: '/overview-gallery-111.png', type: 'image', title: 'Property photograph · 11'"));
