@@ -61,13 +61,21 @@ export default function GdePage() {
 
   return (
     <main className="min-h-screen bg-ivory">
-      <div className="container-content section-pad max-w-3xl"><section aria-labelledby="gde-introduction-heading">
+      <div className="relative isolate overflow-hidden bg-ink text-white">
+        <img src="/media/properties/properties-hero-fallback.webp" alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <video className="absolute inset-0 -z-10 h-full w-full object-cover" autoPlay muted loop playsInline preload="metadata" poster="/media/properties/properties-hero-fallback.webp" aria-hidden="true">
+          <source src="/media/properties/properties-hero.mp4" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 -z-10 bg-black/60" aria-hidden="true" />
+        <div className="container-content section-pad max-w-3xl relative z-10"><section aria-labelledby="gde-introduction-heading">
         <p className="eyebrow">{GDE_INTRO.eyebrow}</p>
         <h1 id="gde-introduction-heading" className="mt-4 text-4xl sm:text-5xl font-semibold text-ink">{GDE_INTRO.headline}</h1>
         <p className="mt-6 text-lg text-ink-soft leading-relaxed">{GDE_INTRO.subheadline}</p>
         <p className="mt-3 text-ink-soft">{GDE_INTRO.supportingText}</p>
 
-        </section><section aria-label="Property situations" className="mt-10 grid gap-4 sm:grid-cols-2">
+        </section></div>
+      </div>
+      <div className="container-content section-pad max-w-3xl"><section aria-label="Property situations" className="grid gap-4 sm:grid-cols-2">
           {GDE_CARDS.map((card, index) => {
             const open = openIndex === index;
             return (
@@ -103,7 +111,7 @@ export default function GdePage() {
             {GDE_SKIP.label}
           </button>
         </div>
-      </div>
+      </section></div>
     </main>
   );
 }
