@@ -33,8 +33,8 @@ export default function AboutPage() {
       const before = index === 2 ? section.slice(1, 3) : index === 4 ? section.slice(1, 4) : section.slice(1);
       const after = index === 2 ? section.slice(3) : index === 4 ? section.slice(4) : [];
       return <section key={sectionIds[index]} id={sectionIds[index]} className={`section-pad border-b border-line ${index % 2 ? 'bg-white' : ''}`}>
-        <div className="container-content">
-          {index === 0 ? <h1 className="text-4xl sm:text-5xl font-semibold mb-8">{section[0]}</h1> : <h2 className="mb-8 text-3xl sm:text-4xl font-semibold max-w-3xl">{section[0]}</h2>}
+        <div className={index === 0 ? "container-content hero-copy" : "container-content"}>
+          {index === 0 ? <h1 className="text-4xl sm:text-5xl mb-8">{section[0]}</h1> : <h2 className="mb-8 text-3xl sm:text-4xl font-semibold max-w-3xl">{section[0]}</h2>}
           {index === 3 && <div className="mb-8 max-w-3xl"><img src="/CAPT-PERRY-AGADA-FOUNDER-CEO-OF-CLASSY.gif" alt="Perry Agada, founder of Classy Homes" loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} className="w-full max-h-[30rem] object-cover object-center rounded-sm"/></div>}<div className="max-w-3xl"><Copy lines={before}/></div>
           {index === 0 && <Link className="btn-primary inline-block mt-8" data-cta-id={index === 0 ? "about_hero_explore_properties" : "about_final_primary"} to="/gde">Explore Properties</Link>}
           {index === 2 && <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-8">{ABOUT.services.map(([name, text]) => <Link key={name} data-service-id={name} to={`/services#${serviceDestinations[name]}`} className="block bg-white border border-line p-6 hover:border-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2"><h3 className="font-semibold text-xl mb-3">{name}</h3><p className="text-ink-soft">{text}</p></Link>)}</div>}
