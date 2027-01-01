@@ -5,18 +5,18 @@ const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage();
 const base = 'http://127.0.0.1:4173';
 try {
-  await page.goto(base, { waitUntil: 'networkidle' });
+  await page.goto(base, { waitUntil: 'domcontentloaded' });
   await page.getByRole('heading', { name: 'Your privacy choices' }).waitFor();
   await page.getByRole('link', { name: 'Privacy Policy' }).first().click();
   await page.getByRole('heading', { name: 'Privacy Policy' }).waitFor();
   assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'index, follow');
-  await page.reload({ waitUntil: 'networkidle' });
+  await page.reload({ waitUntil: 'domcontentloaded' });
   await page.getByRole('heading', { name: 'Privacy Policy' }).waitFor();
-  await page.goto(base + '/terms-of-use', { waitUntil: 'networkidle' });
+  await page.goto(base + '/terms-of-use', { waitUntil: 'domcontentloaded' });
   await page.getByRole('heading', { name: 'Terms of Use' }).waitFor();
   assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'index, follow');
 
-  await page.goto(base, { waitUntil: 'networkidle' });
+  await page.goto(base, { waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: 'Accept optional' }).click();
   let saved = await page.evaluate(() => JSON.parse(localStorage.getItem('ch_consent') || '{}'));
   assert.equal(saved.analytics, true);
