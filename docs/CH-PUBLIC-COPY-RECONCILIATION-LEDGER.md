@@ -127,3 +127,8 @@ Source reconciliation confirms the Buyer source uses explicit Solution / Conveni
 The new editorial review pass and current implementation are recorded in docs/copy-review/CH-PUBLIC-JOURNEY-COPY-REVIEW-001_v1.0.md. The Home/About/Buyer/Seller/Contact/De Rawlings revisions are tagged as review drafts on the implementation branch. Services v0.3 remains approved; v0.4 is an extension draft preserving the full v0.3 baseline and is not approved.
 
 The WCD-002 Solution / Convenience / Experience filter remains specific to the relevant audience/service. Full Royal Treatment explanation is canonical on About; Home and Buyer now summarise it to avoid repeating the full six-principle content. Seller keeps the principles in a concise seller-specific statement. Services retains the eleven service-specific identity filters.
+
+
+### Confirmation and fallback journey review — 1 January 2027
+
+Buyer Thank You copy now avoids promising an unverified email booking link and makes clear that a submission is not a confirmed booking. Contact Assessment Thank You directs additional context to confirmed Contact channels. The generic 404 page now routes to Homepage.
