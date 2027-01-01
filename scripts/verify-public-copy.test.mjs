@@ -533,7 +533,7 @@ test('property risk philosophy distinguishes the three experience dimensions', (
   const source = readFileSync('src/content/property.ts', 'utf8');
   assert.match(source, /customer experience, risk management and transaction experience/);
   assert.match(source, /Our approach brings together three things: customer experience, risk management and transaction experience/);
-  assert.match(source, /independent professional advice/);
+  assert.match(source, /independent legal representative/);
 });
 
 
