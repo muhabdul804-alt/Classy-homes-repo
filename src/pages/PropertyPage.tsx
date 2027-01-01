@@ -88,7 +88,7 @@ function AccordionGroup({
         <AccordionItem
           key={item.title}
           headline={item.visibleHeadline}
-          image={groupKey === "features" ? ({ "Solar installation": "/overview-gallery%20%23111.png", "Automated garage": "/automated-garage.jpeg", Kitchen: "/kitchen%20pic%202.png", "Walk-in closets": "/walk-in-closets%20pic.png", "Water treatment": "/water-treatment%20pic.png", "Interior finishes": "/interior-finishes%20pic.png", "Flexible living spaces": "/flexible-living-spaces%20pic.png", "Furnishing options": "/furnishing-options%20pic.png" } as Record<string, string>)[item.title] : undefined}
+          image={groupKey === "features" ? ({ "Solar installation": "/overview-gallery-111.png", "Automated garage": "/automated-garage.jpeg", Kitchen: "/kitchen%20pic%202.png", "Walk-in closets": "/walk-in-closets%20pic.png", "Water treatment": "/water-treatment%20pic.png", "Interior finishes": "/interior-finishes%20pic.png", "Flexible living spaces": "/flexible-living-spaces%20pic.png", "Furnishing options": "/furnishing-options%20pic.png" } as Record<string, string>)[item.title] : undefined}
           open={open.value === i}
           onToggle={() => {
             if (open.value === i) {
