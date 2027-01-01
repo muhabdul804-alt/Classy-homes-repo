@@ -11,7 +11,7 @@ function PolicySection({ id, title, children }: { id: string; title: string; chi
 }
 
 export default function PrivacyPolicyPage() {
-  usePageMeta({ title: 'Privacy Policy', description: 'How Classy Homes collects, uses, stores, shares and protects personal information when you use our website or contact us.', path: '/privacy-policy', noindex: true });
+  usePageMeta({ title: 'Privacy Policy', description: 'How Classy Homes collects, uses, stores, shares and protects personal information when you use our website or contact us.', path: '/privacy-policy' });
   return <main className="min-h-screen bg-ivory"><section className="section-pad"><div className="container-content max-w-4xl">
     <p className="eyebrow">LEGAL INFORMATION</p><h1 className="mt-3 text-4xl font-semibold">Privacy Policy</h1>
     <p className="mt-4 text-sm text-ink-mute">Version {version} · Effective 1 January 2027 · Last updated {updated}</p>
