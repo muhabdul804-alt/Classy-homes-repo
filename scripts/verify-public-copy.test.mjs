@@ -409,28 +409,28 @@ test('Committed property media is used in the requested hero and gallery placeme
   assert.ok(!property.includes('four items per carousel slide, two columns at every viewport'));
 });
 
-test('Services v0.3 approved source preserves baseline and all eleven service-specific additions', () => {
+test('Services v0.4 editorial review preserves v0.3 baseline and all eleven service-specific additions', () => {
   const services = readFileSync('src/pages/ServicesPage.tsx','utf8');
-  const copy = readFileSync('docs/services/COPY-SERVICES-001_v0.3_APPROVED.md','utf8');
+  const copy = readFileSync('docs/services/COPY-SERVICES-001_v0.4_REVIEW_DRAFT.md','utf8');
   assert.equal((services.match(/"approach":/g)||[]).length,11,'All eleven service blocks must have a distinct approach');
   assert.equal((services.match(/"risk":/g)||[]).length,11,'All eleven service blocks must have a distinct risk/check explanation');
   assert.equal((services.match(/"outcome":/g)||[]).length,11,'All eleven service blocks must have a distinct intended outcome');
   assert.equal((services.match(/"identity":/g)||[]).length,11,'All eleven services must have distinct Solution/Convenience/Experience filters');
   assert.ok(services.includes('Object.entries(item.identity)'));
   assert.ok(services.includes('<h1 className="text-2xl sm:text-3xl font-semibold mt-3 mb-6">{item.q}</h1>'));
-  for (const phrase of ['WHY CLASSY HOMES','Risks and important checks','The outcome we\'re working towards']) assert.ok(services.includes(phrase),phrase);
+  for (const phrase of ['HOW WE WORK','OUR APPROACH','Risks and important checks','The outcome we\\'re working towards']) assert.ok(services.includes(phrase),phrase);
   for (const phrase of ['Royal Treatment','RISK-AWARE DECISIONS','Transaction Assurance Framework','Expand discovery where justified','paid discovery']) assert.ok(services.includes(phrase),phrase);
+  assert.ok(services.includes('data-page-version="COPY-SERVICES-001-v0.4-REVIEW"'));
   assert.ok(copy.includes('Version:** v0.3 — APPROVED'));
-  assert.ok(copy.includes('COPY-SERVICES-001 v0.2 — complete approved baseline, wording preserved'));
+  assert.ok(copy.includes('Complete approved v0.3 baseline (verbatim)'));
+  assert.ok(copy.includes('v0.4 — EDITORIAL REVIEW EXTENSION'));
   assert.ok(copy.includes('WCD-002'));
   assert.ok(copy.includes('Heading-semantics conflict'));
   assert.ok(copy.includes('Perry / management'));
   assert.ok(copy.includes('Evidence and proof register'));
   assert.ok(services.includes('A leasing arrangement is being considered for De Rawlings.'));
   assert.ok(!services.includes('De Rawlings is available for lease'));
-});
-
-test('Buyer and Seller public-page links and action controls have explicit visible treatments', () => {
+});test('Buyer and Seller public-page links and action controls have explicit visible treatments', () => {
   const buyer = readFileSync('src/pages/BuyerPage.tsx','utf8');
   const seller = readFileSync('src/pages/SellerPage.tsx','utf8');
   const styles = readFileSync('src/index.css','utf8');
