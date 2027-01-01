@@ -261,7 +261,7 @@ const faqs = [
   ],
   [
     "Can I lease De Rawlings instead of buying it?",
-    "A leasing arrangement is being considered for De Rawlings. Interested parties can enquire to discuss the proposed arrangement, duration and terms."
+    "De Rawlings is available for lease, subject to a suitable offer and agreed terms. Interested parties can contact Classy Homes directly to discuss intended use, occupancy, the preferred lease period and a proposed offer."
   ],
   [
     "Does property investment consultancy guarantee returns?",
@@ -275,7 +275,7 @@ const faqs = [
 const combinedServiceFaq = ["Can I enquire about more than one service?", "Yes. Explain what you are trying to achieve and how the property needs relate to each other. The relevant services can be considered together, and the scope, responsibilities and applicable terms of any agreed work can be discussed before you commit."] as const;
 const intro = ["Whether you're buying, selling, developing, letting or investing in property, the decision involves more than finding someone to handle the transaction. ","You want to understand your options, know what to look out for and feel confident about the decisions you're making. ","Explore our services to find the property solution that fits your situation—and a better way to approach what comes next."] as const;
 const closing = ["Whether you're looking to buy, sell, develop, let or invest, the right next step begins with understanding what matters to you. ","Tell us what you're looking to achieve, and let's start from there."] as const;
-const leasing = "De Rawlings is also being considered for a leasing arrangement. If you're interested, you can express your interest and discuss the proposed duration and terms.";
+const leasing = "De Rawlings is available for lease, subject to a suitable offer and agreed terms. Contact Classy Homes directly to discuss your intended use, preferred lease period and proposed offer.";
 
 export default function ServicesPage() {
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
