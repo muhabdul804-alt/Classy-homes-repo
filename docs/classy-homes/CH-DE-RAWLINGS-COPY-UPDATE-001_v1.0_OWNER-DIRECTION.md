@@ -96,3 +96,14 @@ The current page CTA is WhatsApp-first by owner direction. Website analytics rec
 A later owner instruction supersedes the earlier Homepage/About media placement for the Homepage hero: `Property tour video.mp4` is now the Homepage and GDE hero background video, with the existing property-tour thumbnail as poster/fallback. The De Rawlings property page retains its guided-tour player. The owner-committed `public/overview-gallery #111.png` image is an exterior property photograph; the GitHub Desktop commit description (commit `d83a82e052a5cdb2bb108764772b81cd9ed44c92`) directs replacing the 11th overview-gallery file, so it is implemented there. It is not used as the solar-installation feature image because the image depicts the property exterior rather than solar equipment or panels.
 
 The owner also superseded the prior four-items-at-all-screen-sizes gallery rule: phone layout now presents two items per slide in a single-column/two-row arrangement; desktop retains four items per slide in two columns. This improves mobile player dimensions but does not override Google Drive sharing and embedding restrictions.
+
+
+## Public journey copy review — 1 January 2027
+
+A later owner-authorised copy-flow review changes the De Rawlings page progression from the prior locked order. The visitor now sees the property information before the buyer-suitability filter: hero → overview → gallery → features → location → configurations → current availability → purchase packages/payment → ongoing maintenance → conditional leasing → investment → buyer fit → Why Classy Homes/Transaction Assurance → inspection → referral → FAQs → final conversion.
+
+The availability section now precedes purchase pricing. Ongoing maintenance has been separated from the purchase-package/payment section because it describes a distinct recurring ownership responsibility. Buyer identity/suitability follows the substantive property and investment information, so visitors can assess fit after understanding what is offered. Duplicate feature/inspection FAQs have been removed, and the overview no longer repeats configuration and package detail.
+
+Leasing copy on the public page remains conditional: a leasing arrangement is being considered, subject to suitability and agreed terms. This reconciles the earlier owner-direction wording with the later controlled-copy position until the source conflict is formally resolved. No unconditional lease availability is claimed.
+
+The page is tagged as COPY-DE-RAWLINGS-001-v1.1-REVIEW on the implementation branch. This is an editorial review implementation, not an assertion that external production deployment or legal/operational verification is complete.
