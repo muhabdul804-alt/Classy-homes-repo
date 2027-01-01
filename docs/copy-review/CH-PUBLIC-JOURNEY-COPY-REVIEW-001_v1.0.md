@@ -112,8 +112,8 @@ The thresholds are not interchangeable labels. Their language remains specific t
 - Reconciled leasing copy to the conditional wording: a leasing arrangement is being considered, subject to suitability and agreed terms. The older owner-direction wording and later controlled copy conflict remain recorded; no unconditional availability claim is made.
 - Removed duplicate FAQ questions already answered in the main feature and inspection sections.
 - Preserved the inspection CTA hierarchy and the separate referral journey.
-- Added the committed exterior property photograph as overview gallery item 11, following the explicit GitHub Desktop commit description.
-- The current solar-installation feature image was not replaced: the committed photograph depicts the property exterior, not solar equipment. A solar-specific image is still required if that feature image is to change.
+- Corrected media assignment: `/solar-installation%20pic.png` is the image used by the **Solar installation** feature accordion. Visual inspection confirms it shows the De Rawlings development from above, including the rooftop installation. The separate `/overview-gallery%20%23111.png` remains gallery item 11; it is not the solar feature asset.
+- The earlier review statement that the committed image belonged in gallery item 11 and had not replaced the solar feature image was incorrect. The source mapping was already correct; the regression assertion and review record have now been corrected to match it.
 
 ### Contact assessment and Thank You — /contact/assessment, /thank-you
 **Disposition:** Reviewed as conversion/confirmation steps rather than marketing pages. The assessment remains a staged qualification journey, with service-specific questions, validation and submission controls. The Buyer Thank You page no longer promises an email booking link before delivery configuration is verified; it says the team will review the submission and confirm the next step using the supplied contact details, and makes clear that this page does not confirm a booking. The Contact Assessment Thank You page directs additional context to the confirmed WhatsApp/telephone routes. The generic 404 page now returns visitors to the Homepage rather than sending every visitor into the property guided-entry journey.
@@ -126,13 +126,13 @@ The thresholds are not interchangeable labels. Their language remains specific t
 - Homepage hero background now uses Property tour video.mp4, autoplay muted, looped and inline, with the existing tour thumbnail as poster/fallback.
 - GDE hero uses the same guided-tour video and poster/fallback.
 - De Rawlings hero background uses the Buyer page hero image.
-- Gallery item 11 now uses the owner-committed overview-gallery #111.png.
+- Gallery item 11 remains the separate `overview-gallery #111.png` asset; it is not the solar feature image.
 - Mobile gallery shows two full-width items per slide in a single-column/two-row layout; desktop retains four items per slide in two columns.
 - Embedded Google Drive playback remains dependent on Drive sharing permissions, network conditions and Google's iframe/player restrictions. The layout change gives the mobile player more usable space; it cannot override Google's access restrictions.
 
 ## 4. Controlled boundaries and remaining review items
 
-1. **Solar feature image:** The committed image is an exterior property photograph and the commit description explicitly identifies gallery item 11. It was not used to replace the solar installation image. A solar-specific replacement asset or owner confirmation is needed.
+1. **Solar feature image:** Source mapping is now reconciled: the solar feature accordion uses `solar-installation pic.png`; gallery item 11 remains a separate asset. The earlier contrary interpretation in this review record was corrected.
 2. **Google Drive embeds:** Confirm every embedded file is shared as Anyone with the link — Viewer and test playback on actual mobile devices. Responsive layout alone cannot fix a Drive permission or embedding restriction.
 3. **Service proof:** No service-specific case studies, statistics, testimonials, capacity, SLAs, credentials or returns are invented. Add evidence only when source, permission and claim relevance are verified.
 4. **CH-OPS-001:** Perry/management operational adoption remains open. Paid discovery, pricing, expenditure authority, refunds, staffing, capacity, partners and reporting must not be represented as adopted.
