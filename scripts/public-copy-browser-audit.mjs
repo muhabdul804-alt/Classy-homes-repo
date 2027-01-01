@@ -161,9 +161,9 @@ try{
     if(name==='property'){
       const galleryGrid=main.locator('#overview-gallery .grid').first();
       const galleryCards=await galleryGrid.locator('figure').count();
-      assert.equal(galleryCards,viewport.width<640?2:4,'Property gallery should show two items per phone slide and four per desktop slide');
+      assert.equal(galleryCards,4,'Property gallery should show four items at every viewport');
       const columns=await galleryGrid.evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(' ').filter(Boolean).length);
-      assert.equal(columns,viewport.width<640?1:2,'Property gallery should use one column on phones and two columns on desktop');
+      assert.equal(columns,2,'Property gallery should use a two-column grid at every viewport');
       const headings=await main.locator('h1,h2').allTextContents();
       let last=-1;
       for(const item of property){const idx=headings.findIndex((h,i)=>i>last&&norm(h)===norm(item.heading));assert.ok(idx>last,'Missing/out-of-order property heading: '+item.heading);last=idx;}
