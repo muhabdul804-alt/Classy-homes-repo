@@ -7,7 +7,7 @@ import { trackEvent, persistAttribution, trackContactHandoff } from '@/lib/track
 import { usePageMeta } from '@/lib/seo';
 import InspectionModal from '@/components/InspectionModal';
 
-// The De Rawlings property page — all fourteen sections in locked order with
+// The De Rawlings property page — existing source sections plus the approved dedicated leasing section and overview gallery, with
 // verbatim copy and the approved accordion arrangements:
 // - Section 2: single-open suitability group (3 cards), central message visible.
 // - Section 3: standalone progressive-text read-more expansion.
@@ -491,11 +491,11 @@ export default function PropertyPage() {
           <div className="mt-7 flex flex-wrap gap-4">
             {whatsappHrefFor('Discuss Leasing De Rawlings') ? (
               <a className="btn-whatsapp" href={whatsappHrefFor('Discuss Leasing De Rawlings')} target="_blank" rel="noreferrer"
-                onClick={() => { trackContactHandoff('whatsapp', 'Discuss Leasing De Rawlings', true); trackEvent({ eventName: 'de_rawlings_leasing_offer_clicked', purposeId: 'property_letting', propertyContext: 'de_rawlings', leadSubtype: 'de_rawlings_leasing' }); }}>
+                onClick={() => { trackContactHandoff('whatsapp', 'de_rawlings_leasing', false); trackEvent({ eventName: 'de_rawlings_leasing_offer_clicked', situationId: 'de_rawlings_leasing', journeyType: null }); }}>
                 Contact us directly to make an offer
               </a>
             ) : <button type="button" className="btn-whatsapp" disabled>Contact us directly to make an offer</button>}
-            <a className="btn-outline-blue" href="/services#property-letting" onClick={() => trackEvent({ eventName: 'de_rawlings_leasing_service_details_clicked', purposeId: 'property_letting', propertyContext: 'de_rawlings', leadSubtype: 'de_rawlings_leasing' })}>
+            <a className="btn-outline-blue" href="/services#property-letting" onClick={() => trackEvent({ eventName: 'de_rawlings_leasing_service_details_clicked', situationId: 'de_rawlings_leasing', journeyType: null })}>
               See how Classy Homes supports property leasers
             </a>
           </div>
