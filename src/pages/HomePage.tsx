@@ -92,9 +92,20 @@ export default function HomePage() {
       <h2 className="text-3xl font-semibold mt-4">The Right Property Company Depends on What You Value.</h2>
       <p className="mt-4 text-ink-soft">Our approach is not intended to be the right fit for everyone. What matters is whether the way we work reflects what you value and the kind of property experience you want.</p>
       <div className="mt-8 grid gap-6 md:grid-cols-2">
-        <article className={card}><h3 className="text-xl font-semibold">You may be a Classy Homes person if…</h3><p className="mt-3 text-ink-soft">Solution — You value a property solution built around understanding your objectives and what a suitable outcome means for you.</p><p className="mt-3 text-ink-soft">Convenience — You appreciate having the agreed work coordinated and handled with care, rather than having to manage every detail yourself.</p><p className="mt-3 text-ink-soft">Experience — You value clear communication, considered guidance, respect for your decisions and an organised experience throughout the process. Risk Management — You want relevant concerns, responsibilities and checks made visible before making a commitment.</p><p className="mt-3 text-ink-soft">You want the people you work with to understand what matters to you, explain relevant considerations and be straightforward about what can and cannot be done.</p></article>
-        <article className={card}><h3 className="text-xl font-semibold">Our approach may not be right for you if…</h3><p className="mt-3 text-ink-soft">You care only about the immediate price or speed and do not want the wider suitability, responsibilities or transaction considerations examined.</p><p className="mt-3 text-ink-soft">You prefer to manage every part of the process independently and do not value the coordination or support we aim to provide.</p><p className="mt-3 text-ink-soft">You prioritise minimal interaction or the lowest immediate cost over communication, guidance and the overall experience.</p><p className="mt-3 text-ink-soft">Neither preference makes someone a better or worse customer. The important thing is choosing an approach that genuinely fits what you want.</p></article>
-      </div>
+        <article className={card}>
+          <h3 className="text-xl font-semibold">You may be a Classy Homes person if…</h3>
+          <p className="mt-3 text-ink-soft"><strong>Solution —</strong> You value a property solution that begins with understanding your objectives, examining what a suitable outcome means for you and helping you make a better-informed decision.</p>
+          <p className="mt-3 text-ink-soft"><strong>Convenience —</strong> You appreciate having the agreed work and relevant responsibilities coordinated, so you can focus on other priorities without having to manage every detail yourself.</p>
+          <p className="mt-3 text-ink-soft"><strong>Experience —</strong> You value clear communication, considered guidance, respect for your decisions and a customer and transaction experience where relevant concerns, responsibilities and checks are made visible.</p>
+        </article>
+        <article className={card}>
+          <h3 className="text-xl font-semibold">Our approach may not be right for you if…</h3>
+          <p className="mt-3 text-ink-soft"><strong>Solution —</strong> You prefer to make property decisions primarily through immediate price, appearance or availability and do not want wider suitability and transaction considerations examined.</p>
+          <p className="mt-3 text-ink-soft"><strong>Convenience —</strong> You prefer to manage every part of the process independently and do not value having an agency coordinate the agreed work or provide support.</p>
+          <p className="mt-3 text-ink-soft"><strong>Experience —</strong> You prioritise minimal interaction, the lowest immediate cost or speed over communication, guidance and a more considered transaction experience.</p>
+          <p className="mt-3 text-ink-soft">Neither preference makes someone a better or worse customer. The important thing is choosing an approach that genuinely fits what you want.</p>
+        </article>
+      </div>>
     </div></section>
     <section id="home_risk" className={section}><div className={wrap}>
       <p className="eyebrow">A MORE CONSIDERED PROPERTY EXPERIENCE</p>
