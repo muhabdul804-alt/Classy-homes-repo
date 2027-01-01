@@ -120,45 +120,71 @@ function useSingleOpen() {
   };
 }
 
-const DEVELOPMENT_STORY_CLIPS = [
-  { title: 'Development story · 01', src: '/media/de-rawlings/development-story-01.mp4' },
-  { title: 'Development story · 02', src: '/media/de-rawlings/development-story-02.mp4' },
-  { title: 'Development story · 03', src: '/media/de-rawlings/development-story-03.mp4' },
-  { title: 'Development story · 04', src: '/media/de-rawlings/development-story-04.mp4' },
+
+const OVERVIEW_GALLERY_MEDIA = [
+  { src: '/media/de-rawlings/overview-gallery1.mp4', type: 'video', title: 'Development journey · 01' },
+  { src: '/media/de-rawlings/overview-gallery2.mp4', type: 'video', title: 'Development journey · 02' },
+  { src: '/media/de-rawlings/overview-gallery3.mp4', type: 'video', title: 'Development journey · 03' },
+  { src: '/media/de-rawlings/overview-gallery4.mp4', type: 'video', title: 'Development journey · 04' },
 ] as const;
 
-function DevelopmentStory() {
-  const [available, setAvailable] = useState<typeof DEVELOPMENT_STORY_CLIPS[number][]>([]);
+function OverviewGalleryCard({ item }: { item: typeof OVERVIEW_GALLERY_MEDIA[number] | { src: string; type: 'image'; title: string } }) {
+  const mediaRef = useRef<HTMLVideoElement | HTMLImageElement>(null);
+  const enterFullscreen = async () => {
+    const node = mediaRef.current;
+    if (!node) return;
+    try {
+      if (node.requestFullscreen) await node.requestFullscreen();
+      else if ('webkitEnterFullscreen' in node && typeof (node as HTMLVideoElement & { webkitEnterFullscreen?: () => void }).webkitEnterFullscreen === 'function') {
+        (node as HTMLVideoElement & { webkitEnterFullscreen: () => void }).webkitEnterFullscreen();
+      }
+    } catch { /* Native video controls remain available when fullscreen is restricted. */ }
+  };
+  return (
+    <figure className="min-w-0 overflow-hidden rounded-sm border border-line bg-white">
+      <div className="relative bg-black">
+        {item.type === 'video' ? (
+          <video ref={mediaRef as React.RefObject<HTMLVideoElement>} controls playsInline preload="metadata" className="aspect-video w-full object-contain" aria-label={item.title}>
+            <source src={item.src} type="video/mp4" />
+          </video>
+        ) : (
+          <img ref={mediaRef as React.RefObject<HTMLImageElement>} src={item.src} alt={item.title} loading="lazy" className="aspect-video w-full object-cover" />
+        )}
+        <button type="button" onClick={enterFullscreen} className="absolute bottom-2 right-2 rounded bg-black/75 px-2 py-1 text-xs font-medium text-white hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-white" aria-label={'View ' + item.title + ' fullscreen'}>⛶ Fullscreen</button>
+      </div>
+      <figcaption className="px-3 py-2 text-xs font-medium text-ink">{item.title}</figcaption>
+    </figure>
+  );
+}
+
+function OverviewGallery() {
+  const [available, setAvailable] = useState<typeof OVERVIEW_GALLERY_MEDIA[number][]>([]);
+  const [activePage, setActivePage] = useState(0);
   useEffect(() => {
     let active = true;
-    Promise.all(DEVELOPMENT_STORY_CLIPS.map(async (clip) => {
-      try {
-        const response = await fetch(clip.src, { method: 'HEAD' });
-        return response.ok ? clip : null;
-      } catch {
-        return null;
-      }
-    })).then((clips) => {
-      if (active) setAvailable(clips.filter((clip): clip is typeof DEVELOPMENT_STORY_CLIPS[number] => clip !== null));
+    Promise.all(OVERVIEW_GALLERY_MEDIA.map(async (item) => {
+      try { const response = await fetch(item.src, { method: 'HEAD' }); return response.ok ? item : null; }
+      catch { return null; }
+    })).then((items) => {
+      if (active) setAvailable(items.filter((item): item is typeof OVERVIEW_GALLERY_MEDIA[number] => item !== null));
     });
     return () => { active = false; };
   }, []);
   if (!available.length) return null;
+  const pageCount = Math.ceil(available.length / 4);
+  const visible = available.slice(activePage * 4, activePage * 4 + 4);
+  const move = (delta: number) => setActivePage((current) => (current + delta + pageCount) % pageCount);
   return (
-    <section className="section-pad border-t border-line bg-ink text-white" aria-labelledby="development-story-heading">
+    <section id="overview-gallery" className="section-pad border-t border-line" aria-labelledby="overview-gallery-heading">
       <div className="container-content">
-        <p className="eyebrow text-white/70">THE DEVELOPMENT JOURNEY</p>
-        <h2 id="development-story-heading" className="mt-3 text-3xl sm:text-4xl font-semibold">From the foundations to the finished development.</h2>
-        <p className="mt-4 max-w-3xl leading-relaxed text-white/80">Follow the project through the stages captured in these original development clips.</p>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-          {available.map((clip) => (
-            <figure key={clip.src} className="overflow-hidden rounded-sm border border-white/15 bg-black">
-              <video controls playsInline preload="metadata" className="aspect-video w-full object-cover" aria-label={clip.title}>
-                <source src={clip.src} type="video/mp4" />
-              </video>
-              <figcaption className="px-4 py-3 text-sm font-medium">{clip.title}</figcaption>
-            </figure>
-          ))}
+        <p className="eyebrow">PROPERTY MEDIA GALLERY</p>
+        <h2 id="overview-gallery-heading" className="mt-3 text-2xl sm:text-3xl font-semibold text-ink">Watch the Property Development Journey.</h2>
+        <p className="mt-3 max-w-3xl text-sm sm:text-base text-ink-soft">Follow the project from its early construction stages through to the finished development, then explore additional photographs of the property. Use the fullscreen control on any item to view it larger.</p>
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4">{visible.map((item) => <OverviewGalleryCard key={item.src} item={item} />)}</div>
+        <div className="mt-5 flex items-center justify-between gap-4">
+          <button type="button" className="btn-ghost" onClick={() => move(-1)} aria-label="Previous property media slide" disabled={pageCount < 2}>← Previous</button>
+          <span className="text-xs text-ink-mute" aria-live="polite">Slide {activePage + 1} of {pageCount}</span>
+          <button type="button" className="btn-ghost" onClick={() => move(1)} aria-label="Next property media slide" disabled={pageCount < 2}>Next →</button>
         </div>
       </div>
     </section>
@@ -249,6 +275,7 @@ export default function PropertyPage() {
               <source src="/media/de-rawlings/de-rawlings-tour.mp4" type="video/mp4" />
             </video>
           )}
+          <p className="mt-2 max-w-4xl text-xs text-ink-mute">Use the video player's fullscreen control to expand the property tour.</p>
           <ul className="mt-8 max-w-2xl list-disc pl-5 text-ink-soft space-y-1">
             {S.HERO.facts.map((f) => <li key={f}>{f}</li>)}
           </ul>
@@ -275,9 +302,6 @@ export default function PropertyPage() {
         </div>
       </section>
 
-      {/* Development story clips appear here automatically once their files exist in public/media. */}
-      <DevelopmentStory />
-
       {/* 3. PROPERTY OVERVIEW NARRATIVE — progressive text expansion */}
       <section className="section-pad border-t border-line bg-white">
         <div className="container-content max-w-3xl">
@@ -299,6 +323,9 @@ export default function PropertyPage() {
           )}
         </div>
       </section>
+
+      {/* PROPERTY OVERVIEW GALLERY — four items per carousel slide, two columns at every viewport. */}
+      <OverviewGallery />
 
       {/* 4. PROPERTY EXPERIENCE & FEATURES */}
       <section className="section-pad border-t border-line">
@@ -430,6 +457,7 @@ export default function PropertyPage() {
             <div>
               <h3 className="text-2xl font-semibold text-ink">{S.PRICING.payment.heading}</h3>
               {S.PRICING.payment.body.map((p, i) => <p key={i} className="mt-3 text-ink-soft">{p}</p>)}
+              <p className="mt-5 border-l-4 border-brand-red bg-red-50 px-4 py-3 text-sm leading-relaxed text-red-800">{S.PRICING.payment.notice}</p>
             </div>
             <div>
               <h3 className="text-2xl font-semibold text-ink">{S.PRICING.maintenance.heading}</h3>
@@ -449,7 +477,33 @@ export default function PropertyPage() {
         </div>
       </section>
 
-      {/* 8. INVESTMENT OPPORTUNITIES */}
+
+      {/* 8. DE RAWLINGS PROPERTY LEASING — distinct tenant enquiry path. */}
+      <section id="de-rawlings-leasing" className="section-pad border-t border-line bg-ivory scroll-mt-24">
+        <div className="container-content max-w-4xl">
+          <p className="eyebrow">DE RAWLINGS · AVAILABLE FOR LEASE</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink">Looking for a place like this without buying?</h2>
+          <div className="mt-5 max-w-3xl space-y-4 text-ink-soft leading-relaxed">
+            <p>You may be relocating to Port Harcourt, working in the area, looking for a comfortable home close to your workplace, or arranging accommodation for a professional or corporate team. If buying is not the right step for you at the moment, leasing may be worth exploring.</p>
+            <p>De Rawlings is available for lease, subject to a suitable offer and agreed terms. The four-bedroom duplexes offer space for individuals, households, professionals and executives who need a well-appointed place to stay. Organisations can also enquire about leasing all available units together for staff or corporate accommodation.</p>
+            <p>Tell us how you intend to use the property, how many units or occupants you need accommodation for, your preferred lease period and the arrangement you have in mind. Classy Homes will review your situation and discuss the offer and terms with you directly.</p>
+          </div>
+          <div className="mt-7 flex flex-wrap gap-4">
+            {whatsappHrefFor('Discuss Leasing De Rawlings') ? (
+              <a className="btn-whatsapp" href={whatsappHrefFor('Discuss Leasing De Rawlings')} target="_blank" rel="noreferrer"
+                onClick={() => { trackContactHandoff('whatsapp', 'Discuss Leasing De Rawlings', true); trackEvent({ eventName: 'de_rawlings_leasing_offer_clicked', purposeId: 'property_letting', propertyContext: 'de_rawlings', leadSubtype: 'de_rawlings_leasing' }); }}>
+                Contact us directly to make an offer
+              </a>
+            ) : <button type="button" className="btn-whatsapp" disabled>Contact us directly to make an offer</button>}
+            <a className="btn-outline-blue" href="/services#property-letting" onClick={() => trackEvent({ eventName: 'de_rawlings_leasing_service_details_clicked', purposeId: 'property_letting', propertyContext: 'de_rawlings', leadSubtype: 'de_rawlings_leasing' })}>
+              See how Classy Homes supports property leasers
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* 9. INVESTMENT OPPORTUNITIES */}
+
       <section className="section-pad border-t border-line">
         <div className="container-content">
           <p className="eyebrow">{S.INVESTMENT.eyebrow}</p>
