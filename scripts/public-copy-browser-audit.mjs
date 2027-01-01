@@ -221,7 +221,7 @@ try{
     const brokenImages=await main.locator('img').evaluateAll(async es=>{const results=await Promise.all(es.map(e=>{e.loading='eager';return e.decode().then(()=>null).catch(()=>e.currentSrc||e.src)}));return results.filter(Boolean)});
     assert.deepEqual(brokenImages,[],name+' broken images');
     const videoSources=await main.locator('video source[src],video[src]').evaluateAll(es=>es.map(e=>e.getAttribute('src')).filter(Boolean));
-    const mediaUrls=await main.locator('*').evaluateAll(es=>Array.from(new Set(es.flatMap(e=>Array.from(getComputedStyle(e).backgroundImage.matchAll(/url\\(["']?(.*?)["']?\\)/g),m=>m[1])))));
+    const mediaUrls=await main.locator('*').evaluateAll(es=>Array.from(new Set(es.flatMap(e=>getComputedStyle(e).backgroundImage.split('url(').slice(1).map(x=>x.split(')')[0].replaceAll('"','').replaceAll("'",''))))));
     const posters=await main.locator('video[poster]').evaluateAll(es=>es.map(e=>e.getAttribute('poster')).filter(Boolean));
     for(const src of [...videoSources,...mediaUrls,...posters]){if(src.startsWith('/')){const response=await page.request.head(base+src);assert.equal(response.status(),200,name+' local media asset '+src);}}
     const inlineLinks=await main.locator('a[href]:not([class*="btn-"]):not(.btn)').evaluateAll(es=>es.map(e=>({text:e.textContent.trim(),decoration:getComputedStyle(e).textDecorationLine,color:getComputedStyle(e).color})));
