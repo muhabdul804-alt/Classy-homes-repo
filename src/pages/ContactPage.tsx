@@ -21,7 +21,7 @@ export default function ContactPage() {
 
   usePageMeta({
     title: 'Contact Classy Homes | Office & Property Enquiries',
-    description: 'Contact Classy Homes by enquiry form, WhatsApp, telephone or email. Find our Port Harcourt office details and discuss your property requirements.',
+    description: 'Contact Classy Homes by enquiry form, WhatsApp or telephone. Find our Port Harcourt office details and discuss your property requirements.',
     path: '/contact',
     exactTitle: true,
   });
