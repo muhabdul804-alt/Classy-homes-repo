@@ -15,7 +15,7 @@ const schema = {
     { '@type': 'WebPage', '@id': `${origin}/about#webpage`, url: `${origin}/about`, name: title, description, about: { '@id': `${origin}/#organization` } },
   ],
 };
-const sectionIds = ['about_services', 'about_group', 'about_royal_treatment', 'about_transaction_assurance', 'about_future_vision', 'about_feeling_of_royalty', 'about_final_cta'];
+const sectionIds = ['about_company_overview', 'about_group', 'about_royal_treatment', 'about_transaction_assurance', 'about_future_vision', 'about_feeling_of_royalty', 'about_final_cta'];
 const stageIds = ['independent_legal_representation', 'property_ownership_verification', 'documented_agreements_obligations', 'controlled_payment_transfer', 'documented_handover'];
 
 function Copy({ lines }: { lines: readonly string[] }) {
