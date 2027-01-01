@@ -18,9 +18,9 @@ The repository migration set at the audited branch revision was applied sequenti
 
 Read-only post-migration inspection found 50 public tables. RLS is enabled on every listed public table. Seed rows are limited to the expected roles, capabilities, development/unit inventory and GDE registry. No customer, assessment or lead records were inserted.
 
-The production project currently has the track-event Edge Function deployed and active (version 1, verify_jwt=false, matching the existing consent-gated anonymous event endpoint). The other Edge Functions have not been deployed:
+The production project has the track-event Edge Function deployed and active (version 1, verify_jwt=false, matching the existing consent-gated anonymous event endpoint) and the submit-lead Edge Function deployed and active (version 1, verify_jwt=false). The submit-lead internal recipient was reconciled to classyroofing.co@gmail.com, the receiving inbox previously specified by the owner. It writes suppressed notification records only; it does not send email. The other Edge Functions have not been deployed:
 - contact-assessment requires CONTACT_ALLOWED_ORIGIN, TURNSTILE_SECRET_KEY, CONTACT_RATE_LIMIT_PEPPER and an explicit CONTACT_SUBMISSIONS_ENABLED decision.
-- submit-lead has a hard-coded internal recipient that must be reconciled with the currently approved recipient before production deployment.
+
 - contact-notifications requires worker secret, dispatch enablement, Resend API key and sender/reply configuration. Resend remains intentionally on hold.
 
 Do not enable live form submission or notifications until those dependencies are configured and verified.
@@ -34,7 +34,7 @@ The production project's URL and publishable key are available. The hosting prov
 
 Never expose SUPABASE_SERVICE_ROLE_KEY or other server-side secrets in VITE_ variables or browser code.
 
-The frontend currently also requires a production VITE_CONTACT_SUBMISSION_URL and Turnstile site key for the Contact assessment. Those must remain unset / submission disabled until the corresponding Edge Function and external Turnstile configuration are ready. The property inspection endpoint and Buyer/Seller submission endpoints must likewise be pointed at verified production endpoints before public submission is enabled.
+The frontend currently also requires a production VITE_CONTACT_SUBMISSION_URL and Turnstile site key for the Contact assessment. Those must remain unset / submission disabled until the corresponding Edge Function and external Turnstile configuration are ready. Buyer and Seller assessments are implemented as Netlify Functions, not Supabase Edge Functions; their production activation is separately documented in CH-NETLIFY-PRODUCTION-ENVIRONMENT.md and requires Netlify variables, Turnstile, Upstash Redis and approved privacy text/version. The property inspection endpoint and Buyer/Seller submission endpoints must likewise be pointed at verified production endpoints before public submission is enabled.
 
 ## Database security observations
 
