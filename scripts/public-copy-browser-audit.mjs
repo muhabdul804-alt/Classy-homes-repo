@@ -163,9 +163,15 @@ try{
     if(name.endsWith('confirmation')&&name!=='inspection-confirmation') assert.doesNotMatch(await main.innerText(),/successfully submitted|assessment received/i);
     if(name==='seller') assert.doesNotMatch(await main.innerText(),/pending owner review/i);
     if(name==='privacy'||name==='terms'){
-      assert.match(await main.innerText(),/Working draft.*Subject to legal review before publication/s);
+      const policyText=await main.innerText();
+      if(name==='privacy'){
+        assert.match(policyText,/Version CH-PRIVACY-2027-01-v1\.0.*Effective 1 January 2027/s);
+        assert.doesNotMatch(policyText,/Working draft|Subject to legal review before publication/i);
+      } else {
+        assert.match(policyText,/Working draft.*Subject to legal review before publication/s);
+      }
       await page.waitForFunction(()=>document.querySelector('meta[name="robots"]')?.content.includes('noindex'));
-      const expectedCount=name==='privacy'?12:13;
+      const expectedCount=name==='privacy'?13:13;
       assert.equal(await main.locator('section[id]').count(),expectedCount);
     }
     assert.deepEqual(errors,[],name+' page errors');
