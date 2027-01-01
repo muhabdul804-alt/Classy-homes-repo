@@ -856,3 +856,121 @@ Repository implementation inspected directly:
 - Existing Buyer CRM preparation explicitly prohibits insertion into inspection-specific leads, automatic contact merges, and unapproved status mapping.
 
 These are implemented operational boundaries, not certification of the final thirteen-document CRM mapping. No new canonical schema, event dictionary, identity linkage or status transition has been invented. Individual provenance remains unresolved because the actual thirteen source documents have not been located; this is not an owner-review gate. Continue source recovery and implement source-authorised mappings when their exact authority is available.
+
+
+---
+
+## 20. Reconciliation pass 5 — provenance correction and implementation decision closure (1 January 2027)
+
+**Purpose:** Close cross-page implementation decisions against current source and repository evidence. This pass supersedes stale status statements in earlier sections where explicitly identified below. Historical entries and identifiers remain preserved; they are not deleted or silently rewritten.
+
+### 20.1 Provenance corrections — controlling clarifications
+
+1. **The five original sources are SRC-001–SRC-005, not thirteen.** DOC-001–DOC-005 are the five governing documents. References to “the original thirteen Dashboard/CRM documents” in WCD-050 and page packages describe a separate referenced set whose individual identities, versions and locations have not been established. The five SRC files must never be represented as that thirteen-document set. Neither presence nor absence of the thirteen has been proven by the five-file archive.
+2. **The thirteen Dashboard/CRM source records are not proven to be in the repository.** Their provenance remains unresolved. Repository implementation and the five SRC files are not substitutes for their source authority. No canonical CRM schema, identity linkage, status transition matrix, event dictionary or dashboard metric may be inferred from implementation alone.
+3. **Homepage and About packages exist.** The current located packages are Homepage v1.7 and About v2.0. Their package registers identify seven current source specifications each. The limitation is that independent current standalone comparator files were not located in the recursive Library inventory. This is not a missing-package finding, nor evidence of missing public copy or package defect. Exact standalone-to-cumulative equivalence is unverified.
+4. **Buyer v1.0 is an approved/locked cumulative package.** Its final approval audit records all nine included sources in full and its package fingerprint matches the audit. Earlier 263/342 ordered comparisons used an older standalone RESEARCH v0.3 and older component revisions against the later controlled v1.0 package; they are not evidence of a current Buyer package defect. Buyer v1.0 does not require a new package correction on that basis.
+5. **Services and Seller correction status:** Services v1.2 and Seller v1.1 correction artifacts were verified in the prior integrity pass. Services v1.2 preserves the full v1.0 cumulative package and restores the complete standalone CONV-SERVICES-001 v0.2 (222/222) and QA-SERVICES-001 v0.1 (487/487). Seller v1.1 preserves its v1.0 package and restores PAGE-SELLER-001 (176/176), RESEARCH-SELLER-001 (443/443) and QA-SELLER-001 (53/53). These are documentary corrections, not new substantive approvals.
+6. **Contact v1.2 is prepared but not yet committed or deployed.** It corrects the v1.1 package control metadata and appends the eight approved standalone records in full. It is a working-file artifact only; do not describe it as the current repository or Library package until uploaded/committed through controlled action.
+7. **About QA status:** the current About v2.0 package register identifies QA v1.1 as current/approved and QA v1.0 as superseded historical material. The conflicting “pending approval” heading is stale internal wording. No evidence in this pass supports reopening the About package or treating QA v1.1 as unapproved. Retain CON-018 as a documentary wording inconsistency; standalone comparator unavailable.
+8. **Project-control provenance:** PROJECT_STATE.md and DOCUMENT_INDEX.md still contain 16 December clean-restart statements saying implementation is unauthorised and legacy code must be replaced. These are stale supplementary records and conflict with the subsequent authorised implementation history. They are not current execution authority. DOC-003/DOC-004/DOC-005 remain governing; current branch history and later owner instructions establish that implementation proceeded. Update those supplementary records through their own controlled maintenance, not by treating their stale statements as a veto or as a source of new requirements.
+
+### 20.2 Route and page ownership decisions reconciled against current App.tsx
+
+The current branch App.tsx registers:
+- Homepage /; About /about; Services /services.
+- Buyer /services/buyer-page and its confirmation /services/buyer-page/thank-you.
+- Seller /services/seller-page; no separate Seller confirmation route.
+- Contact /contact, /contact/assessment and /contact/assessment/thank-you.
+- GDE /gde; De Rawlings /gde/de-rawlings; canonical inspection confirmation /thank-you.
+- Legacy /gde/de-rawlings/thank-you redirects to /thank-you, preserving query and hash.
+- Privacy and Terms pages, plus protected Admin/Manager routes.
+- No /properties route.
+
+**Disposition:**
+- CON-004 is closed as an implementation discrepancy: current App.tsx matches the owner-reconfirmed /thank-you destination and retains the legacy compatibility redirect. The old statement that current code still points to the nested thank-you destination is historical only.
+- CON-005 and WCD-060–065 remain deferred with the general /properties portfolio. This is not an implementation task.
+- CON-019 is superseded as an open CTA decision by the later explicit owner direction and implementation corrections: current Homepage and Buyer property-discovery CTAs route to /gde; About property-discovery CTAs also route to /gde. The approved CTA labels are retained. No /properties page or invented listing destination is required. The decision is implemented; exact placement-level Copy-ID reconciliation remains governed by DOC-002/CE-002 and the page source documents.
+- The separate De Rawlings GDE route family is not nested under /properties. No /properties/gde routes are approved.
+- Contact canonical routes remain /contact/assessment and /contact/assessment/thank-you; obsolete /contact/thank-you is not to be restored.
+- Buyer, Seller, Contact and De Rawlings inspection journeys remain distinct. Successful intake receipts, notifications, thank-you views and canonical CRM lead creation are different states.
+
+### 20.3 Page CTA and service-routing decisions
+
+- Homepage Buyer and Seller journey cards route to their dedicated pages; other service cards route to current Services category anchors. The five Homepage cards are source-backed; do not invent a sixth card merely because Services has six categories.
+- Services ordinary Buyer and Seller CTAs use their dedicated journeys. General service enquiries use Contact shared assessment. De Rawlings property-letting enquiries use Contact with property_letting / de_rawlings context; purchase inspection remains the separate De Rawlings inspection flow.
+- About final secondary paths route to Buyer, Seller and Contact. Property discovery routes to /gde.
+- The Services package's historical Contact popup/thank-you route references are superseded where later Contact v1.1+ approved full-page assessment routes control. Preserve historical package text; do not regress implementation.
+- Seller canonical confirmation route remains unresolved in the Seller source. The current inline success/reference is retained; no invented Seller thank-you route is authorised. The Seller route /services/seller-page is implemented, but exact route authority and distress-path entry details must remain tied to the current Seller PAGE/UX/CONV sources, not copied from Buyer.
+
+### 20.4 Cross-page conflicts register — current dispositions
+
+| ID | Current disposition | Action |
+|---|---|---|
+| CON-001 | Partially reconciled; no unsupported Homepage sixth card or copy rewrite. | Preserve five Homepage cards and six Services categories; any taxonomy/copy change requires controlled source revision. |
+| CON-002 | Implemented for ordinary dedicated Buyer/Seller paths; distress entry remains source-specific. | Preserve separate journeys; do not route distress visitors by inference. |
+| CON-003 | Implemented for De Rawlings letting context and separate inspection. | Preserve property_letting / de_rawlings Contact subtype and distinct inspection intake; no extra GDE card or field without authority. |
+| CON-004 | Closed — current App.tsx uses /thank-you and legacy redirect. | No further route change. |
+| CON-005 | Deferred — /properties remains unimplemented by owner direction. | No work until owner reopens scope. |
+| CON-006 | Closed at journey-ownership level. | Keep Contact shared qualification distinct from Buyer, Seller and De Rawlings inspection. CRM mapping remains separately governed. |
+| CON-007 | Partially closed: privacy/consent and separate intake/reporting boundaries implemented; thirteen-source mapping remains unresolved. | Do not claim global CRM/event taxonomy complete. |
+| CON-008 | Partially reconciled: Seller page route exists; canonical thank-you and any precise route/anchor authority remain unresolved. | Preserve inline confirmation; no invented route. |
+| CON-009 / CON-018 | Documentary inconsistency only; package register identifies About QA v1.1 as current. | Retain history; no package reopen or QA downgrade. |
+| CON-010 | Contact v1.1 historical control defect corrected in prepared v1.2 artifact. | Keep v1.2 status as prepared/not committed; no claim of repository adoption. |
+| CON-011 | Stale supplementary PROJECT_STATE/DOCUMENT_INDEX statements. | Correct supplementary records separately; do not use 16 Dec clean-restart status as current authority. |
+| CON-012 / CON-017 | Open provenance dependency: thirteen Dashboard/CRM records not individually identified. | Continue source recovery; do not conflate with SRC-001–005 or invent mappings. |
+| CON-013 / CON-021 | Updated by Session 1 source-integrity findings. | Buyer v1.0 approved baseline; Services v1.2 and Seller v1.1 correction artifacts verified; Contact v1.2 prepared; Homepage/About independent comparator unavailable. No generic “all packages incomplete” status. |
+| CON-014 | Reconciled where later approved receiving-page packages and current code establish supersession. | Preserve page-specific boundaries; no historical Services wording reintroduced over later Contact/Buyer/Seller decisions. |
+| CON-015 | Materially advanced by current implementation audits and subsequent commits. | Remaining source-specific form/copy/tracking and system provenance issues are listed below; do not restart the full code crosswalk. |
+| CON-016 | Closed by later owner route instruction and implementation. | /gde → /gde/de-rawlings → /thank-you; legacy alias retained. |
+| CON-019 | Closed by owner direction and implementation. | Property discovery routes to /gde; /properties remains deferred. |
+| CON-020 | Closed by current route implementation and cross-page route register. | /services is the implemented canonical Services route; no route change indicated. |
+| CON-022 | Partially reconciled. | Seller route implemented; confirmation and operational adoption remain distinct. |
+| CON-023 | Partially reconciled. | Page-level tracking is implemented with consent boundaries; global thirteen-source taxonomy remains open. |
+
+### 20.5 WCD decision dispositions and non-restart rules
+
+The WCD entries remain historically preserved. Their current operative boundaries are:
+- WCD-001–006, 008–022: retain as company/page role and customer-agency principles, within each approved page package; implementation evidence does not create new public claims.
+- WCD-007 and WCD-057: conditional paid-discovery proposals only; no public offer, price, refund, funding or operating promise.
+- WCD-010–012, 017–019, 023–034, 039–045, 059, 068–074: retain page-specific Buyer, Seller, Contact and De Rawlings ownership and communication boundaries; Buyer booking/email rules do not transfer to Seller.
+- WCD-026–030: dedicated Buyer route and primary conversion retained; thank-you and booking are not duplicate conversions.
+- WCD-036–038: Buyer situation cards remain deferred; /properties deferral means the original proposed property-page test has not been run. Do not restart or implement the test without a resumed Properties scope.
+- WCD-046–050: attribution, identity, privacy and global systems boundaries retained; page-level tracking work does not close the original thirteen-document provenance dependency.
+- WCD-051–056: document-integrity and version-control rules remain active.
+- WCD-060–067: general Properties portfolio and dependent inventory work remain deferred; GDE/De Rawlings are not part of that deferred parent route.
+- WCD-075 onward: preserve the programme sequence and source-specific phase gates, but update status against the current implementation and latest tracker evidence rather than repeating stale 30 December phase descriptions.
+
+### 20.6 Implementation decisions still requiring documentary authority or external evidence
+
+These are the only cross-page items not closed by the current evidence; each is kept separate from completed work:
+
+1. **Thirteen Dashboard/CRM source provenance and final mapping:** source IDs, versions, locations, authority, approved event/record/status/permission/reporting mapping remain unresolved. Existing separate queues and consent-aware tracking are not canonical CRM conversion closure.
+2. **Seller confirmation route and distress handoff:** retain the implemented Seller page and inline confirmation. Verify source-level route/anchor/thank-you and distress entry from the exact standalone Seller PAGE/UX/CONV sources before changing.
+3. **Exact per-placement Copy-ID/approval reconciliation:** DOC-002/CE-002 requires exact Copy ID and item status for every rendered placement. This is distinct from source text presence or a page-wide string scan.
+4. **Operational and provider dependencies:** verified sender/recipient, email provider configuration, Calendly URL/booking callback where applicable, notification delivery, consent/retention/access and production secrets. These remain external configuration or operational checks, not missing page architecture.
+5. **Migration reproducibility:** exact repository-to-QA migration mapping and isolated clean replay remain a technical release gate. Do not rename/replay historical migrations without evidence.
+6. **Manual accessibility acceptance:** keyboard and screen-reader verification remains separate from CI.
+7. **Production deployment and live verification:** no branch CI or source audit proves production deployment, live submission or notification delivery.
+
+Items already implemented and not to be reopened as new tasks: canonical GDE route and compatibility alias; current /gde property-discovery destination; Contact shared full-page assessment routes; distinct Buyer/Seller/Contact/inspection intake; ordinary Buyer/Seller dedicated CTA paths; Services category anchors and closing CTA; Homepage/About CTA restoration; consent-gated tracking baseline and attribution corrections; privacy/terms route registration; and the existing internal implementation changes recorded in the repository history.
+
+### 20.7 Corrected current-source inventory
+
+| Artifact | Correct status for this register |
+|---|---|
+| Homepage | v1.7 cumulative package located; seven current specifications listed; independent standalone comparator unavailable. |
+| About | v2.0 cumulative package located; seven current specifications listed; QA v1.1 current in register; stale “pending” heading retained as documentary inconsistency; independent standalone comparator unavailable. |
+| Services | v1.2 integrity-correction artifact verified; v1.0 historical package preserved; complete CONV and QA standalone source annexes restored. |
+| Buyer | v1.0 approved/locked package and matching final approval fingerprint; stale earlier ordered comparisons do not establish current defect. |
+| Seller | v1.1 integrity-correction artifact verified; v1.0 historical package preserved; PAGE, RESEARCH and QA sources restored in full. |
+| Contact | v1.1 historical package retained; v1.2 integrity-correction artifact prepared, not committed/deployed. |
+| DOC-001–DOC-005 | Five governing documents; DOC-003 decision authority, DOC-002 exact copy/status authority, DOC-004 implementation requirements, DOC-005 execution control. |
+| SRC-001–SRC-005 | Five original source files; distinct from the thirteen Dashboard/CRM documents. |
+| Dashboard/CRM thirteen | Separate referenced source set; individual provenance not yet established. |
+
+### 20.8 Approval and closure status
+
+This pass closes the implementation decisions that can be resolved from current owner directions, approved package evidence and repository state. It does not declare the entire integrated register approved/locked, because the thirteen-document CRM source authority, exact per-placement Copy-ID reconciliation, Seller route/confirmation source authority, migration replay, manual accessibility and production evidence remain open. External Perry/business review and legal review are not internal implementation gates under the owner's instruction.
+
+The next activity is not a restart of route, CTA, page ownership or completed source-integrity work. Continue only the remaining source-authority and release checks above, then prepare the register for explicit owner approval. CH-DEC-001 remains a working integrated register until that approval is recorded.
