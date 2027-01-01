@@ -974,3 +974,24 @@ Items already implemented and not to be reopened as new tasks: canonical GDE rou
 This pass closes the implementation decisions that can be resolved from current owner directions, approved package evidence and repository state. It does not declare the entire integrated register approved/locked, because the thirteen-document CRM source authority, exact per-placement Copy-ID reconciliation, Seller route/confirmation source authority, migration replay, manual accessibility and production evidence remain open. External Perry/business review and legal review are not internal implementation gates under the owner's instruction.
 
 The next activity is not a restart of route, CTA, page ownership or completed source-integrity work. Continue only the remaining source-authority and release checks above, then prepare the register for explicit owner approval. CH-DEC-001 remains a working integrated register until that approval is recorded.
+
+
+## 12. Services-page reconciliation — 1 January 2027
+
+### WCD-002 — service-specific Solution / Convenience / Experience filter
+
+**Disposition:** Implemented for Services in COPY-SERVICES-001 v0.3. Each of the eleven Services blocks now carries its own Solution, Convenience and Experience statements; they are not repeated generic Homepage claims. The cards are rendered after the original service considerations and before the service-specific approach/risk/outcome material. The Buyer and Seller pages retain their separate audience journeys; their complete source-level WCD-002 reconciliation remains part of the broader cross-page audit and is not closed solely by this Services change.
+
+### Service-specific proof
+
+**Disposition:** Evidence gaps explicitly registered in COPY-SERVICES-001 v0.3. No invented service case studies, statistics, testimonials, SLAs, capacity, credentials or returns are published. De Rawlings is a potential property-development example; property-specific feature evidence must be verified before generalising it to the wider Smart Homes service. General brand reviews are not treated as proof of a specific service outcome without verified relevance and permission.
+
+### Services heading semantics
+
+**Disposition:** Implemented in accordance with the specific approved SEO-SERVICES-001 v0.2 and QA-SERVICES-001 v0.1 requirements: the page-level title remains H1 and each of the eleven customer-situation service headlines is rendered as H1, with service names retained as eyebrows. UX-SERVICES-001 preserves the prominent H1 treatment and requires accessibility review. PAGE-SERVICES-001's single-H1/H2 suggestion is explicitly a recommendation for review, not an approved semantic override. Rendered semantic and screen-reader QA remains open; no heading-level downgrade is authorised without controlled source revision.
+
+### CH-OPS-001 / Perry adoption
+
+**Disposition:** Not adopted as an operating standard. CH-OPS-001 v0.1 is a proposed review draft and contains nineteen questions for Perry / management; its filename suffix does not constitute adoption. No completed management decision record was located. Paid discovery remains conditional, non-automatic and outside standard service promises. No fees, refund terms, company-funded expenditure, authority limits, staffing/capacity, response standards, geographic coverage or partner commitments may be claimed until Perry / management determines and documents them. The v0.3 copy includes the open decision schedule and current public-claim boundaries. WCD-007 remains conditional/open.
+
+**Code evidence:** Services identity filter and H1 implementation in `src/pages/ServicesPage.tsx`; Buyer/Seller link and action styling in `src/pages/BuyerPage.tsx`, `src/pages/SellerPage.tsx`, and `src/index.css`. Approved copy source: `docs/services/COPY-SERVICES-001_v0.3_APPROVED.md`.
