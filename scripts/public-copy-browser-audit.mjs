@@ -133,7 +133,7 @@ try{
     }
     if(name==='about'){
       const sections=main.locator('section[id]');
-      assert.equal(await sections.count(),7);
+      assert.equal(await sections.count(),6);
       for(let i=0;i<about.sections.length;i++){
         const section=sections.nth(i);
         assert.equal(norm(await section.locator(i?'h2':'h1').first().innerText()),norm(about.sections[i][0]));
