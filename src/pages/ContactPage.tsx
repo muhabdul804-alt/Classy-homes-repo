@@ -1,28 +1,109 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { usePageMeta } from '@/lib/seo';
+import { PERRY_PHONE, PERRY_PHONE_DISPLAY, whatsappHref } from '@/content/whatsapp';
+
+const generalWhatsApp = whatsappHref("Hello Classy Homes, I would like to discuss a property or service enquiry.");
 const contactFaqs = [
-  {question:"How can I get in touch with Classy Homes?",answer:"Start by telling us what you need. We'll guide you through the relevant enquiry questions so we can understand your situation and identify the appropriate next step."},
-  {question:"Can I visit the Classy Homes office?",answer:"Yes. You can visit during normal office hours. Confirm the current hours and whether you need an appointment before visiting, particularly if you need to discuss a specific property or service."},
-  {question:"What are your normal office hours?",answer:"Our normal office hours are Monday–Friday, 8:00 AM–5:30 PM."},
-  {question:"What information should I provide when making an enquiry?",answer:"Share what you're looking to achieve and any details that may help us understand your situation, such as the service you're interested in, your preferred location, budget or timeframe where relevant. You don't need to have every answer before starting."},
-  {question:"What happens after I submit an enquiry?",answer:"The information you share helps us understand your requirements and determine the appropriate next step. This may involve clarifying your needs or discussing how to proceed. Submitting an enquiry does not commit you to a transaction."},
-  {question:"Can I enquire about more than one property service?",answer:"Yes. If your needs involve more than one service, tell us what you're trying to achieve and explain the related needs in your enquiry. We'll consider the information together when identifying the next step."},
-  {question:"Can I contact Classy Homes if I'm not sure which service I need?",answer:"Yes. You don't need to know the exact service before getting in touch. Describe your situation and what you want to achieve, and we'll guide you through the relevant questions."},
+  { question: "What should I include in my enquiry?", answer: "Tell us what you are trying to achieve, the service or property involved, and any relevant location, budget or timing. You can identify anything you are still unsure about." },
+  { question: "What happens after I submit an enquiry?", answer: "Our team reviews the information and may contact you to clarify your requirements or discuss an appropriate next step. Submitting an enquiry does not commit you to a transaction." },
+  { question: "Can I enquire about more than one service?", answer: "Yes. Explain how the needs are connected and we will review them together when considering the next step." },
+  { question: "Can I contact Classy Homes if I do not know which service I need?", answer: "Yes. Describe your situation in your own words. You do not need to select the exact service before starting." },
+  { question: "Can I visit the office?", answer: "Yes. You can visit during normal office hours. If you need to discuss a specific property or service, contact us first to confirm availability and whether an appointment is needed." },
 ];
-export default function ContactPage(){
-const [params]=useSearchParams();
-const upstream=params.get('origin');
-const origin=upstream==='about'||upstream==='home'||upstream==='homepage'||upstream==='services'?upstream:'contact';
-const section=origin==='contact'?'contact':params.get('section')||'contact';
-const cta=origin==='contact'?'':params.get('cta')||'';
-const assessmentUrl=(localCta:string)=>`/contact/assessment?${new URLSearchParams({origin,section,cta:cta||localCta})}`;
-usePageMeta({title:'Contact Classy Homes | Office & Property Enquiries',description:'Contact Classy Homes for property enquiries, service information or guidance on your next property decision. Find our Port Harcourt office details and start an enquiry.',path:'/contact',exactTitle:true});
-return <main className="min-h-screen bg-ivory" data-page-id="contact" data-page-version="v1.1">
-<section id="contact-introduction" aria-labelledby="contact-introduction-heading" className="section-pad border-b border-line"><div className="container-content hero-copy"><p className="eyebrow text-ink-soft">GET IN TOUCH</p><h1 id="contact-introduction-heading" className="text-4xl sm:text-5xl my-6">Let's Help You Take the Right Next Step.</h1><p className="text-ink-soft mb-8">Whether you're looking to buy, sell, develop, invest in property, or need guidance with a property decision, we're here to help you get started. Tell us what you need, and we'll guide you towards the appropriate next step.</p><div className="flex flex-wrap gap-4"><Link className="btn-primary bg-brand-red-dark hover:bg-brand-red-dark focus-visible:ring-brand-red-dark" to={assessmentUrl('hero-tell-us-what-you-need')}>Tell Us What You Need</Link><Link className="btn-ghost" to="/services">Explore Our Services</Link></div></div></section>
-<section id="contact-channels" aria-labelledby="contact-channels-heading" className="section-pad border-b border-line"><div className="container-content"><p className="eyebrow text-ink-soft">WE'RE HERE TO HELP</p><h2 id="contact-channels-heading" className="text-3xl font-semibold my-4">Choose How You'd Like to Reach Us.</h2><p className="text-ink-soft mb-6">We understand that everyone has a preferred way of getting in touch. Choose the contact option that works best for you, or tell us a little about what you need so we can guide you towards the right next step.</p><article className="border border-line p-6"><h3 className="text-xl font-semibold">Not Sure Where to Start?</h3><p className="my-4 text-ink-soft">Tell us what you're looking for, and we'll guide you through the relevant enquiry process.</p><Link className="btn-primary bg-brand-red-dark hover:bg-brand-red-dark focus-visible:ring-brand-red-dark" to={assessmentUrl('not-sure-where-to-start')}>Tell Us What You Need</Link></article></div></section>
-<section id="contact-enquiry" aria-labelledby="contact-enquiry-heading" className="section-pad border-b border-line"><div className="container-content"><p className="eyebrow text-ink-soft">LET'S GET STARTED</p><h2 id="contact-enquiry-heading" className="text-3xl font-semibold my-4">Tell Us What You Need.</h2><p className="text-ink-soft mb-6">Every property decision is different. Whether you already know the service you're looking for or you're still figuring out your options, we'll help you take the next appropriate step. Start by telling us what you need.</p><Link className="btn-primary bg-brand-red-dark hover:bg-brand-red-dark focus-visible:ring-brand-red-dark" to={assessmentUrl('start-your-enquiry')}>Start Your Enquiry</Link><p className="mt-4">We'll guide you through the relevant questions based on the service you're interested in.</p></div></section>
-<section id="contact-office" aria-labelledby="contact-office-heading" className="section-pad border-b border-line"><div className="container-content"><p className="eyebrow text-ink-soft">VISIT OUR OFFICE</p><h2 id="contact-office-heading" className="text-3xl font-semibold my-4">Prefer to Meet Us in Person?</h2><p>You're welcome to visit the Classy Homes office during our normal office hours.</p><address className="mt-4 not-italic">No. 3 Omoku Close, Off Nembe Close, Rumuibekwe Housing Estate, Port Harcourt, Rivers State, Nigeria.</address><p className="mt-2">Monday–Friday, 8:00 AM–5:30 PM.</p></div></section>
-<section id="contact-next-steps" aria-labelledby="contact-next-steps-heading" className="section-pad border-b border-line"><div className="container-content"><p className="eyebrow text-ink-soft">WHAT TO EXPECT</p><h2 id="contact-next-steps-heading" className="text-3xl font-semibold my-4">A Clearer Way to Get Started.</h2><p className="mb-6">Getting in touch should be straightforward. Once you've shared what you need, the information you provide will help us understand your enquiry and identify the appropriate next step.</p><ol className="space-y-4"><li><h3 className="font-semibold">1. Tell Us What You Need</h3><p>Share the service or property matter you're enquiring about.</p></li><li><h3 className="font-semibold">2. Provide the Relevant Details</h3><p>We'll guide you through the information needed for your particular enquiry.</p></li><li><h3 className="font-semibold">3. Take the Next Appropriate Step</h3><p>Your enquiry provides the context needed to determine how to proceed.</p></li></ol></div></section>
-<section id="contact-faqs" aria-labelledby="contact-faqs-heading" className="section-pad border-b border-line"><div className="container-content"><p className="eyebrow text-ink-soft">FREQUENTLY ASKED QUESTIONS</p><h2 id="contact-faqs-heading" className="text-3xl font-semibold my-4">Questions About Getting in Touch?</h2><p className="text-ink-soft mb-6">Find answers to common questions about starting an enquiry and deciding what to do next.</p><div className="space-y-3">{contactFaqs.map(({question,answer})=><details key={question} className="border border-line p-4"><summary className="cursor-pointer font-semibold">{question}</summary><p className="mt-3 text-ink-soft">{answer}</p></details>)}</div></div></section>
-<section id="contact-final-cta" aria-labelledby="contact-final-cta-heading" className="section-pad"><div className="container-content"><p className="eyebrow text-ink-soft">YOUR NEXT STEP STARTS HERE</p><h2 id="contact-final-cta-heading" className="text-3xl font-semibold my-4">Whatever Your Property Needs, Let's Start With a Conversation.</h2><p className="mb-6">You don't have to have everything figured out before getting in touch. Tell us what you're looking for, and we'll help you identify the appropriate next step.</p><Link className="btn-primary bg-brand-red-dark hover:bg-brand-red-dark focus-visible:ring-brand-red-dark" to={assessmentUrl('final-tell-us-what-you-need')}>Tell Us What You Need</Link></div></section></main>;
+
+export default function ContactPage() {
+  const [params] = useSearchParams();
+  const upstream = params.get('origin');
+  const origin = upstream === 'about' || upstream === 'home' || upstream === 'homepage' || upstream === 'services' ? upstream : 'contact';
+  const section = origin === 'contact' ? 'contact' : params.get('section') || 'contact';
+  const cta = origin === 'contact' ? '' : params.get('cta') || '';
+  const assessmentUrl = (localCta: string) => `/contact/assessment?${new URLSearchParams({ origin, section, cta: cta || localCta })}`;
+
+  usePageMeta({
+    title: 'Contact Classy Homes | Office & Property Enquiries',
+    description: 'Contact Classy Homes by enquiry form, WhatsApp, telephone or email. Find our Port Harcourt office details and discuss your property requirements.',
+    path: '/contact',
+    exactTitle: true,
+  });
+
+  return (
+    <main className="min-h-screen bg-ivory" data-page-id="contact" data-page-version="v1.2">
+      <section id="contact-introduction" aria-labelledby="contact-introduction-heading" className="section-pad border-b border-line">
+        <div className="container-content hero-copy">
+          <p className="eyebrow text-ink-soft">CONTACT CLASSY HOMES</p>
+          <h1 id="contact-introduction-heading" className="text-4xl sm:text-5xl my-6">Tell Us What You Need.</h1>
+          <p className="text-ink-soft max-w-3xl mb-8">Whether you are buying, selling, investing, developing or managing property, start by telling us what you are trying to achieve. We will review your enquiry and discuss an appropriate next step.</p>
+          <div className="flex flex-wrap gap-4">
+            <Link className="btn-primary bg-brand-red-dark hover:bg-brand-red-dark focus-visible:ring-brand-red-dark" to={assessmentUrl('hero-start-your-enquiry')}>Start Your Enquiry</Link>
+            <Link className="btn-ghost" to="/services">Explore Our Services</Link>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact-channels" aria-labelledby="contact-channels-heading" className="section-pad border-b border-line">
+        <div className="container-content">
+          <p className="eyebrow text-ink-soft">CHOOSE YOUR CONTACT METHOD</p>
+          <h2 id="contact-channels-heading" className="text-3xl font-semibold my-4">Reach Us in the Way That Works for You.</h2>
+          <div className="grid gap-4 md:grid-cols-3 mt-6">
+            <article className="border border-line bg-white p-6">
+              <h3 className="text-xl font-semibold">WhatsApp</h3>
+              <p className="my-3 text-ink-soft">Send a message about your property or service enquiry.</p>
+              {generalWhatsApp ? <a className="btn-primary inline-block" href={generalWhatsApp} target="_blank" rel="noreferrer">Message Us on WhatsApp</a> : <p>WhatsApp is currently unavailable.</p>}
+            </article>
+            <article className="border border-line bg-white p-6">
+              <h3 className="text-xl font-semibold">Telephone</h3>
+              <p className="my-3 text-ink-soft">Speak with Classy Homes directly.</p>
+              <a className="btn-ghost inline-block" href={`tel:${PERRY_PHONE}`}>Call {PERRY_PHONE_DISPLAY}</a>
+            </article>
+            <article className="border border-line bg-white p-6">
+              <h3 className="text-xl font-semibold">Email</h3>
+              <p className="my-3 text-ink-soft">Send your enquiry in writing.</p>
+              <a className="btn-ghost inline-block" href="mailto:inspection@classygroups.com">Email Classy Homes</a>
+            </article>
+          </div>
+          <div className="mt-8 border border-line bg-white p-6">
+            <h3 className="text-xl font-semibold">Prefer to use an enquiry form?</h3>
+            <p className="my-3 text-ink-soft">Answer a few questions so we can understand your requirements before the conversation.</p>
+            <Link className="btn-primary bg-brand-red-dark hover:bg-brand-red-dark focus-visible:ring-brand-red-dark" to={assessmentUrl('contact-channels-assessment')}>Start Your Enquiry</Link>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact-office" aria-labelledby="contact-office-heading" className="section-pad border-b border-line">
+        <div className="container-content">
+          <p className="eyebrow text-ink-soft">VISIT OUR OFFICE</p>
+          <h2 id="contact-office-heading" className="text-3xl font-semibold my-4">Meet Us in Port Harcourt.</h2>
+          <address className="not-italic text-ink-soft">No. 3 Omoku Close, Off Nembe Close, Rumuibekwe Housing Estate, Port Harcourt, Rivers State, Nigeria.</address>
+          <p className="mt-3 text-ink-soft">Monday–Friday, 8:00 AM–5:30 PM. Please contact us before visiting to confirm availability and whether an appointment is needed.</p>
+        </div>
+      </section>
+
+      <section id="contact-next-steps" aria-labelledby="contact-next-steps-heading" className="section-pad border-b border-line">
+        <div className="container-content">
+          <p className="eyebrow text-ink-soft">WHAT HAPPENS NEXT</p>
+          <h2 id="contact-next-steps-heading" className="text-3xl font-semibold my-4">A Straightforward Start.</h2>
+          <ol className="grid gap-5 md:grid-cols-3">
+            <li className="border border-line bg-white p-5"><h3 className="font-semibold">1. Tell Us What You Need</h3><p className="mt-2 text-ink-soft">Share your goal, requirements and any important constraints.</p></li>
+            <li className="border border-line bg-white p-5"><h3 className="font-semibold">2. We Review Your Enquiry</h3><p className="mt-2 text-ink-soft">We identify what is clear and what may need further discussion.</p></li>
+            <li className="border border-line bg-white p-5"><h3 className="font-semibold">3. Discuss the Next Step</h3><p className="mt-2 text-ink-soft">We contact you to clarify the request and discuss a suitable direction.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="contact-faqs" aria-labelledby="contact-faqs-heading" className="section-pad">
+        <div className="container-content">
+          <p className="eyebrow text-ink-soft">FREQUENTLY ASKED QUESTIONS</p>
+          <h2 id="contact-faqs-heading" className="text-3xl font-semibold my-4">Questions About Getting in Touch?</h2>
+          <div className="space-y-3 mt-6">
+            {contactFaqs.map(({ question, answer }) => (
+              <details key={question} className="border border-line bg-white p-4">
+                <summary className="cursor-pointer font-semibold">{question}</summary>
+                <p className="mt-3 text-ink-soft">{answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+  );
 }
