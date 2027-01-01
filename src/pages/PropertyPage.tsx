@@ -513,7 +513,7 @@ export default function PropertyPage() {
                 onClick={() => { trackContactHandoff('whatsapp', 'property_letting', 'de_rawlings_leasing'); trackEvent({ eventName: 'de_rawlings_leasing_offer_clicked', situationId: 'property_letting', journeyType: 'de_rawlings_leasing' }); }}>
                 Discuss a possible leasing arrangement
               </a>
-            ) : <button type="button" className="btn-whatsapp" disabled>Contact us directly to make an offer</button>}
+            ) : <button type="button" className="btn-whatsapp" disabled>Discuss a possible leasing arrangement</button>}
             <a className="btn-outline-blue" href="/services" onClick={() => trackEvent({ eventName: 'de_rawlings_leasing_service_details_clicked', situationId: 'property_letting', journeyType: 'de_rawlings_leasing' })}>
               See how Classy Homes supports property leasers
             </a>
