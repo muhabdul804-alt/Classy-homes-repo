@@ -8,7 +8,7 @@ const contactFaqs = [
   { question: "What happens after I submit an enquiry?", answer: "Our team reviews the information and may contact you to clarify your requirements or discuss an appropriate next step. Submitting an enquiry does not commit you to a transaction." },
   { question: "Can I enquire about more than one service?", answer: "Yes. Explain how the needs are connected and we will review them together when considering the next step." },
   { question: "Can I contact Classy Homes if I do not know which service I need?", answer: "Yes. Describe your situation in your own words. You do not need to select the exact service before starting." },
-  { question: "Can I visit the office?", answer: "Yes. You can visit during normal office hours. If you need to discuss a specific property or service, contact us first to confirm availability and whether an appointment is needed." },
+  { question: "Can I visit the office?", answer: "Yes. Please contact us first to confirm availability and whether an appointment is needed." },
 ];
 
 export default function ContactPage() {
