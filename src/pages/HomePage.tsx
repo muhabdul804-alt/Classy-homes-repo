@@ -61,14 +61,11 @@ export default function HomePage() {
   return <main className="min-h-screen bg-ivory" data-page-id="homepage" data-page-version="COPY-HOME-001-v1.2">
     <section id="home_hero" className={`${section} relative isolate overflow-hidden`}>
       <img src="/homepage%20hero%20fall%20back%20pic.jpeg" alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover" />
-      <video className="absolute inset-0 -z-10 h-full w-full object-cover" autoPlay muted loop playsInline preload="metadata" poster="/homepage%20hero%20fall%20back%20pic.jpeg" aria-hidden="true">
-        <source src="/homepage%20hero%20background%20vid.mp4" type="video/mp4" />
-      </video>
-      <div className="absolute inset-0 -z-10 bg-black/60" aria-hidden="true" />
-      <div className={`${wrap} relative z-10 text-white`}>
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/75 to-black/45" aria-hidden="true" />
+      <div className={`${wrap} relative z-10 text-white hero-copy`}>
         <style>{`#home_hero .eyebrow,#home_hero .text-ink-soft{color:rgba(255,255,255,.88)} #home_hero .btn-ghost{color:white;background:transparent;border-color:rgba(255,255,255,.7)}`}</style>
       <p className="eyebrow">A BETTER WAY TO EXPERIENCE REAL ESTATE</p>
-      <h1 className="text-4xl sm:text-5xl font-semibold mt-4 mb-8">Make Better Property Decisions. Enjoy a Better Property Experience.</h1>
+      <h1 className="text-4xl sm:text-5xl mt-4 mb-8">Make Better Property Decisions. Enjoy a Better Property Experience.</h1>
       <div className="max-w-3xl space-y-4 text-ink-soft">
         <p>Buying, selling, developing or investing in property shouldn't mean having to choose between getting the right outcome and receiving the experience you deserve.</p>
         <p>At Classy Homes, we bring together property solutions, thoughtful guidance and a customer experience designed around what matters to you — helping you make more informed decisions and move forward with greater clarity and confidence.</p>
