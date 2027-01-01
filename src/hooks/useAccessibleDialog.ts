@@ -18,7 +18,8 @@ export function useAccessibleDialog(open: boolean, selector: string, onClose: ()
     )).filter((element) => !element.hasAttribute('hidden') && element.getAttribute('aria-hidden') !== 'true');
 
     const first = focusable()[0];
-    (dialog.querySelector<HTMLElement>('[data-dialog-initial-focus]') ?? first ?? dialog).focus();
+    const initialFocus = dialog.querySelector<HTMLElement>('[data-dialog-initial-focus]') ?? first ?? dialog;
+    initialFocus.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -36,7 +37,7 @@ export function useAccessibleDialog(open: boolean, selector: string, onClose: ()
       const firstItem = items[0];
       const lastItem = items[items.length - 1];
       const active = document.activeElement;
-      if (event.shiftKey && (active === firstItem || !dialog.contains(active))) {
+      if (event.shiftKey && (active === firstItem || active === initialFocus || !dialog.contains(active))) {
         event.preventDefault();
         lastItem.focus();
       } else if (!event.shiftKey && (active === lastItem || !dialog.contains(active))) {
