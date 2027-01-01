@@ -422,18 +422,18 @@ test('Property media is assigned to the correct feature, hero and responsive gal
   const property = readFileSync('src/pages/PropertyPage.tsx','utf8');
   assert.ok(home.includes('<source src="/Property%20tour%20video.mp4" type="video/mp4" />'));
   assert.ok(!gde.includes('<source src="/Property%20tour%20video.mp4" type="video/mp4" />'));
-  for (const page of [home, gde]) {
-    assert.ok(page.includes('autoPlay muted loop playsInline preload="metadata"'));
-    assert.ok(page.includes('poster="/property%20tour%20video%20thumbnail%20.png"'));
-  }
+  assert.ok(home.includes('autoPlay muted loop playsInline preload="metadata"'));
+  assert.ok(home.includes('poster="/property%20tour%20video%20thumbnail%20.png"'));
+  assert.ok(!gde.includes('<video'));
+  assert.ok(gde.includes('src="/property%20tour%20video%20thumbnail%20.png"'));
   assert.ok(home.includes('src="/homepage%20hero%20fall%20back%20pic.jpeg"'));
   assert.ok(gde.includes('src="/property%20tour%20video%20thumbnail%20.png"'));
   assert.ok(gde.includes('LOOKING TO LEASE A PROPERTY'));
   assert.ok(property.includes('src="/buyer%20page%20hero%20pic.jpeg"'));
   assert.ok(property.includes('"Solar installation": "/overview-gallery-111.png"'));
   assert.ok(!property.includes("src: '/overview-gallery-111.png', type: 'image', title: 'Property photograph · 11'"));
-  assert.ok(property.includes("const pageSize = isPhone ? 2 : 4;"));
-  assert.ok(property.includes('grid-cols-1 gap-4 sm:grid-cols-2'));
+  assert.ok(property.includes('const pageSize = 4;'));
+  assert.ok(property.includes('grid-cols-2 gap-3 sm:gap-4'));
   assert.ok(property.includes('loading="lazy"'));
   assert.ok(property.includes('aspect-video w-full'));
   assert.ok(property.includes("item.type === 'embed' ?"));
@@ -479,7 +479,7 @@ test('De Rawlings page follows the property-information journey and separates fi
   for(const marker of markers){const index=page.indexOf(marker);assert.ok(index>previous,'Missing or out-of-order property section: '+marker);previous=index;}
   assert.ok(page.includes('S.MAINTENANCE.heading'));
   assert.ok(!page.includes('S.PRICING.maintenance'));
-  assert.ok(property.includes('A leasing arrangement is being considered, subject to suitability and agreed terms.'));
+  assert.ok(property.includes('De Rawlings is available for lease, subject to a suitable offer and agreed terms.'));
   assert.ok(!property.includes("q: 'How is electricity provided?'"));
   assert.ok(!property.includes("q: 'Can I inspect the property before buying?'"));
 });
@@ -503,8 +503,8 @@ test('Services v0.4 editorial review preserves v0.3 baseline and all eleven serv
   assert.ok(copy.includes('Heading-semantics conflict'));
   assert.ok(copy.includes('Perry / management'));
   assert.ok(copy.includes('Evidence and proof register'));
-  assert.ok(services.includes('A leasing arrangement is being considered for De Rawlings.'));
-  assert.ok(!services.includes('De Rawlings is available for lease'));
+  assert.ok(services.includes('De Rawlings is available for lease, subject to a suitable offer and agreed terms.'));
+  assert.ok(services.includes('De Rawlings is available for lease'));
 });
 
 test('Buyer and Seller public-page links and action controls have explicit visible treatments', () => {
@@ -571,7 +571,7 @@ test('De Rawlings owner-directed copy amendment is reflected in property content
   assert.ok(property.includes('Ownership is transferred through a Deed of Assignment.'));
   assert.ok(property.includes('A 10% referral commission is available for a referral that facilitates a property purchase, leasing arrangement or shortlet arrangement'));
   assert.ok(page.includes('id="de-rawlings-leasing"'));
-  assert.ok(page.includes('Discuss a possible leasing arrangement'));
+  assert.ok(page.includes('Contact us directly to make an offer'));
   assert.ok(page.includes('See how Classy Homes supports property leasers'));
   assert.ok(amendment.includes('CH-DE-RAWLINGS-COPY-UPDATE-001'));
   assert.ok(amendment.includes('De Rawlings is available for lease, subject to a suitable offer and agreed terms.'));
@@ -616,7 +616,7 @@ test('all route canonicals default to the approved production origin rather than
 
 test('Privacy Policy uses the expanded legal content without exposing the internal form sender', () => {
   const policy = readFileSync('src/pages/PrivacyPolicyPage.tsx','utf8');
-  assert.ok(policy.includes('noindex: true'));
+  assert.ok(!policy.includes('noindex: true'));
   assert.ok(policy.includes('CH-PRIVACY-2027-01-v1.0'));
   assert.ok(policy.includes('Nigeria Data Protection Commission'));
   assert.ok(policy.includes('href="/contact"'));
