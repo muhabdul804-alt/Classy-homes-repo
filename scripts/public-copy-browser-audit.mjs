@@ -172,15 +172,15 @@ try{
       const buyerDialog=page.getByRole('dialog',{name:'Buyer Assessment'});
       await buyerDialog.waitFor();
       assert.equal(await buyerDialog.getAttribute('aria-modal'),'true');
-      await buyerDialog.getByRole('button',{name:'Continue'}).click();
-      await buyerDialog.getByRole('alert').waitFor();
-      assert.match(await buyerDialog.getByRole('alert').innerText(),/Please correct the following/,'Buyer required-field validation must be visible');
       const buyerFocusables=buyerDialog.locator('button:not([disabled]),select:not([disabled]),input:not([disabled]),textarea:not([disabled]),a[href]');
       const buyerFocusCount=await buyerFocusables.count();assert.ok(buyerFocusCount>1);
       assert.equal(await buyerDialog.locator('[data-dialog-initial-focus]').evaluate(e=>e===document.activeElement),true,'Buyer dialog should initially focus its heading');
       await page.keyboard.press('Shift+Tab');
       assert.equal(await page.evaluate(()=>document.activeElement?.textContent?.trim()),'Continue','Buyer Shift+Tab from initial focus must wrap to the last control');
       await page.keyboard.press('Tab');assert.equal(await buyerFocusables.first().evaluate(e=>e===document.activeElement),true,'Buyer Tab must wrap to the first control');
+      await buyerDialog.getByRole('button',{name:'Continue'}).click();
+      await buyerDialog.getByRole('alert').waitFor();
+      assert.match(await buyerDialog.getByRole('alert').innerText(),/Please correct the following/,'Buyer required-field validation must be visible');
       await page.keyboard.press('Escape');
       await buyerDialog.waitFor({state:'detached'});
       await page.waitForFunction(()=>document.activeElement?.textContent?.trim()==='Start Your Buyer Assessment');
