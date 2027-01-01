@@ -17,7 +17,6 @@ export default function GdePage() {
     title: GDE_INTRO.headline,
     description: GDE_INTRO.subheadline,
     path: '/gde',
-    noindex: true,
   });
 
   useEffect(() => {
