@@ -69,7 +69,7 @@ const report=[];
 try{
  for(const viewport of [{width:390,height:844},{width:1280,height:800}]){
   const page=await browser.newPage({viewport});
-  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push('console: '+m.text())});page.on('requestfailed',req=>{if(new URL(req.url()).origin===base)errors.push('request failed: '+req.url())});page.on('console',m=>{if(m.type()==='error')errors.push('console: '+m.text())});page.on('requestfailed',req=>{if(new URL(req.url()).origin===base)errors.push('request failed: '+req.url())});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push('console: '+m.text())});page.on('requestfailed',req=>{if(new URL(req.url()).origin===base)errors.push('request failed: '+req.url())});
   for(const [name,path,h1] of routes){
     await page.goto(base+path,{waitUntil:'domcontentloaded'});
     const main=page.locator('main');
