@@ -115,3 +115,8 @@ Source authority boundary: the source-level corrections already recorded above a
 ## Services COPY-SERVICES-001 v0.3 — owner approval 1 January 2027
 
 The owner approved the Services extension. The complete v0.3 approved source is `docs/services/COPY-SERVICES-001_v0.3_APPROVED.md`; the full v0.2 baseline is preserved within it, with all v0.3 additions and the controlled reconciliations for WCD-002, proof, heading semantics and CH-OPS-001. Public-copy source reconciliation for Services now has an approved target. WCD-002 is confirmed across the approved Buyer source (Solution / Convenience / Experience), the approved Seller source (suitable outcome / Convenience / Experience) and all eleven Services blocks in v0.3. No Buyer/Seller wording change was needed to preserve their distinct customer logic. Final rendered/browser verification and other open cross-page copy-audit items remain tracked separately.
+
+
+### WCD-002 and final rendered-copy CI — 1 January 2027
+
+Source reconciliation confirms the Buyer source uses explicit Solution / Convenience / Experience identity statements; Seller uses “suitable outcome” as its solution dimension alongside Convenience and Experience; Services v0.3 now implements a distinct three-part filter for each of the eleven services. The cross-page identity-filter decision is implemented without changing the existing approved Buyer/Seller copy. All nine CI workflows passed on code head `d312e1fd4df6d89879723bf2855cca3e6f4de224`, including the rendered Services heading audit and Contact browser audit. Netlify production/review deployment is not verified; branch code is not evidence of a published deploy.
