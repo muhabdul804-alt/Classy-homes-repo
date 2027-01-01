@@ -132,7 +132,7 @@ const OVERVIEW_GALLERY_MEDIA = [
   { src: 'https://drive.google.com/file/d/1sr1_7SXAWUWS8Etw9-UuIIaXqBxoNhQm/preview', type: 'embed', title: 'Property photograph · 08' },
   { src: 'https://drive.google.com/file/d/18mUB0ggYDNJmnrbdn1IjZRxDkHahd_El/preview', type: 'embed', title: 'Property photograph · 09' },
   { src: 'https://drive.google.com/file/d/15-od5TSRGYU5InTCWHht5rjlOPY--VWM/preview', type: 'embed', title: 'Property photograph · 10' },
-  { src: 'https://drive.google.com/file/d/18JkH8FwQ76CzoLdH0Y1XPZyxqlb-jYtN/preview', type: 'embed', title: 'Property photograph · 11' },
+  { src: '/overview-gallery%20%23111.png', type: 'image', title: 'Property photograph · 11' },
   { src: 'https://drive.google.com/file/d/1R_QJSNy9P8gPHb--UlNyt9wqAyqqXsxd/preview', type: 'embed', title: 'Property photograph · 12' },
   { src: 'https://drive.google.com/file/d/1gNh99nylh8GawvREJaEA9K_aX7ay1o_J/preview', type: 'embed', title: 'Property photograph · 13' },
   { src: 'https://drive.google.com/file/d/1Xufxg64gKJexIZh_YshfgflxOpshnBkD/preview', type: 'embed', title: 'Property photograph · 14' },
@@ -144,22 +144,28 @@ const OVERVIEW_GALLERY_MEDIA = [
 
 function OverviewGalleryCard({ item }: { item: typeof OVERVIEW_GALLERY_MEDIA[number] }) {
   const frameRef = useRef<HTMLIFrameElement>(null);
+  const imageRef = useRef<HTMLImageElement>(null);
   const enterFullscreen = async () => {
-    try { await frameRef.current?.requestFullscreen?.(); } catch { /* The embedded Drive player remains usable if fullscreen is restricted. */ }
+    const target = item.type === 'embed' ? frameRef.current : imageRef.current;
+    try { await target?.requestFullscreen?.(); } catch { /* The media remains available inline if fullscreen is restricted. */ }
   };
   return (
     <figure className="min-w-0 overflow-hidden rounded-sm border border-line bg-white">
       <div className="relative bg-black">
-        <iframe
-          ref={frameRef}
-          src={item.src}
-          title={item.title}
-          loading="lazy"
-          allow="autoplay; fullscreen"
-          allowFullScreen
-          referrerPolicy="strict-origin-when-cross-origin"
-          className="aspect-video w-full border-0"
-        />
+        {item.type === 'embed' ? (
+          <iframe
+            ref={frameRef}
+            src={item.src}
+            title={item.title}
+            loading="lazy"
+            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+            className="aspect-video w-full border-0"
+          />
+        ) : (
+          <img ref={imageRef} src={item.src} alt={item.title} loading="lazy" className="aspect-video w-full object-cover" />
+        )}
         <button type="button" onClick={enterFullscreen} className="absolute bottom-2 right-2 rounded bg-black/75 px-2 py-1 text-xs font-medium text-white hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-white" aria-label={'View ' + item.title + ' fullscreen'}>⛶ Fullscreen</button>
       </div>
       <figcaption className="px-3 py-2 text-xs font-medium text-ink">{item.title}</figcaption>
@@ -169,8 +175,18 @@ function OverviewGalleryCard({ item }: { item: typeof OVERVIEW_GALLERY_MEDIA[num
 
 function OverviewGallery() {
   const [activePage, setActivePage] = useState(0);
-  const pageCount = Math.ceil(OVERVIEW_GALLERY_MEDIA.length / 4);
-  const visible = OVERVIEW_GALLERY_MEDIA.slice(activePage * 4, activePage * 4 + 4);
+  const [isPhone, setIsPhone] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches);
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 639px)');
+    const update = () => setIsPhone(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+  const pageSize = isPhone ? 2 : 4;
+  const pageCount = Math.ceil(OVERVIEW_GALLERY_MEDIA.length / pageSize);
+  const visible = OVERVIEW_GALLERY_MEDIA.slice(activePage * pageSize, activePage * pageSize + pageSize);
+  useEffect(() => { setActivePage(0); }, [pageSize]);
   const move = (delta: number) => setActivePage((current) => (current + delta + pageCount) % pageCount);
   return (
     <section id="overview-gallery" className="section-pad border-t border-line" aria-labelledby="overview-gallery-heading">
@@ -178,8 +194,8 @@ function OverviewGallery() {
         <p className="eyebrow">PROPERTY MEDIA GALLERY</p>
         <h2 id="overview-gallery-heading" className="mt-3 text-2xl sm:text-3xl font-semibold text-ink">Watch the Property Development Journey.</h2>
         <p className="mt-3 max-w-3xl text-sm sm:text-base text-ink-soft">Follow the project from its early construction stages through to the finished development, then explore additional photographs of the property. Use the fullscreen control on any item to view it larger.</p>
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4">{visible.map((item) => <OverviewGalleryCard key={item.src} item={item} />)}</div>
-        <p className="mt-2 text-xs text-ink-mute">Google Drive hosts these media items. Playback and preview availability depend on the file's sharing permissions and Google's embedding limits.</p>
+        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-4">{visible.map((item) => <OverviewGalleryCard key={item.src} item={item} />)}</div>
+        <p className="mt-2 text-xs text-ink-mute">Most gallery previews are embedded from Google Drive; the 11th property photograph is served directly from this site. Embedded playback still depends on the file's sharing permissions and Google's player restrictions.</p>
         <div className="mt-5 flex items-center justify-between gap-4">
           <button type="button" className="btn-ghost" onClick={() => move(-1)} aria-label="Previous property media slide" disabled={pageCount < 2}>← Previous</button>
           <span className="text-xs text-ink-mute" aria-live="polite">Slide {activePage + 1} of {pageCount}</span>
@@ -230,12 +246,14 @@ export default function PropertyPage() {
   return (
     <main className="min-h-screen bg-ivory">
       {/* 1. HERO — GUIDED PROPERTY TOUR */}
-      <header id="property-tour" className="bg-ivory scroll-mt-24">
-        <div className="container-content section-pad hero-copy">
-          <p className="eyebrow">{S.HERO.eyebrow}</p>
-          <h1 className="mt-4 text-4xl sm:text-5xl text-ink max-w-3xl">{S.HERO.heading}</h1>
+      <header id="property-tour" className="relative isolate overflow-hidden bg-ink text-white scroll-mt-24">
+        <img src="/buyer%20page%20hero%20pic.jpeg" alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <div className="absolute inset-0 -z-10 bg-black/70" aria-hidden="true" />
+        <div className="container-content section-pad hero-copy relative z-10">
+          <p className="eyebrow text-white/85">{S.HERO.eyebrow}</p>
+          <h1 className="mt-4 text-4xl sm:text-5xl text-white max-w-3xl">{S.HERO.heading}</h1>
           {S.HERO.body.map((p, i) => (
-            <p key={i} className="mt-4 text-lg text-ink-soft leading-relaxed max-w-2xl font-medium">{p}</p>
+            <p key={i} className="mt-4 text-lg text-white/95 leading-relaxed max-w-2xl font-medium">{p}</p>
           ))}
           <div className="mt-8 flex flex-wrap gap-3">
             <button type="button" className="btn-primary" onClick={openModal}>{S.HERO.primaryCta}</button>
@@ -273,8 +291,8 @@ export default function PropertyPage() {
               <source src="/Property%20tour%20video.mp4" type="video/mp4" />
             </video>
           )}
-          <p className="mt-2 max-w-4xl text-xs text-ink-mute">Use the video player's fullscreen control to expand the property tour.</p>
-          <ul className="mt-8 max-w-2xl list-disc pl-5 text-ink-soft space-y-1">
+          <p className="mt-2 max-w-4xl text-xs text-white/80">Use the video player's fullscreen control to expand the property tour.</p>
+          <ul className="mt-8 max-w-2xl list-disc pl-5 text-white/90 space-y-1">
             {S.HERO.facts.map((f) => <li key={f}>{f}</li>)}
           </ul>
         </div>
@@ -322,7 +340,7 @@ export default function PropertyPage() {
         </div>
       </section>
 
-      {/* PROPERTY OVERVIEW GALLERY — four items per carousel slide, two columns at every viewport. */}
+      {/* PROPERTY OVERVIEW GALLERY — two full-width items per phone slide; four items in a two-column desktop slide. */}
       <OverviewGallery />
 
       {/* 4. PROPERTY EXPERIENCE & FEATURES */}
