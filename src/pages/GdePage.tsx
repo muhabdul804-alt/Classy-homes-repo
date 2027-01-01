@@ -69,9 +69,9 @@ export default function GdePage() {
         <div className="absolute inset-0 -z-10 bg-black/60" aria-hidden="true" />
         <div className="container-content section-pad max-w-3xl relative z-10"><section aria-labelledby="gde-introduction-heading">
         <p className="eyebrow">{GDE_INTRO.eyebrow}</p>
-        <h1 id="gde-introduction-heading" className="mt-4 text-4xl sm:text-5xl font-semibold text-ink">{GDE_INTRO.headline}</h1>
-        <p className="mt-6 text-lg text-ink-soft leading-relaxed">{GDE_INTRO.subheadline}</p>
-        <p className="mt-3 text-ink-soft">{GDE_INTRO.supportingText}</p>
+        <h1 id="gde-introduction-heading" className="mt-4 text-4xl sm:text-5xl font-semibold text-white">{GDE_INTRO.headline}</h1>
+        <p className="mt-6 text-lg text-white/90 leading-relaxed">{GDE_INTRO.subheadline}</p>
+        <p className="mt-3 text-white/90">{GDE_INTRO.supportingText}</p>
 
         </section></div>
       </div>
@@ -111,7 +111,7 @@ export default function GdePage() {
             {GDE_SKIP.label}
           </button>
         </div>
-      </section></div>
+      </div>
     </main>
   );
 }
