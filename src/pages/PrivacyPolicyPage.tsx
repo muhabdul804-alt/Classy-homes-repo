@@ -15,7 +15,6 @@ export default function PrivacyPolicyPage() {
     title: 'Privacy Policy',
     description: 'How Classy Homes collects, uses, stores, shares and protects personal information when you use our website or contact us.',
     path: '/privacy-policy',
-    noindex: true,
   });
   return <main className="min-h-screen bg-ivory">
     <section className="section-pad">
