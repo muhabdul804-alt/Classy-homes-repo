@@ -41,6 +41,7 @@ export const STAGE_2 = {
     'A Holiday or Second Home',
     'An Investment Property',
     'Corporate or Executive Accommodation',
+    'Looking to Lease a Property',
     "I'm Still Exploring",
     'Something Else',
   ],
@@ -62,6 +63,15 @@ export const STAGE_3 = {
     'Either Option',
     "I'd Like to Discuss the Options",
   ],
+  leasingOptions: [
+    'I am interested in leasing one unit.',
+    'My organisation is interested in leasing multiple units.',
+    'I would like to discuss the available leasing arrangements.',
+  ],
+  leasingAdditionalQuestion: {
+    label: 'What would you like the team to know about your leasing requirements?',
+    placeholder: 'Tell us your intended use, occupancy needs, preferred lease period and proposed offer.',
+  },
   additionalQuestion: {
     label: 'What would you particularly like to inspect or understand about the property?',
     placeholder: "Tell us about any features, spaces or details you'd like the team to pay attention to.",
