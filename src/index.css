@@ -34,7 +34,7 @@
            focus-visible:ring-offset-2 focus-visible:ring-brand-red disabled:opacity-50;
   }
   .btn-primary {
-    @apply btn bg-brand-red text-white hover:bg-brand-red-dark px-6 py-3;
+    @apply btn bg-brand-red-dark text-white hover:bg-brand-red-dark px-6 py-3;
   }
   .btn-whatsapp {
     @apply btn bg-brand-green text-white hover:bg-brand-green-dark px-6 py-3;
