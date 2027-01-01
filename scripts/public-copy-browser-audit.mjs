@@ -174,8 +174,9 @@ try{
       assert.equal(await buyerDialog.getAttribute('aria-modal'),'true');
       const buyerFocusables=buyerDialog.locator('button:not([disabled]),select:not([disabled]),input:not([disabled]),textarea:not([disabled]),a[href]');
       const buyerFocusCount=await buyerFocusables.count();assert.ok(buyerFocusCount>1);
-      await buyerFocusables.first().focus();await page.keyboard.press('Shift+Tab');
-      assert.equal(await page.evaluate(()=>document.activeElement?.textContent?.trim()),'Continue','Buyer Shift+Tab must wrap to the last control');
+      assert.equal(await buyerDialog.locator('[data-dialog-initial-focus]').evaluate(e=>e===document.activeElement),true,'Buyer dialog should initially focus its heading');
+      await page.keyboard.press('Shift+Tab');
+      assert.equal(await page.evaluate(()=>document.activeElement?.textContent?.trim()),'Continue','Buyer Shift+Tab from initial focus must wrap to the last control');
       await page.keyboard.press('Tab');assert.equal(await buyerFocusables.first().evaluate(e=>e===document.activeElement),true,'Buyer Tab must wrap to the first control');
       await page.keyboard.press('Escape');
       await buyerDialog.waitFor({state:'detached'});
