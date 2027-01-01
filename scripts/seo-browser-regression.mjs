@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const origin='https://classyhomes.classygroups.com';
 const base=process.env.SEO_BASE_URL??'http://127.0.0.1:4173';
 const routes=['/','/about','/services','/services/buyer-page','/services/seller-page','/contact','/contact/assessment','/contact/assessment/thank-you','/gde','/gde/de-rawlings','/thank-you','/services/buyer-page/thank-you','/privacy-policy','/terms-of-use'];
-const functional=new Set(['/contact/assessment','/contact/assessment/thank-you','/thank-you','/services/buyer-page/thank-you','/privacy-policy','/terms-of-use']);
+const functional=new Set(['/contact/assessment','/contact/assessment/thank-you','/thank-you','/services/buyer-page/thank-you']);
 const expected={
  '/':['Classy Homes | Real Estate Company in Port Harcourt','Discover Classy Homes, a real estate company in Port Harcourt offering property solutions for buying, selling, investment, development and management.'],
  '/about':['About Classy Homes | Our Story, Services & Property Experience','Discover Classy Homes, its real estate services, customer-first philosophy and approach to helping people find, develop, manage and invest in property.'],
@@ -29,7 +29,7 @@ try{
   const expectedImage = origin + (path === '/' ? '/Classy%20homes%20logo.jpeg' : '/buyer%20page%20hero%20pic.jpeg');
   assert.deepEqual(m.ogImage,[expectedImage]);
   assert.deepEqual(m.twitterImage,[expectedImage]);
-  assert.ok(m.robots[0].includes('noindex'),path);
+  if(functional.has(path)) assert.equal(m.robots[0],'noindex, nofollow',path); else assert.equal(m.robots[0],'index, follow',path);
   if(expected[path])assert.deepEqual([m.title,m.description[0]],expected[path]);
   if(functional.has(path))assert.deepEqual(m.ld,[],path+' functional/draft schema');
   else{
