@@ -13,12 +13,20 @@ Upload the existing assets using these names:
 - `homepage/homepage-hero-fallback.webp` — poster/fallback for the homepage video.
 - Optional: `brand/classy-homes-logo.webp` (the current page code does not require this asset; upload only if you want to use it in a future brand mark placement).
 - `homepage/de-rawlings-property-card.webp` — use the exterior photograph supplied in chat. The website reference is ready, but the actual photo has not yet been committed to this repository.
-- `properties/properties-hero.mp4`
-- `properties/properties-hero-fallback.webp`
+- The GDE hero reuses the De Rawlings property-tour media listed below; no separate GDE video or fallback image is required.
 - `de-rawlings/de-rawlings-tour.mp4`
 - `de-rawlings/de-rawlings-tour-poster.webp`
 - `buyer/buyer-hero.webp`
 - `seller/seller-hero.webp`
+
+## Shared GDE and De Rawlings hero media
+
+The GDE (`/gde`) and De Rawlings property page (`/gde/de-rawlings`) both use the same authentic property-tour video and poster/fallback image:
+
+- `de-rawlings/de-rawlings-tour.mp4`
+- `de-rawlings/de-rawlings-tour-poster.webp`
+
+The GDE uses the video as a muted, looping hero background with the poster as its fallback. The property page uses the same video in its controlled property-tour player. Upload these two files once; do not create duplicate GDE copies.
 
 ## De Rawlings overview gallery
 
@@ -82,6 +90,10 @@ No upload is required for the six neighbourhood category cards. They are now pop
 - Connectivity
 
 These are generic illustrative category images, not photographs or claims about the named nearby businesses. They can be replaced with locally relevant images later if desired.
+
+## Leasing section navigation
+
+The De Rawlings leasing section includes a third, text-style action labelled “View the property tour”. It returns visitors to the property hero/video at `#property-tour`.
 
 ## Upload approach
 
