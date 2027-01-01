@@ -1,7 +1,7 @@
 import { usePageMeta } from '@/lib/seo';
 
 export default function TermsOfUsePage() {
-  usePageMeta({title:'Terms of Use',description:'Terms governing access to and use of the Classy Homes website and its information and enquiry features.',path:'/terms-of-use',noindex:true});
+  usePageMeta({title:'Terms of Use',description:'Terms governing access to and use of the Classy Homes website and its information and enquiry features.',path:'/terms-of-use'});
   return <main className="min-h-screen bg-ivory"><section className="section-pad"><div className="container-content max-w-4xl">
     <p className="eyebrow">LEGAL INFORMATION</p><h1 className="mt-3 text-4xl font-semibold">Terms of Use</h1>
     <p className="mt-4 text-sm text-ink-mute">Last updated 29 December 2026</p>
