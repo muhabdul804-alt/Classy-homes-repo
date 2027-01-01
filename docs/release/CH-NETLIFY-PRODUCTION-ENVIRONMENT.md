@@ -35,6 +35,8 @@ Server-side Edge Function secrets:
 
 Frontend build variables:
 
+- VITE_SUPABASE_URL=https://kmknrjiybqvtagqxkywt.supabase.co
+- VITE_SUPABASE_ANON_KEY=<public anon key copied from the production Supabase API settings>
 - VITE_CONTACT_SUBMISSION_URL=https://kmknrjiybqvtagqxkywt.supabase.co/functions/v1/contact-assessment
 - VITE_CONTACT_TURNSTILE_SITE_KEY=<public Turnstile site key>
 
@@ -138,9 +140,10 @@ Do not use the Read Only token: the rate limiter needs to increment and expire c
 
 1. Open the Classy Homes Production project in Supabase.
 2. Go to **Project Settings → API Keys** (or the API settings page, depending on the dashboard layout).
-3. Find the server-side `service_role` secret key.
-4. Copy it directly into Netlify as `SUPABASE_SERVICE_ROLE_KEY`.
-5. Do not paste it into chat, commit it to GitHub, or place it in a browser-visible `VITE_` variable.
+3. Copy the public `anon` key into Netlify as `VITE_SUPABASE_ANON_KEY` (this key is designed for browser use and relies on RLS for protection).
+4. Find the server-side `service_role` secret key.
+5. Copy it directly into Netlify as `SUPABASE_SERVICE_ROLE_KEY`.
+6. Do not paste the service-role key into chat, commit it to GitHub, or place it in a browser-visible `VITE_` variable.
 
 The project URL is already known and is listed above; you do not need to find it again.
 
