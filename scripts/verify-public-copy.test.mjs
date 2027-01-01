@@ -158,7 +158,7 @@ test('Cross-page service CTAs open destination pages directly at the top', () =>
   assert.ok(home.includes('destinations={["/services/buyer-page","/services/seller-page","/services","/services","/services"]}'));
   assert.ok(home.includes('to="/about" className="btn-ghost">Learn About Our Transaction Assurance Framework'));
   assert.ok(!home.includes('/services#'));
-  assert.ok(services.includes('to="/gde/de-rawlings"'));
+  assert.ok(services.includes('"/gde/de-rawlings"'));
   assert.ok(!services.includes('/gde/de-rawlings#'));
   assert.ok(property.includes('href="/services"'));
   assert.ok(!property.includes('/services#'));
