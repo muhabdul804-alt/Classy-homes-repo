@@ -46,7 +46,7 @@ Different property needs require different solutions. Across those services, our
 
 **Heading:** Royal treatment should be experienced, not just promised.
 
-Our customer-experience direction is built around six principles: Recognised, Respected, Reassured, Relieved, Rewarded and Remembered. That means understanding individual priorities, taking people's time and resources seriously, communicating clearly, reducing avoidable friction and valuing the relationship beyond a single transaction.
+Our intended Royal Treatment customer-experience standard is built around six principles: Recognised, Respected, Reassured, Relieved, Rewarded and Remembered. That means understanding individual priorities, taking people's time and resources seriously, communicating clearly, reducing avoidable friction and valuing the relationship beyond a single transaction.
 
 **02 / RISK-AWARE DECISIONS**
 
