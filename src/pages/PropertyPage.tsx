@@ -90,7 +90,7 @@ function AccordionGroup({
         <AccordionItem
           key={item.title}
           headline={item.visibleHeadline}
-          image={groupKey === "features" ? `/media/features/${({ "Solar installation": "solar-installation", "Smart-home controls": "smart-home-controls", "Automated garage": "automated-garage", Kitchen: "kitchen", "Walk-in closets": "walk-in-closets", "Water treatment": "water-treatment", "Interior finishes": "interior-finishes", "Flexible living spaces": "flexible-living-spaces", "Furnishing options": "furnishing-options" } as Record<string, string>)[item.title]}.webp` : undefined}
+          image={groupKey === "features" ? ({ "Solar installation": "/solar-installation%20pic.png", "Automated garage": "/automated-garage.jpeg", Kitchen: "/kitchen%20pic%202.png", "Walk-in closets": "/walk-in-closets%20pic.png", "Water treatment": "/water-treatment%20pic.png", "Interior finishes": "/interior-finishes%20pic.png", "Flexible living spaces": "/flexible-living-spaces%20pic.png", "Furnishing options": "/furnishing-options%20pic.png" } as Record<string, string>)[item.title] : undefined}
           open={open.value === i}
           onToggle={() => {
             if (open.value === i) {
@@ -255,7 +255,7 @@ export default function PropertyPage() {
               controls
               playsInline
               preload="none"
-              poster="/media/de-rawlings/de-rawlings-tour-poster.webp"
+              poster="/property%20tour%20video%20thumbnail%20.png"
               aria-label={S.HERO.heading}
               onError={() => setTourUnavailable(true)}
               onPlay={() => {
@@ -271,7 +271,7 @@ export default function PropertyPage() {
                 }
               }}
             >
-              <source src="/media/de-rawlings/de-rawlings-tour.mp4" type="video/mp4" />
+              <source src="/Property%20tour%20video.mp4" type="video/mp4" />
             </video>
           )}
           <p className="mt-2 max-w-4xl text-xs text-ink-mute">Use the video player's fullscreen control to expand the property tour.</p>
