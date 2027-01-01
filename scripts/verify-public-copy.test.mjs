@@ -419,7 +419,7 @@ test('Services v0.4 editorial review preserves v0.3 baseline and all eleven serv
   assert.ok(services.includes('Object.entries(item.identity)'));
   assert.ok(services.includes('<h1 className="text-2xl sm:text-3xl font-semibold mt-3 mb-6">{item.q}</h1>'));
   for (const phrase of ['HOW WE WORK','OUR APPROACH','Risks and important checks','The outcome we\\'re working towards']) assert.ok(services.includes(phrase),phrase);
-  for (const phrase of ['Royal Treatment','RISK-AWARE DECISIONS','Transaction Assurance Framework','Expand discovery where justified','paid discovery']) assert.ok(services.includes(phrase),phrase);
+  for (const phrase of ['Customer Experience','Risk-Aware Decisions','Transaction Experience','Expand discovery where justified','agreed scope and costs']) assert.ok(services.includes(phrase),phrase);
   assert.ok(services.includes('data-page-version="COPY-SERVICES-001-v0.4-REVIEW"'));
   assert.ok(copy.includes('Version:** v0.3 — APPROVED'));
   assert.ok(copy.includes('Complete approved v0.3 baseline (verbatim)'));
