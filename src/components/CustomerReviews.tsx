@@ -1,9 +1,9 @@
 import { useState } from 'react';
 
 const reviews = [
-  { name: 'Alebiosu Abdul-malik', text: 'I love their service', image: '/media/reviews/home-review-01.webp' },
-  { name: 'badia fleur', text: "I was in the market looking for a home in Port harcout so I can have a place to stay anytime I'm there for work, I wasted a lot of time being anxious about the whole process because it was really a lot of paperwork and verifications in the process, ultimately I was going nowhere by myself so I decided to find help and asked a colleague living there already and she referred me to Classy Homes who helped me find what was right for me and was perfect for my budget, all in all the place is nice and I'm now enjoying it anytime I go to Port harcout for work or to simply relax and enjoy my new home. I really recommend them", image: '/media/reviews/home-review-02.webp' },
-  { name: 'Umar Usman Abubakar', text: "I had a great experience working with them, can't say that for others I've worked with though, so I'm glad I chose to work with them this time around.", image: '/media/reviews/home-review-03.webp' },
+  { name: 'Alebiosu Abdul-malik', text: 'I love their service', image: '/reviews-1.png' },
+  { name: 'badia fleur', text: "I was in the market looking for a home in Port harcout so I can have a place to stay anytime I'm there for work, I wasted a lot of time being anxious about the whole process because it was really a lot of paperwork and verifications in the process, ultimately I was going nowhere by myself so I decided to find help and asked a colleague living there already and she referred me to Classy Homes who helped me find what was right for me and was perfect for my budget, all in all the place is nice and I'm now enjoying it anytime I go to Port harcout for work or to simply relax and enjoy my new home. I really recommend them", image: '/reviews-2.png' },
+  { name: 'Umar Usman Abubakar', text: "I had a great experience working with them, can't say that for others I've worked with though, so I'm glad I chose to work with them this time around.", image: '/reviews-3(about%20page%20review).png' },
 ] as const;
 
 export const allReviews = 'https://www.google.com/maps/place/CLASSY+HOMES/data=!4m8!3m7!1s0x1069cde8e857480f:0x407b98d533d5580e!8m2!3d4.8485625!4d7.0515625!9m1!1b1!16s%2Fg%2F11_0j91dnt';
@@ -21,5 +21,5 @@ export function HomeReviews() {
 }
 
 export function AboutReview() {
-  return <div className="mt-6"><img src="/media/reviews/about-review.webp" alt="Customer review screenshot" loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none'; }} className="max-h-96 w-full object-contain object-left"/><a className="btn-ghost inline-block mt-4" href={aboutReview} target="_blank" rel="noopener noreferrer">Read This Review on Google</a></div>;
+  return <div className="mt-6"><img src="/reviews-3(about%20page%20review).png" alt="Customer review screenshot" loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none'; }} className="max-h-96 w-full object-contain object-left"/><a className="btn-ghost inline-block mt-4" href={aboutReview} target="_blank" rel="noopener noreferrer">Read This Review on Google</a></div>;
 }
