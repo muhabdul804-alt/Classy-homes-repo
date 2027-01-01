@@ -177,7 +177,7 @@ Implemented owner-authorised editorial consolidation across Home, About, Buyer, 
 - De Rawlings: property information now precedes buyer-fit filter; availability precedes purchase pricing; maintenance separated; conditional lease wording; duplicate FAQs removed; page version tagged v1.1 review.
 - GDE, Contact Assessment, Thank You and legal pages reviewed; GDE/form flow retained; legal copy not changed without counsel.
 
-Media implementation: guided-tour video now used as Homepage/GDE hero video; Buyer hero image now backgrounds De Rawlings hero; owner-committed gallery image used for item 11; mobile gallery uses two full-width items per slide and desktop retains four items per slide. The committed image is an exterior photograph and is not a solar-installation replacement.
+Media implementation correction (Pass 3): the owner-provided `public/overview-gallery #111.png` is the replacement image for the De Rawlings Smart Home **Solar installation** feature card, not gallery item 11. It is preserved under its original filename in `public/`; because the literal `#` filename did not decode reliably in the rendered browser audit, an identical URL-safe public alias `public/overview-gallery-111.png` was added and the feature card references that alias. The image was removed from the gallery list. The gallery remains responsive (two items per phone slide; four per desktop slide).
 
 Verification status: regression assertions added for media placement, responsive gallery card count/columns, page section order, CTA/links and Homepage hero computed button styles. CI and rendered browser results must be recorded against the final code head; production deployment SHA, live comparison and manual screen-reader checks remain open.
 
@@ -187,3 +187,38 @@ Verification status: regression assertions added for media placement, responsive
 - Buyer Thank You no longer promises an email booking link while email notification delivery and Calendly activation remain external verification items. It explains that the team will review the assessment and confirm the next step using the details supplied; the page explicitly does not confirm a booking.
 - Contact Assessment Thank You directs additional context to the confirmed WhatsApp/telephone options on Contact.
 - Generic 404 primary action now returns to Homepage, not the GDE property journey.
+
+
+Buyer booking correction (Pass 3): the user had already supplied separate Calendly links. The Buyer link `https://calendly.com/classy_homes/property-buyer-discovery-call` is now exposed as “Book Your Property Discovery Call” on the successful Buyer confirmation page and is the default URL used by the Buyer notification worker when `BUYER_CALENDLY_URL` is not set. The Seller link `https://calendly.com/classy_homes/property-seller-discovery-call` is exposed after a successful Seller Assessment. Email delivery still depends on the external Resend/worker secrets and activation; the links themselves are no longer missing from implementation.
+
+## Pass 3 — implementation reconciliation and verification evidence (1 January 2027)
+
+**Verified code head:** `8507f62ecb93f49289967f66a49e6e986ca0e023` on `implementation/remaining-website-pages`.
+
+### Corrective reconciliation completed
+- Corrected the De Rawlings media mapping: `public/overview-gallery #111.png` belongs in the Solar installation feature card, not as gallery photograph 11. Preserved the original filename and added identical URL-safe alias `public/overview-gallery-111.png` for reliable browser serving; the feature card references the alias.
+- Corrected the prior Buyer booking assumption. The user had already provided separate Buyer and Seller Calendly URLs. Buyer confirmation page now offers the Buyer Discovery Call booking link; the Buyer notification worker defaults to that supplied URL if `BUYER_CALENDLY_URL` is not set. Seller Assessment success now offers the separate Seller Discovery Call link.
+- Corrected Buyer source attribution validation to accept the actual `assessment_section` CTA emitted by the Buyer Assessment opener; this had otherwise been rejected by the submission endpoint.
+- Corrected browser regression expectations to match the six-section About structure after the Pass 2 consolidation, the current Contact metadata and the current page copy.
+- The public browser audit ignores only expected `ERR_ABORTED` media requests caused by route navigation; it still verifies local media URLs and posters return HTTP 200 and all local images decode.
+
+### Automated verification — all nine relevant workflows passed on the verified code head
+- Static Verification — passed: approved-copy regression suite, typecheck, lint and production build.
+- Website Quality — passed.
+- Buyer browser regression — passed.
+- Seller regression — passed.
+- Contact browser regression — passed, including privacy/consent/withdrawal checks, rendered public-copy audit and mocked Contact submission confirmation/retry test.
+- SEO rendered verification — passed.
+- Database migration verification — passed, including isolated local Supabase startup, migration chain application and rollback-only SQL regression suites.
+- Buyer submission endpoint tests — passed.
+- Contact notification tests — passed.
+
+**Rendered desktop/mobile audit:** 28 route/viewport combinations passed (14 public routes at 390px and 1280px). The audit checked rendered section order, heading counts, unique IDs, internal routes, links, popup form behaviour and validation, media references, image decoding, responsive layout, and axe WCAG 2.1 A/AA checks. Contact browser output explicitly reported: “Rendered public copy audit passed for 28 route/viewport combinations.”
+
+**Evidence artifacts:** GitHub Actions run `53189451403` produced `public-copy-rendered-audit` and `contact-browser-evidence` artifacts. Other workflow run IDs on this head: Static Verification `53189451324`; Website Quality `53189451289`; Buyer browser `53189451287`; Seller `53189451340`; SEO `53189451355`; migrations `53189451320`; Buyer endpoint `53189451293`; Contact notifications `53189451311`.
+
+### Verification boundaries still open
+- These browser checks ran against the CI-built local preview, not the deployed Netlify production site. No deployment was performed in this pass, so production deployment SHA and live-site comparison are not asserted.
+- The audit confirms local image decoding and local media source/poster availability. It does not certify playback of Google Drive embeds; those remain dependent on external file permissions, Google's player behaviour and visitor network.
+- Manual screen-reader verification remains a human QA step. Keyboard and popup interaction checks are included in the browser regressions, but they do not replace a manual screen-reader pass.
+- Email notification delivery still requires the external Resend credentials, worker secret, sender/recipient settings and production activation. The Buyer/Seller booking URLs are now correctly wired in the code.
