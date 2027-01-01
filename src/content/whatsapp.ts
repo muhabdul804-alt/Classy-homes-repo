@@ -49,6 +49,12 @@ export const WHATSAPP_MESSAGES: WhatsAppMessage[] = [
       'Hello Classy Homes, I\u2019m interested in learning more about your referral programme for De Rawlings Smart Home.\nCould you please explain how the referral arrangement works and what the requirements are?',
   },
   {
+    copyId: 'CH-COPY-1057-08',
+    context: 'Discuss Leasing De Rawlings',
+    message:
+      'Hello Classy Homes, I\\u2019m interested in leasing De Rawlings Smart Home rather than purchasing. I\\u2019d like to discuss my intended use, the number of units or occupants, my preferred lease period and the offer I have in mind. Please let me know how we can discuss the arrangements.',
+  },
+  {
     copyId: 'CH-COPY-1057-06',
     context: 'Inspection Request Follow-up — Thank-you Page',
     message:
