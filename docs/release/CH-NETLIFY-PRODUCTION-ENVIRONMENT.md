@@ -80,7 +80,7 @@ Important: the current Privacy Policy page still labels itself a working draft a
 
 ## Inspection submission
 
-The production Supabase Edge Function submit-lead has now been deployed and is ACTIVE. Its internal notification recipient was reconciled to classyroofing.co@gmail.com, the previously specified receiving inbox. It records notification rows as suppressed pending approved email bodies/provider activation; it does not send mail. The intended sender address inspection@classygroups.com is not activated as a sending identity in this step.
+The production Supabase Edge Function `submit-lead` is deployed and ACTIVE, but now requires the server-side secret `INSPECTION_INTERNAL_RECIPIENT` before it will accept submissions. The intended sender address is `inspection@classygroups.com`; the receiving inbox must be a separate owner-confirmed address. The earlier use of `classyroofing.co@gmail.com` was not verified as the form-recipient address and has been removed from the function. Do not substitute the footer/Google Analytics address. Add `INSPECTION_INTERNAL_RECIPIENT=<owner-confirmed receiving inbox>` in Supabase Edge Function Secrets once the owner supplies the exact address. The function continues to create suppressed notification records only; it does not send email while Resend is on hold.
 
 ## Resend — intentionally on hold
 
