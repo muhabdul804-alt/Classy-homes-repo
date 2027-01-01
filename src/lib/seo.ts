@@ -7,7 +7,7 @@
 import { useEffect } from 'react';
 
 const SITE_NAME = 'Classy Homes';
-export const PRODUCTION_ORIGIN = typeof window !== 'undefined' ? window.location.origin : 'https://classy-homes-repo.netlify.app';
+export const PRODUCTION_ORIGIN = 'https://classyhomes.classygroups.com';
 
 function setMeta(attr: 'name' | 'property', key: string, content: string): void {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
