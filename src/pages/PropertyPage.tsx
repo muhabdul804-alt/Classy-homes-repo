@@ -7,14 +7,12 @@ import { trackEvent, persistAttribution, trackContactHandoff } from '@/lib/track
 import { usePageMeta } from '@/lib/seo';
 import InspectionModal from '@/components/InspectionModal';
 
-// The De Rawlings property page — existing source sections plus the approved dedicated leasing section and overview gallery, with
-// verbatim copy and the approved accordion arrangements:
-// - Section 2: separate Classy Homes-fit and not-the-right-fit audiences in a two-card accordion.
-// - Section 3: standalone progressive-text read-more expansion.
-// - Section 4: image-led feature cards, single-open group.
-// - Section 5: single-open group + map directly beneath.
-// - Section 9: TWO independent single-open groups (Part A, Part B).
-// - Section 12: referral; Section 13: nested FAQ accordion (topic -> question).
+// De Rawlings property page — owner-directed visitor progression review, 1 January 2027.
+// Current sequence: hero, overview, gallery, features, location, configurations, availability,
+// purchase packages, ongoing maintenance, conditional leasing, investment, buyer fit,
+// transaction assurance, inspection, referral, FAQs and final conversion.
+// The overview uses progressive text expansion; features and location retain their accessible
+// accordion behaviour; the FAQ remains a nested topic -> question accordion.
 
 function usePageView() {
   const location = useLocation();
@@ -244,7 +242,7 @@ export default function PropertyPage() {
   };
 
   return (
-    <main className="min-h-screen bg-ivory">
+    <main className="min-h-screen bg-ivory" data-page-id="de-rawlings" data-page-version="COPY-DE-RAWLINGS-001-v1.1-REVIEW">
       {/* 1. HERO — GUIDED PROPERTY TOUR */}
       <header id="property-tour" className="relative isolate overflow-hidden bg-ink text-white scroll-mt-24">
         <img src="/buyer%20page%20hero%20pic.jpeg" alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover" />
