@@ -422,7 +422,22 @@ test('Homepage and Services implement discovery strategy and suitability checkpo
   assert.ok(process.includes('Assess Suitability'));
   assert.ok(process.includes('additional costs'));
   const serviceProcess = services.slice(services.indexOf('id="services-process"'),services.indexOf('FREQUENTLY ASKED QUESTIONS'));
-  for (const phrase of ['Discovery','Strategy Development','Suitability Assessment','Agree the Approach','paid discovery','additional costs']) assert.ok(serviceProcess.includes(phrase),phrase);
+  for (const phrase of ['Understand the requirement','Explore existing opportunities','Assess suitability and uncertainty','Expand discovery where justified','Agree the scope before proceeding','Proceed with the agreed service','paid discovery','additional costs']) assert.ok(serviceProcess.includes(phrase),phrase);
+});
+
+test('Services v0.3 extension preserves service-specific approach, risk and outcome copy', () => {
+  const services = readFileSync('src/pages/ServicesPage.tsx','utf8');
+  const extension = readFileSync('docs/services/COPY-SERVICES-001_v0.3_EXTENSION_DRAFT.md','utf8');
+  assert.equal((services.match(/"approach":/g)||[]).length,11,'All eleven service blocks must have a distinct approach');
+  assert.equal((services.match(/"risk":/g)||[]).length,11,'All eleven service blocks must have a distinct risk/check explanation');
+  assert.equal((services.match(/"outcome":/g)||[]).length,11,'All eleven service blocks must have a distinct intended outcome');
+  for (const phrase of ['WHY CLASSY HOMES','Risks and important checks','The outcome we\'re working towards']) assert.ok(services.includes(phrase),phrase);
+  for (const phrase of ['Royal Treatment','RISK-AWARE DECISIONS','Transaction Assurance Framework','Expand discovery where justified','paid discovery']) assert.ok(services.includes(phrase),phrase);
+  assert.ok(extension.includes('Version:** v0.3 — Extension Draft'));
+  assert.ok(extension.includes('DRAFT FOR OWNER REVIEW'));
+  assert.ok(extension.includes('Evidence and proof register'));
+  assert.ok(services.includes('A leasing arrangement is being considered for De Rawlings.'));
+  assert.ok(!services.includes('De Rawlings is available for lease'));
 });
 
 test('About distinguishes customer experience, risk management and transaction experience', () => {
