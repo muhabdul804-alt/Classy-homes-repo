@@ -74,6 +74,10 @@ try{
     await page.goto(base+path,{waitUntil:'domcontentloaded'});
     const main=page.locator('main');
     await main.waitFor({state:'visible',timeout:15000});
+    const responsive=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:window.innerWidth}));
+    assert.ok(responsive.width<=responsive.viewport+1,name+' horizontal overflow at '+viewport.width+'px');
+    const paddedSections=await main.locator('section.section-pad').evaluateAll(es=>es.map(e=>({id:e.id||'(unnamed)',top:parseFloat(getComputedStyle(e).paddingTop),bottom:parseFloat(getComputedStyle(e).paddingBottom)})));
+    for(const item of paddedSections)assert.ok(item.top>=16&&item.bottom>=16,name+' section spacing is too compressed: '+item.id);
     const consent=page.getByRole('button',{name:'Accept optional'});
     if(await consent.isVisible().catch(()=>false)) await consent.click();
     assert.equal(await main.locator('h1').count(),1,name+' must have exactly one h1');
@@ -163,16 +167,32 @@ try{
     }
     if(name==='buyer'){
       assert.equal(await page.getByRole('dialog').count(),0,'Buyer assessment must not be inline');
-      await page.getByRole('button',{name:'Start Your Buyer Assessment',exact:true}).first().click();
-      await page.getByRole('dialog',{name:'Buyer Assessment'}).waitFor();
+      const buyerOpener=page.getByRole('button',{name:'Start Your Buyer Assessment',exact:true}).first();
+      await buyerOpener.click();
+      const buyerDialog=page.getByRole('dialog',{name:'Buyer Assessment'});
+      await buyerDialog.waitFor();
+      assert.equal(await buyerDialog.getAttribute('aria-modal'),'true');
+      const buyerFocusables=buyerDialog.locator('button:not([disabled]),select:not([disabled]),input:not([disabled]),textarea:not([disabled]),a[href]');
+      const buyerFocusCount=await buyerFocusables.count();assert.ok(buyerFocusCount>1);
+      await buyerFocusables.first().focus();await page.keyboard.press('Shift+Tab');
+      assert.equal(await page.evaluate(()=>document.activeElement?.textContent?.trim()),'Continue','Buyer Shift+Tab must wrap to the last control');
+      await page.keyboard.press('Tab');assert.equal(await buyerFocusables.first().evaluate(e=>e===document.activeElement),true,'Buyer Tab must wrap to the first control');
       await page.keyboard.press('Escape');
-      await page.getByRole('dialog').waitFor({state:'detached'});
+      await buyerDialog.waitFor({state:'detached'});
+      assert.equal(await buyerOpener.evaluate(e=>e===document.activeElement),true,'Buyer focus must return to the opener');
     }
     if(name==='seller'){
       assert.equal(await page.getByRole('dialog').count(),0,'Seller assessment must not be inline');
-      await page.getByRole('button',{name:'Start Your Seller Assessment',exact:true}).first().click();
+      const sellerOpener=page.getByRole('button',{name:'Start Your Seller Assessment',exact:true}).first();
+      await sellerOpener.click();
       const sellerDialog=page.getByRole('dialog',{name:'Seller Assessment'});
       await sellerDialog.waitFor();
+      assert.equal(await sellerDialog.getAttribute('aria-modal'),'true');
+      const sellerFocusables=sellerDialog.locator('button:not([disabled]),select:not([disabled]),input:not([disabled]),textarea:not([disabled]),a[href]');
+      const sellerFocusCount=await sellerFocusables.count();assert.ok(sellerFocusCount>1);
+      await sellerFocusables.first().focus();await page.keyboard.press('Shift+Tab');
+      assert.equal(await page.evaluate(()=>document.activeElement?.textContent?.trim()),'Continue','Seller Shift+Tab must wrap to the last control');
+      await page.keyboard.press('Tab');assert.equal(await sellerFocusables.first().evaluate(e=>e===document.activeElement),true,'Seller Tab must wrap to the first control');
       await sellerDialog.getByRole('button',{name:'Continue'}).click();
       await sellerDialog.getByRole('alert').waitFor();
       await sellerDialog.getByLabel('Your relationship to the property').selectOption('Owner');
@@ -192,6 +212,7 @@ try{
       await sellerDialog.getByText('QA Seller').waitFor();
       await page.keyboard.press('Escape');
       await sellerDialog.waitFor({state:'detached'});
+      assert.equal(await sellerOpener.evaluate(e=>e===document.activeElement),true,'Seller focus must return to the opener');
     }
     if(name==='inspection-confirmation'){
       for(const p of thank.intro) await exact(main,p);
