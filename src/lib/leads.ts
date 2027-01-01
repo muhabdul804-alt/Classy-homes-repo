@@ -15,6 +15,7 @@ export interface LeadSubmission {
   fundingPosition: string | null;
   priceComfort: string | null;
   decisionRole: string | null;
+  leaseRequirements: string | null;
   preferredDate: string | null;
   preferredTime: string | null;
   attendeeCount: number | null;
