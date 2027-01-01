@@ -82,3 +82,7 @@
 a:not(.btn):not([class*="btn-"]) { color: #1d4f91; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:not(.btn):not([class*="btn-"]):hover { color: #123967; text-decoration-thickness: 2px; }
 a:not(.btn):not([class*="btn-"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* Hero text links sit over dark photographic overlays, so use a high-contrast gold treatment there. */
+.hero-copy a:not(.btn):not([class*="btn-"]) { color: #f6d46b; }
+.hero-copy a:not(.btn):not([class*="btn-"]):hover { color: #ffe6a3; }
