@@ -69,7 +69,7 @@ const report=[];
 try{
  for(const viewport of [{width:390,height:844},{width:1280,height:800}]){
   const page=await browser.newPage({viewport});
-  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push('console: '+m.text())});page.on('requestfailed',req=>{if(new URL(req.url()).origin===base)errors.push('request failed: '+req.url())});
+  const errors=[];const externalFailures=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'&&!m.text().includes('Failed to load resource: net::ERR_NAME_NOT_RESOLVED'))errors.push('console: '+m.text())});page.on('requestfailed',req=>{if(new URL(req.url()).origin===base)errors.push('request failed: '+req.url());else externalFailures.push(req.url()+' — '+(req.failure()?.errorText||'request failed'))});
   for(const [name,path,h1] of routes){
     await page.goto(base+path,{waitUntil:'domcontentloaded'});
     const main=page.locator('main');
@@ -242,7 +242,7 @@ try{
     assert.deepEqual(heroContrast,[],name+' white hero copy must have a dark overlay');
     assert.deepEqual(axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),[],name+' accessibility violations');
     assert.deepEqual(errors,[],name+' page errors');
-    report.push({name,path,viewport:viewport.width,headings:await main.locator('h1,h2').allTextContents(),links:links.length,details:await main.locator('details').count()});
+    report.push({name,path,viewport:viewport.width,headings:await main.locator('h1,h2').allTextContents(),links:links.length,details:await main.locator('details').count(),externalFailures});
   }
   await page.close();
  }
