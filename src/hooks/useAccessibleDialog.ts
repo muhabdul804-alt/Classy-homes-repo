@@ -49,7 +49,7 @@ export function useAccessibleDialog(open: boolean, selector: string, onClose: ()
     return () => {
       document.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = previousOverflow;
-      if (returnFocus?.isConnected) returnFocus.focus();
+      if (returnFocus?.isConnected) requestAnimationFrame(() => { if (returnFocus.isConnected) returnFocus.focus(); });
     };
   }, [open, selector]);
 }
