@@ -995,3 +995,32 @@ The next activity is not a restart of route, CTA, page ownership or completed so
 **Disposition:** Not adopted as an operating standard. CH-OPS-001 v0.1 is a proposed review draft and contains nineteen questions for Perry / management; its filename suffix does not constitute adoption. No completed management decision record was located. Paid discovery remains conditional, non-automatic and outside standard service promises. No fees, refund terms, company-funded expenditure, authority limits, staffing/capacity, response standards, geographic coverage or partner commitments may be claimed until Perry / management determines and documents them. The v0.3 copy includes the open decision schedule and current public-claim boundaries. WCD-007 remains conditional/open.
 
 **Code evidence:** Services identity filter and H1 implementation in `src/pages/ServicesPage.tsx`; Buyer/Seller link and action styling in `src/pages/BuyerPage.tsx`, `src/pages/SellerPage.tsx`, and `src/index.css`. Approved copy source: `docs/services/COPY-SERVICES-001_v0.3_APPROVED.md`.
+
+
+## 13. Public-page journey and copy consolidation — 1 January 2027
+
+**Decision owner:** Website owner. **Status:** Owner-authorised editorial review implemented on the working branch; final copy approval and production release remain open.
+
+### Cross-page rules
+- The three identity thresholds are Solution, Convenience and Experience. Each page expresses them in the language and decision context of its audience; avoid repeating the same generic explanation across every page.
+- Each section should serve one clear purpose and lead naturally to the next. Remove repeated explanations and CTAs that do not add a new decision.
+- The About page is the canonical detailed explanation of the Classy Homes identity, Royal Treatment and Transaction Assurance Framework. Other pages should use concise, audience-specific summaries and link to the fuller explanation where appropriate.
+- The Home page is a routing page: goal-led journeys, a featured property, brand differentiators, suitability, a short process, proof, founder context and final conversion. The old empty trust section and repeated service/risk/experience sections are removed.
+- Buyer and Seller pages retain distinct qualification journeys and popup assessments; their repeated decision/risk content is consolidated.
+- Contact provides direct contact channels and one structured enquiry path; do not repeat the same generic invitation across multiple sections.
+
+### Page-specific dispositions
+- **Home:** merged goal/service duplication, removed empty trust and duplicate risk/experience blocks, shortened the process to three steps, and summarised rather than repeating the six Royal Treatment principles.
+- **About:** company overview now leads; Group/founder context follows; general philosophy merged into Royal Treatment; duplicate risk-management block removed; CTAs aligned to company/contact intent.
+- **Buyer:** decision criteria and risk questions consolidated; current property opportunities moved earlier; buying process reduced to six steps; Royal Treatment summarised for buyers.
+- **Seller:** selling decision, authority and risk copy consolidated; process reduced to five stages; Seller experience copy shortened without asserting unadopted operating standards.
+- **Contact:** direct WhatsApp, phone and email channels, office details, next steps and five focused FAQs; redundant final CTA removed.
+- **Services:** v0.3 remains the approved copy baseline. v0.4 editorial review draft preserves v0.3 verbatim and proposes a shorter global differentiator/process; v0.4 is not approved yet.
+- **De Rawlings:** buyer fit moved after property information and investment; availability moved before purchase pricing; maintenance separated from purchase packages; leasing remains conditional; duplicate FAQs removed.
+- **GDE, assessment/Thank You and legal pages:** approved GDE flow and form/confirmation journeys retained; legal copy not rewritten without counsel.
+
+### Media decisions
+- Homepage and GDE hero use the De Rawlings guided tour video, autoplay muted/loop/inline with poster fallback.
+- De Rawlings hero uses the Buyer page hero image.
+- Phone gallery shows two items per slide in a single-column/two-row layout; desktop retains four items in two columns.
+- Owner-committed overview-gallery #111.png is an exterior property image. Its commit description directs replacing gallery item 11; it is used there, not as the solar installation feature image. A solar-specific replacement image remains outstanding.
