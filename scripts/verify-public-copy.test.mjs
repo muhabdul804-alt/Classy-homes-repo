@@ -403,7 +403,7 @@ test('Homepage and Services present complementary high-level and detailed proces
   const process = home.slice(home.indexOf('id="home_process"'),home.indexOf('id="home_reviews"'));
   for(const phrase of ['Tell Us What You Need','Review the Options','Agree the Next Step','applicable costs']) assert.ok(process.includes(phrase),phrase);
   const serviceProcess = services.slice(services.indexOf('id="services-process"'),services.indexOf('FREQUENTLY ASKED QUESTIONS'));
-  for (const phrase of ['Understand the requirement','Explore existing opportunities','Assess suitability and uncertainty','Expand discovery where justified','Agree the scope before proceeding','Proceed with the agreed service','paid discovery','agreed scope and costs']) assert.ok(serviceProcess.includes(phrase),phrase);
+  for (const phrase of ['Understand the requirement','Explore existing opportunities','Assess suitability and uncertainty','Expand discovery where justified','Agree the scope before proceeding','Proceed with the agreed service','Additional discovery, advertising','agreed scope and costs']) assert.ok(serviceProcess.includes(phrase),phrase);
 });
 test('Property media is assigned to the correct feature, hero and responsive gallery placements', () => {
   const home = readFileSync('src/pages/HomePage.tsx','utf8');
@@ -481,7 +481,7 @@ test('Services v0.4 editorial review preserves v0.3 baseline and all eleven serv
   assert.equal((services.match(/"identity":/g)||[]).length,11,'All eleven services must have distinct Solution/Convenience/Experience filters');
   assert.ok(services.includes('Object.entries(item.identity)'));
   assert.ok(services.includes('<h1 className="text-2xl sm:text-3xl font-semibold mt-3 mb-6">{item.q}</h1>'));
-  for (const phrase of ['HOW WE WORK','OUR PROCESS','Risks and important checks',"The outcome we're working towards"]) assert.ok(services.includes(phrase),phrase);
+  for (const phrase of ['HOW WE WORK','OUR PROCESS','We surface important questions','We carry out the agreed work']) assert.ok(services.includes(phrase),phrase);
   for (const phrase of ['Customer Experience','Risk-Aware Decisions','Transaction Experience','Expand discovery where justified','agreed scope and costs']) assert.ok(services.includes(phrase),phrase);
   assert.ok(services.includes('data-page-version="COPY-SERVICES-001-v0.4-REVIEW"'));
   assert.ok(copy.includes('Version:** v0.3 — APPROVED'));
