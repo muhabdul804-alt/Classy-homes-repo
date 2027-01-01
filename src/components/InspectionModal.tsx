@@ -141,6 +141,7 @@ export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; 
     <div className="fixed inset-0 z-50 bg-ink/50 flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
       <div ref={scrollRef} className="bg-white w-full sm:max-w-xl rounded-t-sm sm:rounded-sm max-h-[92vh] overflow-y-auto">
         <div className="p-6">
+          {previewReadOnly && <p role="status" className="mb-4 rounded-sm border border-line bg-ivory p-3 text-sm text-ink">Review preview — submissions are disabled. You can inspect the form, but no enquiry will be sent.</p>}
           <button type="button" aria-label="Close inspection request" className="float-right text-ink" onClick={onClose}>×</button>
           {phase === 'intro' && (
             <>
