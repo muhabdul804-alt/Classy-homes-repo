@@ -29,6 +29,7 @@ const EMPTY: FormState = {
 };
 
 type Phase = 'intro' | 'stage' | 'submitting' | 'done' | 'error';
+const previewReadOnly = import.meta.env.VITE_DEPLOY_PREVIEW_READ_ONLY === 'true';
 
 export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const [phase, setPhase] = useState<Phase>('intro');
@@ -61,6 +62,7 @@ export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; 
   const validPhone = (v: string) => /^[+0-9][0-9\s\-()]{6,}$/.test(v);
 
   const continueStage = async () => {
+    if (previewReadOnly && stage === 5) return;
     if (submitting) return;
     setError(null);
     if (stage === 1) {
@@ -268,6 +270,7 @@ export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; 
                 <>
                   <h2 className="text-2xl font-semibold text-ink">{STAGE_5.heading}</h2>
                   <p className="mt-2 text-ink-soft">{STAGE_5.supportingText}</p>
+                  {previewReadOnly && <p role="status" className="mt-3 rounded-sm border border-line bg-ivory p-3 text-sm text-ink">Review preview — submissions are disabled. You can review the form, but no enquiry will be sent.</p>}
                   <div className="mt-5 grid gap-4">
                     <label>
                       <span className="field-label">{STAGE_5.fields.preferredDate.label}</span>
@@ -315,8 +318,8 @@ export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; 
                     {FORM_NAV.back}
                   </button>
                 )}
-                <button type="button" className="btn-primary flex-1" disabled={submitting} onClick={continueStage}>
-                  {stage === 5 ? FORM_NAV.submit : FORM_NAV.continue}
+                <button type="button" className="btn-primary flex-1" disabled={submitting || (previewReadOnly && stage === 5)} onClick={continueStage}>
+                  {previewReadOnly && stage === 5 ? 'Review preview — submissions disabled' : stage === 5 ? FORM_NAV.submit : FORM_NAV.continue}
                 </button>
               </div>
             </>
