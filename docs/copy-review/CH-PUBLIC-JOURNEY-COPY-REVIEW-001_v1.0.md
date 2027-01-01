@@ -88,7 +88,7 @@ The thresholds are not interchangeable labels. Their language remains specific t
 
 **Implemented:**
 - Consolidated the repeated enquiry handoffs into one clear route.
-- Added direct WhatsApp, telephone and email actions using the previously confirmed contact details.
+- Added direct WhatsApp and telephone actions plus a structured enquiry-form route. The form sender address is not presented as a public contact email.
 - Kept the assessment as the structured enquiry path.
 - Kept office address and visiting hours in one location.
 - Reduced the FAQ set to five questions that answer actual contact uncertainty.
