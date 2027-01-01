@@ -160,7 +160,7 @@ export interface TrackEventInput {
   situationId?: string;
   previousSituationId?: string;
   navigationSource?: string;
-  journeyType?: 'de_rawlings_buyer' | null;
+  journeyType?: 'de_rawlings_buyer' | 'de_rawlings_leasing' | null;
 }
 
 function safeNavigationSource(value?: string): string | null {
@@ -209,10 +209,10 @@ function cancelPendingContactHandoffs(): void {
 }
 
 /** A click is intent only. A confirmed event means five seconds continuously hidden. */
-export function trackContactHandoff(channel: 'whatsapp' | 'phone', situationId?: string, propertyJourney = false): () => void {
+export function trackContactHandoff(channel: 'whatsapp' | 'phone', situationId?: string, propertyJourney: boolean | 'de_rawlings_leasing' = false): () => void {
   pendingContactHandoffs.get(channel)?.();
   const prefix = channel === 'whatsapp' ? 'whatsapp' : 'phone';
-  const options = { situationId, journeyType: propertyJourney ? 'de_rawlings_buyer' as const : null };
+  const options = { situationId, journeyType: propertyJourney === 'de_rawlings_leasing' ? 'de_rawlings_leasing' as const : propertyJourney ? 'de_rawlings_buyer' as const : null };
   void trackEvent({eventName: `${prefix}_handoff_clicked`, ...options});
   let timer: ReturnType<typeof setTimeout> | undefined;
   let finished = false;
