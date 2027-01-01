@@ -404,7 +404,7 @@ test('Preserved cross-page suitability and risk decisions are implemented', () =
   assert.ok(!filter.includes('For the family building its next chapter'));
   assert.ok(filter.includes('ownership, documentation, total costs'));
   const [identity] = loadTs('src/content/property.ts', ['BUYER_IDENTITY']);
-  assert.deepEqual(Array.from(identity.cards, card => card.title), ['Solution','Convenience','Experience']);
+  assert.deepEqual(Array.from(identity.cards, card => card.title), ['You may be a Classy Homes person if…','Our approach may not be right for you if…']);
   const page = readFileSync('src/pages/PropertyPage.tsx','utf8');
   assert.ok(page.includes('items={S.BUYER_IDENTITY.cards}'));
   const sections = ['HERO','BUYER_IDENTITY','OVERVIEW','FEATURES','LOCATION','CONFIGURATIONS','PRICING','INVESTMENT','WHY_CLASSY_HOMES','INSPECTION_SECTION','AVAILABILITY','REFERRAL','FINAL_CONVERSION'];
