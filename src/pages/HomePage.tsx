@@ -105,7 +105,7 @@ export default function HomePage() {
           <p className="mt-3 text-ink-soft"><strong>Experience —</strong> You prioritise minimal interaction, the lowest immediate cost or speed over communication, guidance and a more considered transaction experience.</p>
           <p className="mt-3 text-ink-soft">Neither preference makes someone a better or worse customer. The important thing is choosing an approach that genuinely fits what you want.</p>
         </article>
-      </div>>
+      </div>
     </div></section>
     <section id="home_risk" className={section}><div className={wrap}>
       <p className="eyebrow">A MORE CONSIDERED PROPERTY EXPERIENCE</p>
