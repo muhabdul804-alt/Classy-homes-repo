@@ -242,7 +242,7 @@ export default function PropertyPage() {
   };
 
   return (
-    <main className="min-h-screen bg-ivory" data-page-id="de-rawlings" data-page-version="COPY-DE-RAWLINGS-001-v1.1-REVIEW">
+    <main className="min-h-screen bg-ivory" data-page-id="de-rawlings" data-page-version="COPY-DE-RAWLINGS-001-v1.2-EDITORIAL-REVIEW">
       {/* 1. HERO — GUIDED PROPERTY TOUR */}
       <header id="property-tour" className="relative isolate overflow-hidden bg-ink text-white scroll-mt-24">
         <img src="/buyer%20page%20hero%20pic.jpeg" alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover" />
