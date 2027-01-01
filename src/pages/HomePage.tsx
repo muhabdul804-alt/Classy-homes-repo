@@ -60,7 +60,10 @@ export default function HomePage() {
   usePageMeta({ title: 'Classy Homes | Real Estate Company in Port Harcourt', description: 'Discover Classy Homes, a real estate company in Port Harcourt offering property solutions for buying, selling, investment, development and management.', exactTitle: true, path: '/' });
   return <main className="min-h-screen bg-ivory" data-page-id="homepage" data-page-version="COPY-HOME-001-v1.2">
     <section id="home_hero" className={`${section} relative isolate overflow-hidden`}>
-      <img src="/homepage%20hero%20fall%20back%20pic.jpeg" alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+      <img src="/homepage%20hero%20fall%20back%20pic.jpeg" alt="" aria-hidden="true" className="absolute inset-0 -z-30 h-full w-full object-cover" />
+      <video autoPlay muted loop playsInline preload="metadata" poster="/property%20tour%20video%20thumbnail%20.png" aria-hidden="true" tabIndex={-1} className="absolute inset-0 -z-20 h-full w-full object-cover">
+        <source src="/Property%20tour%20video.mp4" type="video/mp4" />
+      </video>
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/75 to-black/45" aria-hidden="true" />
       <div className={`${wrap} relative z-10 text-white hero-copy`}>
         <style>{`#home_hero .eyebrow,#home_hero .text-ink-soft{color:rgba(255,255,255,.88)} #home_hero .btn-ghost{color:white;background:transparent;border-color:rgba(255,255,255,.7)}`}</style>
