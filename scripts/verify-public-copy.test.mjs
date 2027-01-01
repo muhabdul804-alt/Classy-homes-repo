@@ -399,16 +399,25 @@ test('Homepage and Services present complementary high-level and detailed proces
   const serviceProcess = services.slice(services.indexOf('id="services-process"'),services.indexOf('FREQUENTLY ASKED QUESTIONS'));
   for (const phrase of ['Understand the requirement','Explore existing opportunities','Assess suitability and uncertainty','Expand discovery where justified','Agree the scope before proceeding','Proceed with the agreed service','paid discovery','agreed scope and costs']) assert.ok(serviceProcess.includes(phrase),phrase);
 });
-test('Committed property media is used in the requested hero and gallery placements', () => {
+test('Property media is assigned to the correct feature, hero and responsive gallery placements', () => {
   const home = readFileSync('src/pages/HomePage.tsx','utf8');
   const gde = readFileSync('src/pages/GdePage.tsx','utf8');
   const property = readFileSync('src/pages/PropertyPage.tsx','utf8');
   assert.ok(home.includes('<source src="/Property%20tour%20video.mp4" type="video/mp4" />'));
   assert.ok(gde.includes('<source src="/Property%20tour%20video.mp4" type="video/mp4" />'));
+  for (const page of [home, gde]) {
+    assert.ok(page.includes('autoPlay muted loop playsInline preload="metadata"'));
+    assert.ok(page.includes('poster="/property%20tour%20video%20thumbnail%20.png"'));
+  }
+  assert.ok(home.includes('src="/homepage%20hero%20fall%20back%20pic.jpeg"'));
+  assert.ok(gde.includes('src="/property%20tour%20video%20thumbnail%20.png"'));
   assert.ok(property.includes('src="/buyer%20page%20hero%20pic.jpeg"'));
+  assert.ok(property.includes('"Solar installation": "/solar-installation%20pic.png"'));
   assert.ok(property.includes("src: '/overview-gallery%20%23111.png', type: 'image', title: 'Property photograph · 11'"));
   assert.ok(property.includes("const pageSize = isPhone ? 2 : 4;"));
   assert.ok(property.includes('grid-cols-1 gap-4 sm:grid-cols-2'));
+  assert.ok(property.includes('loading="lazy"'));
+  assert.ok(property.includes('aspect-video w-full'));
   assert.ok(property.includes("item.type === 'embed' ?"));
   assert.ok(property.includes('allow="autoplay; encrypted-media; picture-in-picture; fullscreen"'));
   assert.ok(!property.includes('four items per carousel slide, two columns at every viewport'));
