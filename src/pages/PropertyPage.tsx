@@ -46,7 +46,7 @@ function AccordionItem({
 }) {
   return (
     <div className="bg-white border border-line rounded-sm overflow-hidden">
-      {image && <img src={image} alt="" aria-hidden="true" loading="lazy" className="h-44 w-full object-cover" />}
+      {image && <img src={image} alt="" aria-hidden="true" loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} className="h-44 w-full object-cover" />}
       <button type="button" aria-expanded={open} onClick={onToggle}
         className="w-full text-left px-5 py-4 font-semibold text-ink hover:bg-ivory/60 transition-colors">
         {headline}
@@ -357,7 +357,7 @@ export default function PropertyPage() {
           <div className="mt-8 max-w-4xl grid gap-4 sm:grid-cols-2">
             {AMENITIES.map((category) => (
               <div key={category.category} className="border border-line rounded-sm overflow-hidden bg-white">
-                <img src={category.image} alt="" aria-hidden="true" loading="lazy" className="h-40 w-full object-cover" />
+                <img src={category.image} alt="" aria-hidden="true" loading="lazy" onError={(event) => { event.currentTarget.style.display = "none"; }} className="h-40 w-full object-cover" />
                 <div className="p-4"><p className="font-semibold text-ink">{category.category}</p>
                 <ul className="mt-2 list-disc pl-5 text-ink-soft text-[15px] space-y-0.5">
                   {category.items.map((item) => <li key={item}>{item}</li>)}
