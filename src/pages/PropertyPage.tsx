@@ -288,8 +288,18 @@ export default function PropertyPage() {
           <div className="mt-8 max-w-4xl">
             <h3 className="text-2xl font-semibold text-ink">{S.LOCATION.mapHeading}</h3>
             <p className="mt-2 text-ink-soft">{S.LOCATION.mapSupportingText}</p>
-            <div className="mt-4 h-64 bg-brand-blue/5 border border-line rounded-sm flex items-center justify-center text-ink-mute text-sm">
-              Map pin pending verification — coordinates not yet supplied.
+            <div className="mt-4 overflow-hidden rounded-sm border border-line bg-white">
+              <iframe
+                title="Map showing the De Rawlings property location at R2VX+886, Port Harcourt"
+                src="https://www.google.com/maps?q=R2VX%2B886%20Port%20Harcourt&output=embed"
+                className="h-72 w-full border-0"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+              <div className="border-t border-line px-4 py-3 text-sm">
+                <a className="underline underline-offset-4" href="https://www.google.com/maps/search/?api=1&query=R2VX%2B886%20Port%20Harcourt" target="_blank" rel="noreferrer">Open property location in Google Maps</a>
+              </div>
             </div>
           </div>
           <div className="mt-8 max-w-4xl grid gap-4 sm:grid-cols-2">
