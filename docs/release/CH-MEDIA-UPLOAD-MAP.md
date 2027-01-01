@@ -9,6 +9,8 @@ Place files under `public/media/`. The paths below are the exact public paths re
 
 Upload the existing assets using these names:
 
+- `homepage/homepage-hero.mp4` — muted looping homepage background video.
+- `homepage/homepage-hero-fallback.webp` — poster/fallback for the homepage video.
 - `brand/classy-homes-logo.webp`
 - `homepage/de-rawlings-property-card.webp` — use the exterior photograph supplied in chat. The website reference is ready, but the actual photo has not yet been committed to this repository.
 - `properties/properties-hero.mp4`
