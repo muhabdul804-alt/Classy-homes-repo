@@ -34,7 +34,6 @@ export interface PageMeta {
   description: string;
   path: string;
   /** When true the route stays out of search engines (thank-you, admin). */
-  noindex: boolean;
   /** Optional page-specific JSON-LD; public pages otherwise receive neutral WebPage data. */
   structuredData?: Record<string, unknown>;
   exactTitle?: boolean;
@@ -86,7 +85,7 @@ export function usePageMeta(meta: PageMeta): void {
       script.textContent = JSON.stringify(schema);
       document.head.appendChild(script);
     }
-  }, [meta.title, meta.description, meta.path, meta.noindex, meta.structuredData, meta.exactTitle, meta.canonicalOrigin, meta.socialImage]);
+  }, [meta.title, meta.description, meta.path, meta.structuredData, meta.exactTitle, meta.canonicalOrigin, meta.socialImage]);
 }
 
 // Neutral site-level structured data: organisation identity only. Property
