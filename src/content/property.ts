@@ -78,7 +78,7 @@ export const OVERVIEW = {
   ],
   readMoreControl: 'Continue exploring the De Rawlings story',
   expandable: [
-    'The development\'s smart-control installations and solar provision add another dimension to the residential experience. Its interior features, kitchen arrangements, storage spaces and other fittings contribute to how the property can be used and enjoyed.',
+    'The development\'s smart-home controls, solar lighting arrangement, generator backup and water-treatment installations form part of the way each home is used and maintained.',
     'The external works are complete. In four units, selected interior finishing has been intentionally left open so a buyer can choose preferred designs and colours. The agreed interior finishing is scheduled to be completed within three months of the purchase arrangement.',
     'De Rawlings is not a decision to make from photographs alone. Explore the property, ask questions, examine the installations and have the relevant documentation independently reviewed before committing to a purchase.',
   ],
@@ -97,26 +97,21 @@ export const FEATURES = {
       title: 'Solar installation',
       visibleHeadline: "Have solar power as part of your home's energy provision.",
       expandable: [
-        'Each of the six units has a solar installation, providing an additional source of electricity for the home.',
-        'For a household, having solar provision as part of the property\'s energy arrangement can offer another layer of convenience and reduce dependence on a single source of electricity.',
-        'During your inspection, ask the team to explain the system installed in the particular unit you\'re considering, including its capacity, battery storage, supported loads, backup arrangements and operating limitations.',
+        'Solar power supports the lighting points in the home. A generator provides backup when the public electricity supply goes off.',
       ],
     },
     {
       title: 'Smart-home controls',
       visibleHeadline: 'Bring selected home functions within easier reach.',
       expandable: [
-        'De Rawlings includes smart-control installations designed to make selected home functions easier to manage.',
-        'The property information supplied also identifies Alexa-enabled functionality. During your inspection, you can explore the controls available in the unit, understand which functions are automated or voice-enabled and see how the installations work in practice.',
+        'The smart-home arrangement includes controls for the lights, sitting-room curtains, television and water heater. The Alexa system forms part of the home automation setup.',
       ],
     },
     {
       title: 'Automated garage',
       visibleHeadline: 'Make arriving home a more convenient experience.',
       expandable: [
-        'The development includes an automated garage feature, adding convenience to the experience of accessing and securing your parking space.',
-        'Rather than treating the garage as an afterthought, this feature forms part of the property\'s overall residential arrangement.',
-        'Explore its operation during your inspection and ask the team about the controls and access arrangements.',
+        'An automated front-end garage is available as an option for units that have a front garage. The back-end manual garage is already installed for all units.',
       ],
     },
     {
@@ -156,8 +151,7 @@ export const FEATURES = {
       visibleHeadline: 'Make room for the way you want to live.',
       expandable: [
         'Different households use their homes differently. A space that one family uses for entertainment may be more valuable to another as a private office, study or library.',
-        'The development has been presented with options for selected spaces to serve alternative purposes, including a cinema, office or library.',
-        'Discuss the configurations available for the particular unit you\'re considering. Any alternative layout or finishing arrangement should be confirmed before it forms part of your purchase agreement.',
+        'The selected space can be configured for one purpose only: a cinema, an office or a library. Buyers choose one of these three arrangements for the unit they are purchasing, and the selected option is recorded as part of the purchase arrangement.',
       ],
     },
     {
@@ -474,7 +468,7 @@ export const FAQ_SECTION = {
         },
         {
           q: 'Does every unit have solar power?',
-          a: 'The property manager has confirmed that solar installations are provided across all units. Ask the team to explain the capacity, battery storage, supported loads and operating arrangements for the particular unit you\'re considering.',
+          a: 'Solar power supports the lighting points in the home, and a generator provides backup when the public electricity supply goes off.',
         },
         {
           q: 'Can I choose how some spaces are configured?',
@@ -533,7 +527,7 @@ export const FAQ_SECTION = {
       faqs: [
         {
           q: 'Are the units completed?',
-          a: 'Completion status should be confirmed for the specific unit you\'re considering. Ask the team to explain its present condition, any outstanding finishing work and the agreed completion obligations before purchase.',
+          a: 'The external works across the development are complete. Two units are fully completed internally. In the remaining four, the interior finishing has been intentionally left open so buyers can choose their preferred designs and colours. The agreed interior finishing is scheduled to be completed within three months of the purchase arrangement.',
         },
         {
           q: 'Can I agree on finishing options before purchase?',
