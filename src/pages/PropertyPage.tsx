@@ -120,6 +120,51 @@ function useSingleOpen() {
   };
 }
 
+const DEVELOPMENT_STORY_CLIPS = [
+  { title: 'Development story · 01', src: '/media/de-rawlings/development-story-01.mp4' },
+  { title: 'Development story · 02', src: '/media/de-rawlings/development-story-02.mp4' },
+  { title: 'Development story · 03', src: '/media/de-rawlings/development-story-03.mp4' },
+  { title: 'Development story · 04', src: '/media/de-rawlings/development-story-04.mp4' },
+] as const;
+
+function DevelopmentStory() {
+  const [available, setAvailable] = useState<typeof DEVELOPMENT_STORY_CLIPS[number][]>([]);
+  useEffect(() => {
+    let active = true;
+    Promise.all(DEVELOPMENT_STORY_CLIPS.map(async (clip) => {
+      try {
+        const response = await fetch(clip.src, { method: 'HEAD' });
+        return response.ok ? clip : null;
+      } catch {
+        return null;
+      }
+    })).then((clips) => {
+      if (active) setAvailable(clips.filter((clip): clip is typeof DEVELOPMENT_STORY_CLIPS[number] => clip !== null));
+    });
+    return () => { active = false; };
+  }, []);
+  if (!available.length) return null;
+  return (
+    <section className="section-pad border-t border-line bg-ink text-white" aria-labelledby="development-story-heading">
+      <div className="container-content">
+        <p className="eyebrow text-white/70">THE DEVELOPMENT JOURNEY</p>
+        <h2 id="development-story-heading" className="mt-3 text-3xl sm:text-4xl font-semibold">From the foundations to the finished development.</h2>
+        <p className="mt-4 max-w-3xl leading-relaxed text-white/80">Follow the project through the stages captured in these original development clips.</p>
+        <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          {available.map((clip) => (
+            <figure key={clip.src} className="overflow-hidden rounded-sm border border-white/15 bg-black">
+              <video controls playsInline preload="metadata" className="aspect-video w-full object-cover" aria-label={clip.title}>
+                <source src={clip.src} type="video/mp4" />
+              </video>
+              <figcaption className="px-4 py-3 text-sm font-medium">{clip.title}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function PropertyPage() {
   usePageView();
   const [modalOpen, setModalOpen] = useState(false);
@@ -229,6 +274,9 @@ export default function PropertyPage() {
           </div>
         </div>
       </section>
+
+      {/* Development story clips appear here automatically once their files exist in public/media. */}
+      <DevelopmentStory />
 
       {/* 3. PROPERTY OVERVIEW NARRATIVE — progressive text expansion */}
       <section className="section-pad border-t border-line bg-white">
