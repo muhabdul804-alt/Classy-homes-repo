@@ -217,7 +217,7 @@ const faqs = [
   ],
   [
     "Can I lease De Rawlings instead of buying it?",
-    "A leasing arrangement is being considered for De Rawlings. Interested parties can enquire to discuss the proposed arrangement, duration and terms."
+    "Yes. De Rawlings is available for lease, subject to a suitable offer and agreed terms. Visit the dedicated leasing section on the property page to discuss your intended use, occupancy requirements, preferred duration and proposed offer."
   ],
   [
     "Does property investment consultancy guarantee returns?",
@@ -231,7 +231,7 @@ const faqs = [
 const combinedServiceFaq = ["Can I enquire about more than one service?", "Yes. Explain what you are trying to achieve and how the property needs relate to each other. The relevant services can be considered together, and the scope, responsibilities and applicable terms of any agreed work can be discussed before you commit."] as const;
 const intro = ["Whether you're buying, selling, developing, letting or investing in property, the decision involves more than finding someone to handle the transaction. ","You want to understand your options, know what to look out for and feel confident about the decisions you're making. ","Explore our services to find the property solution that fits your situation—and a better way to approach what comes next."] as const;
 const closing = ["Whether you're looking to buy, sell, develop, let or invest, the right next step begins with understanding what matters to you. ","Tell us what you're looking to achieve, and let's start from there."] as const;
-const leasing = "De Rawlings is also being considered for a leasing arrangement. If you're interested, you can express your interest and discuss the proposed duration and terms.";
+const leasing = "De Rawlings is available for lease, subject to a suitable offer and agreed terms. If you’re interested, explore the dedicated leasing section to understand the property and discuss your intended use, occupancy requirements, preferred duration and proposed offer with Classy Homes.";
 
 export default function ServicesPage() {
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
@@ -252,8 +252,8 @@ export default function ServicesPage() {
       <div className="space-y-8">{c.services.map(i=>{const item=services[i];return <article key={item.name} className="border border-line p-6">
         <p className="eyebrow">{item.name}</p><h3 className="text-2xl sm:text-3xl font-semibold mt-3 mb-6">{item.q}</h3>
         <div className="grid gap-6 lg:grid-cols-2"><p className="text-ink-soft">{item.body}</p><div><p className="font-semibold mb-3">Considerations:</p><ul className="list-disc pl-5 space-y-2 text-ink-soft">{item.bullets.map(b=><li key={b}>{b}</li>)}</ul></div></div>
-        <Link className="btn-primary mt-6" to={i===0?"/services/buyer-page":i===1?"/services/seller-page":i===9?"/contact/assessment?service=property_letting&property=de_rawlings&origin=services&section=property-letting&cta=explore-de-rawlings-leasing":`/contact/assessment?service=${serviceIds[i]}&origin=services&section=${c.id}&cta=service-${serviceIds[i]}`}>{item.cta}</Link>
-        {i===9&&<div className="mt-8"><h3 className="text-xl font-semibold mb-3">Interested in leasing De Rawlings?</h3><p className="text-ink-soft">{leasing}</p><Link className="btn-ghost mt-4" to="/contact/assessment?service=property_letting&property=de_rawlings&origin=services&section=property-letting&cta=de-rawlings-leasing">{item.cta}</Link></div>}
+        <Link className="btn-primary mt-6" to={i===0?"/services/buyer-page":i===1?"/services/seller-page":i===9?"/gde/de-rawlings#de-rawlings-leasing":`/contact/assessment?service=${serviceIds[i]}&origin=services&section=${c.id}&cta=service-${serviceIds[i]}`}>{item.cta}</Link>
+        {i===9&&<div className="mt-8"><h3 className="text-xl font-semibold mb-3">Interested in leasing De Rawlings?</h3><p className="text-ink-soft">{leasing}</p><Link className="btn-ghost mt-4" to="/gde/de-rawlings#de-rawlings-leasing">View De Rawlings leasing details</Link></div>}
       </article>;})}</div>
     </div></section>)}
     <section id="services-process" className={section}><div className="container-content">
