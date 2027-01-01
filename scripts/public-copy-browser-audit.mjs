@@ -179,6 +179,7 @@ try{
       await page.keyboard.press('Tab');assert.equal(await buyerFocusables.first().evaluate(e=>e===document.activeElement),true,'Buyer Tab must wrap to the first control');
       await page.keyboard.press('Escape');
       await buyerDialog.waitFor({state:'detached'});
+      await page.waitForFunction(()=>document.activeElement?.textContent?.trim()==='Start Your Buyer Assessment');
       assert.equal(await buyerOpener.evaluate(e=>e===document.activeElement),true,'Buyer focus must return to the opener');
     }
     if(name==='seller'){
@@ -212,6 +213,7 @@ try{
       await sellerDialog.getByText('QA Seller').waitFor();
       await page.keyboard.press('Escape');
       await sellerDialog.waitFor({state:'detached'});
+      await page.waitForFunction(()=>document.activeElement?.textContent?.trim()==='Start Your Seller Assessment');
       assert.equal(await sellerOpener.evaluate(e=>e===document.activeElement),true,'Seller focus must return to the opener');
     }
     if(name==='inspection-confirmation'){
