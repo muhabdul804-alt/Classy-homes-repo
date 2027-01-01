@@ -18,7 +18,7 @@ test('only approved GDE situations are accepted', () => {
   for(const value of ['CH-COPY-1033','CH-COPY-1042','personal answer',{},'']) assert.equal(api.isSituation(value),false);
   assert.equal(api.isSituation(null),true);
   for(const value of ['stage-1','stage-5','buyer-identity:0','features:12','Fully Fitted','General Property Conversation','buyer_assessment']) assert.equal(api.isSituation(value,false),true);
-  for(const value of ['stage-6','person@example.com','+2348012345678','unknown']) assert.equal(api.isSituation(value,false),false);
+  for(const value of ['stage-6','person@example.com','+2348012345678','unknown']) assert.equal(api.isSituation(value,false),false);\n  assert.equal(api.isSituation('property_letting',false),true);
 });
 test('timestamps, sequences and attribution values are bounded', () => {
   assert.equal(api.isTimestamp('2026-12-31T12:00:00.000Z'),true);
@@ -32,7 +32,7 @@ test('timestamps, sequences and attribution values are bounded', () => {
   assert.equal(api.boundedText({email:'person@example.com'}),null);
   assert.equal(api.safeAttributionText('spring_launch-2026'),'spring_launch-2026');
   for(const value of ['person@example.com','+234 803 123 4567','08031234567','x'.repeat(101)]) assert.equal(api.safeAttributionText(value),null);
-  const consent={analytics:true,marketing:false,version:'CH-PRIVACY-001-v1.0-draft',decidedAt:'2026-12-31T12:00:00.000Z'};
+  const consent={analytics:true,marketing:false,version:'CH-PRIVACY-2027-01-v1.0',decidedAt:'2026-12-31T12:00:00.000Z'};
   assert.equal(api.isTrackingConsent(consent),true);
   assert.equal(api.isTrackingConsent({...consent,decidedAt:''}),false);
   assert.equal(api.isTrackingConsent({...consent,analytics:false}),false);
