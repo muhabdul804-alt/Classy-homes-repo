@@ -46,7 +46,7 @@ export async function handler(event){
   const ip=event.headers['x-nf-client-connection-ip']||'';
   if(!ip)return json(403,{error:'Forbidden'});
   const bucket=Math.floor(Date.now()/60000);
-  const rateKey=createHash('sha256').update(ip+':'+bucket).digest('hex');
+  const rateKey=createHash('sha256').update('buyer:'+ip+':'+bucket).digest('hex');
   const rate=await fetch(process.env.BUYER_RATE_LIMIT_URL+'/incr/'+rateKey,{headers:{Authorization:'Bearer '+process.env.BUYER_RATE_LIMIT_TOKEN}});
   const count=await rate.json();if(!rate.ok||typeof count.result!=='number')return json(503,{error:'Submission unavailable'});
   if(count.result===1){const exp=await fetch(process.env.BUYER_RATE_LIMIT_URL+'/expire/'+rateKey+'/120',{headers:{Authorization:'Bearer '+process.env.BUYER_RATE_LIMIT_TOKEN}});if(!exp.ok)return json(503,{error:'Submission unavailable'});}
