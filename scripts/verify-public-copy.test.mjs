@@ -418,8 +418,8 @@ test('Property media is assigned to the correct feature, hero and responsive gal
   assert.ok(home.includes('src="/homepage%20hero%20fall%20back%20pic.jpeg"'));
   assert.ok(gde.includes('src="/property%20tour%20video%20thumbnail%20.png"'));
   assert.ok(property.includes('src="/buyer%20page%20hero%20pic.jpeg"'));
-  assert.ok(property.includes('"Solar installation": "/overview-gallery%20%23111.png"'));
-  assert.ok(!property.includes("src: '/overview-gallery%20%23111.png', type: 'image', title: 'Property photograph · 11'"));
+  assert.ok(property.includes('"Solar installation": "/overview-gallery-111.png"'));
+  assert.ok(!property.includes("src: '/overview-gallery-111.png', type: 'image', title: 'Property photograph · 11'"));
   assert.ok(property.includes("const pageSize = isPhone ? 2 : 4;"));
   assert.ok(property.includes('grid-cols-1 gap-4 sm:grid-cols-2'));
   assert.ok(property.includes('loading="lazy"'));
