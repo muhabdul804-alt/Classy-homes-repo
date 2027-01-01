@@ -63,7 +63,7 @@
     @apply text-[11px] font-sans font-bold uppercase tracking-[0.18em] text-ink-mute;
   }
   .section-pad {
-    @apply py-16 sm:py-24;
+    @apply py-12 sm:py-16;
   }
 }
 
