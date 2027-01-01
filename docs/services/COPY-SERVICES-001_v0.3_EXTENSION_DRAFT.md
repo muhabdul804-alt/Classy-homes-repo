@@ -1,8 +1,8 @@
 # CLASSY HOMES
 # SERVICES PAGE COPY EXTENSION
 **Document ID:** COPY-SERVICES-001  
-**Version:** v0.3 — Extension Draft  
-**Status:** DRAFT FOR OWNER REVIEW — NOT APPROVED OR LOCKED  
+**Version:** v0.3 — Historical Extension Draft  
+**Status:** SUPERSEDED HISTORICAL REVIEW ARTIFACT — owner approved the complete COPY-SERVICES-001 v0.3 source on 1 January 2027. See `COPY-SERVICES-001_v0.3_APPROVED.md`; this extension draft is retained for provenance and is not the current copy authority.  
 **Prepared:** 1 January 2027  
 **Repository branch:** `implementation/remaining-website-pages`
 
