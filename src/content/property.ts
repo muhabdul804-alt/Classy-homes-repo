@@ -33,34 +33,26 @@ export const BUYER_IDENTITY = {
   eyebrow: 'IS DE RAWLINGS RIGHT FOR YOU?',
   heading: 'The right property decision depends on what you value.',
   body: [
-    'Choosing a property is about more than finding a home you like. It is about understanding whether the property suits your purpose, what the decision involves and how you want the process handled.',
-    'The Classy Homes approach brings together three things: the solution you are looking for, the convenience you value and the experience you expect.',
+    'De Rawlings will not be the right choice for every prospective buyer. The important question is whether the property, the buying process and the experience we aim to provide fit what you are looking for.',
   ],
-  instruction: 'Explore each dimension and consider which approach best reflects your priorities.',
+  instruction: 'Consider which description is closer to the kind of property experience you want.',
   cards: [
     {
-      title: 'Solution',
-      visibleHeadline: 'Do you want to understand whether the property is right for you before deciding?',
+      title: 'You may be a Classy Homes person if…',
+      visibleHeadline: 'You want to understand whether De Rawlings genuinely fits your needs before deciding.',
       expandable: [
-        'You may value looking beyond the appearance of a property to consider its suitability, condition, ownership, documentation, total costs and other relevant commitments.',
-        'Or you may prefer to rely primarily on your own judgement and immediate preferences. The important thing is choosing an approach that matches the way you want to make the decision.',
+        'You look beyond appearance and asking price. You want to understand the property, its features, condition, documentation, total costs and whether it fits your intended use.',
+        'You value having the relevant information explained, questions addressed and agreed steps coordinated, while retaining control over your decisions and approvals.',
+        'You appreciate clear communication, considered guidance and a more organised experience from the first enquiry through the relevant purchase steps.',
       ],
     },
     {
-      title: 'Convenience',
-      visibleHeadline: 'Do you want support that makes the process easier without taking away your decisions?',
+      title: 'Our approach may not be right for you if…',
+      visibleHeadline: 'You are looking only for a quick purchase or the lowest immediate price.',
       expandable: [
-        'You may value having agreed coordination and execution work handled for you, while retaining control over important decisions and approvals.',
-        'Or you may prefer to manage every part of the purchase independently. Consider how much support you want when arranging inspections, gathering information and navigating the relevant steps.',
-      ],
-    },
-    {
-      title: 'Experience',
-      visibleHeadline: 'Do you value clear communication and a considered transaction experience?',
-      expandable: [
-        'You may value transparent communication, respect, reassurance and an organised process that gives attention to the details that matter.',
-        'Or you may prioritise speed, minimal interaction or the lowest immediate cost, even if that means accepting a different level of support.',
-        'The question is not which preference makes someone a better buyer. It is whether the experience you expect matches the approach being offered.',
+        'You do not want to look beyond the appearance or asking price, or consider whether the property, its commitments and the transaction fit your circumstances.',
+        'You prefer to manage every part of the purchase independently and do not value the coordination or support we aim to provide.',
+        'You prioritise speed or minimal interaction over communication, relevant checks and the overall buying experience. That does not make your preference wrong; it may simply mean a different approach is a better fit.',
       ],
     },
   ],
