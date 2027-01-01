@@ -485,7 +485,8 @@ export default function PropertyPage() {
           <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink">Looking for a place like this without buying?</h2>
           <div className="mt-5 max-w-3xl space-y-4 text-ink-soft leading-relaxed">
             <p>You may be relocating to Port Harcourt, working nearby, looking for a home close to your workplace, or arranging accommodation for professional staff or a corporate team. If buying is not the right step for you at the moment, leasing may be worth exploring.</p>
-            <p>Finding a property is only part of the decision. You also need to know whether it suits your intended use and occupancy, whether the location and facilities work for your circumstances, and whether the total costs and proposed terms are appropriate. The advertised rent is important, but it should not be the only thing you consider.\n            </p>\n            <p>De Rawlings is available for lease, subject to a suitable offer and agreed terms. Its four-bedroom duplexes may suit individuals, households, working professionals and executives looking for a place to stay in Port Harcourt. Organisations can also enquire about leasing all available units together for staff or corporate accommodation.</p>
+            <p>Finding a property is only part of the decision. You also need to know whether it suits your intended use and occupancy, whether the location and facilities work for your circumstances, and whether the total costs and proposed terms are appropriate. The advertised rent is important, but it should not be the only thing you consider.</p>
+            <p>De Rawlings is available for lease, subject to a suitable offer and agreed terms. Its four-bedroom duplexes may suit individuals, households, working professionals and executives looking for a place to stay in Port Harcourt. Organisations can also enquire about leasing all available units together for staff or corporate accommodation.</p>
             <p>Tell us how you intend to use the property, how many units or occupants you need accommodation for, your preferred lease period and the offer you have in mind. Classy Homes will review your situation and discuss the proposed terms with you directly.</p>
           </div>
           <div className="mt-7 flex flex-wrap gap-4">
@@ -495,7 +496,7 @@ export default function PropertyPage() {
                 Contact us directly to make an offer
               </a>
             ) : <button type="button" className="btn-whatsapp" disabled>Contact us directly to make an offer</button>}
-            <a className="btn-outline-blue" href="/services#property-letting" onClick={() => trackEvent({ eventName: 'de_rawlings_leasing_service_details_clicked', situationId: 'de_rawlings_leasing', journeyType: null })}>
+            <a className="btn-outline-blue" href="/services#property-letting" onClick={() => trackEvent({ eventName: 'de_rawlings_leasing_service_details_clicked', situationId: 'property_letting', journeyType: 'de_rawlings_leasing' })}>
               See how Classy Homes supports property leasers
             </a>
           </div>
