@@ -171,9 +171,27 @@ try{
     if(name==='seller'){
       assert.equal(await page.getByRole('dialog').count(),0,'Seller assessment must not be inline');
       await page.getByRole('button',{name:'Start Your Seller Assessment',exact:true}).first().click();
-      await page.getByRole('dialog',{name:'Seller Assessment'}).waitFor();
+      const sellerDialog=page.getByRole('dialog',{name:'Seller Assessment'});
+      await sellerDialog.waitFor();
+      await sellerDialog.getByRole('button',{name:'Continue'}).click();
+      await sellerDialog.getByRole('alert').waitFor();
+      await sellerDialog.getByLabel('Your relationship to the property').selectOption('Owner');
+      await sellerDialog.getByLabel('Property location (area/city)').fill('Port Harcourt');
+      await sellerDialog.getByLabel('Property description or what you know about the property').fill('Four-bedroom residential property');
+      await sellerDialog.getByLabel('Current sale stage').selectOption('Planning a sale');
+      await sellerDialog.getByRole('button',{name:'Continue'}).click();
+      await sellerDialog.getByText('Step 2 of 3').waitFor();
+      await sellerDialog.getByRole('button',{name:'Continue'}).click();
+      await sellerDialog.getByText('Step 3 of 3').waitFor();
+      await sellerDialog.getByRole('button',{name:'Review assessment'}).click();
+      await sellerDialog.getByRole('alert').waitFor();
+      await sellerDialog.getByLabel('Full name').fill('QA Seller');
+      await sellerDialog.getByLabel('Email').fill('seller@example.com');
+      await sellerDialog.getByLabel('Preferred channel').selectOption('Email');
+      await sellerDialog.getByRole('button',{name:'Review assessment'}).click();
+      await sellerDialog.getByText('QA Seller').waitFor();
       await page.keyboard.press('Escape');
-      await page.getByRole('dialog').waitFor({state:'detached'});
+      await sellerDialog.waitFor({state:'detached'});
     }
     if(name==='inspection-confirmation'){
       for(const p of thank.intro) await exact(main,p);
