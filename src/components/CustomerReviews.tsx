@@ -21,5 +21,5 @@ export function HomeReviews() {
 }
 
 export function AboutReview() {
-  return <div className="mt-6"><ReviewCard review={reviews[1]} image="/media/reviews/about-review.webp"/><a className="btn-ghost inline-block mt-4" href={aboutReview} target="_blank" rel="noopener noreferrer">Read This Review on Google</a></div>;
+  return <div className="mt-6"><img src="/media/reviews/about-review.webp" alt="Customer review screenshot" loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none'; }} className="max-h-96 w-full object-contain object-left"/><a className="btn-ghost inline-block mt-4" href={aboutReview} target="_blank" rel="noopener noreferrer">Read This Review on Google</a></div>;
 }
