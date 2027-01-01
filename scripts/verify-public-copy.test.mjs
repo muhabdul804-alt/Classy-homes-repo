@@ -227,7 +227,7 @@ test('Buyer FAQ retains approved submission paragraphs as separate paragraphs', 
   const buyer = source.indexOf('<Section title="BUYER ASSESSMENT">');
   const active = source.indexOf('<Section title="ACTIVE PROPERTY OPPORTUNITIES">');
   const faq = source.indexOf('<Section title="FREQUENTLY ASKED QUESTIONS">');
-  assert.ok(buyer >= 0 && buyer < active && active < faq);
+  assert.ok(active >= 0 && active < buyer && buyer < faq);
 });
 
 test('Cross-page FAQ and landmark reconciliation remains intact', () => {
