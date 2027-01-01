@@ -197,8 +197,10 @@ try{
       const expectedCount=name==='privacy'?13:13;
       assert.equal(await main.locator('section[id]').count(),expectedCount);
     }
-    const brokenImages=await main.locator('img').evaluateAll(es=>es.filter(e=>e.complete&&e.naturalWidth===0).map(e=>e.currentSrc||e.src));
+    const brokenImages=await main.locator('img').evaluateAll(async es=>{const results=await Promise.all(es.map(e=>{e.loading='eager';return e.decode().then(()=>null).catch(()=>e.currentSrc||e.src)}));return results.filter(Boolean)});
     assert.deepEqual(brokenImages,[],name+' broken images');
+    const videoSources=await main.locator('video source[src],video[src]').evaluateAll(es=>es.map(e=>e.getAttribute('src')).filter(Boolean));
+    for(const src of videoSources){if(src.startsWith('/')){const response=await page.request.head(base+src);assert.equal(response.status(),200,name+' video asset '+src);}}
     const inlineLinks=await main.locator('a[href]:not([class*="btn-"]):not(.btn)').evaluateAll(es=>es.map(e=>({text:e.textContent.trim(),decoration:getComputedStyle(e).textDecorationLine,color:getComputedStyle(e).color})));
     for(const link of inlineLinks)assert.ok(link.decoration.includes('underline'),name+' text link is not underlined: '+link.text);
     assert.deepEqual(errors,[],name+' page errors');
