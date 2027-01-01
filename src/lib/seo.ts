@@ -59,7 +59,7 @@ export function usePageMeta(meta: PageMeta): void {
     // Do not carry a previous route's image into a page with no approved asset.
     document.head.querySelector('meta[property="og:image"]')?.remove();
     document.head.querySelector('meta[name="twitter:image"]')?.remove();
-    const socialImage = meta.socialImage ?? (meta.path === '/' ? '/media/brand/classy-homes-logo.webp' : '/media/buyer/buyer-hero.webp');
+    const socialImage = meta.socialImage ?? (meta.path === '/' ? '/Classy%20homes%20logo.jpeg' : '/buyer%20page%20hero%20pic.jpeg');
     const absoluteSocialImage = new URL(socialImage, meta.canonicalOrigin ?? PRODUCTION_ORIGIN).href;
     setMeta('property', 'og:image', absoluteSocialImage);
     setMeta('name', 'twitter:image', absoluteSocialImage);
