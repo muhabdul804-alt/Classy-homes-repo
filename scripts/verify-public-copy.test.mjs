@@ -329,7 +329,7 @@ test('About page company-first and transaction-assurance CTAs match visitor inte
   assert.ok(about.includes("const sectionIds = ['about_company_overview', 'about_group', 'about_royal_treatment', 'about_transaction_assurance', 'about_future_vision', 'about_final_cta']"));
   assert.ok(about.includes("{index === 5 && <>"));
   const aboutCopy = readFileSync('src/content/about.ts','utf8');
-  assert.equal((aboutCopy.match(/Your home should feel like it belongs to you\\./g)||[]).length,1,'Feeling of Royalty application should appear once within the Royal Treatment section');
+  assert.equal((aboutCopy.match(/Your home should feel like it belongs to you\./g)||[]).length,1,'Feeling of Royalty application should appear once within the Royal Treatment section');
   assert.ok(!about.includes('about_risk_management'));
 });
 test('Seller copy combines overlapping decision and risk sections without overstating operating capability', () => {
