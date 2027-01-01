@@ -238,7 +238,7 @@ try{
     await page.screenshot({path:out+'/'+name+'-'+viewport.width+'.png',fullPage:true});
     await page.addScriptTag({path:axeSource});
     const axe=await page.evaluate(async()=>window.axe.run({exclude:['.hero-copy']},{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));
-    const heroContrast=await main.locator('.hero-copy').evaluateAll(els=>els.filter(el=>getComputedStyle(el).color==='rgb(255, 255, 255)'&&!el.parentElement.querySelector('.bg-gradient-to-r')).map(el=>el.textContent.trim().slice(0,80)));
+    const heroContrast=await main.locator('.hero-copy').evaluateAll(els=>els.filter(el=>getComputedStyle(el).color==='rgb(255, 255, 255)'&&!el.parentElement.querySelector('.bg-gradient-to-r, [class*="bg-black/"]')).map(el=>el.textContent.trim().slice(0,80)));
     assert.deepEqual(heroContrast,[],name+' white hero copy must have a dark overlay');
     assert.deepEqual(axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),[],name+' accessibility violations');
     assert.deepEqual(errors,[],name+' page errors');
