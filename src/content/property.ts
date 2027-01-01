@@ -165,7 +165,7 @@ export const FEATURES = {
       visibleHeadline: 'Choose a furnishing arrangement that suits your plans.',
       expandable: [
         'For buyers who would prefer to acquire a more fully prepared home, De Rawlings has a fully furnished purchase option.',
-        'The supplied furnishing package includes beds, curtains, a sofa, television, air-conditioning units, a smart water dispenser and decorative wall panels.',
+        'The fully furnished package adds complete living room furniture, fully furnished bedrooms, a complete dining set, a fully equipped kitchen, a television and entertainment system, curtains, rugs and decorations, a washing machine and a refrigerator.',
         'The exact items, quantities, brands, specifications and condition should be confirmed against the furnishing inventory for the unit being purchased.',
       ],
     },
@@ -478,7 +478,7 @@ export const FAQ_SECTION = {
         },
         {
           q: 'Can I choose how some spaces are configured?',
-          a: 'Selected alternative uses, including a cinema, office or library, have been identified as possible arrangements. The options available depend on the specific unit and its stage of completion. Discuss and document any agreed configuration before purchase.',
+          a: 'One selected space can be configured for a cinema, an office or a library. Buyers choose one option for their unit.',
         },
         {
           q: 'Can I inspect the property before buying?',
@@ -495,7 +495,7 @@ export const FAQ_SECTION = {
         },
         {
           q: 'Will I receive a deed of conveyance?',
-          a: 'The seller has indicated that a deed of conveyance will be provided as part of the purchase documentation. The exact documentation and transfer arrangements should be reviewed by your lawyer and recorded in the purchase agreement.',
+          a: 'Ownership is transferred through a Deed of Assignment. The seller has identified Mr and Mrs Perry Agada as the names appearing on the Certificate of Occupancy, which is available for review. Have your independent property lawyer examine the actual documents and advise on the proposed transfer.',
         },
         {
           q: 'Should I use my own lawyer?',
@@ -516,11 +516,11 @@ export const FAQ_SECTION = {
         },
         {
           q: 'What is included in the fully furnished package?',
-          a: 'The supplied list includes beds, curtains, a sofa, television, air-conditioning units, a smart water dispenser and decorative wall panels. Confirm the exact inventory and specifications for the unit before purchase.',
+          a: 'The fully furnished package adds complete living room furniture, fully furnished bedrooms, a complete dining set, a fully equipped kitchen, a television and entertainment system, curtains, rugs and decorations, a washing machine and a refrigerator.',
         },
         {
           q: 'Can I pay in instalments?',
-          a: 'The seller has indicated that payment can be completed within a period of up to three months, with the instalment arrangement to be agreed. The actual schedule and obligations must be documented before proceeding.',
+          a: 'The buyer pays an initial 50% deposit and the remaining 50% within three months. The buyer may agree how to divide the remaining balance during that period. A unit is reserved after the initial 50% deposit is received.',
         },
         {
           q: 'Is there a monthly maintenance charge?',
