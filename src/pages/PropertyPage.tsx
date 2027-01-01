@@ -298,26 +298,6 @@ export default function PropertyPage() {
         </div>
       </header>
 
-      {/* 2. BUYER IDENTITY & ASPIRATION */}
-      <section ref={buyerIdentitySection} className="section-pad border-t border-line">
-        <div className="container-content">
-          <p className="eyebrow">{S.BUYER_IDENTITY.eyebrow}</p>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink max-w-3xl">{S.BUYER_IDENTITY.heading}</h2>
-          {S.BUYER_IDENTITY.body.map((p, i) => (
-            <p key={i} className="mt-4 text-ink-soft leading-relaxed max-w-2xl">{p}</p>
-          ))}
-          <p className="mt-6 text-[13px] text-ink-mute">{S.BUYER_IDENTITY.instruction}</p>
-          <div className="mt-6 grid gap-3 max-w-4xl">
-            <AccordionGroup
-              items={S.BUYER_IDENTITY.cards}
-              groupKey="buyer-identity"
-              eventNameOpen="buyer_identity_card_opened"
-              eventNameClose={undefined}
-            />
-          </div>
-        </div>
-      </section>
-
       {/* 3. PROPERTY OVERVIEW NARRATIVE — progressive text expansion */}
       <section className="section-pad border-t border-line bg-white">
         <div className="container-content max-w-3xl">
@@ -411,29 +391,26 @@ export default function PropertyPage() {
         </div>
       </section>
 
-      {/* 6. PROPERTY CONFIGURATIONS & CUSTOMISATION */}
-      <section className="section-pad border-t border-line">
+      {/* 6. CURRENT PROPERTY AVAILABILITY */}
+      <section className="section-pad border-t border-line bg-white">
         <div className="container-content max-w-3xl">
-          <p className="eyebrow">{S.CONFIGURATIONS.eyebrow}</p>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink">{S.CONFIGURATIONS.heading}</h2>
-          {S.CONFIGURATIONS.body.map((p, i) => (
+          <p className="eyebrow">{S.AVAILABILITY.eyebrow}</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink">{S.AVAILABILITY.heading}</h2>
+          {S.AVAILABILITY.body.map((p, i) => (
             <p key={i} className="mt-4 text-ink-soft leading-relaxed">{p}</p>
           ))}
-          {whatsappHrefFor('Discuss Available Configurations') ? (
-            <a className="btn-primary mt-6" href={whatsappHrefFor('Discuss Available Configurations')} target="_blank" rel="noreferrer"
-              onClick={() => { trackContactHandoff('whatsapp', 'Discuss Available Configurations', true); trackEvent({ eventName: 'configuration_enquiry_clicked' }); }}>
-              {S.CONFIGURATIONS.cta}
+          <button type="button" className="btn-primary mt-8" onClick={openModal}>{S.AVAILABILITY.primaryCta}</button>
+          {whatsappHrefFor('Ask Classy Homes a Question') ? (
+            <a className="btn-whatsapp mt-4" href={whatsappHrefFor('Ask Classy Homes a Question')} onClick={() => trackContactHandoff('whatsapp', 'Ask Classy Homes a Question', true)} target="_blank" rel="noreferrer">
+              {S.AVAILABILITY.secondaryCta}
             </a>
           ) : (
-            <button type="button" className="btn-primary mt-6" disabled onClick={() => trackEvent({ eventName: 'configuration_enquiry_clicked' })}>
-              {S.CONFIGURATIONS.cta}
-            </button>
+            <button type="button" className="btn-whatsapp mt-4" disabled>{S.AVAILABILITY.secondaryCta}</button>
           )}
-          <p className="mt-3 text-[13px] text-ink-mute">{S.CONFIGURATIONS.supportingNote}</p>
         </div>
       </section>
 
-      {/* 7. PRICING & PURCHASE INFORMATION */}
+      {/* 7. PURCHASE PACKAGES & PAYMENT */}
       <section className="section-pad border-t border-line bg-white">
         <div className="container-content">
           <p className="eyebrow">{S.PRICING.eyebrow}</p>
@@ -469,15 +446,11 @@ export default function PropertyPage() {
               </div>
             ))}
           </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-2 max-w-4xl">
+          <div className="mt-10 max-w-3xl">
             <div>
               <h3 className="text-2xl font-semibold text-ink">{S.PRICING.payment.heading}</h3>
               {S.PRICING.payment.body.map((p, i) => <p key={i} className="mt-3 text-ink-soft">{p}</p>)}
               <p className="mt-5 border-l-4 border-brand-red bg-red-50 px-4 py-3 text-sm leading-relaxed text-red-800">{S.PRICING.payment.notice}</p>
-            </div>
-            <div>
-              <h3 className="text-2xl font-semibold text-ink">{S.PRICING.maintenance.heading}</h3>
-              {S.PRICING.maintenance.body.map((p, i) => <p key={i} className="mt-3 text-ink-soft">{p}</p>)}
             </div>
           </div>
           {whatsappHrefFor('Ask Classy Homes a Question') ? (
@@ -494,22 +467,53 @@ export default function PropertyPage() {
       </section>
 
 
-      {/* 8. DE RAWLINGS PROPERTY LEASING — distinct tenant enquiry path. */}
+      {/* 6. PROPERTY CONFIGURATIONS & CUSTOMISATION */}
+      <section className="section-pad border-t border-line">
+        <div className="container-content max-w-3xl">
+          <p className="eyebrow">{S.CONFIGURATIONS.eyebrow}</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink">{S.CONFIGURATIONS.heading}</h2>
+          {S.CONFIGURATIONS.body.map((p, i) => (
+            <p key={i} className="mt-4 text-ink-soft leading-relaxed">{p}</p>
+          ))}
+          {whatsappHrefFor('Discuss Available Configurations') ? (
+            <a className="btn-primary mt-6" href={whatsappHrefFor('Discuss Available Configurations')} target="_blank" rel="noreferrer"
+              onClick={() => { trackContactHandoff('whatsapp', 'Discuss Available Configurations', true); trackEvent({ eventName: 'configuration_enquiry_clicked' }); }}>
+              {S.CONFIGURATIONS.cta}
+            </a>
+          ) : (
+            <button type="button" className="btn-primary mt-6" disabled onClick={() => trackEvent({ eventName: 'configuration_enquiry_clicked' })}>
+              {S.CONFIGURATIONS.cta}
+            </button>
+          )}
+          <p className="mt-3 text-[13px] text-ink-mute">{S.CONFIGURATIONS.supportingNote}</p>
+        </div>
+      </section>
+
+      {/* 8. ONGOING MAINTENANCE & PROPERTY CARE */}
+      <section className="section-pad border-t border-line bg-white">
+        <div className="container-content max-w-3xl">
+          <p className="eyebrow">{S.MAINTENANCE.eyebrow}</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink">{S.MAINTENANCE.heading}</h2>
+          {S.MAINTENANCE.body.map((p, i) => <p key={i} className="mt-4 text-ink-soft leading-relaxed">{p}</p>)}
+        </div>
+      </section>
+
+      {/* 9. DE RAWLINGS LEASING — separate tenant enquiry path. */}
       <section id="de-rawlings-leasing" className="section-pad border-t border-line bg-ivory scroll-mt-24">
         <div className="container-content max-w-4xl">
-          <p className="eyebrow">DE RAWLINGS · AVAILABLE FOR LEASE</p>
+          <p className="eyebrow">DE RAWLINGS · LEASING ENQUIRIES</p>
           <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink">Looking for a place like this without buying?</h2>
           <div className="mt-5 max-w-3xl space-y-4 text-ink-soft leading-relaxed">
             <p>You may be relocating to Port Harcourt, working nearby, looking for a home close to your workplace, or arranging accommodation for professional staff or a corporate team. If buying is not the right step for you at the moment, leasing may be worth exploring.</p>
             <p>Finding a property is only part of the decision. You also need to know whether it suits your intended use and occupancy, whether the location and facilities work for your circumstances, and whether the total costs and proposed terms are appropriate. The proposed rent is important, but it should not be the only thing you consider.</p>
-            <p>De Rawlings is available for lease, subject to a suitable offer and agreed terms. Its four-bedroom duplexes may suit individuals, households, working professionals and executives looking for a place to stay in Port Harcourt. Organisations can also enquire about leasing all available units together for staff or corporate accommodation.</p>
+            <p>A leasing arrangement is being considered, subject to suitability and agreed terms. Its four-bedroom duplexes may suit individuals, households, working professionals and executives looking for a place to stay in Port Harcourt. Organisations can also contact Classy Homes to discuss whether a multi-unit arrangement may be appropriate for staff or corporate accommodation.</p>
             <p>Tell us how you intend to use the property, how many units or occupants you need accommodation for, your preferred lease period and the offer you have in mind. Classy Homes will review your situation and discuss the proposed terms with you directly.</p>
           </div>
           <div className="mt-7 flex flex-wrap gap-4">
             {whatsappHrefFor('Discuss Leasing De Rawlings') ? (
               <a className="btn-whatsapp" href={whatsappHrefFor('Discuss Leasing De Rawlings')} target="_blank" rel="noreferrer"
                 onClick={() => { trackContactHandoff('whatsapp', 'property_letting', 'de_rawlings_leasing'); trackEvent({ eventName: 'de_rawlings_leasing_offer_clicked', situationId: 'property_letting', journeyType: 'de_rawlings_leasing' }); }}>
-                Contact us directly to make an offer
+                Discuss a possible leasing arrangement
               </a>
             ) : <button type="button" className="btn-whatsapp" disabled>Contact us directly to make an offer</button>}
             <a className="btn-outline-blue" href="/services" onClick={() => trackEvent({ eventName: 'de_rawlings_leasing_service_details_clicked', situationId: 'property_letting', journeyType: 'de_rawlings_leasing' })}>
@@ -522,7 +526,7 @@ export default function PropertyPage() {
         </div>
       </section>
 
-      {/* 9. INVESTMENT OPPORTUNITIES */}
+      {/* 10. INVESTMENT OPPORTUNITIES */}
 
       <section className="section-pad border-t border-line">
         <div className="container-content">
@@ -548,7 +552,27 @@ export default function PropertyPage() {
         </div>
       </section>
 
-      {/* 9. WHY CLASSY HOMES & TRANSACTION ASSURANCE */}
+      {/* 11. IS DE RAWLINGS RIGHT FOR YOU? */}
+      <section ref={buyerIdentitySection} className="section-pad border-t border-line">
+        <div className="container-content">
+          <p className="eyebrow">{S.BUYER_IDENTITY.eyebrow}</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink max-w-3xl">{S.BUYER_IDENTITY.heading}</h2>
+          {S.BUYER_IDENTITY.body.map((p, i) => (
+            <p key={i} className="mt-4 text-ink-soft leading-relaxed max-w-2xl">{p}</p>
+          ))}
+          <p className="mt-6 text-[13px] text-ink-mute">{S.BUYER_IDENTITY.instruction}</p>
+          <div className="mt-6 grid gap-3 max-w-4xl">
+            <AccordionGroup
+              items={S.BUYER_IDENTITY.cards}
+              groupKey="buyer-identity"
+              eventNameOpen="buyer_identity_card_opened"
+              eventNameClose={undefined}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* 12. WHY CLASSY HOMES & TRANSACTION ASSURANCE */}
       <section className="section-pad border-t border-line bg-white">
         <div className="container-content">
           <p className="eyebrow">{S.WHY_CLASSY_HOMES.eyebrow}</p>
@@ -587,7 +611,7 @@ export default function PropertyPage() {
         </div>
       </section>
 
-      {/* 10. GUIDED PROPERTY INSPECTION */}
+      {/* 13. GUIDED PROPERTY INSPECTION */}
       <section className="section-pad border-t border-line">
         <div className="container-content max-w-3xl">
           <p className="eyebrow">{S.INSPECTION_SECTION.eyebrow}</p>
@@ -607,26 +631,7 @@ export default function PropertyPage() {
         </div>
       </section>
 
-      {/* 11. ACTIVE MARKETING & AVAILABILITY */}
-      <section className="section-pad border-t border-line bg-white">
-        <div className="container-content max-w-3xl">
-          <p className="eyebrow">{S.AVAILABILITY.eyebrow}</p>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink">{S.AVAILABILITY.heading}</h2>
-          {S.AVAILABILITY.body.map((p, i) => (
-            <p key={i} className="mt-4 text-ink-soft leading-relaxed">{p}</p>
-          ))}
-          <button type="button" className="btn-primary mt-8" onClick={openModal}>{S.AVAILABILITY.primaryCta}</button>
-          {whatsappHrefFor('Ask Classy Homes a Question') ? (
-            <a className="btn-whatsapp mt-4" href={whatsappHrefFor('Ask Classy Homes a Question')} onClick={() => trackContactHandoff('whatsapp', 'Ask Classy Homes a Question', true)} target="_blank" rel="noreferrer">
-              {S.AVAILABILITY.secondaryCta}
-            </a>
-          ) : (
-            <button type="button" className="btn-whatsapp mt-4" disabled>{S.AVAILABILITY.secondaryCta}</button>
-          )}
-        </div>
-      </section>
-
-      {/* 12. REFERRAL PARTNER PROGRAMME */}
+      {/* 14. REFERRAL PARTNER PROGRAMME */}
       <section className="section-pad border-t border-line">
         <div className="container-content max-w-3xl">
           <p className="eyebrow">{S.REFERRAL.eyebrow}</p>
@@ -648,7 +653,7 @@ export default function PropertyPage() {
         </div>
       </section>
 
-      {/* 13. FREQUENTLY ASKED QUESTIONS — nested accordion */}
+      {/* 15. FREQUENTLY ASKED QUESTIONS — nested accordion */}
       <section className="section-pad border-t border-line">
         <div className="container-content max-w-3xl">
           <h2 className="text-3xl sm:text-4xl font-semibold text-ink">{S.FAQ_SECTION.heading}</h2>
@@ -661,7 +666,7 @@ export default function PropertyPage() {
         </div>
       </section>
 
-      {/* 14. FINAL CONVERSION */}
+      {/* 16. FINAL CONVERSION */}
       <section className="section-pad border-t border-line bg-white">
         <div className="container-content max-w-3xl">
           <p className="eyebrow">{S.FINAL_CONVERSION.eyebrow}</p>
