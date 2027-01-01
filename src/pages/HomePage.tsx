@@ -62,7 +62,7 @@ export default function HomePage() {
       <p className="max-w-3xl mt-3 text-ink-soft">Our intended Royal Treatment is built around six principles: Recognised, Respected, Reassured, Relieved, Rewarded and Remembered. In practice, that means understanding your priorities, communicating clearly and respecting your decisions.</p>
       <div className="max-w-3xl mt-8 space-y-3 text-ink-soft">
         <h3 className="text-2xl font-semibold text-ink">Confidence Should Come From a Process, Not Just a Promise.</h3>
-        <p>Where a property transaction requires it, the Classy Homes Transaction Assurance Framework is intended to make key stages easier to examine: independent legal representation, property and ownership checks, documented agreements, controlled payment and transfer, and documented handover. The checks and responsibilities depend on the transaction and the professionals involved.</p>
+        <p>For a property transaction, the Classy Homes Transaction Assurance Framework provides a structured reference for examining important responsibilities and documentation. The detailed checks depend on the property and transaction; you can explore the framework on our About page.</p>
       </div>
       <div className="mt-8"><Link to="/about" className="btn-primary">Learn About Classy Homes</Link></div>
     </div></section>
