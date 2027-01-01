@@ -450,7 +450,7 @@ export const AVAILABILITY = {
 
 export const FAQ_SECTION = {
   heading: 'Questions Worth Asking Before You Decide',
-  supportingText: 'Explore answers to common questions about De Rawlings, the purchase process and what to consider before moving forward.',
+  supportingText: 'Explore answers to common questions about De Rawlings, purchase arrangements, leasing enquiries and what to consider before moving forward.',
   topics: [
     {
       topic: 'Property & Suitability',
@@ -462,6 +462,10 @@ a: 'De Rawlings is a development of six four-bedroom duplexes. Unit 001 is occup
         {
           q: 'Where is De Rawlings located?',
           a: 'The property is located at 16B Bori Road, Rumuibekwe Housing Estate, Port Harcourt, Rivers State.',
+        },
+        {
+          q: 'Is De Rawlings available for lease?',
+          a: 'Yes. De Rawlings is available for lease, subject to a suitable offer and agreed terms. Individuals, households, working professionals, executives and corporate staff can enquire. Organisations may also discuss leasing all available units together for staff or corporate accommodation. Use the dedicated leasing section on this page to contact Classy Homes directly and make an offer.',
         },
         {
           q: 'What are the main features of the property?',
