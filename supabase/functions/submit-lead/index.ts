@@ -42,6 +42,7 @@ interface LeadBody {
   fundingPosition?: string | null;
   priceComfort?: string | null;
   decisionRole?: string | null;
+  leaseRequirements?: string | null;
   preferredDate?: string | null;
   preferredTime?: string | null;
   attendeeCount?: number | null;
@@ -84,8 +85,11 @@ Deno.serve(async (req: Request) => {
     if (!body.preferredContactMethod || !(body.preferredContactMethod in CONTACT_METHODS)) {
       return json({ error: 'Invalid contact method' }, 400);
     }
-    const requiredAnswers = [body.lookingFor, body.propertyPreference, body.purchaseTimeframe,
-      body.fundingPosition, body.priceComfort, body.decisionRole];
+    const isLeasing = body.lookingFor === 'Looking to Lease a Property';
+    const requiredAnswers = isLeasing
+      ? [body.lookingFor, body.propertyPreference, body.leaseRequirements]
+      : [body.lookingFor, body.propertyPreference, body.purchaseTimeframe,
+        body.fundingPosition, body.priceComfort, body.decisionRole];
     if (requiredAnswers.some((answer) => !isNonEmptyString(answer))) {
       return json({ error: 'Missing required qualification answer' }, 400);
     }
@@ -131,6 +135,7 @@ Deno.serve(async (req: Request) => {
           body.fundingPosition ? `Funding: ${body.fundingPosition}` : null,
           body.priceComfort ? `Price comfort: ${body.priceComfort}` : null,
           body.decisionRole ? `Role: ${body.decisionRole}` : null,
+          body.leaseRequirements ? `Leasing requirements: ${body.leaseRequirements}` : null,
         ].filter((s): s is string => s !== null),
         journey_key: isNonEmptyString(body.journey_key) ? body.journey_key : null,
       },
@@ -143,6 +148,7 @@ Deno.serve(async (req: Request) => {
         funding_position: body.fundingPosition ?? null,
         price_comfort: body.priceComfort ?? null,
         decision_role: body.decisionRole ?? null,
+        lease_requirements: body.leaseRequirements?.trim() || null,
         anything_else: body.anythingElse?.trim() || null,
       },
     });
