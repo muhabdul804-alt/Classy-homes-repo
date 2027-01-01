@@ -88,7 +88,7 @@ function AccordionGroup({
         <AccordionItem
           key={item.title}
           headline={item.visibleHeadline}
-          image={groupKey === "features" ? ({ "Solar installation": "/solar-installation%20pic.png", "Automated garage": "/automated-garage.jpeg", Kitchen: "/kitchen%20pic%202.png", "Walk-in closets": "/walk-in-closets%20pic.png", "Water treatment": "/water-treatment%20pic.png", "Interior finishes": "/interior-finishes%20pic.png", "Flexible living spaces": "/flexible-living-spaces%20pic.png", "Furnishing options": "/furnishing-options%20pic.png" } as Record<string, string>)[item.title] : undefined}
+          image={groupKey === "features" ? ({ "Solar installation": "/overview-gallery%20%23111.png", "Automated garage": "/automated-garage.jpeg", Kitchen: "/kitchen%20pic%202.png", "Walk-in closets": "/walk-in-closets%20pic.png", "Water treatment": "/water-treatment%20pic.png", "Interior finishes": "/interior-finishes%20pic.png", "Flexible living spaces": "/flexible-living-spaces%20pic.png", "Furnishing options": "/furnishing-options%20pic.png" } as Record<string, string>)[item.title] : undefined}
           open={open.value === i}
           onToggle={() => {
             if (open.value === i) {
@@ -130,8 +130,7 @@ const OVERVIEW_GALLERY_MEDIA = [
   { src: 'https://drive.google.com/file/d/1sr1_7SXAWUWS8Etw9-UuIIaXqBxoNhQm/preview', type: 'embed', title: 'Property photograph · 08' },
   { src: 'https://drive.google.com/file/d/18mUB0ggYDNJmnrbdn1IjZRxDkHahd_El/preview', type: 'embed', title: 'Property photograph · 09' },
   { src: 'https://drive.google.com/file/d/15-od5TSRGYU5InTCWHht5rjlOPY--VWM/preview', type: 'embed', title: 'Property photograph · 10' },
-  { src: '/overview-gallery%20%23111.png', type: 'image', title: 'Property photograph · 11' },
-  { src: 'https://drive.google.com/file/d/1R_QJSNy9P8gPHb--UlNyt9wqAyqqXsxd/preview', type: 'embed', title: 'Property photograph · 12' },
+    { src: 'https://drive.google.com/file/d/1R_QJSNy9P8gPHb--UlNyt9wqAyqqXsxd/preview', type: 'embed', title: 'Property photograph · 12' },
   { src: 'https://drive.google.com/file/d/1gNh99nylh8GawvREJaEA9K_aX7ay1o_J/preview', type: 'embed', title: 'Property photograph · 13' },
   { src: 'https://drive.google.com/file/d/1Xufxg64gKJexIZh_YshfgflxOpshnBkD/preview', type: 'embed', title: 'Property photograph · 14' },
   { src: 'https://drive.google.com/file/d/1hZb6kI5DthpZSYeGVp8hz24Be9IKWbej/preview', type: 'embed', title: 'Property photograph · 15' },
