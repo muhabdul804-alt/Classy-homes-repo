@@ -26,7 +26,7 @@ function Copy({ lines }: { lines: readonly string[] }) {
 export default function AboutPage() {
   const [active, setActive] = useState<number | null>(null);
   useEffect(() => { persistAttribution(); }, []);
-  usePageMeta({ title, description, path: '/about', noindex: true, structuredData: schema, exactTitle: true, canonicalOrigin: origin });
+  usePageMeta({ title, description, path: '/about', structuredData: schema, exactTitle: true, canonicalOrigin: origin });
 
   return <main className="min-h-screen bg-ivory" data-page-id="about" data-page-version="COPY-001-v1.0">
     {ABOUT.sections.map((section, index) => {
