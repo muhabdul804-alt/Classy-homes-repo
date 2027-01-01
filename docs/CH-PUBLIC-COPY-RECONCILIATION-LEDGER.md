@@ -120,3 +120,10 @@ The owner approved the Services extension. The complete v0.3 approved source is 
 ### WCD-002 and final rendered-copy CI — 1 January 2027
 
 Source reconciliation confirms the Buyer source uses explicit Solution / Convenience / Experience identity statements; Seller uses “suitable outcome” as its solution dimension alongside Convenience and Experience; Services v0.3 now implements a distinct three-part filter for each of the eleven services. The cross-page identity-filter decision is implemented without changing the existing approved Buyer/Seller copy. All nine CI workflows passed on code head `d312e1fd4df6d89879723bf2855cca3e6f4de224`, including the rendered Services heading audit and Contact browser audit. Netlify production/review deployment is not verified; branch code is not evidence of a published deploy.
+
+
+## Public page copy-flow reconciliation — 1 January 2027
+
+The new editorial review pass and current implementation are recorded in docs/copy-review/CH-PUBLIC-JOURNEY-COPY-REVIEW-001_v1.0.md. The Home/About/Buyer/Seller/Contact/De Rawlings revisions are tagged as review drafts on the implementation branch. Services v0.3 remains approved; v0.4 is an extension draft preserving the full v0.3 baseline and is not approved.
+
+The WCD-002 Solution / Convenience / Experience filter remains specific to the relevant audience/service. Full Royal Treatment explanation is canonical on About; Home and Buyer now summarise it to avoid repeating the full six-principle content. Seller keeps the principles in a concise seller-specific statement. Services retains the eleven service-specific identity filters.
