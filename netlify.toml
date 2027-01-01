@@ -1,0 +1,7 @@
+# Build settings for every branch and deploy context.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
