@@ -25,8 +25,10 @@ try{
   assert.deepEqual(m.canonical,[origin+path]);assert.deepEqual(m.ogUrl,m.canonical);
   assert.deepEqual(m.ogTitle,[m.title]);assert.deepEqual(m.twitterTitle,m.ogTitle);
   assert.deepEqual(m.ogDescription,m.description);assert.deepEqual(m.twitterDescription,m.description);
-  assert.deepEqual(m.ogType,['website']);assert.deepEqual(m.twitterCard,['summary']);
-  assert.deepEqual(m.ogImage,[]);assert.deepEqual(m.twitterImage,[]);
+  assert.deepEqual(m.ogType,['website']);assert.deepEqual(m.twitterCard,['summary_large_image']);
+  const expectedImage = origin + (path === '/' ? '/media/brand/classy-homes-logo.webp' : '/media/buyer/buyer-hero.webp');
+  assert.deepEqual(m.ogImage,[expectedImage]);
+  assert.deepEqual(m.twitterImage,[expectedImage]);
   assert.ok(m.robots[0].includes('noindex'),path);
   if(expected[path])assert.deepEqual([m.title,m.description[0]],expected[path]);
   if(functional.has(path))assert.deepEqual(m.ld,[],path+' functional/draft schema');
