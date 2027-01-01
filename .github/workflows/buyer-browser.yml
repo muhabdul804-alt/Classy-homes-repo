@@ -21,4 +21,14 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run preview -- --host 127.0.0.1 > /tmp/buyer-preview.log 2>&1 &
       - run: npx wait-on http://127.0.0.1:4173/services/buyer-page --timeout 30000
-      - run: node scripts/buyer-browser-regression.mjs
+      - run: |
+          mkdir -p artifacts/buyer-browser
+          set -o pipefail
+          node scripts/buyer-browser-regression.mjs 2>&1 | tee artifacts/buyer-browser/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: buyer-browser-evidence
+          path: artifacts/buyer-browser/
+          if-no-files-found: warn
+          retention-days: 14
