@@ -376,7 +376,8 @@ test('Homepage retains approved section sequence and transaction assurance desti
     assert.equal(source.split('id="'+id+'"').length - 1, 1, 'Duplicate Homepage section: '+id);
     previous = position;
   }
-  assert.ok(source.includes('to="/about#about_transaction_assurance"'));
+  assert.ok(source.includes('to="/about" className="btn-ghost">Learn About Our Transaction Assurance Framework'));
+  assert.ok(!source.includes('/about#about_transaction_assurance'));
   assert.ok(source.includes('Learn About Our Transaction Assurance Framework'));
   const about = readFileSync('src/pages/AboutPage.tsx','utf8');
   assert.ok(about.includes("'about_transaction_assurance'"));
