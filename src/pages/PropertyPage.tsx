@@ -491,7 +491,7 @@ export default function PropertyPage() {
           <div className="mt-7 flex flex-wrap gap-4">
             {whatsappHrefFor('Discuss Leasing De Rawlings') ? (
               <a className="btn-whatsapp" href={whatsappHrefFor('Discuss Leasing De Rawlings')} target="_blank" rel="noreferrer"
-                onClick={() => { trackContactHandoff('whatsapp', 'de_rawlings_leasing', false); trackEvent({ eventName: 'de_rawlings_leasing_offer_clicked', situationId: 'de_rawlings_leasing', journeyType: null }); }}>
+                onClick={() => { trackContactHandoff('whatsapp', 'property_letting', 'de_rawlings_leasing'); trackEvent({ eventName: 'de_rawlings_leasing_offer_clicked', situationId: 'property_letting', journeyType: 'de_rawlings_leasing' }); }}>
                 Contact us directly to make an offer
               </a>
             ) : <button type="button" className="btn-whatsapp" disabled>Contact us directly to make an offer</button>}
