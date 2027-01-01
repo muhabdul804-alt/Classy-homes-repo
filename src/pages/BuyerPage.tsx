@@ -1,6 +1,6 @@
 import type {ReactNode} from 'react';
 import { useAccessibleDialog } from '@/hooks/useAccessibleDialog';
-import {useEffect,useState} from 'react';
+import {useState} from 'react';
 import {Link} from 'react-router-dom';
 import {usePageMeta} from '@/lib/seo';
 import {trackContactHandoff} from '@/lib/tracking';
