@@ -601,3 +601,13 @@ test('all route canonicals default to the approved production origin rather than
   assert.ok(seo.includes('meta.canonicalOrigin ?? PRODUCTION_ORIGIN'));
   assert.ok(!seo.includes('meta.canonicalOrigin ?? window.location.origin'));
 });
+
+test('Privacy Policy uses the expanded legal content without exposing the internal form sender', () => {
+  const policy = readFileSync('src/pages/PrivacyPolicyPage.tsx','utf8');
+  assert.ok(policy.includes('noindex: true'));
+  assert.ok(policy.includes('CH-PRIVACY-2027-01-v1.0'));
+  assert.ok(policy.includes('Nigeria Data Protection Commission'));
+  assert.ok(policy.includes('href="/contact"'));
+  assert.ok(!policy.includes('inspection@classygroups.com'));
+  assert.ok(!policy.includes('mailto:'));
+});
