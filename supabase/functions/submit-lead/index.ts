@@ -13,6 +13,7 @@ const CORS_HEADERS = {
 
 const APPROVED_VISITOR_SUBJECT = "We've Received Your De Rawlings Inspection Request";
 const APPROVED_INTERNAL_SUBJECT_TEMPLATE = 'New De Rawlings Inspection Request — {{lead_reference}}';
+// Owner-confirmed internal inspection notification recipient.
 const INTERNAL_RECIPIENT = 'classyroofing.co@gmail.com';
 
 const CONTACT_METHODS: Record<string, string> = {
@@ -46,9 +47,10 @@ interface LeadBody {
   attendeeCount?: number | null;
   anythingElse?: string | null;
   journey_key?: string;
-  visitor_key?: string;
   dedupe_key?: string;
 }
+
+const UUID_V4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
 function isNonEmptyString(v: unknown, min = 1): v is string {
   return typeof v === 'string' && v.trim().length >= min;
@@ -101,6 +103,9 @@ Deno.serve(async (req: Request) => {
     // The claim, CRM capture, qualification answers and claim finalization are
     // committed together. A failed RPC rolls back the entire new attempt.
     if (!isNonEmptyString(body.dedupe_key)) return json({ error: 'Missing submission key' }, 400);
+    if (body.journey_key !== undefined && !UUID_V4.test(body.journey_key)) {
+      return json({ error: 'Invalid tracking context' }, 400);
+    }
     const dedupeKey = body.dedupe_key;
     const { data, error } = await supabase.rpc('capture_inspection_atomic', {
       p_dedupe_key: dedupeKey,
@@ -138,6 +143,7 @@ Deno.serve(async (req: Request) => {
         funding_position: body.fundingPosition ?? null,
         price_comfort: body.priceComfort ?? null,
         decision_role: body.decisionRole ?? null,
+        anything_else: body.anythingElse?.trim() || null,
       },
     });
     if (error) {

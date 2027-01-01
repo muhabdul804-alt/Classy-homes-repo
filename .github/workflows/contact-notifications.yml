@@ -1,0 +1,19 @@
+name: Contact notification tests
+on:
+  push:
+    branches: [implementation/remaining-website-pages]
+  pull_request:
+    paths: ['supabase/functions/contact-notifications/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  templates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - run: deno install
+      - run: deno test supabase/functions/contact-notifications/index_test.ts

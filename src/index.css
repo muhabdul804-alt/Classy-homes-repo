@@ -34,7 +34,7 @@
            focus-visible:ring-offset-2 focus-visible:ring-brand-red disabled:opacity-50;
   }
   .btn-primary {
-    @apply btn bg-brand-red text-white hover:bg-brand-red-dark px-6 py-3;
+    @apply btn bg-brand-red-dark text-white hover:bg-brand-red-dark px-6 py-3;
   }
   .btn-whatsapp {
     @apply btn bg-brand-green text-white hover:bg-brand-green-dark px-6 py-3;
@@ -63,7 +63,13 @@
     @apply text-[11px] font-sans font-bold uppercase tracking-[0.18em] text-ink-mute;
   }
   .section-pad {
-    @apply py-16 sm:py-24;
+    @apply py-12 sm:py-16;
+  }
+  .hero-copy h1 {
+    @apply font-extrabold tracking-tight;
+  }
+  .hero-copy p:not(.eyebrow) {
+    @apply font-medium;
   }
 }
 
@@ -71,3 +77,28 @@
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 }
+
+/* Make every inline text link visibly distinguishable; button-style links retain their button treatment. */
+a:not(.btn):not([class*="btn-"]) { color: #1d4f91; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:not(.btn):not([class*="btn-"]):hover { color: #123967; text-decoration-thickness: 2px; }
+a:not(.btn):not([class*="btn-"]):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+
+/* Hero text links sit over dark photographic overlays, so use a high-contrast gold treatment there. */
+.hero-copy a:not(.btn):not([class*="btn-"]) { color: #f6d46b; }
+.hero-copy a:not(.btn):not([class*="btn-"]):hover { color: #ffe6a3; }
+
+
+/* Explicit, stable link and primary-action treatments across public pages. */
+.text-link { color: #1d4f91 !important; text-decoration: underline !important; text-decoration-thickness: 1px; text-underline-offset: 3px; font-weight: 600; }
+.text-link:hover { color: #123967 !important; text-decoration-thickness: 2px; }
+.text-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.hero-copy .text-link { color: #f6d46b !important; }
+.hero-copy .text-link:hover { color: #ffe6a3 !important; }
+.btn-primary { background-color: #C41E24 !important; color: #fff !important; border: 1px solid #C41E24; }
+.btn-primary:hover { background-color: #A8181E !important; border-color: #A8181E; }
+.btn-primary:focus-visible { outline: 2px solid #C41E24; outline-offset: 3px; }
+
+
+/* Hero ghost actions must remain transparent with legible white labels over the video. */
+#home_hero .btn-ghost { background-color: transparent !important; color: #fff !important; border-color: rgba(255,255,255,.75) !important; }
+#home_hero .btn-ghost:hover { background-color: rgba(255,255,255,.14) !important; color: #fff !important; border-color: #fff !important; }

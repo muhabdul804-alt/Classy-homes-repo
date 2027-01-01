@@ -1,7 +1,7 @@
 name: Database migration verification
 on:
   push:
-    branches: [audit/initial-journey-corrections]
+    branches: [audit/initial-journey-corrections, implementation/remaining-website-pages]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -13,8 +13,17 @@ jobs:
       - uses: actions/checkout@v4
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 2.122.0
       - name: Start isolated local Supabase
         run: supabase start
       - name: Apply migration chain
         run: supabase db reset
+      - name: Verify rollback-only SQL regression suites
+        run: |
+          set -euo pipefail
+          db=$(docker ps --filter name=supabase_db_ --format '{{.Names}}' | head -n 1)
+          test -n "$db"
+          for suite in supabase/tests/*.sql; do
+            echo "Running $suite"
+            docker exec -i "$db" psql -v ON_ERROR_STOP=1 -U postgres -d postgres < "$suite"
+          done

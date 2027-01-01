@@ -1,0 +1,53 @@
+name: Contact browser regression
+on:
+  push:
+    branches: [implementation/remaining-website-pages]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  contact-browser:
+    runs-on: ubuntu-latest
+    env:
+      VITE_SUPABASE_URL: https://example.supabase.co
+      VITE_SUPABASE_ANON_KEY: ci-placeholder-anon-key
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm install --no-save --package-lock=false playwright wait-on axe-core@4.10.3
+      - run: npx playwright install --with-deps chromium
+      - run: npm run preview -- --host 127.0.0.1 > /tmp/contact-preview.log 2>&1 &
+      - run: npx wait-on http://127.0.0.1:4173/contact --timeout 30000
+      - run: |
+          mkdir -p artifacts/contact-browser
+          set -o pipefail
+          node scripts/contact-browser-regression.mjs 2>&1 | tee artifacts/contact-browser/contact-run.log
+      - run: node scripts/privacy-browser-regression.mjs
+      - run: |
+          mkdir -p artifacts/public-copy-audit
+          set -o pipefail
+          node scripts/public-copy-browser-audit.mjs 2>&1 | tee artifacts/public-copy-audit/run.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-copy-rendered-audit
+          path: artifacts/public-copy-audit/
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Build isolated mock submission preview
+        run: VITE_CONTACT_SUBMISSION_URL=http://127.0.0.1:4174/mock-contact-intake VITE_CONTACT_TURNSTILE_SITE_KEY=mock-only npm run build
+      - run: npm run preview -- --host 127.0.0.1 --port 4174 > /tmp/contact-mock-preview.log 2>&1 &
+      - run: npx wait-on http://127.0.0.1:4174/contact --timeout 30000
+      - run: node scripts/contact-mocked-submission.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contact-browser-evidence
+          path: artifacts/contact-browser/
+          if-no-files-found: warn
+          retention-days: 14

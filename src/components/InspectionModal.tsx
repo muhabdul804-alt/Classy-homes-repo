@@ -340,7 +340,7 @@ export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; 
 function ThankYouRedirect({ reference }: { reference: string }) {
   useEffect(() => {
     if (!reference) return;
-    window.location.assign(`/gde/de-rawlings/thank-you?ref=${encodeURIComponent(reference)}`);
+    window.location.assign(`/thank-you?ref=${encodeURIComponent(reference)}`);
   }, [reference]);
   return null;
 }

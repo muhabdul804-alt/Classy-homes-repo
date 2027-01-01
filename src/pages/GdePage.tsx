@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { GDE_INTRO, GDE_CARDS, GDE_SKIP } from '@/content/gde';
-import { trackEvent, getJourneyKey, newJourney, persistAttribution, readAttribution } from '@/lib/tracking';
+import { trackEvent, getConsent, newJourney, persistAttribution, readAttribution } from '@/lib/tracking';
 import { usePageMeta } from '@/lib/seo';
 
 // GDE: one page, one introduction block, eight situation cards in approved
@@ -17,11 +17,10 @@ export default function GdePage() {
     title: GDE_INTRO.headline,
     description: GDE_INTRO.subheadline,
     path: '/gde',
-    noindex: true,
   });
 
   useEffect(() => {
-    newJourney();
+    if (getConsent().analytics) newJourney();
     persistAttribution();
     trackEvent({ eventName: 'gde_viewed', navigationSource: readAttribution().referrer });
   }, []);
@@ -32,10 +31,8 @@ export default function GdePage() {
     trackEvent({
       eventName: via === 'skip' ? 'gde_skipped' : 'gde_situation_cta_clicked',
       situationId,
-      navigationSource: getJourneyKey(),
     });
-    trackEvent({ eventName: 'gde_property_page_entered' });
-    navigate(propertyDestination);
+    navigate(propertyDestination, { state: { gdeEntry: { via, situationId } } });
   };
 
   const selectCard = (index: number) => {
@@ -63,13 +60,21 @@ export default function GdePage() {
 
   return (
     <main className="min-h-screen bg-ivory">
-      <div className="container-content section-pad max-w-3xl">
+      <div className="relative isolate overflow-hidden bg-ink text-white">
+        <img src="/property%20tour%20video%20thumbnail%20.png" alt="" aria-hidden="true" className="absolute inset-0 -z-30 h-full w-full object-cover" />
+        <video autoPlay muted loop playsInline preload="metadata" poster="/property%20tour%20video%20thumbnail%20.png" aria-hidden="true" tabIndex={-1} className="absolute inset-0 -z-20 h-full w-full object-cover">
+          <source src="/Property%20tour%20video.mp4" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/75 to-black/45" aria-hidden="true" />
+        <div className="container-content section-pad max-w-3xl relative z-10 hero-copy"><section aria-labelledby="gde-introduction-heading">
         <p className="eyebrow">{GDE_INTRO.eyebrow}</p>
-        <h1 className="mt-4 text-4xl sm:text-5xl font-semibold text-ink">{GDE_INTRO.headline}</h1>
-        <p className="mt-6 text-lg text-ink-soft leading-relaxed">{GDE_INTRO.subheadline}</p>
-        <p className="mt-3 text-ink-soft">{GDE_INTRO.supportingText}</p>
+        <h1 id="gde-introduction-heading" className="mt-4 text-4xl sm:text-5xl text-white">{GDE_INTRO.headline}</h1>
+        <p className="mt-6 text-lg text-white/95 leading-relaxed">{GDE_INTRO.subheadline}</p>
+        <p className="mt-3 text-white/90">{GDE_INTRO.supportingText}</p>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+        </section></div>
+      </div>
+      <div className="container-content section-pad max-w-3xl"><section aria-label="Property situations" className="grid gap-4 sm:grid-cols-2">
           {GDE_CARDS.map((card, index) => {
             const open = openIndex === index;
             return (
@@ -77,14 +82,15 @@ export default function GdePage() {
                 <button
                   type="button"
                   aria-expanded={open}
+                  aria-controls={`gde-panel-${card.copyId}`}
+                  id={`gde-trigger-${card.copyId}`}
                   onClick={() => selectCard(index)}
                   className="w-full text-left px-5 py-4 font-semibold text-ink hover:bg-ivory/60 transition-colors"
                 >
                   {card.title}
                   <span aria-hidden className="float-right text-ink-mute">{open ? '\u2212' : '+'}</span>
                 </button>
-                {open && (
-                  <div className="px-5 pb-5">
+                <div id={`gde-panel-${card.copyId}`} role="region" aria-labelledby={`gde-trigger-${card.copyId}`} hidden={!open} className="px-5 pb-5">
                     {card.narrative.map((p, i) => (
                       <p key={i} className="mt-3 text-[15px] leading-relaxed text-ink-soft">
                         {p}
@@ -94,11 +100,10 @@ export default function GdePage() {
                       {card.cta}
                     </button>
                   </div>
-                )}
               </div>
             );
           })}
-        </div>
+        </section>
 
         <div className="mt-10">
           <button type="button" className="btn-outline-blue" onClick={() => goProperty('skip')}>

@@ -1,0 +1,9 @@
+import {Link} from 'react-router-dom';
+import {usePageMeta} from '@/lib/seo';
+
+const BUYER_DISCOVERY_URL='https://calendly.com/classy_homes/property-buyer-discovery-call';
+export default function BuyerThankYouPage(){
+ usePageMeta({title:'Buyer Assessment received',description:'Buyer Assessment confirmation.',path:'/services/buyer-page/thank-you',noindex:true});
+ let confirmed=false;try{confirmed=Boolean(sessionStorage.getItem('ch_buyer_confirmation'));}catch{/* direct access */}
+ return <main className="section-pad min-h-screen"><div className="container-content max-w-3xl space-y-5">{confirmed?<><h1 className="text-3xl font-semibold">Buyer Assessment received</h1><p>The Buyer Assessment was received successfully. The submitted information will help Classy Homes understand the buyer's objectives and prepare for the next conversation.</p><p>Our team will review your responses and contact you using the details you provided to confirm the next step. The Property Discovery Call is arranged after the details and suitable time have been confirmed; this page does not itself confirm a booking.</p><p>The call will review the assessment, clarify your buying situation and discuss an appropriate way forward. You can choose a suitable time directly below.</p><a className="btn-primary inline-block" href={BUYER_DISCOVERY_URL} target="_blank" rel="noreferrer">Book Your Property Discovery Call</a><p>Submission does not confirm property availability, inspection booking, financing approval or an accepted engagement.</p><Link className="btn-secondary" to="/services">Explore Our Services</Link></>:<><h1 className="text-3xl font-semibold">Confirmation unavailable</h1><p>We cannot confirm a submission from this page.</p><Link to="/services/buyer-page">Return to the Buyer page</Link></>}</div></main>;
+}

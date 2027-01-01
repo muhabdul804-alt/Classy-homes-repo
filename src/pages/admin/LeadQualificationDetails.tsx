@@ -14,6 +14,7 @@ const fields = [
   ['funding_position', STAGE_4.questions[1].label],
   ['price_comfort', STAGE_4.questions[2].label],
   ['decision_role', STAGE_4.questions[3].label],
+  ['anything_else', 'Additional notes'],
 ] as const;
 
 type LoadState =
