@@ -66,7 +66,7 @@ export default function HomePage() {
       </video>
       <div className="absolute inset-0 -z-10 bg-black/60" aria-hidden="true" />
       <div className={`${wrap} relative z-10 text-white`}>
-        <style>{`#home_hero .eyebrow,#home_hero .text-ink-soft{color:rgba(255,255,255,.88)} #home_hero .btn-ghost{color:white;border-color:rgba(255,255,255,.7)}`}</style>
+        <style>{`#home_hero .eyebrow,#home_hero .text-ink-soft{color:rgba(255,255,255,.88)} #home_hero .btn-ghost{color:white;background:transparent;border-color:rgba(255,255,255,.7)}`}</style>
       <p className="eyebrow">A BETTER WAY TO EXPERIENCE REAL ESTATE</p>
       <h1 className="text-4xl sm:text-5xl font-semibold mt-4 mb-8">Make Better Property Decisions. Enjoy a Better Property Experience.</h1>
       <div className="max-w-3xl space-y-4 text-ink-soft">
