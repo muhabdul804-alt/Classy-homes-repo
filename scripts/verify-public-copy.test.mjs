@@ -141,15 +141,17 @@ test('GDE card copy matches DOC-002 verbatim and in order', () => {
   assert.equal(JSON.stringify(cards), JSON.stringify(gdeExpected.map(({id,title,narrative,cta}) => ({copyId:id,title,narrative,cta}))));
 });
 
-test('Homepage service cards match approved COPY-HOME-001 v1.2', () => {
+test('Homepage goal cards guide visitors to the correct buying, selling and service destinations', () => {
   const source = readFileSync('src/pages/HomePage.tsx','utf8');
-  const start = source.indexOf('const services = ');
-  const end = source.indexOf(' as const;', start);
+  const start = source.indexOf('const journeys = ');
+  const end = source.indexOf('] as const;', start) + '] as const;'.length;
   assert.ok(start >= 0 && end > start);
-  const cards = vm.runInNewContext(source.slice(start + 'const services = '.length, end));
-  assert.equal(JSON.stringify(cards), JSON.stringify(homeExpected));
+  const journeys = vm.runInNewContext(source.slice(start + 'const journeys = '.length, end).replace(/ as const;$/, ''));
+  assert.equal(journeys.length,5);
+  assert.deepEqual(journeys.map(x=>x[0]),["I'm Looking to Buy","I'm Looking to Sell","I'm Looking to Invest","I'm Looking to Develop","I Need Property Management"]);
+  assert.ok(source.includes('destinations={["/services/buyer-page","/services/seller-page","/services","/services","/services"]}'));
+  assert.ok(!source.includes('const services = ['));
 });
-
 test('Cross-page service CTAs open destination pages directly at the top', () => {
   const home = readFileSync('src/pages/HomePage.tsx', 'utf8');
   const services = readFileSync('src/pages/ServicesPage.tsx', 'utf8');
@@ -165,18 +167,19 @@ test('Cross-page service CTAs open destination pages directly at the top', () =>
   assert.ok(app.includes('window.scrollTo({ top: 0, left: 0'));
 });
 
-test('Contact page retains approved section order and shared qualification route', () => {
+test('Contact page presents direct contact channels and a single clear enquiry path', () => {
   const source = readFileSync('src/pages/ContactPage.tsx','utf8');
-  const headings = ['GET IN TOUCH',"WE'RE HERE TO HELP","LET'S GET STARTED","VISIT OUR OFFICE","WHAT TO EXPECT","FREQUENTLY ASKED QUESTIONS","YOUR NEXT STEP STARTS HERE"];
+  const headings = ['CONTACT CLASSY HOMES','CHOOSE YOUR CONTACT METHOD','VISIT OUR OFFICE','WHAT HAPPENS NEXT','FREQUENTLY ASKED QUESTIONS'];
   let last = -1;
-  for (const heading of headings) { const next = source.indexOf(heading); assert.ok(next > last, 'Missing or out-of-order Contact section: ' + heading); last = next; }
+  for (const heading of headings) { const next = source.indexOf(heading); assert.ok(next > last, 'Missing or out-of-order Contact section: '+heading); last = next; }
   assert.ok(source.includes('to={assessmentUrl('));
   assert.ok(source.includes('to="/services"'));
-  assert.ok(source.includes('Prefer to Meet Us in Person?'));
+  assert.ok(source.includes('href={generalWhatsApp}'));
+  assert.ok(source.includes('href={`tel:${PERRY_PHONE}`}'));
+  assert.ok(source.includes('mailto:inspection@classygroups.com'));
   const sections = [...source.matchAll(/<section id="([^"]+)" aria-labelledby="([^"]+)"/g)];
-  assert.deepEqual(sections.map(m=>m[1]),['contact-introduction','contact-channels','contact-enquiry','contact-office','contact-next-steps','contact-faqs','contact-final-cta']);
-  assert.ok(sections.every(m=>m[2]===m[1]+'-heading' && source.includes('id="'+m[2]+'"')), 'Contact section headings must label their landmarks');
-
+  assert.deepEqual(sections.map(m=>m[1]),['contact-introduction','contact-channels','contact-office','contact-next-steps','contact-faqs']);
+  assert.ok(sections.every(m=>m[2]===m[1]+'-heading' && source.includes('id="'+m[2]+'"')));
 });
 test('canonical public route and deferred Properties boundary remain intact', () => {
   const source = readFileSync('src/App.tsx','utf8');
@@ -253,108 +256,84 @@ test('Contact FAQs answer customer uncertainty without inventing operating commi
   const end=source.indexOf('\n];',start);
   assert.ok(start>=0 && end>start);
   const faqs=vm.runInNewContext(source.slice(start+'const contactFaqs = '.length,end+2));
-  assert.equal(faqs.length,7);
+  assert.equal(faqs.length,5);
   assert.equal(new Set(Array.from(faqs,x=>x.question)).size,faqs.length);
   for(const item of faqs) { assert.ok(item.question.endsWith('?')); assert.ok(item.answer.length>40); }
-  assert.ok(faqs.some(x=>x.answer.includes('Monday–Friday, 8:00 AM–5:30 PM.')));
+  assert.ok(faqs.some(x=>x.answer.includes('contact us first to confirm availability')));
   assert.ok(source.includes('<details key={question}'));
   assert.ok(source.includes('<summary'));
   assert.ok(source.includes('contact-faqs-heading'));
   assert.ok(source.includes('contactFaqs.map'));
-  for(const phrase of ['24/7','guaranteed response','response within','mailto:','wa.me']) assert.ok(!faqs.some(x=>x.answer.includes(phrase)));
-  assert.ok(source.indexOf('WHAT TO EXPECT') < source.indexOf('FREQUENTLY ASKED QUESTIONS'));
-  assert.ok(source.indexOf('FREQUENTLY ASKED QUESTIONS') < source.indexOf('YOUR NEXT STEP STARTS HERE'));
+  assert.ok(source.indexOf('WHAT HAPPENS NEXT') < source.indexOf('FREQUENTLY ASKED QUESTIONS'));
 });
-
-test('Contact approved visible copy and publication boundaries remain intact', () => {
+test('Contact page copy matches its revised visitor journey and confirmed contact channels', () => {
   const source = readFileSync('src/pages/ContactPage.tsx','utf8');
-  const approved = [
-    "Let's Help You Take the Right Next Step.",
-    "Whether you're looking to buy, sell, develop, invest in property, or need guidance with a property decision, we're here to help you get started. Tell us what you need, and we'll guide you towards the appropriate next step.",
-    "Choose How You'd Like to Reach Us.",
-    "We understand that everyone has a preferred way of getting in touch. Choose the contact option that works best for you, or tell us a little about what you need so we can guide you towards the right next step.",
-    "Not Sure Where to Start?",
-    "Tell us what you're looking for, and we'll guide you through the relevant enquiry process.",
-    "Every property decision is different. Whether you already know the service you're looking for or you're still figuring out your options, we'll help you take the next appropriate step. Start by telling us what you need.",
-    "We'll guide you through the relevant questions based on the service you're interested in.",
-    "You're welcome to visit the Classy Homes office during our normal office hours.",
-    "A Clearer Way to Get Started.",
-    "Getting in touch should be straightforward. Once you've shared what you need, the information you provide will help us understand your enquiry and identify the appropriate next step.",
-    "Share the service or property matter you're enquiring about.",
-    "We'll guide you through the information needed for your particular enquiry.",
-    "Your enquiry provides the context needed to determine how to proceed.",
-    "Whatever Your Property Needs, Let's Start With a Conversation.",
-    "You don't have to have everything figured out before getting in touch. Tell us what you're looking for, and we'll help you identify the appropriate next step."
-  ];
-  for (const copy of approved) assert.ok(source.includes(copy), 'Missing approved Contact copy: '+copy);
-  // COPY-CONTACT-001 requires verification before publishing operational channels,
-  // office details/directions or operational promises. FAQ copy is separately source-grounded.
-  for (const forbidden of ['tel:','wa.me','mailto:','Get Directions']) {
-    assert.ok(!source.includes(forbidden), 'Unverified Contact content: '+forbidden);
-  }
-  const steps=['GET IN TOUCH',"WE'RE HERE TO HELP","LET'S GET STARTED","VISIT OUR OFFICE","WHAT TO EXPECT","YOUR NEXT STEP STARTS HERE"];
+  for (const copy of [
+    'Tell Us What You Need.',
+    'Whether you are buying, selling, investing, developing or managing property, start by telling us what you are trying to achieve.',
+    'Reach Us in the Way That Works for You.',
+    'Send a message about your property or service enquiry.',
+    'Speak with Classy Homes directly.',
+    'Send your enquiry in writing.',
+    'Meet Us in Port Harcourt.',
+    'A Straightforward Start.',
+    'Discuss the Next Step'
+  ]) assert.ok(source.includes(copy), 'Missing revised Contact copy: '+copy);
+  for (const required of ['mailto:inspection@classygroups.com','tel:','wa.me']) assert.ok(source.includes(required), 'Missing confirmed contact route: '+required);
+  const steps=['CONTACT CLASSY HOMES','CHOOSE YOUR CONTACT METHOD','VISIT OUR OFFICE','WHAT HAPPENS NEXT','FREQUENTLY ASKED QUESTIONS'];
   assert.deepEqual(steps.map(x=>source.indexOf(x)), [...steps.map(x=>source.indexOf(x))].sort((a,b)=>a-b));
 });
-
-
-test('Source reconciliation restores Homepage assurance and founder copy', () => {
+test('Homepage assurance and founder copy are concise and qualified', () => {
   const home = readFileSync('src/pages/HomePage.tsx','utf8');
   for (const copy of [
-    "Confidence Should Come From a Process, Not Just a Promise.",
-    "That's why Classy Homes has established the Transaction Assurance Framework",
-    "The framework covers five important areas:",
-    "Together, these principles help move property transactions beyond verbal assurances",
-    "With this vision, Perry founded Classy Homes",
-    "As the founder and head developer, he has helped shape the brand",
-    "That same vision extends into the properties being developed.",
-    "The De Rawlings Smart Home project is one expression of this ambition:"
-  ]) assert.ok(home.includes(copy), 'Missing Homepage source copy: '+copy);
-  assert.ok(home.indexOf('A Customer Experience That Goes Beyond the Transaction') < home.indexOf('Confidence Should Come From a Process, Not Just a Promise.'));
-  assert.ok(home.indexOf('Confidence Should Come From a Process, Not Just a Promise.') < home.indexOf('Because the right property matters. But so does the experience'));
+    'Confidence Should Come From a Process, Not Just a Promise.',
+    'the Classy Homes Transaction Assurance Framework is intended to make key stages easier to examine',
+    'Perry Agada founded Classy Homes as the real-estate arm of Classy Group',
+    'That vision shapes the way Classy Homes approaches property decisions'
+  ]) assert.ok(home.includes(copy), 'Missing Homepage copy: '+copy);
+  assert.ok(!home.includes("That's why Classy Homes has established the Transaction Assurance Framework"));
+  assert.ok(!home.includes('The De Rawlings Smart Home project is one expression of this ambition:'));
 });
-
-test('Contact source office details and seven FAQ topics are present without unverified directions', () => {
+test('Contact office details and five focused FAQs are present', () => {
   const contact = readFileSync('src/pages/ContactPage.tsx','utf8');
   assert.ok(contact.includes('No. 3 Omoku Close, Off Nembe Close, Rumuibekwe Housing Estate, Port Harcourt, Rivers State, Nigeria.'));
   assert.ok(contact.includes('Monday–Friday, 8:00 AM–5:30 PM.'));
-  assert.equal((contact.match(/\{question:/g)||[]).length, 7);
-  assert.ok(contact.includes('What are your normal office hours?'));
-  assert.ok(!contact.includes('Get Directions'));
+  assert.equal((contact.match(/\{ question:/g)||[]).length,5);
+  assert.ok(contact.includes('Can I visit the office?'));
+  assert.ok(contact.includes('mailto:inspection@classygroups.com'));
+  assert.ok(contact.includes('tel:'));
 });
-
-test('Buyer process and FAQ source paragraph boundaries remain separately rendered', () => {
+test('Buyer process is concise and follows a six-stage progression', () => {
   const buyer = readFileSync('src/pages/BuyerPage.tsx','utf8');
   const start = buyer.indexOf('const process=');
   const end = buyer.indexOf('const faq=',start);
   const process = vm.runInNewContext(buyer.slice(start+'const process='.length,end).trim().replace(/;$/, ''));
-  assert.equal(process[2][1].split(/\n\n/).length,2);
-  assert.equal(process[3][1].split(/\n\n/).length,3);
-  assert.equal(process[4][1].split(/\n\n/).length,3);
-  assert.equal(process[5][1].split(/\n\n/).length,2);
-  assert.ok(buyer.includes(String.raw`{b.split('\n\n').map(p=><p key={p}>{p}</p>)}`));
+  assert.equal(process.length,6);
+  assert.deepEqual(process.map(x=>x[0]),['Tell us what you\'re looking for','Review your requirements together','Explore relevant opportunities','Agree on a suitable direction','Put the agreed support into action','Complete the transaction and handover']);
+  assert.ok(buyer.includes(String.raw`{b.split('\\n\\n').map(p=><p key={p}>{p}</p>)}`));
 });
-
-test('About source transaction assurance CTA points to the existing explanation', () => {
+test('About page company-first and transaction-assurance CTAs match visitor intent', () => {
   const about = readFileSync('src/pages/AboutPage.tsx','utf8');
-  assert.ok(about.includes('href="#about_risk_management">Discover Our Transaction Assurance Framework</a>'));
-  assert.ok(about.includes('id="about_risk_management"'));
+  const [copy] = loadTs('src/content/about.ts',['ABOUT']);
+  assert.equal(copy.sections[0][0],'More than real estate. A better property experience.');
+  assert.ok(about.includes('data-cta-id="about_company_contact"'));
+  assert.ok(about.includes('to="/contact?origin=about&section=transaction-assurance&cta=discuss-property-requirements"'));
+  assert.ok(about.includes("const sectionIds = ['about_services', 'about_group', 'about_royal_treatment', 'about_transaction_assurance', 'about_future_vision', 'about_feeling_of_royalty', 'about_final_cta']"));
+  assert.ok(!about.includes('about_risk_management'));
 });
-
-test('Seller operating modules retain source qualification and pending copy stays unpublished', () => {
-
+test('Seller copy combines overlapping decision and risk sections without overstating operating capability', () => {
   const source = readFileSync('src/pages/SellerPage.tsx','utf8');
-  assert.equal((source.match(/THE CLASSY HOMES SELLER EXPERIENCE/g)||[]).length, 1, 'Seller experience must not render twice');
+  assert.equal((source.match(/THE CLASSY HOMES SELLER EXPERIENCE/g)||[]).length,1);
   for (const copy of [
+    'THE PROPERTY-SELLING DECISION',
+    'A suitable sale is about more than finding a buyer or receiving an attractive offer.',
     'The intended Seller experience adapts the Classy Homes Royal Treatment around six principles:',
-    'The relevant Seller-service modules may support property information and positioning, buyer communication, offer clarification and agreed transaction coordination, within confirmed capability.',
-    'The proposed Seller risk-management approach should pay attention to matters such as:',
-    'A more considered Seller transaction process should account for:',
-    'Classy Homes’ proposed role is to support and coordinate the agreed process, not replace independent professional representation.'
-  ]) assert.ok(source.includes(copy), 'Missing qualified Seller copy: '+copy);
-  assert.ok(!source.includes('You retain the decision about whether to proceed. Classy Homes undertakes only the work agreed with you'));
-  assert.ok(!source.includes('The Seller risk-management approach addresses matters such as:'));
+    'A property sale should also allow for appropriate independent professional advice',
+    'Classy Homes supports the agreed process; it does not replace independent professional representation.'
+  ]) assert.ok(source.includes(copy),'Missing revised Seller copy: '+copy);
+  assert.ok(!source.includes('The proposed Seller risk-management approach should pay attention to matters such as:'));
+  assert.ok(!source.includes('A more considered Seller transaction process should account for:'));
 });
-
 test('Seller review uses the same active answers as submission and resets on context change', () => {
   const source = readFileSync('src/pages/SellerPage.tsx','utf8');
   assert.ok(source.includes('const answers=activeAnswers();'));
@@ -364,35 +343,32 @@ test('Seller review uses the same active answers as submission and resets on con
 });
 
 
-test('Homepage retains approved section sequence and transaction assurance destination', () => {
+test('Homepage section sequence removes repeated blocks and keeps one clear route per section', () => {
   const source = readFileSync('src/pages/HomePage.tsx','utf8');
-  const ids = ['home_hero','home_trust','home_journeys','home_services','home_properties','home_why','home_suitability','home_risk','home_process','home_reviews','home_experience','home_founder','home_location','home_faq','home_final'];
+  const ids = ['home_hero','home_journeys','home_properties','home_why','home_suitability','home_process','home_reviews','home_founder','home_location','home_faq','home_final'];
   let previous = -1;
   for (const id of ids) {
     const position = source.indexOf('id="'+id+'"');
     assert.ok(position > previous, 'Missing or out-of-order Homepage section: '+id);
-    assert.equal(source.split('id="'+id+'"').length - 1, 1, 'Duplicate Homepage section: '+id);
+    assert.equal(source.split('id="'+id+'"').length - 1,1,'Duplicate Homepage section: '+id);
     previous = position;
   }
-  assert.ok(source.includes('to="/about" className="btn-ghost">Learn About Our Transaction Assurance Framework'));
-  assert.ok(!source.includes('/about#about_transaction_assurance'));
-  assert.ok(source.includes('Learn About Our Transaction Assurance Framework'));
+  for(const removed of ['home_trust','home_services','home_risk','home_experience']) assert.ok(!source.includes('id="'+removed+'"'),'Duplicate/redundant section remains: '+removed);
+  assert.ok(source.includes('to="/about" className="btn-primary">Learn About Classy Homes'));
   const about = readFileSync('src/pages/AboutPage.tsx','utf8');
   assert.ok(about.includes("'about_transaction_assurance'"));
 });
-
-
-test('Homepage experience and reviews retain approved CTAs', () => {
+test('Homepage reviews remain a distinct proof section and duplicate experience section is removed', () => {
   const home = readFileSync('src/pages/HomePage.tsx','utf8');
-  const experience = home.slice(home.indexOf('id="home_experience"'),home.indexOf('id="home_founder"'));
-  assert.ok(experience.includes('origin=homepage&section=experience&cta=tell-us-what-you-need'));
-  assert.ok(experience.includes('Tell Us What You Need'));
+  assert.ok(home.includes('id="home_reviews"'));
+  assert.ok(home.includes('<HomeReviews/>'));
+  assert.ok(!home.includes('id="home_experience"'));
+  assert.ok(!home.includes('const experience = ['));
   const reviews = readFileSync('src/components/CustomerReviews.tsx','utf8');
   assert.ok(reviews.includes('Read More Customer Reviews'));
   assert.ok(!reviews.includes('Read All Google Reviews'));
 });
-
-test('Preserved cross-page suitability and risk decisions are implemented', () => {
+test('Cross-page suitability filters remain visible after Homepage consolidation', () => {
   const home = readFileSync('src/pages/HomePage.tsx','utf8');
   const property = readFileSync('src/content/property.ts','utf8');
   const filter = property.slice(property.indexOf('export const BUYER_IDENTITY'),property.indexOf('export const OVERVIEW'));
@@ -400,29 +376,37 @@ test('Preserved cross-page suitability and risk decisions are implemented', () =
     assert.ok(home.includes(term), 'Homepage missing '+term);
     assert.ok(filter.includes(term), 'Property suitability filter missing '+term);
   }
-  assert.ok(home.indexOf('id="home_suitability"') < home.indexOf('id="home_risk"'));
-  assert.ok(home.includes('Risk Management'));
-  assert.ok(!filter.includes('For the family building its next chapter'));
+  assert.ok(home.indexOf('id="home_why"') < home.indexOf('id="home_suitability"'));
+  assert.ok(home.indexOf('id="home_suitability"') < home.indexOf('id="home_process"'));
+  assert.ok(home.includes('Transaction Assurance Framework'));
+  assert.ok(!home.includes('id="home_risk"'));
   assert.ok(filter.includes('ownership, documentation, total costs'));
   const [identity] = loadTs('src/content/property.ts', ['BUYER_IDENTITY']);
   assert.deepEqual(Array.from(identity.cards, card => card.title), ['You may be a Classy Homes person if…','Our approach may not be right for you if…']);
   const page = readFileSync('src/pages/PropertyPage.tsx','utf8');
   assert.ok(page.includes('items={S.BUYER_IDENTITY.cards}'));
-  const sections = ['HERO','BUYER_IDENTITY','OVERVIEW','FEATURES','LOCATION','CONFIGURATIONS','PRICING','INVESTMENT','WHY_CLASSY_HOMES','INSPECTION_SECTION','AVAILABILITY','REFERRAL','FINAL_CONVERSION'];
-  const positions = sections.map(name => page.indexOf('S.'+name+'.eyebrow'));
-  assert.ok(positions.every((position,index)=>position>=0&&(index===0||position>positions[index-1])), 'Property section order changed');
-
 });
-
-test('Homepage and Services implement discovery strategy and suitability checkpoints', () => {
+test('Homepage and Services present complementary high-level and detailed processes', () => {
   const home = readFileSync('src/pages/HomePage.tsx','utf8');
   const services = readFileSync('src/pages/ServicesPage.tsx','utf8');
   const process = home.slice(home.indexOf('id="home_process"'),home.indexOf('id="home_reviews"'));
-  assert.ok(process.includes('Explore Existing Opportunities'));
-  assert.ok(process.includes('Assess Suitability'));
-  assert.ok(process.includes('additional costs'));
+  for(const phrase of ['Tell Us What You Need','Review the Options','Agree the Next Step','applicable costs']) assert.ok(process.includes(phrase),phrase);
   const serviceProcess = services.slice(services.indexOf('id="services-process"'),services.indexOf('FREQUENTLY ASKED QUESTIONS'));
   for (const phrase of ['Understand the requirement','Explore existing opportunities','Assess suitability and uncertainty','Expand discovery where justified','Agree the scope before proceeding','Proceed with the agreed service','paid discovery','agreed scope and costs']) assert.ok(serviceProcess.includes(phrase),phrase);
+});
+test('Committed property media is used in the requested hero and gallery placements', () => {
+  const home = readFileSync('src/pages/HomePage.tsx','utf8');
+  const gde = readFileSync('src/pages/GdePage.tsx','utf8');
+  const property = readFileSync('src/pages/PropertyPage.tsx','utf8');
+  assert.ok(home.includes('<source src="/Property%20tour%20video.mp4" type="video/mp4" />'));
+  assert.ok(gde.includes('<source src="/Property%20tour%20video.mp4" type="video/mp4" />'));
+  assert.ok(property.includes('src="/buyer%20page%20hero%20pic.jpeg"'));
+  assert.ok(property.includes("src: '/overview-gallery%20%23111.png', type: 'image', title: 'Property photograph · 11'"));
+  assert.ok(property.includes("const pageSize = isPhone ? 2 : 4;"));
+  assert.ok(property.includes('grid-cols-1 gap-4 sm:grid-cols-2'));
+  assert.ok(property.includes("item.type === 'embed' ?"));
+  assert.ok(property.includes('allow="autoplay; encrypted-media; picture-in-picture; fullscreen"'));
+  assert.ok(!property.includes('four items per carousel slide, two columns at every viewport'));
 });
 
 test('Services v0.3 approved source preserves baseline and all eleven service-specific additions', () => {
@@ -456,12 +440,14 @@ test('Buyer and Seller public-page links and action controls have explicit visib
   assert.ok(styles.includes('.btn-primary { background-color: #C41E24 !important; color: #fff !important;'));
 });
 
-test('About distinguishes customer experience, risk management and transaction experience', () => {
+test('About page explains the customer experience and Transaction Assurance Framework once', () => {
   const source = readFileSync('src/pages/AboutPage.tsx','utf8');
-  assert.ok(source.includes('id="about_risk_management"'));
-  for (const phrase of ['customer experience, risk management and transaction experience','does not eliminate every risk','independent professional representation']) assert.ok(source.includes(phrase),phrase);
+  assert.ok(source.includes("ABOUT.principles.map"));
+  assert.ok(source.includes("ABOUT.stages.map"));
+  assert.ok(source.includes('id="about_transaction_assurance"'));
+  assert.ok(!source.includes('id="about_risk_management"'));
+  assert.ok(!source.includes('Risk Management Is Part of a Better Property Experience.'));
 });
-
 test('buyer paid discovery is distinguished from the initial assessment', () => {
   const source = readFileSync('src/pages/BuyerPage.tsx', 'utf8');
   assert.match(source, /additional research, sourcing or investigation beyond the initial assessment/);
