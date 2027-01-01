@@ -478,7 +478,7 @@ test('SEO canonical and social metadata preserve route identity without leaking 
   assert.ok(!seo.includes('setCanonical(meta.canonicalOrigin ? url : meta.path)'));
   assert.ok(seo.includes("document.head.querySelector('meta[property=\"og:image\"]')?.remove()"));
   assert.ok(seo.includes("document.head.querySelector('meta[name=\"twitter:image\"]')?.remove()"));
-  assert.ok(seo.includes("meta.path === '/' ? '/media/brand/classy-homes-logo.webp' : '/media/buyer/buyer-hero.webp'"));
+  assert.ok(seo.includes("meta.path === '/' ? '/Classy%20homes%20logo.jpeg' : '/buyer%20page%20hero%20pic.jpeg'"));
   assert.ok(seo.includes("setMeta('name', 'twitter:card', 'summary_large_image')"));
   assert.ok(seo.includes('new URL(socialImage, meta.canonicalOrigin ?? PRODUCTION_ORIGIN).href'));
   assert.ok(about.includes('About Classy Homes | Our Story, Services & Property Experience'));
