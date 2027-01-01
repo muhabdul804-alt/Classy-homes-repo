@@ -444,11 +444,20 @@ test('property risk philosophy distinguishes the three experience dimensions', (
 });
 
 
-test('De Rawlings maintenance and inspection wording match DOC-002 verbatim', () => {
+test('De Rawlings owner-directed copy amendment is reflected in property content', () => {
   const property = readFileSync('src/content/property.ts','utf8');
+  const page = readFileSync('src/pages/PropertyPage.tsx','utf8');
+  const amendment = readFileSync('docs/classy-homes/CH-DE-RAWLINGS-COPY-UPDATE-001_v1.0_OWNER-DIRECTION.md','utf8');
   const inspection = readFileSync('src/content/inspection-form.ts','utf8');
-  assert.ok(property.includes('The stated maintenance contribution is \\u20A6250,000 per month. The services identified include security, car wash, inverter electricity, refuse-bin services and general external cleaning. Ask the team to confirm the precise scope, application and any additional charges.'));
-  assert.ok(!property.includes('The stated monthly maintenance contribution'));
+  assert.ok(property.includes('The monthly maintenance contribution is ₦250,000 per unit.'));
+  assert.ok(property.includes('Minor repairs costing below ₦50,000 are handled by Classy Homes from the unit contribution.'));
+  assert.ok(property.includes('Ownership is transferred through a Deed of Assignment.'));
+  assert.ok(property.includes('A 10% referral commission is available for a referral that facilitates a property purchase, leasing arrangement or shortlet arrangement'));
+  assert.ok(page.includes('id="de-rawlings-leasing"'));
+  assert.ok(page.includes('Contact us directly to make an offer'));
+  assert.ok(page.includes('See how Classy Homes supports property leasers'));
+  assert.ok(amendment.includes('CH-DE-RAWLINGS-COPY-UPDATE-001'));
+  assert.ok(amendment.includes('De Rawlings is available for lease, subject to a suitable offer and agreed terms.'));
   assert.ok(inspection.includes(String.raw`Tell us a little about what you\'re looking for and your preferred inspection arrangements.`));
   assert.ok(inspection.includes(String.raw`Let us know which arrangement you\'d like to explore.`));
 });
