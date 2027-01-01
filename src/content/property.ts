@@ -515,7 +515,7 @@ a: 'The Certificate of Occupancy identifies Mr and Mrs Perry Agada as the title 
         },
         {
           q: 'Is there a monthly maintenance charge?',
-          a: 'The maintenance contribution is ₦250,000 per unit per month. It supports general facilities, including security, car wash, inverter electricity, refuse collection and external cleaning. Minor repairs below ₦50,000 are handled by Classy Homes from unit contributions; major damage or repairs above ₦50,000 are the unit holders’ responsibility. Investors interested in Airbnb or shortlet use can discuss after-sales support under agreed arrangements.',
+          a: 'The maintenance contribution is ₦250,000 per unit per month. It supports general facilities, including security, car wash, inverter electricity, refuse collection and external cleaning. Minor repairs below ₦50,000 are handled by Classy Homes from unit contributions; major damage or repairs above ₦50,000 are your responsibility as the investor. If you are considering Airbnb or shortlet use, you can discuss after-sales support under agreed arrangements.',
         },
       ],
     },
