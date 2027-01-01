@@ -9,7 +9,7 @@ const PROPERTY_CONTEXTS = new Set([
   'General Property Conversation', 'Discuss Available Configurations',
   'Enquire About Fully Fitted', 'Enquire About Fully Furnished',
   'Fully Fitted', 'Fully Furnished', 'Ask Classy Homes a Question',
-  'Enquire About Referral Programme',
+  'Enquire About Referral Programme', 'property_letting',
 ]);
 
 export function isSituation(value: unknown, gde = true): boolean {
