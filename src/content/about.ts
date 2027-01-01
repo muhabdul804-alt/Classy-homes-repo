@@ -126,10 +126,8 @@ export const ABOUT = {
     ]
   ],
   "why": [
-    "The purpose of this framework is to help customers understand what they're committing to, identify important issues that need attention and have appropriate professional representation throughout the process.",
-    "It is designed to reduce uncertainty and make important parts of the transaction easier to examine.",
-    "The objective isn't to ask you to trust a promise. It's to give you a process through which important things can be examined and understood.",
-    "Because reassurance is part of the experience we believe every customer deserves."
+    "The framework helps customers understand what they are committing to, identify issues that need attention and see which responsibilities require independent professional input.",
+    "It is intended to make important transaction stages easier to examine. It does not remove every risk or replace a customer's own judgement or independent advice."
   ],
   "testimonial": [
     "Don't just take our word for it. Hear from someone who has experienced working with us."
