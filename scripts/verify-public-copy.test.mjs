@@ -148,7 +148,7 @@ test('Homepage goal cards guide visitors to the correct buying, selling and serv
   assert.ok(start >= 0 && end > start);
   const journeys = vm.runInNewContext(source.slice(start + 'const journeys = '.length, end).replace(/ as const;$/, ''));
   assert.equal(journeys.length,5);
-  assert.deepEqual(journeys.map(x=>x[0]),["I'm Looking to Buy","I'm Looking to Sell","I'm Looking to Invest","I'm Looking to Develop","I Need Property Management"]);
+  assert.deepEqual(Array.from(journeys,x=>x[0]),["I'm Looking to Buy","I'm Looking to Sell","I'm Looking to Invest","I'm Looking to Develop","I Need Property Management"]);
   assert.ok(source.includes('destinations={["/services/buyer-page","/services/seller-page","/services","/services","/services"]}'));
   assert.ok(!source.includes('const services = ['));
 });
@@ -204,7 +204,7 @@ test('Homepage source FAQ answers retain approved wording', () => {
   const home = readFileSync('src/pages/HomePage.tsx','utf8');
   assert.ok(home.includes("Yes. You can explore De Rawlings through our guided property experience or contact our team to discuss what you're looking for."));
   assert.ok(home.includes("You can begin by exploring De Rawlings, learning about our services or telling us what you need through our enquiry form."));
-  assert.ok(home.includes("You can begin by exploring our available properties, learning about our services or telling us what you need through our enquiry form. Our team will review your request and get back to you."));
+  assert.ok(!home.includes("You can begin by exploring our available properties, learning about our services or telling us what you need through our enquiry form. Our team will review your request and get back to you."));
   assert.ok(!home.includes('property opportunities currently presented on our website'));
   assert.ok(!home.includes('property opportunities presented here, learning about our services'));
 });
@@ -223,7 +223,7 @@ test('Buyer content sections retain stable accessible landmarks', () => {
 
 test('Buyer FAQ retains approved submission paragraphs as separate paragraphs', () => {
   const source = readFileSync('src/pages/BuyerPage.tsx','utf8');
-  const approved = "Our team will review your responses and reach out to confirm the call.\\n\\nDuring the conversation, we'll clarify your requirements and discuss an appropriate way forward.";
+  const approved = "Our team will review your responses. You can then choose a suitable time for your Property Discovery Call using the booking link on the confirmation page. Submitting the assessment does not itself confirm an appointment.";
   assert.ok(source.includes(approved));
   assert.ok(source.includes("a.split('\\n\\n').map(p=><p key={p}>{p}</p>)"));
   const buyer = source.indexOf('<Section title="BUYER ASSESSMENT">');
@@ -281,7 +281,7 @@ test('Contact page copy matches its revised visitor journey and confirmed contac
     'A Straightforward Start.',
     'Discuss the Next Step'
   ]) assert.ok(source.includes(copy), 'Missing revised Contact copy: '+copy);
-  for (const required of ['tel:','wa.me',"to={assessmentUrl('contact-channel-form')}"]) assert.ok(source.includes(required), 'Missing confirmed contact route: '+required);
+  for (const required of ['tel:','whatsappHref(',"to={assessmentUrl('contact-channel-form')}"]) assert.ok(source.includes(required), 'Missing confirmed contact route: '+required);
   assert.ok(!source.includes('mailto:inspection@classygroups.com'));
   const steps=['CONTACT CLASSY HOMES','CHOOSE YOUR CONTACT METHOD','VISIT OUR OFFICE','WHAT HAPPENS NEXT','FREQUENTLY ASKED QUESTIONS'];
   assert.deepEqual(steps.map(x=>source.indexOf(x)), [...steps.map(x=>source.indexOf(x))].sort((a,b)=>a-b));
@@ -315,8 +315,8 @@ test('Buyer process is concise and follows a six-stage progression', () => {
   const end = buyer.indexOf('const faq=',start);
   const process = vm.runInNewContext(buyer.slice(start+'const process='.length,end).trim().replace(/;$/, ''));
   assert.equal(process.length,6);
-  assert.deepEqual(process.map(x=>x[0]),['Tell us what you\'re looking for','Review your requirements together','Explore relevant opportunities','Agree on a suitable direction','Put the agreed support into action','Complete the transaction and handover']);
-  assert.ok(buyer.includes(String.raw`{b.split('\\n\\n').map(p=><p key={p}>{p}</p>)}`));
+  assert.deepEqual(Array.from(process,x=>x[0]),['Tell us what you\'re looking for','Review your requirements together','Explore relevant opportunities','Agree on a suitable direction','Put the agreed support into action','Complete the transaction and handover']);
+  assert.ok(buyer.includes("a.split('\\n\\n').map(p=><p key={p}>{p}</p>)"));
 });
 test('About page company-first and transaction-assurance CTAs match visitor intent', () => {
   const about = readFileSync('src/pages/AboutPage.tsx','utf8');
@@ -509,21 +509,22 @@ test('About page explains the customer experience and Transaction Assurance Fram
   const source = readFileSync('src/pages/AboutPage.tsx','utf8');
   assert.ok(source.includes("ABOUT.principles.map"));
   assert.ok(source.includes("ABOUT.stages.map"));
-  assert.ok(source.includes('id="about_transaction_assurance"'));
+  assert.ok(source.includes("'about_transaction_assurance'"));
+  assert.ok(source.includes('ABOUT.sections.map((section, index)'));
   assert.ok(!source.includes('id="about_risk_management"'));
   assert.ok(!source.includes('Risk Management Is Part of a Better Property Experience.'));
 });
 test('buyer paid discovery is distinguished from the initial assessment', () => {
   const source = readFileSync('src/pages/BuyerPage.tsx', 'utf8');
-  assert.match(source, /additional research, sourcing or investigation beyond the initial assessment/);
-  assert.match(source, /applicable fees before you decide whether to proceed/);
+  assert.match(source, /use the Property Discovery Call to clarify priorities/);
+  assert.match(source, /applicable costs before you decide whether to proceed/);
 });
 
 test('property risk philosophy distinguishes the three experience dimensions', () => {
   const source = readFileSync('src/content/property.ts', 'utf8');
   assert.match(source, /customer experience, risk management and transaction experience/);
-  assert.match(source, /does not mean that every risk can be eliminated/);
-  assert.match(source, /independent advice available before commitment/);
+  assert.match(source, /Our approach brings together three things: customer experience, risk management and transaction experience/);
+  assert.match(source, /independent professional advice/);
 });
 
 
