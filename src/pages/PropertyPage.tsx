@@ -216,7 +216,6 @@ export default function PropertyPage() {
     title: S.HERO.heading,
     description: S.HERO.body[0],
     path: '/gde/de-rawlings',
-    noindex: true,
   });
 
   const openModal = () => {
