@@ -79,7 +79,7 @@ export const OVERVIEW = {
   readMoreControl: 'Continue exploring the De Rawlings story',
   expandable: [
     'The development\'s smart-control installations and solar provision add another dimension to the residential experience. Its interior features, kitchen arrangements, storage spaces and other fittings contribute to how the property can be used and enjoyed.',
-    'For buyers who want to personalise aspects of their home, the available finishing and furnishing arrangements are also worth discussing during the purchase process. The precise options depend on the individual unit and its current completion status.',
+    'The external works are complete. In four units, selected interior finishing has been intentionally left open so a buyer can choose preferred designs and colours. The agreed interior finishing is scheduled to be completed within three months of the purchase arrangement.',
     'De Rawlings is not a decision to make from photographs alone. Explore the property, ask questions, examine the installations and have the relevant documentation independently reviewed before committing to a purchase.',
   ],
 } as const;
@@ -140,7 +140,7 @@ export const FEATURES = {
       visibleHeadline: 'Consider the water arrangements built into the property.',
       expandable: [
         'Water is part of everyday household life, from cooking and cleaning to bathing and general domestic use.',
-        'The property information supplied identifies a water-treatment arrangement. During your inspection, ask the team to explain the treatment system, which water supplies it serves, its maintenance requirements and any relevant operating details.',
+        'The development has a general water-treatment plant, and each unit also has its own water-treatment installation in the kitchen.',
       ],
     },
     {
@@ -230,11 +230,11 @@ export const LOCATION = {
 
 export const CONFIGURATIONS = {
   eyebrow: 'MAKE THE SPACE YOUR OWN',
-  heading: 'A four-bedroom layout with room to consider how you use it.',
+  heading: 'A four-bedroom layout with one flexible space to make your own.',
   body: [
     'De Rawlings comprises four-bedroom duplex units, offering households multiple rooms and living spaces to organise around their needs.',
     'The way a household uses its space is personal. While one buyer may prefer a dedicated entertainment area, another may place greater value on a home office, study or library.',
-    'Selected alternative uses for spaces, including a cinema, office or library, have been identified as possibilities within the development.',
+    'One selected space can be configured as a cinema, an office or a library. It is a one-time choice: the buyer selects one of these three arrangements for the unit.',
     'If customisation matters to you, discuss the options available for the specific unit you\'re considering. The available arrangements depend on the unit\'s current stage of completion and the finishing options the seller can accommodate.',
   ],
   cta: 'Discuss Available Configurations',
@@ -243,80 +243,90 @@ export const CONFIGURATIONS = {
 
 export const PRICING = {
   eyebrow: 'PURCHASE OPTIONS',
-  heading: 'Choose the package that suits how you want to acquire your home.',
+  heading: 'Choose how you want your De Rawlings home finished and furnished.',
   body: [
-    'De Rawlings offers two stated purchase packages, giving buyers the option of acquiring a fitted property or choosing the furnished arrangement.',
+    'The stated purchase prices are per unit. Both packages include the opportunity to personalise the remaining interior finishing through your choice of finishing designs and colours.',
+    'The difference between the packages is the furnishing inventory: the fully fitted option is ₦300 million and does not include the furnishing items listed below; the fully furnished option is ₦350 million and includes those additional items.',
+    'The external works across the development are complete. For units whose interior finishing has been left open for buyer customisation, the agreed interior finishing is scheduled to be completed within three months of the purchase arrangement, based on the buyer’s selected designs and colours.',
   ],
   packages: [
     {
       name: 'Fully Fitted',
-      price: '\u20A6300,000,000',
-      description: 'A fitted-property purchase option for buyers who prefer to acquire the home with its specified fittings and finishes, while making their own arrangements for furnishing.',
+      price: '₦300,000,000',
+      description: 'The fully fitted package includes the property with its agreed fittings and interior finishing, customised to the buyer’s selected designs and colours. Furnishing items are not included in this package.',
       cta: 'Enquire About the Fully Fitted Package',
     },
     {
       name: 'Fully Furnished',
-      price: '\u20A6350,000,000',
-      description: 'For buyers who prefer a furnished arrangement, the supplied package includes:',
-      inclusions: ['Beds.', 'Curtains.', 'Sofa.', 'Television.', 'Air-conditioning units.', 'Smart water dispenser.', 'Decorative wall panels.'],
-      afterInclusions: 'The exact furnishing inventory for the selected unit should be confirmed before purchase.',
+      price: '₦350,000,000',
+      description: 'Includes the agreed fitted property and the following additional furnishing and household items:',
+      inclusions: [
+        'Complete living room furniture.',
+        'Fully furnished bedrooms.',
+        'Complete dining set.',
+        'Fully equipped kitchen.',
+        'Television and entertainment system.',
+        'Curtains, rugs and decorations.',
+        'Washing machine and refrigerator.',
+      ],
+      afterInclusions: 'The exact items, models and inventory for the selected unit will be confirmed as part of the purchase arrangement.',
       cta: 'Enquire About the Fully Furnished Package',
     },
   ],
   payment: {
     heading: 'Payment arrangements',
     body: [
-      'The seller has indicated that buyers may complete payment within a period of up to three months, with the instalment arrangement to be agreed.',
-      'There is no fixed instalment percentage supplied as a universal requirement. The agreed payment schedule, applicable dates and obligations should be documented in the purchase agreement.',
+      'The payment arrangement is 50% as the initial deposit, with the remaining 50% payable within three months. Buyers may agree how to divide the balance across that period.',
+      'A unit is treated as reserved after the initial 50% deposit has been received. The agreed payment schedule and the buyer’s finishing selections should be recorded as part of the purchase arrangement.',
     ],
+    notice: 'Please consider the payment period before making a reservation. If a buyer is unable to complete the remaining balance within the agreed three-month period, the amount paid will be refunded after a deduction of 20% of the initial deposit to cover management and legal fees.',
   },
   maintenance: {
-    heading: 'Property maintenance',
+    heading: 'Property maintenance and after-sales support',
     body: [
-      'The stated maintenance contribution is \u20A6250,000 per month. The services identified include security, car wash, inverter electricity, refuse-bin services and general external cleaning. Ask the team to confirm the precise scope, application and any additional charges.',
+      'The monthly maintenance contribution is ₦250,000 per unit. It supports the general facilities and routine upkeep, including security, car wash, inverter electricity, refuse collection and external cleaning.',
+      'Routine facility oversight also includes coordinating the upkeep of shared areas and common facilities, monitoring cleaning and waste arrangements, attending to routine maintenance requests and coordinating minor repairs from the unit contributions.',
+      'Minor repairs costing below ₦50,000 are handled by Classy Homes from the unit contribution. Major damage or repairs above ₦50,000 are the responsibility of the unit holders.',
+      'Owners interested in operating their property for Airbnb or shortlet accommodation can also discuss after-sales support, subject to the agreed team, operating conditions and service arrangements.',
     ],
   },
   supportingCta: 'Ask Classy Homes a Question',
 } as const;
 
 export const INVESTMENT = {
-  eyebrow: 'THINKING BEYOND PERSONAL OCCUPATION',
-  heading: 'Consider the different ways your property could serve you.',
+  eyebrow: 'PROPERTY INVESTMENT PATHWAYS',
+  heading: 'Consider how ownership could support your longer-term property plans.',
   body: [
-    'A residential property can serve as a personal home, but it may also provide opportunities for rental use.',
-    'If you\'re considering De Rawlings as an investment, two possible pathways worth exploring are long-term residential letting and furnished executive or corporate accommodation.',
-    'The suitability of either approach will depend on actual tenant demand, rental terms, furnishing costs, operating expenses, management arrangements and the specific unit acquired.',
+    'De Rawlings may appeal to buyers considering the property for personal occupation or as an investment. If you are exploring it as an investment, think about the way you intend to use the property, the occupants you hope to serve and the operating arrangements that would support that plan.',
+    'Potential owner-led pathways include long-term residential letting and furnished executive or corporate accommodation. The suitability of each depends on the property, tenant demand, operating costs and the terms agreed with occupants.',
   ],
-  instruction: 'Explore the two rental pathways to understand what each could involve.',
+  instruction: 'Explore the ownership pathways below if you are considering purchasing De Rawlings for rental or shortlet use.',
   cards: [
     {
-      title: 'Long-term residential rental',
-      visibleHeadline: 'Explore the possibility of letting your property as a home.',
+      title: 'Long-term residential letting',
+      visibleHeadline: 'Consider owning a home that can be offered to a household for a longer stay.',
       expandable: [
-        'Long-term residential letting involves making the property available to tenants who want a home for an extended period.',
-        'The four-bedroom duplex configuration may be relevant to households looking for a larger residential property in Port Harcourt.',
-        'Before choosing this route, consider the local rental market, the tenant profile you\'re targeting, the rental terms, property upkeep and the costs associated with maintaining the property.',
-        'Classy Homes can be approached to discuss property marketing and tenant-sourcing support, subject to the agreed service arrangement.',
+        'A four-bedroom duplex may suit households looking for a larger residential property in Port Harcourt. Before choosing this route, consider the tenant profile, rental terms, property upkeep and the costs of maintaining the home.',
+        'Classy Homes can discuss marketing and tenant-sourcing support under an agreed service arrangement.',
       ],
     },
     {
       title: 'Furnished executive or corporate accommodation',
-      visibleHeadline: 'Explore furnished accommodation for professionals and corporate occupants.',
+      visibleHeadline: 'Consider furnished accommodation for professionals and corporate occupants.',
       expandable: [
-        'A furnished property may appeal to professionals, executives or organisations seeking accommodation in Port Harcourt.',
-        'This pathway involves more than furnishing the property. It requires understanding the potential tenant market, the type of accommodation required, operating costs, maintenance, occupancy arrangements and the terms on which the property would be made available.',
-        'If this route interests you, discuss the potential market and the practical arrangements with Classy Homes before deciding how to position the property.',
+        'A furnished De Rawlings unit may be considered for professionals, executives or organisations seeking accommodation in Port Harcourt.',
+        'Discuss the intended use, furnishing requirements, operating costs, occupancy arrangements and proposed terms before deciding how to position the property.',
       ],
     },
   ],
   support: {
-    heading: 'Classy Homes investment support',
+    heading: 'Support for owners exploring rental or shortlet use',
     body: [
-      'Classy Homes provides real estate services and can be approached to discuss marketing a property, sourcing prospective tenants and supporting the letting process under an agreed engagement.',
-      'The specific services, responsibilities, fees and management arrangements should be established before any engagement begins.',
+      'Owners interested in renting or letting their unit, including through Airbnb or shortlet arrangements, can discuss marketing, tenant or guest sourcing and after-sales support with Classy Homes.',
+      'The specific services, team responsibilities, fees and operating conditions will be agreed separately before the arrangement begins.',
     ],
   },
-  closing: 'An investment decision should be based on the property\'s actual condition, the relevant market, the operating arrangements and your own financial assessment—not on an assumed rental return.',
+  closing: 'Assess the property, likely demand, operating costs and your own objectives before committing to an investment strategy. Rental income, occupancy and investment returns are not guaranteed.',
 } as const;
 
 export const WHY_CLASSY_HOMES = {
@@ -432,12 +442,12 @@ export const INSPECTION_SECTION = {
 
 export const AVAILABILITY = {
   eyebrow: 'CURRENT PROPERTY AVAILABILITY',
-  heading: 'If you\'re interested, take the next step while the property is available.',
+  heading: 'Three units are currently being offered for purchase.',
   body: [
-    'De Rawlings is actively marketed by Classy Homes and other real estate partners.',
-    'The development consists of six duplexes. The latest information supplied by the property manager indicates that two units are occupied and four remain available.',
-    'Availability can change as sales progress, so the position should always be confirmed with the Classy Homes team before making plans around a particular unit.',
-    'An enquiry or expression of interest does not reserve a property. If you\'re seriously considering De Rawlings, arrange an inspection, ask the relevant questions and progress through the agreed purchase process.',
+    'De Rawlings is actively marketed by Classy Homes and other real-estate partners.',
+    'The development contains six units: Unit 001 is occupied and Unit 002 is used as the showroom. Units 003–006 form the current available pool, with three units being offered for purchase. Any one of those four units not allocated to a buyer is intended to be retained as the third utility apartment.',
+    'Availability can change as discussions progress. Contact Classy Homes to confirm which of the three purchase units remain available before making plans around a particular unit.',
+    'An enquiry or expression of interest does not reserve a property. A unit is treated as reserved after the initial 50% deposit has been received and the purchase arrangement is agreed.',
   ],
   primaryCta: 'Book an Inspection',
   secondaryCta: 'Confirm Current Availability on WhatsApp',
@@ -592,12 +602,12 @@ export const FINAL_CONVERSION = {
 } as const;
 
 export const REFERRAL = {
-  eyebrow: 'KNOW SOMEONE LOOKING FOR A PROPERTY?',
-  heading: 'Your introduction could help someone find their next home.',
+  eyebrow: 'INTRODUCE A PROPERTY OPPORTUNITY',
+  heading: 'Your introduction can create value for everyone involved.',
   body: [
-    'Sometimes the right property reaches the right buyer through a personal recommendation.',
-    'If you know someone who may be interested in De Rawlings, you can introduce them to Classy Homes and help them explore the development.',
+    'Know someone who may be interested in purchasing, leasing or arranging a shortlet opportunity at De Rawlings? Introduce them to Classy Homes and let us know how you would like to be involved.',
+    'A 10% referral commission is available for a referral that facilitates a property purchase, leasing arrangement or shortlet arrangement, subject to agreed terms and proper arrangements.',
   ],
-  cta: 'Enquire About the Referral Programme',
-  supportingText: 'Contact Classy Homes to understand the referral arrangement and its applicable terms.',
+  cta: 'Discuss a Referral Arrangement on WhatsApp',
+  supportingText: 'Contact Classy Homes directly to discuss the referral, eligibility, commission basis and the arrangements that apply.',
 } as const;
