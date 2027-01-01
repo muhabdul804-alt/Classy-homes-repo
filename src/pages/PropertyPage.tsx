@@ -122,34 +122,44 @@ function useSingleOpen() {
 
 
 const OVERVIEW_GALLERY_MEDIA = [
-  { src: '/media/de-rawlings/overview-gallery1.mp4', type: 'video', title: 'Development journey · 01' },
-  { src: '/media/de-rawlings/overview-gallery2.mp4', type: 'video', title: 'Development journey · 02' },
-  { src: '/media/de-rawlings/overview-gallery3.mp4', type: 'video', title: 'Development journey · 03' },
-  { src: '/media/de-rawlings/overview-gallery4.mp4', type: 'video', title: 'Development journey · 04' },
+  { src: 'https://drive.google.com/file/d/1pUqfmwr21jp-D9m5en6AlE1xnOln6i4d/preview', type: 'embed', title: 'Development journey · 01' },
+  { src: 'https://drive.google.com/file/d/1dPyWFttPbU-ISAFZ5Ctu5YsNlRoF-nXx/preview', type: 'embed', title: 'Development journey · 02' },
+  { src: 'https://drive.google.com/file/d/1P0GnOwoFDJHILTT4aDMBjvbfYqN9BgSy/preview', type: 'embed', title: 'Development journey · 03' },
+  { src: 'https://drive.google.com/file/d/1o3TjrHuxXWBRytM8SrGiUSxzr9Kgk-MF/preview', type: 'embed', title: 'Development journey · 04' },
+  { src: 'https://drive.google.com/file/d/1Iaf7YFVkr0INnx14bKGc3gnqzzqlv2Dj/preview', type: 'embed', title: 'Property photograph · 05' },
+  { src: 'https://drive.google.com/file/d/1-qDsilvyqRc7iD2OzAbLjcY5ET9pvI7I/preview', type: 'embed', title: 'Property photograph · 06' },
+  { src: 'https://drive.google.com/file/d/19COft82yThxbw6EGsVBK_hQmG8Hqrud0/preview', type: 'embed', title: 'Property photograph · 07' },
+  { src: 'https://drive.google.com/file/d/1sr1_7SXAWUWS8Etw9-UuIIaXqBxoNhQm/preview', type: 'embed', title: 'Property photograph · 08' },
+  { src: 'https://drive.google.com/file/d/18mUB0ggYDNJmnrbdn1IjZRxDkHahd_El/preview', type: 'embed', title: 'Property photograph · 09' },
+  { src: 'https://drive.google.com/file/d/15-od5TSRGYU5InTCWHht5rjlOPY--VWM/preview', type: 'embed', title: 'Property photograph · 10' },
+  { src: 'https://drive.google.com/file/d/18JkH8FwQ76CzoLdH0Y1XPZyxqlb-jYtN/preview', type: 'embed', title: 'Property photograph · 11' },
+  { src: 'https://drive.google.com/file/d/1R_QJSNy9P8gPHb--UlNyt9wqAyqqXsxd/preview', type: 'embed', title: 'Property photograph · 12' },
+  { src: 'https://drive.google.com/file/d/1gNh99nylh8GawvREJaEA9K_aX7ay1o_J/preview', type: 'embed', title: 'Property photograph · 13' },
+  { src: 'https://drive.google.com/file/d/1Xufxg64gKJexIZh_YshfgflxOpshnBkD/preview', type: 'embed', title: 'Property photograph · 14' },
+  { src: 'https://drive.google.com/file/d/1hZb6kI5DthpZSYeGVp8hz24Be9IKWbej/preview', type: 'embed', title: 'Property photograph · 15' },
+  { src: 'https://drive.google.com/file/d/1Ga05XZggj69OKjMdyhtfXQ73WNMX6wR8/preview', type: 'embed', title: 'Property photograph · 16' },
+  { src: 'https://drive.google.com/file/d/1UbSlmwcHeNh9k1vXxUOroMb-idmoW1Cx/preview', type: 'embed', title: 'Property photograph · 17' },
+  { src: 'https://drive.google.com/file/d/1DeQyBThyU6rdrwhpWY_OmG6u2Fc6chSl/preview', type: 'embed', title: 'Property photograph · 18' }
 ] as const;
 
-function OverviewGalleryCard({ item }: { item: typeof OVERVIEW_GALLERY_MEDIA[number] | { src: string; type: 'image'; title: string } }) {
-  const mediaRef = useRef<HTMLVideoElement | HTMLImageElement>(null);
+function OverviewGalleryCard({ item }: { item: typeof OVERVIEW_GALLERY_MEDIA[number] }) {
+  const frameRef = useRef<HTMLIFrameElement>(null);
   const enterFullscreen = async () => {
-    const node = mediaRef.current;
-    if (!node) return;
-    try {
-      if (node.requestFullscreen) await node.requestFullscreen();
-      else if ('webkitEnterFullscreen' in node && typeof (node as HTMLVideoElement & { webkitEnterFullscreen?: () => void }).webkitEnterFullscreen === 'function') {
-        (node as HTMLVideoElement & { webkitEnterFullscreen: () => void }).webkitEnterFullscreen();
-      }
-    } catch { /* Native video controls remain available when fullscreen is restricted. */ }
+    try { await frameRef.current?.requestFullscreen?.(); } catch { /* The embedded Drive player remains usable if fullscreen is restricted. */ }
   };
   return (
     <figure className="min-w-0 overflow-hidden rounded-sm border border-line bg-white">
       <div className="relative bg-black">
-        {item.type === 'video' ? (
-          <video ref={mediaRef as React.RefObject<HTMLVideoElement>} controls playsInline preload="metadata" className="aspect-video w-full object-contain" aria-label={item.title}>
-            <source src={item.src} type="video/mp4" />
-          </video>
-        ) : (
-          <img ref={mediaRef as React.RefObject<HTMLImageElement>} src={item.src} alt={item.title} loading="lazy" className="aspect-video w-full object-cover" />
-        )}
+        <iframe
+          ref={frameRef}
+          src={item.src}
+          title={item.title}
+          loading="lazy"
+          allow="autoplay; fullscreen"
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+          className="aspect-video w-full border-0"
+        />
         <button type="button" onClick={enterFullscreen} className="absolute bottom-2 right-2 rounded bg-black/75 px-2 py-1 text-xs font-medium text-white hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-white" aria-label={'View ' + item.title + ' fullscreen'}>⛶ Fullscreen</button>
       </div>
       <figcaption className="px-3 py-2 text-xs font-medium text-ink">{item.title}</figcaption>
@@ -158,21 +168,9 @@ function OverviewGalleryCard({ item }: { item: typeof OVERVIEW_GALLERY_MEDIA[num
 }
 
 function OverviewGallery() {
-  const [available, setAvailable] = useState<typeof OVERVIEW_GALLERY_MEDIA[number][]>([]);
   const [activePage, setActivePage] = useState(0);
-  useEffect(() => {
-    let active = true;
-    Promise.all(OVERVIEW_GALLERY_MEDIA.map(async (item) => {
-      try { const response = await fetch(item.src, { method: 'HEAD' }); return response.ok ? item : null; }
-      catch { return null; }
-    })).then((items) => {
-      if (active) setAvailable(items.filter((item): item is typeof OVERVIEW_GALLERY_MEDIA[number] => item !== null));
-    });
-    return () => { active = false; };
-  }, []);
-  if (!available.length) return null;
-  const pageCount = Math.ceil(available.length / 4);
-  const visible = available.slice(activePage * 4, activePage * 4 + 4);
+  const pageCount = Math.ceil(OVERVIEW_GALLERY_MEDIA.length / 4);
+  const visible = OVERVIEW_GALLERY_MEDIA.slice(activePage * 4, activePage * 4 + 4);
   const move = (delta: number) => setActivePage((current) => (current + delta + pageCount) % pageCount);
   return (
     <section id="overview-gallery" className="section-pad border-t border-line" aria-labelledby="overview-gallery-heading">
@@ -181,7 +179,7 @@ function OverviewGallery() {
         <h2 id="overview-gallery-heading" className="mt-3 text-2xl sm:text-3xl font-semibold text-ink">Watch the Property Development Journey.</h2>
         <p className="mt-3 max-w-3xl text-sm sm:text-base text-ink-soft">Follow the project from its early construction stages through to the finished development, then explore additional photographs of the property. Use the fullscreen control on any item to view it larger.</p>
         <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4">{visible.map((item) => <OverviewGalleryCard key={item.src} item={item} />)}</div>
-        <p className="mt-2 text-xs text-ink-mute">Tap the fullscreen icon on any clip or photograph to expand it.</p>
+        <p className="mt-2 text-xs text-ink-mute">Google Drive hosts these media items. Playback and preview availability depend on the file's sharing permissions and Google's embedding limits.</p>
         <div className="mt-5 flex items-center justify-between gap-4">
           <button type="button" className="btn-ghost" onClick={() => move(-1)} aria-label="Previous property media slide" disabled={pageCount < 2}>← Previous</button>
           <span className="text-xs text-ink-mute" aria-live="polite">Slide {activePage + 1} of {pageCount}</span>
