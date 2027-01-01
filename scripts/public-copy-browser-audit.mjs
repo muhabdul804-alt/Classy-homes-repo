@@ -142,7 +142,7 @@ try{
     }
     if(name==='gde'){
       const buttons=main.locator('section[aria-label="Property situations"] button[aria-controls]');
-      assert.equal(await buttons.count(),8);
+      assert.equal(await buttons.count(),gdeCards.length);
       for(let i=0;i<gdeCards.length;i++){
         const b=buttons.nth(i);assert.equal(norm(await b.innerText()).replace(/[+−]$/,'').trim(),norm(gdeCards[i].title));
         await b.click();
