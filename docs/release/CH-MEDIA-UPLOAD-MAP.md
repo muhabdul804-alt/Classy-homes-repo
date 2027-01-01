@@ -15,8 +15,9 @@ The assets below are committed directly in `public/` (not in `public/media/`). V
 | `homepage hero background vid.mp4` | Homepage background video |
 | `homepage hero fall back pic.jpeg` | Homepage video fallback/poster |
 | `Properties hero fallback image.jpeg` | Homepage De Rawlings property card |
-| `Property tour video.mp4` | De Rawlings property tour and GDE hero video |
-| `property tour video thumbnail .png` | Property tour poster |
+| `overview-gallery #111.png` | De Rawlings overview gallery item 11 (owner-committed exterior property photograph) |
+| `Property tour video.mp4` | De Rawlings guided tour, Homepage hero video and GDE hero video |
+| `property tour video thumbnail .png` | Property tour poster and Homepage/GDE video fallback poster |
 | `CAPT-PERRY-AGADA-FOUNDER-CEO-OF-CLASSY.gif` | Founder media on homepage and About page |
 | `automated-garage.jpeg` | Automated garage feature card |
 | `solar-installation pic.png` | Solar installation feature card |
@@ -38,10 +39,15 @@ The gallery is directly below the Property Overview section. It contains 18 owne
 - Items 1–5: development videos.
 - Items 6–18: property photographs.
 
-Four media cards appear per slide in a two-column grid. Each item is lazy-loaded and has a fullscreen action. Google Drive sharing must be set to **Anyone with the link — Viewer**. Preview/playback depends on Drive permissions, bandwidth and Google's embedding limits; these 18 files are not stored in the repository.
+Desktop: four media cards per slide in a two-column grid. Phone: two media cards per slide in a single-column, two-row layout to give each embedded player more usable space. Item 11 is now served from the committed local image `overview-gallery #111.png`; the remaining Google Drive previews retain their original order. Each item has a fullscreen action. Google Drive sharing must be set to **Anyone with the link — Viewer**. Preview/playback still depends on Drive permissions, bandwidth and Google's embedding limits; the embedded Drive files are not stored in the repository.
 
 ## Reconciliation notes
 
 - All references previously pointing to nonexistent `/media/...` subdirectories for the committed assets have been redirected to their actual root-level public filenames.
 - No assets were moved or renamed in GitHub; only source references and this map were reconciled.
 - Preserve the exact root-level filenames unless the code references are updated in the same change.
+
+
+## Owner media direction — 1 January 2027
+
+The owner-directed media change uses `Property tour video.mp4` as the autoplay-muted-looping hero background video on both the Homepage and GDE page, with `property tour video thumbnail .png` as the poster/fallback. The De Rawlings property page continues to present the same file as a user-controlled guided tour video. The owner-committed `public/overview-gallery #111.png` asset is an exterior property photograph; its GitHub commit description explicitly directs that it replace the 11th gallery file. It is therefore used as gallery item 11, not as the Solar installation feature image. The current solar feature image remains `solar-installation pic.png` pending a separate solar-specific replacement asset.
