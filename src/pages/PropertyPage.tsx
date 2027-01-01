@@ -233,7 +233,7 @@ export default function PropertyPage() {
   return (
     <main className="min-h-screen bg-ivory">
       {/* 1. HERO — GUIDED PROPERTY TOUR */}
-      <header className="bg-ivory">
+      <header id="property-tour" className="bg-ivory scroll-mt-24">
         <div className="container-content section-pad">
           <p className="eyebrow">{S.HERO.eyebrow}</p>
           <h1 className="mt-4 text-4xl sm:text-5xl font-semibold text-ink max-w-3xl">{S.HERO.heading}</h1>
@@ -499,6 +499,9 @@ export default function PropertyPage() {
             ) : <button type="button" className="btn-whatsapp" disabled>Contact us directly to make an offer</button>}
             <a className="btn-outline-blue" href="/services#property-letting" onClick={() => trackEvent({ eventName: 'de_rawlings_leasing_service_details_clicked', situationId: 'property_letting', journeyType: 'de_rawlings_leasing' })}>
               See how Classy Homes supports property leasers
+            </a>
+            <a className="btn-ghost" href="#property-tour" onClick={() => trackEvent({ eventName: 'de_rawlings_leasing_property_tour_clicked', situationId: 'property_letting', journeyType: 'de_rawlings_leasing' })}>
+              View the property tour
             </a>
           </div>
         </div>
