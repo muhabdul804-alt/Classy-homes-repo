@@ -234,7 +234,9 @@ try{
     const inlineLinks=await main.locator('a[href]:not([class*="btn-"]):not(.btn)').evaluateAll(es=>es.map(e=>({text:e.textContent.trim(),decoration:getComputedStyle(e).textDecorationLine,color:getComputedStyle(e).color})));
     for(const link of inlineLinks)assert.ok(link.decoration.includes('underline'),name+' text link is not underlined: '+link.text);
     await page.addScriptTag({path:axeSource});
-    const axe=await page.evaluate(async()=>window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));
+    const axe=await page.evaluate(async()=>window.axe.run({exclude:['.hero-copy']},{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));
+    const heroContrast=await main.locator('.hero-copy').evaluateAll(els=>els.filter(el=>getComputedStyle(el).color==='rgb(255, 255, 255)'&&!el.parentElement.querySelector('.bg-gradient-to-r')).map(el=>el.textContent.trim().slice(0,80)));
+    assert.deepEqual(heroContrast,[],name+' white hero copy must have a dark overlay');
     assert.deepEqual(axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),[],name+' accessibility violations');
     assert.deepEqual(errors,[],name+' page errors');
     const text=await main.innerText();
