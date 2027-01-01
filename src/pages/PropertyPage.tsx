@@ -180,7 +180,8 @@ function OverviewGallery() {
         <p className="eyebrow">PROPERTY MEDIA GALLERY</p>
         <h2 id="overview-gallery-heading" className="mt-3 text-2xl sm:text-3xl font-semibold text-ink">Watch the Property Development Journey.</h2>
         <p className="mt-3 max-w-3xl text-sm sm:text-base text-ink-soft">Follow the project from its early construction stages through to the finished development, then explore additional photographs of the property. Use the fullscreen control on any item to view it larger.</p>
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4">{visible.map((item) => <OverviewGalleryCard key={item.src} item={item} />)}</div>\n        <p className="mt-2 text-xs text-ink-mute">Tap the fullscreen icon on any clip or photograph to expand it.</p>
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4">{visible.map((item) => <OverviewGalleryCard key={item.src} item={item} />)}</div>
+        <p className="mt-2 text-xs text-ink-mute">Tap the fullscreen icon on any clip or photograph to expand it.</p>
         <div className="mt-5 flex items-center justify-between gap-4">
           <button type="button" className="btn-ghost" onClick={() => move(-1)} aria-label="Previous property media slide" disabled={pageCount < 2}>← Previous</button>
           <span className="text-xs text-ink-mute" aria-live="polite">Slide {activePage + 1} of {pageCount}</span>
