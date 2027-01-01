@@ -26,7 +26,7 @@ try{
   assert.deepEqual(m.ogTitle,[m.title]);assert.deepEqual(m.twitterTitle,m.ogTitle);
   assert.deepEqual(m.ogDescription,m.description);assert.deepEqual(m.twitterDescription,m.description);
   assert.deepEqual(m.ogType,['website']);assert.deepEqual(m.twitterCard,['summary_large_image']);
-  const expectedImage = origin + (path === '/' ? '/media/brand/classy-homes-logo.webp' : '/media/buyer/buyer-hero.webp');
+  const expectedImage = origin + (path === '/' ? '/Classy%20homes%20logo.jpeg' : '/buyer%20page%20hero%20pic.jpeg');
   assert.deepEqual(m.ogImage,[expectedImage]);
   assert.deepEqual(m.twitterImage,[expectedImage]);
   assert.ok(m.robots[0].includes('noindex'),path);
