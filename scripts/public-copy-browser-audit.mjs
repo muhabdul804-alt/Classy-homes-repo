@@ -80,8 +80,10 @@ try{
     for(const item of paddedSections)assert.ok(item.top>=16&&item.bottom>=16,name+' section spacing is too compressed: '+item.id);
     const consent=page.getByRole('button',{name:'Accept optional'});
     if(await consent.isVisible().catch(()=>false)) await consent.click();
-    assert.equal(await main.locator('h1').count(),1,name+' must have exactly one h1');
-    if(h1) assert.equal(norm(await main.locator('h1').innerText()),norm(h1),name+' h1');
+    const h1Count=await main.locator('h1').count();
+    assert.equal(h1Count,name==='services'?12:1,name+(name==='services'?' must retain the page H1 plus eleven approved service H1 headlines':' must have exactly one h1'));
+    if(h1) assert.equal(norm(await main.locator('h1').first().innerText()),norm(h1),name+' primary h1');
+    if(name==='services') assert.equal(await main.locator('article > h1').count(),11,'Services must render all eleven individual service headlines as H1');
     const ids=await main.locator('[id]').evaluateAll(es=>es.map(e=>e.id));
     assert.equal(new Set(ids).size,ids.length,name+' duplicate IDs');
     const links=await main.locator('a[href]').evaluateAll(es=>es.map(e=>({href:e.getAttribute('href'),text:e.textContent.trim()})));
