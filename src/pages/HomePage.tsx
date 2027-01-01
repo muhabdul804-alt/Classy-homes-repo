@@ -59,7 +59,14 @@ export default function HomePage() {
   useEffect(() => { persistAttribution(); }, []);
   usePageMeta({ title: 'Classy Homes | Real Estate Company in Port Harcourt', description: 'Discover Classy Homes, a real estate company in Port Harcourt offering property solutions for buying, selling, investment, development and management.', exactTitle: true, path: '/', noindex: true, canonicalOrigin: 'https://classyhomes.classygroups.com' });
   return <main className="min-h-screen bg-ivory" data-page-id="homepage" data-page-version="COPY-HOME-001-v1.2">
-    <section id="home_hero" className={section}><div className={wrap}>
+    <section id="home_hero" className={`${section} relative isolate overflow-hidden`}>
+      <img src="/media/homepage/homepage-hero-fallback.webp" alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+      <video className="absolute inset-0 -z-10 h-full w-full object-cover" autoPlay muted loop playsInline preload="metadata" poster="/media/homepage/homepage-hero-fallback.webp" aria-hidden="true">
+        <source src="/media/homepage/homepage-hero.mp4" type="video/mp4" />
+      </video>
+      <div className="absolute inset-0 -z-10 bg-black/60" aria-hidden="true" />
+      <div className={`${wrap} relative z-10 text-white`}>
+        <style>{`#home_hero .eyebrow,#home_hero .text-ink-soft{color:rgba(255,255,255,.88)} #home_hero .btn-ghost{color:white;border-color:rgba(255,255,255,.7)}`}</style>
       <p className="eyebrow">A BETTER WAY TO EXPERIENCE REAL ESTATE</p>
       <h1 className="text-4xl sm:text-5xl font-semibold mt-4 mb-8">Make Better Property Decisions. Enjoy a Better Property Experience.</h1>
       <div className="max-w-3xl space-y-4 text-ink-soft">
