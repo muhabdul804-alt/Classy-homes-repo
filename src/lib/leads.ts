@@ -37,6 +37,7 @@ export function useLeadSubmission() {
 
   const submit = useCallback(
     async (lead: LeadSubmission): Promise<LeadSubmissionResult> => {
+      if (import.meta.env.VITE_DEPLOY_PREVIEW_READ_ONLY === 'true') return { ok: false, error: 'Review preview — submissions are disabled.' };
       if (inFlight.current) return { ok: false, error: 'Submission is already in progress' };
       inFlight.current = true;
       setSubmitting(true);
