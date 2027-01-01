@@ -9,7 +9,7 @@ import InspectionModal from '@/components/InspectionModal';
 
 // The De Rawlings property page — existing source sections plus the approved dedicated leasing section and overview gallery, with
 // verbatim copy and the approved accordion arrangements:
-// - Section 2: single-open suitability group (3 cards), central message visible.
+// - Section 2: separate Classy Homes-fit and not-the-right-fit audiences in a two-card accordion.
 // - Section 3: standalone progressive-text read-more expansion.
 // - Section 4: image-led feature cards, single-open group.
 // - Section 5: single-open group + map directly beneath.
