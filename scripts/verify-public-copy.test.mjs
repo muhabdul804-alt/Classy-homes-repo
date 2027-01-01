@@ -202,7 +202,8 @@ test('About service cards navigate directly to the Services page top', () => {
 
 test('Homepage source FAQ answers retain approved wording', () => {
   const home = readFileSync('src/pages/HomePage.tsx','utf8');
-  assert.ok(home.includes("Yes. You can explore available property listings on our website or contact our team to discuss what you're looking for."));
+  assert.ok(home.includes("Yes. You can explore De Rawlings through our guided property experience or contact our team to discuss what you're looking for."));
+  assert.ok(home.includes("You can begin by exploring De Rawlings, learning about our services or telling us what you need through our enquiry form."));
   assert.ok(home.includes("You can begin by exploring our available properties, learning about our services or telling us what you need through our enquiry form. Our team will review your request and get back to you."));
   assert.ok(!home.includes('property opportunities currently presented on our website'));
   assert.ok(!home.includes('property opportunities presented here, learning about our services'));
@@ -323,7 +324,10 @@ test('About page company-first and transaction-assurance CTAs match visitor inte
   assert.ok(about.includes('to="/contact?origin=about&section=transaction-assurance&cta=discuss-property-requirements"'));
   assert.ok(about.includes('to="/services">Explore Our Services</Link>'));
   assert.ok(about.includes('to="/contact?origin=about&section=final&cta=speak-with-our-team">Contact Our Team</Link>'));
-  assert.ok(about.includes("const sectionIds = ['about_company_overview', 'about_group', 'about_royal_treatment', 'about_transaction_assurance', 'about_future_vision', 'about_feeling_of_royalty', 'about_final_cta']"));
+  assert.ok(about.includes("const sectionIds = ['about_company_overview', 'about_group', 'about_royal_treatment', 'about_transaction_assurance', 'about_future_vision', 'about_final_cta']"));
+  assert.ok(about.includes("{index === 5 && <>"));
+  const aboutCopy = readFileSync('src/content/about.ts','utf8');
+  assert.equal((aboutCopy.match(/Your home should feel like it belongs to you\\./g)||[]).length,1,'Feeling of Royalty application should appear once within the Royal Treatment section');
   assert.ok(!about.includes('about_risk_management'));
 });
 test('Seller copy combines overlapping decision and risk sections without overstating operating capability', () => {
@@ -520,6 +524,18 @@ test('property risk philosophy distinguishes the three experience dimensions', (
   assert.match(source, /independent advice available before commitment/);
 });
 
+
+test('Property investment support and transaction detail are not repeated in adjacent sections', () => {
+  const property = readFileSync('src/content/property.ts','utf8');
+  const maintenance = property.slice(property.indexOf('export const MAINTENANCE'),property.indexOf('export const INVESTMENT'));
+  const investment = property.slice(property.indexOf('export const INVESTMENT'),property.indexOf('export const WHY_CLASSY_HOMES'));
+  const why = property.slice(property.indexOf('export const WHY_CLASSY_HOMES'),property.indexOf('export const INSPECTION_SECTION'));
+  assert.ok(!maintenance.includes('Airbnb or shortlet use'));
+  assert.ok(investment.includes('Airbnb or shortlet arrangements'));
+  assert.ok(!why.includes('Risk management means looking beyond'));
+  assert.ok(!why.includes('Transaction experience means understanding'));
+  assert.ok(why.includes('Our approach brings together three things: customer experience, risk management and transaction experience.'));
+});
 
 test('De Rawlings owner-directed copy amendment is reflected in property content', () => {
   const property = readFileSync('src/content/property.ts','utf8');
