@@ -1,91 +1,47 @@
-# Classy Homes media upload map
+# Classy Homes media reconciliation
 
 Repository: `muhabdul804-alt/Classy-homes-repo`  
 Working branch: `implementation/remaining-website-pages`
 
-Place files under `public/media/`. The paths below are the exact public paths referenced by the website. Do not upload a ZIP file into `public`; extract files into these folders.
+## Verified committed public assets
 
-## Existing site media
+The assets below are committed directly in `public/` (not in `public/media/`). Vite serves them from the site root. Source references URL-encode spaces and special characters.
 
-Upload the existing assets using these names:
+| Public file | Current use |
+|---|---|
+| `Classy homes logo.jpeg` | Homepage/root Open Graph and Twitter image |
+| `buyer page hero pic.jpeg` | Default Open Graph and Twitter image for all non-homepage pages |
+| `seller page hero pic - Copy.jpeg` | Seller hero image asset |
+| `homepage hero background vid.mp4` | Homepage background video |
+| `homepage hero fall back pic.jpeg` | Homepage video fallback/poster |
+| `Properties hero fallback image.jpeg` | Homepage De Rawlings property card |
+| `Property tour video.mp4` | De Rawlings property tour and GDE hero video |
+| `property tour video thumbnail .png` | Property tour poster |
+| `CAPT-PERRY-AGADA-FOUNDER-CEO-OF-CLASSY.gif` | Founder media on homepage and About page |
+| `automated-garage.jpeg` | Automated garage feature card |
+| `solar-installation pic.png` | Solar installation feature card |
+| `kitchen pic 2.png` | Kitchen feature card |
+| `walk-in-closets pic.png` | Walk-in closets feature card |
+| `water-treatment pic.png` | Water treatment feature card |
+| `interior-finishes pic.png` | Interior finishes feature card |
+| `flexible-living-spaces pic.png` | Flexible living spaces feature card |
+| `furnishing-options pic.png` | Furnishing options feature card |
+| `reviews-1.png` | Homepage review 1 screenshot |
+| `reviews-2.png` | Homepage review 2 screenshot |
+| `reviews-3(about page review).png` | Homepage review 3 and About review screenshot |
 
-- `homepage/homepage-hero.mp4` — muted looping homepage background video.
-- `homepage/homepage-hero-fallback.webp` — poster/fallback for the homepage video.
-- Optional: `brand/classy-homes-logo.webp` (the current page code does not require this asset; upload only if you want to use it in a future brand mark placement).
-- `homepage/de-rawlings-property-card.webp` — use the exterior photograph supplied in chat. The website reference is ready, but the actual photo has not yet been committed to this repository.
-- The GDE hero reuses the De Rawlings property-tour media listed below; no separate GDE video or fallback image is required.
-- `de-rawlings/de-rawlings-tour.mp4`
-- `de-rawlings/de-rawlings-tour-poster.webp`
-- `buyer/buyer-hero.webp`
-- `seller/seller-hero.webp`
-
-## Shared GDE and De Rawlings hero media
-
-The GDE (`/gde`) and De Rawlings property page (`/gde/de-rawlings`) both use the same authentic property-tour video and poster/fallback image:
-
-- `de-rawlings/de-rawlings-tour.mp4`
-- `de-rawlings/de-rawlings-tour-poster.webp`
-
-The GDE uses the video as a muted, looping hero background with the poster as its fallback. The property page uses the same video in its controlled property-tour player. Upload these two files once; do not create duplicate GDE copies.
+The feature card for Smart-home controls has no matching committed image and remains text-only. The three review screenshots are the three files currently present; the third is reused on the About page.
 
 ## De Rawlings overview gallery
 
-The gallery is directly below the Property Overview section. It shows four media cards at a time in a fixed two-column grid, including on mobile. The first five items are videos; subsequent items are still photographs. Each card has its own controls and fullscreen action. The arrows below the grid move between groups of four.
+The gallery is directly below the Property Overview section. It contains 18 owner-supplied Google Drive preview embeds in the original order:
+- Items 1–5: development videos.
+- Items 6–18: property photographs.
 
-The 18 gallery items are currently embedded from owner-supplied Google Drive share links in `src/pages/PropertyPage.tsx`, preserving this order: items 1–5 are development videos; items 6–18 are property photographs. The gallery uses Drive preview iframes, lazy loading, four items per slide and a two-column layout. Each Drive file must be shared as **Anyone with the link — Viewer**. Playback/preview is subject to Google's sharing, bandwidth and embedding limits. The repository does not need local copies of these 18 large gallery files while the Drive embeds are in use.
+Four media cards appear per slide in a two-column grid. Each item is lazy-loaded and has a fullscreen action. Google Drive sharing must be set to **Anyone with the link — Viewer**. Preview/playback depends on Drive permissions, bandwidth and Google's embedding limits; these 18 files are not stored in the repository.
 
-## Property feature photographs
+## Reconciliation notes
 
-These are optional images for the nine expandable feature cards. Use authentic De Rawlings photographs wherever possible:
-
-- `features/solar-installation.webp`
-- `features/smart-home-controls.webp`
-- `features/automated-garage.webp`
-- `features/kitchen.webp`
-- `features/walk-in-closets.webp`
-- `features/water-treatment.webp`
-- `features/interior-finishes.webp`
-- `features/flexible-living-spaces.webp`
-- `features/furnishing-options.webp`
-
-The feature cards already hide missing image files cleanly. Avoid using stock photographs in a way that could be mistaken for the actual De Rawlings installation or package contents.
-
-## Founder photograph
-
-Use the same portrait on the homepage founder section and About page:
-
-- `founder/perry-agada.webp`
-
-The About page previously had no active founder-video component in the current implementation. The founder portrait is now the intended media treatment in both places.
-
-## Google review screenshots
-
-Use the supplied Google review screenshots:
-
-- `reviews/home-review-01.webp`
-- `reviews/home-review-02.webp`
-- `reviews/home-review-03.webp`
-- `reviews/about-review.webp`
-
-The first three are displayed in the homepage review carousel alongside the corresponding review text. The About page uses the separately selected `about-review.webp` screenshot.
-
-## Neighbourhood amenity images
-
-No upload is required for the six neighbourhood category cards. They are now populated from Unsplash-hosted stock photographs:
-- Education
-- Healthcare
-- Shopping
-- Recreation
-- Hospitality
-- Connectivity
-
-These are generic illustrative category images, not photographs or claims about the named nearby businesses. They can be replaced with locally relevant images later if desired.
-
-## Leasing section navigation
-
-The De Rawlings leasing section includes a third, text-style action labelled “View the property tour”. It returns visitors to the property hero/video at `#property-tour`.
-
-## Upload approach
-
-You can add the files together through GitHub Desktop or by uploading the extracted files to the repository's `public/media` folders. Preserve the exact filenames above. After the files are pushed, tell me that the upload is complete; I will reconcile the actual repository contents, extend the gallery manifest for every numbered image, verify each path and run the media/browser checks.
-
+- All references previously pointing to nonexistent `/media/...` subdirectories for the committed assets have been redirected to their actual root-level public filenames.
+- No assets were moved or renamed in GitHub; only source references and this map were reconciled.
+- Preserve the exact root-level filenames unless the code references are updated in the same change.
