@@ -454,7 +454,7 @@ a: 'De Rawlings is a development of six four-bedroom duplexes. Unit 001 is occup
         },
         {
           q: 'Is De Rawlings available for lease?',
-          a: 'A leasing arrangement is being considered, subject to suitability and agreed terms. Individuals, households, working professionals, executives and organisations can contact Classy Homes to discuss intended use, occupancy, preferred period and a proposed offer.',
+          a: 'De Rawlings is available for lease, subject to a suitable offer and agreed terms. Individuals, households, working professionals and executives can enquire about leasing, and organisations may enquire about leasing all available units together for staff or corporate accommodation.',
         },
         {
           q: 'What are the main features of the property?',
@@ -504,7 +504,7 @@ a: 'The Certificate of Occupancy identifies Mr and Mrs Perry Agada as the title 
         },
         {
           q: 'Is there a monthly maintenance charge?',
-          a: 'The maintenance contribution is ₦250,000 per unit per month. It supports shared facilities and routine upkeep. Minor repairs below ₦50,000 are handled by Classy Homes from unit contributions; major damage or repairs above ₦50,000 are the unit holder’s responsibility. Owners considering Airbnb or shortlet use can discuss after-sales support under separately agreed arrangements.',
+          a: 'The maintenance contribution is ₦250,000 per unit per month. It supports shared facilities and routine upkeep. Minor repairs below ₦50,000 are handled by Classy Homes from unit contributions; major damage or repairs above ₦50,000 are the unit holder’s responsibility. Investors interested in Airbnb or shortlet use can discuss after-sales support under separately agreed arrangements.',
         },
       ],
     },
