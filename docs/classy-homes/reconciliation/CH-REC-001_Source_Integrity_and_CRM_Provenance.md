@@ -25,7 +25,7 @@ The correction artifacts preserve the historical package and append the complete
 
 ## Dashboard and CRM provenance
 
-Buyer v1.0 and Contact v1.1 require direct review of thirteen original Dashboard/CRM design and production documents. Their individual identifiers, filenames, versions and authoritative locations remain unverified. SRC-001–005 are a separate historical source archive and must not be treated as the thirteen-document inventory.
+The earlier reference to a separate thirteen-document Dashboard/CRM source set was a mistaken interpretation of the handoff. The authoritative original handoff contains 13 files in total: DOC-001–DOC-005 (five governing documents), SRC-001–SRC-005 (five historical source files), the final QA report, the package manifest and the integrity/SHA-256 record. All 13 files are present in the repository. There is no additional thirteen-document CRM/Dashboard source upload set to recover. CRM architecture and conversion requirements must be reconciled against the actual governing documents and approved page packages, not a phantom source dependency.
 
 Repository evidence establishes the following operational boundaries only:
 
@@ -41,7 +41,7 @@ No canonical lead schema, identity merge rule, status mapping, event dictionary 
 
 1. Recover each remaining standalone source and compare all ordered paragraphs and table rows against its cumulative package.
 2. Record source identity, version, SHA-256, historical package version, exact discrepancy and controlling correction.
-3. Identify all thirteen Dashboard/CRM documents individually and establish their approved versions and provenance.
+3. Reconcile CRM architecture, canonical lead conversion and reporting requirements against DOC-001–DOC-005 and approved page-package sources; do not create a separate thirteen-document CRM inventory.
 4. Map each source-authorised event, identifier, record type, status, permission and reporting definition to implementation and tests.
 5. Verify the resulting changes through build, typecheck, database replay and journey-specific regression tests.
 
