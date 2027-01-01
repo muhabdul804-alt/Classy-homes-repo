@@ -7,7 +7,7 @@ import { supabase } from './auth';
 const VISITOR_KEY_STORAGE = 'ch_visitor_key';
 const JOURNEY_KEY_STORAGE = 'ch_journey_key';
 const SESSION_KEY_STORAGE = 'ch_session_key';
-const CONSENT_VERSION = 'CH-PRIVACY-001-v1.0-draft';
+const CONSENT_VERSION = 'CH-PRIVACY-2027-01-v1.0';
 
 export interface ConsentState {
   analytics: boolean;
