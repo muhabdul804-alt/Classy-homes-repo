@@ -1,10 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 
 export function useAccessibleDialog(open: boolean, selector: string, onClose: () => void) {
   const closeRef = useRef(onClose);
   closeRef.current = onClose;
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open) return;
     const dialog = document.querySelector<HTMLElement>(selector);
     if (!dialog) return;
