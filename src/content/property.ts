@@ -369,8 +369,8 @@ export const WHY_CLASSY_HOMES = {
         title: 'Seller-side legal representation',
         visibleHeadline: 'Know who represents the seller in the transaction.',
         expandable: [
-          'The seller has indicated that legal representatives are available to support the seller-side transaction process.',
-          'Their role and responsibilities should be made clear during the transaction, including the documentation and procedures they are responsible for handling.',
+          'The seller has identified Bio Property as the property/legal agent involved on the seller side of the transaction.',
+          'The agent’s precise responsibilities and the transaction steps it handles can be discussed directly as the purchase progresses.',
         ],
       },
       {
@@ -506,7 +506,7 @@ a: 'The Certificate of Occupancy identifies Mr and Mrs Perry Agada as the title 
       faqs: [
         {
           q: 'How much does a unit cost?',
-          a: 'The stated purchase prices are \u20A6300 million for the fully fitted package and \u20A6350 million for the fully furnished package.',
+          a: 'The stated prices are ₦300 million per unit for the fully fitted package and ₦350 million per unit for the fully furnished package. The difference is the additional furnishing inventory included in the fully furnished option.',
         },
         {
           q: 'What is included in the fully furnished package?',
@@ -518,7 +518,7 @@ a: 'The Certificate of Occupancy identifies Mr and Mrs Perry Agada as the title 
         },
         {
           q: 'Is there a monthly maintenance charge?',
-          a: 'The stated maintenance contribution is \u20A6250,000 per month. The services identified include security, car wash, inverter electricity, refuse-bin services and general external cleaning. Ask the team to confirm the precise scope, application and any additional charges.',
+          a: 'The maintenance contribution is ₦250,000 per unit per month. It supports general facilities, including security, car wash, inverter electricity, refuse collection and external cleaning. Minor repairs below ₦50,000 are handled by Classy Homes from unit contributions; major damage or repairs above ₦50,000 are the unit holders’ responsibility. Owners interested in Airbnb or shortlet use can discuss after-sales support under agreed arrangements.',
         },
       ],
     },
