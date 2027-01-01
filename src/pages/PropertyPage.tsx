@@ -391,7 +391,29 @@ export default function PropertyPage() {
         </div>
       </section>
 
-      {/* 6. CURRENT PROPERTY AVAILABILITY */}
+      {/* 6. PROPERTY CONFIGURATIONS & CUSTOMISATION */}
+      <section className="section-pad border-t border-line">
+        <div className="container-content max-w-3xl">
+          <p className="eyebrow">{S.CONFIGURATIONS.eyebrow}</p>
+          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink">{S.CONFIGURATIONS.heading}</h2>
+          {S.CONFIGURATIONS.body.map((p, i) => (
+            <p key={i} className="mt-4 text-ink-soft leading-relaxed">{p}</p>
+          ))}
+          {whatsappHrefFor('Discuss Available Configurations') ? (
+            <a className="btn-primary mt-6" href={whatsappHrefFor('Discuss Available Configurations')} target="_blank" rel="noreferrer"
+              onClick={() => { trackContactHandoff('whatsapp', 'Discuss Available Configurations', true); trackEvent({ eventName: 'configuration_enquiry_clicked' }); }}>
+              {S.CONFIGURATIONS.cta}
+            </a>
+          ) : (
+            <button type="button" className="btn-primary mt-6" disabled onClick={() => trackEvent({ eventName: 'configuration_enquiry_clicked' })}>
+              {S.CONFIGURATIONS.cta}
+            </button>
+          )}
+          <p className="mt-3 text-[13px] text-ink-mute">{S.CONFIGURATIONS.supportingNote}</p>
+        </div>
+      </section>
+
+      {/* 7. CURRENT PROPERTY AVAILABILITY */}
       <section className="section-pad border-t border-line bg-white">
         <div className="container-content max-w-3xl">
           <p className="eyebrow">{S.AVAILABILITY.eyebrow}</p>
@@ -410,7 +432,7 @@ export default function PropertyPage() {
         </div>
       </section>
 
-      {/* 7. PURCHASE PACKAGES & PAYMENT */}
+      {/* 8. PURCHASE PACKAGES & PAYMENT */}
       <section className="section-pad border-t border-line bg-white">
         <div className="container-content">
           <p className="eyebrow">{S.PRICING.eyebrow}</p>
@@ -467,29 +489,7 @@ export default function PropertyPage() {
       </section>
 
 
-      {/* 6. PROPERTY CONFIGURATIONS & CUSTOMISATION */}
-      <section className="section-pad border-t border-line">
-        <div className="container-content max-w-3xl">
-          <p className="eyebrow">{S.CONFIGURATIONS.eyebrow}</p>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-semibold text-ink">{S.CONFIGURATIONS.heading}</h2>
-          {S.CONFIGURATIONS.body.map((p, i) => (
-            <p key={i} className="mt-4 text-ink-soft leading-relaxed">{p}</p>
-          ))}
-          {whatsappHrefFor('Discuss Available Configurations') ? (
-            <a className="btn-primary mt-6" href={whatsappHrefFor('Discuss Available Configurations')} target="_blank" rel="noreferrer"
-              onClick={() => { trackContactHandoff('whatsapp', 'Discuss Available Configurations', true); trackEvent({ eventName: 'configuration_enquiry_clicked' }); }}>
-              {S.CONFIGURATIONS.cta}
-            </a>
-          ) : (
-            <button type="button" className="btn-primary mt-6" disabled onClick={() => trackEvent({ eventName: 'configuration_enquiry_clicked' })}>
-              {S.CONFIGURATIONS.cta}
-            </button>
-          )}
-          <p className="mt-3 text-[13px] text-ink-mute">{S.CONFIGURATIONS.supportingNote}</p>
-        </div>
-      </section>
-
-      {/* 8. ONGOING MAINTENANCE & PROPERTY CARE */}
+      {/* 9. ONGOING MAINTENANCE & PROPERTY CARE */}
       <section className="section-pad border-t border-line bg-white">
         <div className="container-content max-w-3xl">
           <p className="eyebrow">{S.MAINTENANCE.eyebrow}</p>
@@ -498,7 +498,7 @@ export default function PropertyPage() {
         </div>
       </section>
 
-      {/* 9. DE RAWLINGS LEASING — separate tenant enquiry path. */}
+      {/* 10. DE RAWLINGS LEASING — separate tenant enquiry path. */}
       <section id="de-rawlings-leasing" className="section-pad border-t border-line bg-ivory scroll-mt-24">
         <div className="container-content max-w-4xl">
           <p className="eyebrow">DE RAWLINGS · LEASING ENQUIRIES</p>
@@ -526,7 +526,7 @@ export default function PropertyPage() {
         </div>
       </section>
 
-      {/* 10. INVESTMENT OPPORTUNITIES */}
+      {/* 11. INVESTMENT OPPORTUNITIES */}
 
       <section className="section-pad border-t border-line">
         <div className="container-content">
@@ -552,7 +552,7 @@ export default function PropertyPage() {
         </div>
       </section>
 
-      {/* 11. IS DE RAWLINGS RIGHT FOR YOU? */}
+      {/* 12. IS DE RAWLINGS RIGHT FOR YOU? */}
       <section ref={buyerIdentitySection} className="section-pad border-t border-line">
         <div className="container-content">
           <p className="eyebrow">{S.BUYER_IDENTITY.eyebrow}</p>
@@ -572,7 +572,7 @@ export default function PropertyPage() {
         </div>
       </section>
 
-      {/* 12. WHY CLASSY HOMES & TRANSACTION ASSURANCE */}
+      {/* 13. WHY CLASSY HOMES & TRANSACTION ASSURANCE */}
       <section className="section-pad border-t border-line bg-white">
         <div className="container-content">
           <p className="eyebrow">{S.WHY_CLASSY_HOMES.eyebrow}</p>
@@ -611,7 +611,7 @@ export default function PropertyPage() {
         </div>
       </section>
 
-      {/* 13. GUIDED PROPERTY INSPECTION */}
+      {/* 14. GUIDED PROPERTY INSPECTION */}
       <section className="section-pad border-t border-line">
         <div className="container-content max-w-3xl">
           <p className="eyebrow">{S.INSPECTION_SECTION.eyebrow}</p>
@@ -631,7 +631,7 @@ export default function PropertyPage() {
         </div>
       </section>
 
-      {/* 14. REFERRAL PARTNER PROGRAMME */}
+      {/* 15. REFERRAL PARTNER PROGRAMME */}
       <section className="section-pad border-t border-line">
         <div className="container-content max-w-3xl">
           <p className="eyebrow">{S.REFERRAL.eyebrow}</p>
@@ -653,7 +653,7 @@ export default function PropertyPage() {
         </div>
       </section>
 
-      {/* 15. FREQUENTLY ASKED QUESTIONS — nested accordion */}
+      {/* 16. FREQUENTLY ASKED QUESTIONS — nested accordion */}
       <section className="section-pad border-t border-line">
         <div className="container-content max-w-3xl">
           <h2 className="text-3xl sm:text-4xl font-semibold text-ink">{S.FAQ_SECTION.heading}</h2>
@@ -666,7 +666,7 @@ export default function PropertyPage() {
         </div>
       </section>
 
-      {/* 16. FINAL CONVERSION */}
+      {/* 17. FINAL CONVERSION */}
       <section className="section-pad border-t border-line bg-white">
         <div className="container-content max-w-3xl">
           <p className="eyebrow">{S.FINAL_CONVERSION.eyebrow}</p>
