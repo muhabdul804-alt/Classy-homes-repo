@@ -8,7 +8,7 @@ export default function NotFoundPage() {
       <div className="text-center px-6">
         <p className="eyebrow">Page not found</p>
         <h1 className="mt-4 text-4xl font-semibold text-ink">This page does not exist.</h1>
-        <Link to="/gde" className="btn-primary mt-8">Go to the guided entry</Link>
+        <Link to="/" className="btn-primary mt-8">Return to Homepage</Link>
       </div>
     </main>
   );
