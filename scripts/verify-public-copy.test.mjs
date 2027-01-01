@@ -238,7 +238,7 @@ test('Cross-page FAQ and landmark reconciliation remains intact', () => {
   for(const q of ['What costs should I consider beyond the purchase price?','Should I inspect a property and obtain independent advice before buying?']) assert.ok(buyer.includes(q));
   for(const q of ['What information should I prepare before discussing a sale?','What costs and obligations should I consider when selling?']) assert.ok(seller.includes(q));
   assert.ok(services.includes('Can I enquire about more than one service?'));
-  assert.ok(services.includes('<h3 className="text-2xl sm:text-3xl font-semibold mt-3 mb-6">{item.q}</h3>'));
+  assert.ok(services.includes('<h1 className="text-2xl sm:text-3xl font-semibold mt-3 mb-6">{item.q}</h1>'));
   assert.ok(gde.includes('aria-labelledby="gde-introduction-heading"'));
   assert.ok(gde.includes('aria-label="Property situations"'));
   for(const id of ['inspection-next-steps','inspection-preferences','inspection-assistance']) {
