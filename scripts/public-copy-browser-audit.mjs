@@ -21,7 +21,7 @@ const [about] = load('src/content/about.ts', ['ABOUT']);
 const [gdeIntro, gdeCards] = load('src/content/gde.ts', ['GDE_INTRO','GDE_CARDS']);
 const [thank] = load('src/content/thank-you.ts', ['THANK_YOU']);
 const [modalIntro,inspectionStage1,inspectionStage2,inspectionStage3,inspectionStage4,inspectionStage5] = load('src/content/inspection-form.ts', ['MODAL_INTRO','STAGE_1','STAGE_2','STAGE_3','STAGE_4','STAGE_5']);
-const propertyNames = ['HERO','BUYER_IDENTITY','OVERVIEW','FEATURES','LOCATION','CONFIGURATIONS','PRICING','INVESTMENT','WHY_CLASSY_HOMES','INSPECTION_SECTION','AVAILABILITY','REFERRAL','FAQ_SECTION','FINAL_CONVERSION'];
+const propertyNames = ['HERO','OVERVIEW','FEATURES','LOCATION','CONFIGURATIONS','AVAILABILITY','PRICING','MAINTENANCE','INVESTMENT','BUYER_IDENTITY','WHY_CLASSY_HOMES','INSPECTION_SECTION','REFERRAL','FAQ_SECTION','FINAL_CONVERSION'];
 const property = load('src/content/property.ts', propertyNames);
 const routes = [
   ['home','/','Make Better Property Decisions. Enjoy a Better Property Experience.'],
@@ -29,7 +29,7 @@ const routes = [
   ['services','/services','Looking for the right property solution?'],
   ['buyer','/services/buyer-page','A BETTER WAY TO BUY PROPERTY'],
   ['seller','/services/seller-page','Make the decision with more clarity, less uncertainty and the right support.'],
-  ['contact','/contact',"Let's Help You Take the Right Next Step."],
+  ['contact','/contact','Tell Us What You Need.'],
   ['contact-assessment','/contact/assessment',null],
   ['gde','/gde',gdeIntro.headline],
   ['property','/gde/de-rawlings',property[0].heading],
@@ -98,6 +98,25 @@ try{
     await expandDetails(main);
     let corpus=await collectExpanded(main);
     if(name==='home'){
+      const heroGhost=await main.locator('#home_hero .btn-ghost').evaluateAll(es=>es.map(e=>({color:getComputedStyle(e).color,background:getComputedStyle(e).backgroundColor,border:getComputedStyle(e).borderColor,text:e.textContent.trim()})));
+      assert.equal(heroGhost.length,2,'Homepage hero must show both secondary actions');
+      for(const item of heroGhost){assert.equal(item.color,'rgb(255, 255, 255)','Homepage hero secondary action text must be white');assert.equal(item.background,'rgba(0, 0, 0, 0)','Homepage hero secondary actions must be transparent rather than blank white boxes');assert.ok(item.text.length>0,'Homepage hero action must have visible text');}
+      const primary=await main.locator('#home_hero .btn-primary').first().evaluate(e=>({color:getComputedStyle(e).color,background:getComputedStyle(e).backgroundColor,text:e.textContent.trim()}));
+      assert.equal(primary.background,'rgb(196, 30, 36)','Homepage hero primary action must use the red brand fill');
+      assert.ok(primary.text.length>0);
+    }
+    if(name==='buyer'||name==='seller'){
+      const links=main.locator('a[href]:not([class*="btn-"])');
+      const count=await links.count();
+      assert.ok(count>0,name+' must have identifiable inline text links');
+      for(const link of await links.all()){
+        const style=await link.evaluate(e=>({decoration:getComputedStyle(e).textDecorationLine,color:getComputedStyle(e).color,weight:Number(getComputedStyle(e).fontWeight),text:e.textContent.trim()}));
+        assert.ok(style.decoration.includes('underline'),name+' inline link must be visibly underlined: '+style.text);
+        assert.ok(style.weight>=600,name+' inline link must have sufficient visual weight: '+style.text);
+        assert.ok(style.text.length>0);
+      }
+    }
+    if(name==='home'){
       await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
       if(viewport.width===390){
         await page.getByRole('button',{name:'Open navigation menu'}).click();
@@ -107,14 +126,14 @@ try{
       }
       await page.waitForFunction(()=>location.pathname==='/about'&&window.scrollY===0);
       await page.goto(base+path);await main.waitFor();
-      const expected=['home_hero','home_trust','home_journeys','home_services','home_properties','home_why','home_suitability','home_risk','home_process','home_reviews','home_experience','home_founder','home_location','home_faq','home_final'];
+      const expected=['home_hero','home_journeys','home_properties','home_why','home_suitability','home_process','home_reviews','home_founder','home_location','home_faq','home_final'];
       const actual=await main.locator('section[id]').evaluateAll(es=>es.map(e=>e.id));
       assert.deepEqual(actual,expected);
       for(const q of ['Who is Classy Homes suitable for?','Can I get help if I have more than one property need?','Does Classy Homes guarantee the outcome of a property decision?']) assert.equal(await main.getByRole('button',{name:q,exact:true}).count(),1);
     }
     if(name==='about'){
       const sections=main.locator('section[id]');
-      assert.equal(await sections.count(),8);
+      assert.equal(await sections.count(),7);
       for(let i=0;i<about.sections.length;i++){
         const section=sections.nth(i);
         assert.equal(norm(await section.locator(i?'h2':'h1').first().innerText()),norm(about.sections[i][0]));
