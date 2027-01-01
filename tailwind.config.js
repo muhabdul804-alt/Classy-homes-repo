@@ -6,7 +6,7 @@ export default {
       colors: {
         brand: {
           red: { DEFAULT: '#E52B32', dark: '#C41E24', soft: '#FCEBEC' },
-          green: { DEFAULT: '#078B5A', dark: '#056B45', soft: '#E4F3ED' },
+          green: { DEFAULT: '#067F52', dark: '#056B45', soft: '#E4F3ED' },
           blue: { DEFAULT: '#315B85', dark: '#25446A', soft: '#E9EFF5' },
           charcoal: '#202124',
         },
