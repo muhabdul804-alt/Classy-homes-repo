@@ -232,11 +232,11 @@ export default function PropertyPage() {
     <main className="min-h-screen bg-ivory">
       {/* 1. HERO — GUIDED PROPERTY TOUR */}
       <header id="property-tour" className="bg-ivory scroll-mt-24">
-        <div className="container-content section-pad">
+        <div className="container-content section-pad hero-copy">
           <p className="eyebrow">{S.HERO.eyebrow}</p>
-          <h1 className="mt-4 text-4xl sm:text-5xl font-semibold text-ink max-w-3xl">{S.HERO.heading}</h1>
+          <h1 className="mt-4 text-4xl sm:text-5xl text-ink max-w-3xl">{S.HERO.heading}</h1>
           {S.HERO.body.map((p, i) => (
-            <p key={i} className="mt-4 text-lg text-ink-soft leading-relaxed max-w-2xl">{p}</p>
+            <p key={i} className="mt-4 text-lg text-ink-soft leading-relaxed max-w-2xl font-medium">{p}</p>
           ))}
           <div className="mt-8 flex flex-wrap gap-3">
             <button type="button" className="btn-primary" onClick={openModal}>{S.HERO.primaryCta}</button>
