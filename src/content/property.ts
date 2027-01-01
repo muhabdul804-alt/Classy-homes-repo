@@ -273,7 +273,7 @@ export const PRICING = {
     body: [
       'The monthly maintenance contribution is ₦250,000 per unit. It supports the general facilities and routine upkeep, including security, car wash, inverter electricity, refuse collection and external cleaning.',
       'Routine facility oversight also includes scheduled checks of shared areas and common facilities; coordinating cleaning, waste collection and external upkeep; monitoring security, CCTV, gate and fire-safety systems; logging maintenance issues; and coordinating minor repairs from the unit contributions.',
-      'Minor repairs costing below ₦50,000 are handled by Classy Homes from the unit contribution. Major damage or repairs above ₦50,000 are the responsibility of the unit holders.',
+      'Minor repairs costing below ₦50,000 are handled by Classy Homes from the unit contribution. Major damage or repairs above ₦50,000 are the investor’s responsibility.',
       'Investors interested in operating their property for Airbnb or shortlet accommodation can also discuss after-sales support, subject to the agreed team, operating conditions and service arrangements.',
     ],
   },
