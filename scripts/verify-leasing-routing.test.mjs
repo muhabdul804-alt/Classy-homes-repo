@@ -6,6 +6,7 @@ test('De Rawlings leasing CTAs route directly to the dedicated Property Letting 
   const services=readFileSync('src/pages/ServicesPage.tsx','utf8');
   const property=readFileSync('src/pages/PropertyPage.tsx','utf8');
   const tracking=readFileSync('src/lib/tracking.ts','utf8');
+  const gde=readFileSync('src/pages/GdePage.tsx','utf8');
   assert.ok(services.includes('/gde/de-rawlings#de-rawlings-leasing'));
   assert.ok(property.includes('id="de-rawlings-leasing"'));
   assert.ok(property.includes("whatsappHrefFor('Discuss Leasing De Rawlings')"));
