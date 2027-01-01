@@ -50,9 +50,9 @@ export const BUYER_IDENTITY = {
       title: 'Our approach may not be right for you if…',
       visibleHeadline: 'You are looking only for a quick purchase or the lowest immediate price.',
       expandable: [
-        'You do not want to look beyond the appearance or asking price, or consider whether the property, its commitments and the transaction fit your circumstances.',
-        'You prefer to manage every part of the purchase independently and do not value the coordination or support we aim to provide.',
-        'You prioritise speed or minimal interaction over communication, relevant checks and the overall buying experience. That does not make your preference wrong; it may simply mean a different approach is a better fit.',
+        'Solution — You prefer to make the decision primarily through appearance or asking price, without looking further at whether the property, its features and the full commitment fit your circumstances.',
+        'Convenience — You prefer to manage every part of the purchase independently and do not value having the agreed information, enquiries and next steps coordinated.',
+        'Experience — You prioritise speed or minimal interaction over communication, relevant checks and a more considered buying experience. That does not make your preference wrong; it may simply mean a different approach is a better fit.',
       ],
     },
   ],
