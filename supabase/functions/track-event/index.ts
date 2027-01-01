@@ -39,6 +39,8 @@ const PROPERTY_EVENTS = new Set([
   'investment_pathway_enquiry_clicked',
   'general_enquiry_clicked',
   'referral_enquiry_clicked',
+  'de_rawlings_leasing_offer_clicked',
+  'de_rawlings_leasing_service_details_clicked',
   'inspection_modal_opened',
   'inspection_step_completed',
   'inspection_step_revisited',
@@ -126,7 +128,7 @@ Deno.serve(async (req: Request) => {
     if (!isUuidV4(body.visitor_key) || !isUuidV4(body.session_key) || !isUuidV4(body.journey_key)) {
       return json({ error: 'Invalid tracking identifiers' }, 400);
     }
-    if ((body.journey_type != null && body.journey_type !== 'de_rawlings_buyer') ||
+    if ((body.journey_type != null && !['de_rawlings_buyer', 'de_rawlings_leasing'].includes(body.journey_type)) ||
         (body.property != null && body.property !== 'DE-RAWLINGS') ||
         !isSituation(body.situation_id, GDE_EVENTS.has(eventName)) ||
         !isSituation(body.previous_situation_id, GDE_EVENTS.has(eventName)) ||
