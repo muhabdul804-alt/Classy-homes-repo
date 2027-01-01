@@ -18,7 +18,7 @@ The repository migration set at the audited branch revision was applied sequenti
 
 Read-only post-migration inspection found 50 public tables. RLS is enabled on every listed public table. Seed rows are limited to the expected roles, capabilities, development/unit inventory and GDE registry. No customer, assessment or lead records were inserted.
 
-The production project has the track-event Edge Function deployed and active (version 1, verify_jwt=false, matching the existing consent-gated anonymous event endpoint) and the submit-lead Edge Function deployed and active (version 1, verify_jwt=false). The submit-lead internal recipient was reconciled to classyroofing.co@gmail.com, the receiving inbox previously specified by the owner. It writes suppressed notification records only; it does not send email. The other Edge Functions have not been deployed:
+The production project has the track-event Edge Function deployed and active (version 3, verify_jwt=false, matching the existing consent-gated anonymous event endpoint) and the submit-lead Edge Function deployed and active (version 2, verify_jwt=false). The submit-lead function now requires the server-side secret INSPECTION_INTERNAL_RECIPIENT; the owner-confirmed receiving inbox has not yet been supplied, so submissions remain gated. It writes suppressed notification records only; it does not send email. The other Edge Functions have not been deployed:
 - contact-assessment requires CONTACT_ALLOWED_ORIGIN, TURNSTILE_SECRET_KEY, CONTACT_RATE_LIMIT_PEPPER and an explicit CONTACT_SUBMISSIONS_ENABLED decision.
 
 - contact-notifications requires worker secret, dispatch enablement, Resend API key and sender/reply configuration. Resend remains intentionally on hold.
