@@ -298,7 +298,7 @@ export default function ServicesPage() {
         <div className="grid gap-6 lg:grid-cols-2"><p className="text-ink-soft">{item.body}</p><div><p className="font-semibold mb-3">Considerations:</p><ul className="list-disc pl-5 space-y-2 text-ink-soft">{item.bullets.map(b=><li key={b}>{b}</li>)}</ul></div></div>
         <div className="mt-6 grid gap-4 md:grid-cols-3" aria-label={`Service-specific identity: ${item.name}`}>{Object.entries(item.identity).map(([key,value])=><div key={key} className="border border-line bg-white p-4"><p className="eyebrow">{key}</p><p className="mt-2 text-sm text-ink-soft">{value}</p></div>)}</div>
         <div className="mt-7 border-t border-line pt-6">
-          <p className="eyebrow">WHY CLASSY HOMES</p>
+          <p className="eyebrow">OUR APPROACH</p>
           <h4 className="text-xl font-semibold mt-2">A more considered approach to {item.name.toLowerCase()}.</h4>
           <p className="mt-3 text-ink-soft">{item.approach}</p>
           <div className="mt-5 grid gap-5 md:grid-cols-2">
