@@ -21,7 +21,7 @@ try {
   let saved = await page.evaluate(() => JSON.parse(localStorage.getItem('ch_consent') || '{}'));
   assert.equal(saved.analytics, true);
   assert.equal(saved.marketing, true);
-  assert.equal(saved.version, 'CH-PRIVACY-001-v1.0-draft');
+  assert.equal(saved.version, 'CH-PRIVACY-2027-01-v1.0');
   assert.ok(saved.decidedAt);
 
   await page.evaluate(() => {
