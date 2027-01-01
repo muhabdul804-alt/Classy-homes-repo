@@ -78,11 +78,11 @@ Frontend build variables:
 - VITE_SELLER_PRIVACY_URL=https://classyhomes.classygroups.com/privacy-policy
 - VITE_SELLER_PRIVACY_ACKNOWLEDGEMENT=I have read the Classy Homes Privacy Policy and acknowledge how my information will be used to handle my property enquiry.
 
-Important: the current Privacy Policy page still labels itself a working draft and says it is subject to legal review. Do not set the submission-enable flags to true or invent a privacy version/acknowledgement until the policy and exact assessment acknowledgements have been approved. The endpoint code is already present and QA-tested, but production activation is gated on these approved values and the rate-limit/Turnstile credentials.
+Important: the Privacy Policy is now published as CH-PRIVACY-2027-01-v1.0, effective 1 January 2027. The Buyer and Seller assessment privacy acknowledgements and final submission configuration still require verification before their submission-enable flags are set to true. The endpoint code is present and QA-tested, but activation remains gated on the remaining approved values and the rate-limit/Turnstile credentials.
 
 ## Inspection submission
 
-The production Supabase Edge Function `submit-lead` is deployed and ACTIVE, but now requires the server-side secret `INSPECTION_INTERNAL_RECIPIENT` before it will accept submissions. The intended sender address is `inspection@classygroups.com`; the receiving inbox must be a separate owner-confirmed address. The earlier use of `classyroofing.co@gmail.com` was not verified as the form-recipient address and has been removed from the function. Do not substitute the footer/Google Analytics address. Add `INSPECTION_INTERNAL_RECIPIENT=<owner-confirmed receiving inbox>` in Supabase Edge Function Secrets once the owner supplies the exact address. The function continues to create suppressed notification records only; it does not send email while Resend is on hold.
+The production Supabase Edge Function `submit-lead` is deployed and ACTIVE. The owner-confirmed internal receiving inbox is `classyroofing.co@gmail.com`; the function source now records that address directly. The intended sender address is `inspection@classygroups.com`. The function continues to create suppressed notification records only; it does not send email while Resend is on hold.
 
 ## Resend — intentionally on hold
 
@@ -177,3 +177,8 @@ The following values/actions must come from the account owner or the relevant pr
 - Netlify environment-variable access and a production deploy trigger.
 
 No production credentials are committed to this repository.
+
+
+## Netlify free-domain review deployment
+
+The owner has chosen to defer custom-domain production hosting and the full production provider configuration. The first review deployment will use Netlify's free `.netlify.app` domain so Perry can review the site. No custom-domain DNS or production-domain activation is required for that review. A read-only/content review build can be published from Netlify without enabling the submission integrations. Buyer, Seller, Contact and inspection submissions, notifications and production tracking should be treated as not yet activated for the preview until the required environment variables, allowed origins and provider credentials are configured for the exact Netlify preview hostname. Do not mark those external integrations as production-ready merely because the static site is visible on the free domain.
