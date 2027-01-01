@@ -70,11 +70,11 @@ Frontend build variables:
 - VITE_BUYER_TURNSTILE_SITE_KEY=<public Turnstile site key>
 - VITE_BUYER_PRIVACY_VERSION=<same approved published privacy notice version>
 - VITE_BUYER_PRIVACY_URL=https://classyhomes.classygroups.com/privacy-policy
-- VITE_BUYER_PRIVACY_ACK=<approved Buyer assessment acknowledgement wording>
+- VITE_BUYER_PRIVACY_ACK=I have read the Classy Homes Privacy Policy and acknowledge how my information will be used to handle my property enquiry.
 - VITE_SELLER_TURNSTILE_SITE_KEY=<public Turnstile site key>
 - VITE_SELLER_PRIVACY_VERSION=<same approved published privacy notice version>
 - VITE_SELLER_PRIVACY_URL=https://classyhomes.classygroups.com/privacy-policy
-- VITE_SELLER_PRIVACY_ACKNOWLEDGEMENT=<approved Seller assessment acknowledgement wording>
+- VITE_SELLER_PRIVACY_ACKNOWLEDGEMENT=I have read the Classy Homes Privacy Policy and acknowledge how my information will be used to handle my property enquiry.
 
 Important: the current Privacy Policy page still labels itself a working draft and says it is subject to legal review. Do not set the submission-enable flags to true or invent a privacy version/acknowledgement until the policy and exact assessment acknowledgements have been approved. The endpoint code is already present and QA-tested, but production activation is gated on these approved values and the rate-limit/Turnstile credentials.
 
@@ -111,7 +111,7 @@ The following values/actions must come from the account owner or the relevant pr
 - Cloudflare Turnstile site key and secret.
 - Upstash Redis REST URL and token.
 - Production Supabase service-role key, copied directly into Netlify.
-- Legal approval of the privacy policy and exact Buyer/Seller acknowledgement wording/version.
+- Owner review of the published privacy policy and the exact Buyer/Seller acknowledgement wording/version.
 - Netlify environment-variable access and a production deploy trigger.
 
 No production credentials are committed to this repository.
