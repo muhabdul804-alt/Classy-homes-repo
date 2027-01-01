@@ -15,7 +15,7 @@ const schema = {
     { '@type': 'WebPage', '@id': `${origin}/about#webpage`, url: `${origin}/about`, name: title, description, about: { '@id': `${origin}/#organization` } },
   ],
 };
-const sectionIds = ['about_company_overview', 'about_group', 'about_royal_treatment', 'about_transaction_assurance', 'about_future_vision', 'about_feeling_of_royalty', 'about_final_cta'];
+const sectionIds = ['about_company_overview', 'about_group', 'about_royal_treatment', 'about_transaction_assurance', 'about_future_vision', 'about_final_cta'];
 const stageIds = ['independent_legal_representation', 'property_ownership_verification', 'documented_agreements_obligations', 'controlled_payment_transfer', 'documented_handover'];
 
 function Copy({ lines }: { lines: readonly string[] }) {
@@ -56,7 +56,7 @@ export default function AboutPage() {
             <h3 className="text-xl font-semibold mt-8 mb-4">Why This Matters</h3><div className="max-w-3xl"><Copy lines={ABOUT.why}/></div><Link className="btn-primary inline-block mt-8" to="/contact?origin=about&section=transaction-assurance&cta=discuss-property-requirements">Discuss Your Property Requirements</Link>
           </>}
 
-          {index === 6 && <><div className="mt-8 flex flex-wrap gap-4"><Link className="btn-primary" to="/services">Explore Our Services</Link><Link className="btn-ghost" to="/contact?origin=about&section=final&cta=speak-with-our-team">Contact Our Team</Link></div><p className="mt-8 font-semibold">{ABOUT.closing}</p></>}
+          {index === 5 && <><div className="mt-8 flex flex-wrap gap-4"><Link className="btn-primary" to="/services">Explore Our Services</Link><Link className="btn-ghost" to="/contact?origin=about&section=final&cta=speak-with-our-team">Contact Our Team</Link></div><p className="mt-8 font-semibold">{ABOUT.closing}</p></>}
         </div>
       </section>;
     })}
