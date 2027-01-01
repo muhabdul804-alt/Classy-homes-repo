@@ -980,7 +980,7 @@ The next activity is not a restart of route, CTA, page ownership or completed so
 
 ### WCD-002 — service-specific Solution / Convenience / Experience filter
 
-**Disposition:** Implemented for Services in COPY-SERVICES-001 v0.3. Each of the eleven Services blocks now carries its own Solution, Convenience and Experience statements; they are not repeated generic Homepage claims. The cards are rendered after the original service considerations and before the service-specific approach/risk/outcome material. The Buyer and Seller pages retain their separate audience journeys; their complete source-level WCD-002 reconciliation remains part of the broader cross-page audit and is not closed solely by this Services change.
+**Disposition:** Implemented across Buyer, Seller and Services using service/audience-specific wording rather than generic Homepage repetition. Buyer already has distinct “People who value a solution”, “People who value convenience” and “People who value experience” statements in its suitability section. Seller has “People who value a suitable outcome” (the solution dimension), “People who value convenience” and “People who value experience” in its responsibilities/decision-control section; the existing approved Seller wording is preserved rather than relabelled without a source revision. Services v0.3 now adds a separate Solution / Convenience / Experience filter to each of its eleven service blocks, so the distinction is specific to each service rather than only to the page as a whole. Implementation is present in BuyerPage.tsx, SellerPage.tsx and ServicesPage.tsx; source-copy and rendered-page verification remain tracked in the complete copy audit and CI.
 
 ### Service-specific proof
 
