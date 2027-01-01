@@ -387,7 +387,7 @@ export const WHY_CLASSY_HOMES = {
         expandable: [
           'The relevant title and ownership documents should be reviewed by the buyer\'s independent legal representative.',
           'This includes examining the seller\'s ownership position, authority to sell, the relevant title documentation and any matters that may affect the proposed transfer.',
-          'The property has been presented as having a Certificate of Occupancy. The buyer should have their lawyer independently examine the actual documents and advise on their legal implications, registration and any relevant encumbrances.',
+          'The Certificate of Occupancy identifies Mr and Mrs Perry Agada as the title holders and is available for review. The buyer should have their independent lawyer examine the actual document, the ownership position, registration and any relevant encumbrances.',
         ],
       },
       {
@@ -467,7 +467,7 @@ export const FAQ_SECTION = {
           a: 'The supplied property information includes solar installations across all units, smart-control installations, Alexa-enabled functions, an automated garage, a smart kitchen, walk-in closets, water-treatment arrangements and interior finishes. The exact installations and inclusions should be examined and confirmed for the unit you\'re considering.',
         },
         {
-          q: 'Does every unit have solar power?',
+          q: 'How is electricity provided?',
           a: 'Solar power supports the lighting points in the home, and a generator provides backup when the public electricity supply goes off.',
         },
         {
@@ -488,7 +488,7 @@ export const FAQ_SECTION = {
           a: 'The seller has presented the property as having a Certificate of Occupancy (C of O). You should have your independent property lawyer review the actual title and ownership documentation and advise on the legal position before committing to the purchase.',
         },
         {
-          q: 'Will I receive a deed of conveyance?',
+          q: 'How is ownership transferred?',
           a: 'Ownership is transferred through a Deed of Assignment. The seller has identified Mr and Mrs Perry Agada as the names appearing on the Certificate of Occupancy, which is available for review. Have your independent property lawyer examine the actual documents and advise on the proposed transfer.',
         },
         {
@@ -513,7 +513,7 @@ export const FAQ_SECTION = {
           a: 'The fully furnished package adds complete living room furniture, fully furnished bedrooms, a complete dining set, a fully equipped kitchen, a television and entertainment system, curtains, rugs and decorations, a washing machine and a refrigerator.',
         },
         {
-          q: 'Can I pay in instalments?',
+          q: 'How is the payment arranged?',
           a: 'The buyer pays an initial 50% deposit and the remaining 50% within three months. The buyer may agree how to divide the remaining balance during that period. A unit is reserved after the initial 50% deposit is received.',
         },
         {
@@ -526,7 +526,7 @@ export const FAQ_SECTION = {
       topic: 'Completion & Ownership',
       faqs: [
         {
-          q: 'Are the units completed?',
+          q: 'What is the completion and customisation arrangement?',
           a: 'The external works across the development are complete. Two units are fully completed internally. In the remaining four, the interior finishing has been intentionally left open so buyers can choose their preferred designs and colours. The agreed interior finishing is scheduled to be completed within three months of the purchase arrangement.',
         },
         {
