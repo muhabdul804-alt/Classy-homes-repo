@@ -18,7 +18,8 @@ test('only approved GDE and Property Letting situations are accepted', () => {
   for(const value of ['CH-COPY-1033','CH-COPY-1042','personal answer',{},'']) assert.equal(api.isSituation(value),false);
   assert.equal(api.isSituation(null),true);
   for(const value of ['stage-1','stage-5','buyer-identity:0','features:12','Fully Fitted','General Property Conversation','buyer_assessment']) assert.equal(api.isSituation(value,false),true);
-  for(const value of ['stage-6','person@example.com','+2348012345678','unknown']) assert.equal(api.isSituation(value,false),false);\n  assert.equal(api.isSituation('property_letting',false),true);
+  for(const value of ['stage-6','person@example.com','+2348012345678','unknown']) assert.equal(api.isSituation(value,false),false);
+  assert.equal(api.isSituation('property_letting',false),true);
 });
 test('timestamps, sequences and attribution values are bounded', () => {
   assert.equal(api.isTimestamp('2026-12-31T12:00:00.000Z'),true);
