@@ -1,4 +1,4 @@
-// Verbatim source: About Package v2.0 / COPY-001 v1.0.
+// Owner-directed editorial revision to About Package v2.0 / COPY-001 v1.0; source package remains preserved separately.
 export const ABOUT = {
   "sections": [
     [
