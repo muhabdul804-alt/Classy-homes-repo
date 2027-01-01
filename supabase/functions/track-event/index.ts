@@ -128,7 +128,7 @@ Deno.serve(async (req: Request) => {
     if (!isUuidV4(body.visitor_key) || !isUuidV4(body.session_key) || !isUuidV4(body.journey_key)) {
       return json({ error: 'Invalid tracking identifiers' }, 400);
     }
-    if ((body.journey_type != null && !['de_rawlings_buyer', 'de_rawlings_leasing'].includes(body.journey_type)) ||
+    if ((body.journey_type != null && (typeof body.journey_type !== 'string' || !['de_rawlings_buyer', 'de_rawlings_leasing'].includes(body.journey_type))) ||
         (body.property != null && body.property !== 'DE-RAWLINGS') ||
         !isSituation(body.situation_id, GDE_EVENTS.has(eventName)) ||
         !isSituation(body.previous_situation_id, GDE_EVENTS.has(eventName)) ||
