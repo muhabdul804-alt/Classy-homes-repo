@@ -222,3 +222,33 @@ Buyer booking correction (Pass 3): the user had already supplied separate Calend
 - The audit confirms local image decoding and local media source/poster availability. It does not certify playback of Google Drive embeds; those remain dependent on external file permissions, Google's player behaviour and visitor network.
 - Manual screen-reader verification remains a human QA step. Keyboard and popup interaction checks are included in the browser regressions, but they do not replace a manual screen-reader pass.
 - Email notification delivery still requires the external Resend credentials, worker secret, sender/recipient settings and production activation. The Buyer/Seller booking URLs are now correctly wired in the code.
+
+
+## Pass 4 — owner-direction corrections and final integration work (1 January 2027)
+
+The following implementation corrections were made on `release/pass4-integration-2027-01-01` after the initial integration snapshot. They supersede the earlier Pass 4 candidate description where inconsistent.
+
+- GDE hero now uses the static property-tour thumbnail; the guided-tour video remains on the De Rawlings property page.
+- Implemented the owner-directed CPD-013 GDE leasing situation card, in addition to the eight DOC-002 cards. The new copy is separately identified as CPD-013 and does not overwrite the DOC-002 baseline.
+- Updated De Rawlings and Services letting language to state that the property is available for lease subject to a suitable offer and agreed terms. Updated the primary CTA to “Contact us directly to make an offer”, retained the WhatsApp-first handoff and routed the secondary CTA to `/services#property-letting`.
+- Changed the property gallery to four visible cards in a two-column grid at mobile and desktop widths. Corrected the media note to identify the first five items as videos. `overview-gallery-111.png` remains the solar feature alias, not gallery item 11.
+- Added an intent-aware leasing path to the existing five-stage inspection modal. Leasing visitors receive leasing-specific choices and a required requirements field; purchase funding, price and buyer-role questions are not shown or required for them. The server validates the leasing branch separately and stores `lease_requirements` in the existing JSON answer payload; no new database column was introduced.
+- Updated rendered and static regression expectations for the gallery, GDE, letting CTA, privacy indexing and inspection leasing path.
+- Removed the Privacy Policy page-level `noindex` directive. Removed the internal notification sender address and the public “awaiting counsel” caveat from Terms; the public Contact page is now the route for questions. Updated the Terms revision date.
+- Corrected CH-REC-001 and CH-DEC-001: the original handoff is 13 files total (DOC-001–005, SRC-001–005, final QA report, manifest and integrity record), all present in the repository. There is no separate thirteen-document CRM/Dashboard source upload set. The real canonical CRM conversion gap remains open and must be reconciled against the governing docs and approved page packages.
+- Corrected the production/accessibility evidence record to distinguish the owner-confirmed inspection inbox `classyroofing.co@gmail.com` from actual secret configuration and successful email delivery. Corrected stale media-uncommitted statements.
+
+### Verification state
+
+- On the earlier integration head `bd021dfd1af54acdab336ecaf1d678d67f37ab5b`, all nine PR workflows passed and the 28 route/viewport rendered audit passed.
+- The new corrections triggered a fresh nine-check PR run. The first static run on the updated tree identified two stale assertions in `scripts/verify-public-copy.test.mjs` (old `/services` link and reading GDE card copy from the page component rather than its content module). Both assertions were corrected in commit `aac1bd4b87829fc1f4512864ff57213662ca1886`.
+- **Do not reuse the earlier nine-of-nine pass as verification of the corrected tree.** Await and record all nine checks against the final PR head. Any further failure must be fixed and rerun.
+
+### Remaining release and architecture gates
+
+- Canonical CRM lead conversion for Buyer, Seller and Contact is not closed; intake/outbox receipts are not canonical lead records. Reconcile approved architecture and implement source-authorised atomic linkage/mapping.
+- Services v1.3 cumulative package is still required to incorporate approved COPY-SERVICES-001 v0.3 while preserving v1.2 and v0.4 review draft. About v2.0 stale QA heading and CH-OPS-001 proposed/approved filename/status require controlled document correction.
+- Exact PR-head Netlify deploy preview and live-site comparison are not yet evidenced.
+- Manual keyboard and screen-reader acceptance remains outstanding.
+- Production email/provider configuration and actual notification delivery remain external activation gates.
+- PR #5 remains open and unmerged; production launch is not approved by this ledger.
