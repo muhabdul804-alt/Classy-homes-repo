@@ -186,7 +186,7 @@ try{
       await sellerDialog.getByRole('button',{name:'Review assessment'}).click();
       await sellerDialog.getByRole('alert').waitFor();
       await sellerDialog.getByLabel('Full name').fill('QA Seller');
-      await sellerDialog.getByLabel('Email').fill('seller@example.com');
+      await sellerDialog.locator('input[type="email"]').first().fill('seller@example.com');
       await sellerDialog.getByLabel('Preferred channel').selectOption('Email');
       await sellerDialog.getByRole('button',{name:'Review assessment'}).click();
       await sellerDialog.getByText('QA Seller').waitFor();
