@@ -83,3 +83,12 @@ This section supersedes the stale "Outstanding independent comparison" statement
 ### Implementation disposition
 
 No new public-facing wording change was justified by this reconciliation. Existing implementation corrections already recorded in the branch remain the operative code; no copy/content module was modified in this session. The only new correction artifact is Contact package v1.2, which addresses source-control completeness rather than public copy. Home/About independent-source comparison remains an evidence limitation, not permission to fabricate source documents or rewrite approved copy.
+
+
+## Pass 4 provenance correction — 1 January 2027
+
+The earlier references in this record to an unlocated, separate set of thirteen Dashboard/CRM source documents are superseded. The original 13-file handoff is DOC-001–DOC-005, SRC-001–SRC-005, the final QA report, the package manifest and the integrity/SHA-256 record. All 13 handoff files are present in the repository. There is no additional thirteen-document CRM/Dashboard source upload set. The five SRC files remain five historical source files and are not the whole handoff.
+
+This correction removes the phantom source-recovery dependency; it does not close the genuine CRM conversion gap. Current intake functions and outboxes persist assessment/submission records but are not yet proven to create canonical CRM leads for Buyer, Seller and Contact. The actual requirements must be reconciled from DOC-001–DOC-005 and the approved Buyer, Seller and Contact packages. The implementation must preserve distinct assessment records while adding source-authorised, atomic, idempotent lead linkage and approved source/status mappings. Do not claim canonical lead conversion from a receipt, notification or assessment row alone.
+
+The owner-directed CPD-013/014 leasing requirements are implementation authority. The GDE now has a distinct leasing situation, and the five-stage inspection form conditionally presents leasing requirements instead of purchase funding, price and buyer-role questions. Leasing requirements are stored in the existing JSON answer payload; no new table or column is required for this additional JSON key. The server validates leasing intent separately from purchase intent.
