@@ -11,7 +11,7 @@ export default {
           charcoal: '#202124',
         },
         ivory: '#F7F5F0',
-        ink: { DEFAULT: '#202124', soft: '#4A4A4D', mute: '#777777' },
+        ink: { DEFAULT: '#202124', soft: '#4A4A4D', mute: '#6B6B6B' },
         line: '#E5E5E5',
       },
       fontFamily: {
