@@ -180,3 +180,10 @@ Implemented owner-authorised editorial consolidation across Home, About, Buyer, 
 Media implementation: guided-tour video now used as Homepage/GDE hero video; Buyer hero image now backgrounds De Rawlings hero; owner-committed gallery image used for item 11; mobile gallery uses two full-width items per slide and desktop retains four items per slide. The committed image is an exterior photograph and is not a solar-installation replacement.
 
 Verification status: regression assertions added for media placement, responsive gallery card count/columns, page section order, CTA/links and Homepage hero computed button styles. CI and rendered browser results must be recorded against the final code head; production deployment SHA, live comparison and manual screen-reader checks remain open.
+
+
+## Confirmation and fallback copy corrections — 1 January 2027
+
+- Buyer Thank You no longer promises an email booking link while email notification delivery and Calendly activation remain external verification items. It explains that the team will review the assessment and confirm the next step using the details supplied; the page explicitly does not confirm a booking.
+- Contact Assessment Thank You directs additional context to the confirmed WhatsApp/telephone options on Contact.
+- Generic 404 primary action now returns to Homepage, not the GDE property journey.
