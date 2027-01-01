@@ -1,8 +1,7 @@
-// Verbatim De Rawlings property-page copy — CH-COPY-1001 to CH-COPY-1032 (SRC-003 L13–795).
-// Content implementation note (SRC-003): "Visible" means displayed without
-// interaction. "Expandable" means placed inside the specified accordion or
-// expansion. Do not move expandable copy into the visible area or remove it
-// to shorten the page. Section order is locked (14 sections).
+// De Rawlings page copy, revised for visitor progression and clarity on 1 January 2027.
+// The owner-authorised copy review may reorder sections and consolidate repetition.
+// "Visible" remains the copy displayed without interaction; "Expandable" remains
+// the copy placed inside its specified accordion or expansion.
 
 export const DEVELOPMENT_FACTS = {
   name: 'DE RAWLINGS SMART HOME',
@@ -14,7 +13,7 @@ export const HERO = {
   eyebrow: 'DE RAWLINGS SMART HOME · RUMUIBEKWE, PORT HARCOURT',
   heading: 'A home that brings more of everyday living together.',
   body: [
-    'A thoughtfully equipped collection of six four-bedroom duplexes, bringing together contemporary living spaces, smart-control installations and solar power at 16B Bori Road, Rumuibekwe Housing Estate, Port Harcourt.',
+    'A thoughtfully equipped four-bedroom duplex development, bringing together contemporary living spaces, smart-control installations and solar power at 16B Bori Road, Rumuibekwe Housing Estate, Port Harcourt.',
     'Explore the property, discover the details and experience what life here could look like.',
   ],
   primaryCta: 'Book an Inspection',
@@ -62,11 +61,10 @@ export const OVERVIEW = {
   eyebrow: 'DISCOVER DE RAWLINGS',
   heading: 'A considered approach to contemporary residential living.',
   visible: [
-    'De Rawlings is a development of six four-bedroom duplexes located at 16B Bori Road, Rumuibekwe Housing Estate, Port Harcourt.',
-    'The development brings together residential space, smart-control installations, solar power and a selection of interior features intended to make the home more comfortable and convenient to use.',
-    'But the experience of a home is not defined by its features alone. It is also about how its spaces work together: where family life happens, where you find privacy, how you organise your day and how easily the home accommodates the things that matter to you.',
-    'With four-bedroom layouts, different living spaces and options for fitted or furnished acquisition, De Rawlings offers prospective homeowners the opportunity to explore a property that can serve different household needs and preferences.',
-    'Whether you\'re considering it as a family home, a personal residence or a property investment, the best way to understand what it offers is to explore the development and examine the details for yourself.',
+    'De Rawlings is a development of six four-bedroom duplexes at 16B Bori Road, Rumuibekwe Housing Estate, Port Harcourt.',
+    'The homes bring together contemporary living spaces, smart-control installations, solar-supported lighting and selected interior features.',
+    'A home is also about how its spaces work for your household: where you spend time together, where you find privacy and how easily the layout supports your daily routines.',
+    'Explore the guided tour and property gallery, then examine the features, configurations and purchase arrangements that matter to your decision.',
   ],
   readMoreControl: 'Continue exploring the De Rawlings story',
   expandable: [
@@ -229,8 +227,8 @@ export const CONFIGURATIONS = {
 } as const;
 
 export const PRICING = {
-  eyebrow: 'PURCHASE OPTIONS',
-  heading: 'Choose how you want your De Rawlings home finished and furnished.',
+  eyebrow: 'PURCHASE PACKAGES & PAYMENT',
+  heading: 'Choose the fitted or furnished package that suits your plans.',
   body: [
     'The stated purchase prices are per unit. Both packages include the opportunity to personalise the remaining interior finishing through your choice of finishing designs and colours.',
     'The difference between the packages is the furnishing inventory: the fully fitted option is ₦300 million and does not include the furnishing items listed below; the fully furnished option is ₦350 million and includes those additional items.',
@@ -268,16 +266,18 @@ export const PRICING = {
     ],
     notice: 'Please consider the payment period before making a reservation. If a buyer is unable to complete the remaining balance within the agreed three-month period, the amount paid will be refunded after a deduction of 20% of the initial deposit to cover management and legal fees.',
   },
-  maintenance: {
-    heading: 'Property maintenance and after-sales support',
-    body: [
-      'The monthly maintenance contribution is ₦250,000 per unit. It supports the general facilities and routine upkeep, including security, car wash, inverter electricity, refuse collection and external cleaning.',
-      'Routine facility oversight also includes scheduled checks of shared areas and common facilities; coordinating cleaning, waste collection and external upkeep; monitoring security, CCTV, gate and fire-safety systems; logging maintenance issues; and coordinating minor repairs from the unit contributions.',
-      'Minor repairs costing below ₦50,000 are handled by Classy Homes from the unit contribution. Major damage or repairs above ₦50,000 are the investor’s responsibility.',
-      'Investors interested in operating their property for Airbnb or shortlet accommodation can also discuss after-sales support, subject to the agreed team, operating conditions and service arrangements.',
-    ],
-  },
   supportingCta: 'Ask Classy Homes a Question',
+} as const;
+
+export const MAINTENANCE = {
+  eyebrow: 'ONGOING COSTS & PROPERTY CARE',
+  heading: 'Understand the monthly maintenance contribution and what it covers.',
+  body: [
+    'The monthly maintenance contribution is ₦250,000 per unit. It supports general facilities and routine upkeep, including security, car wash, inverter electricity, refuse collection and external cleaning.',
+    'Routine oversight includes checks of shared areas, cleaning and waste coordination, monitoring of security and common systems, logging maintenance issues and coordinating minor repairs from unit contributions.',
+    'Minor repairs costing below ₦50,000 are handled by Classy Homes from the unit contribution. Major damage or repairs above ₦50,000 are the unit holder’s responsibility.',
+    'Owners interested in Airbnb or shortlet use can discuss after-sales support separately, subject to the team, operating conditions and agreed service arrangements.'
+  ]
 } as const;
 
 export const INVESTMENT = {
@@ -431,9 +431,9 @@ export const AVAILABILITY = {
   eyebrow: 'CURRENT PROPERTY AVAILABILITY',
   heading: 'Three units are currently being offered for purchase.',
   body: [
-    'De Rawlings is actively marketed by Classy Homes and other real-estate partners.',
-    'The development contains six units: Unit 001 is occupied and Unit 002 is used as the showroom. Units 003–006 form the current available pool, with three units being offered for purchase. Any one of those four units not allocated to a buyer is intended to be retained as the third utility apartment.',
-    'Availability can change as discussions progress. Contact Classy Homes to confirm which of the three purchase units remain available before making plans around a particular unit.',
+    'The development contains six units. Unit 001 is occupied and Unit 002 is used as the showroom.',
+    'Of Units 003–006, three are currently being offered for purchase. The fourth may be retained as a third utility apartment if it is not allocated to a buyer.',
+    'Availability can change as discussions progress. Contact Classy Homes to confirm which purchase units remain available before making plans around a particular unit.',
     'An enquiry or expression of interest does not reserve a property. A unit is treated as reserved after the initial 50% deposit has been received and the purchase arrangement is agreed.',
   ],
   primaryCta: 'Book an Inspection',
@@ -457,23 +457,15 @@ a: 'De Rawlings is a development of six four-bedroom duplexes. Unit 001 is occup
         },
         {
           q: 'Is De Rawlings available for lease?',
-          a: 'Yes. De Rawlings is available for lease, subject to a suitable offer and agreed terms. Individuals, households, working professionals, executives and corporate staff can enquire. Organisations may also discuss leasing all available units together for staff or corporate accommodation. Use the dedicated leasing section on this page to contact Classy Homes directly and make an offer.',
+          a: 'A leasing arrangement is being considered, subject to suitability and agreed terms. Individuals, households, working professionals, executives and organisations can contact Classy Homes to discuss intended use, occupancy, preferred period and a proposed offer.',
         },
         {
           q: 'What are the main features of the property?',
 a: 'The home automation controls cover lighting, sitting-room curtains, television and the water heater. Solar power supports the lighting points, with a generator providing backup when public electricity goes off. The development has a general water-treatment plant and an individual kitchen water-treatment installation in each unit. Front-end automated garage operation is optional where a unit has a front garage; a back-end manual garage is installed for all units.',
         },
         {
-          q: 'How is electricity provided?',
-          a: 'Solar power supports the lighting points in the home, and a generator provides backup when the public electricity supply goes off.',
-        },
-        {
           q: 'Can I choose how some spaces are configured?',
           a: 'One selected space can be configured for a cinema, an office or a library. Buyers choose one option for their unit.',
-        },
-        {
-          q: 'Can I inspect the property before buying?',
-          a: 'Yes. Prospective buyers can request an inspection through the Book an Inspection form. The team will contact you to coordinate and confirm the appointment.',
         },
       ],
     },
@@ -515,7 +507,7 @@ a: 'The Certificate of Occupancy identifies Mr and Mrs Perry Agada as the title 
         },
         {
           q: 'Is there a monthly maintenance charge?',
-          a: 'The maintenance contribution is ₦250,000 per unit per month. It supports general facilities, including security, car wash, inverter electricity, refuse collection and external cleaning. Minor repairs below ₦50,000 are handled by Classy Homes from unit contributions; major damage or repairs above ₦50,000 are your responsibility as the investor. If you are considering Airbnb or shortlet use, you can discuss after-sales support under agreed arrangements.',
+          a: 'The maintenance contribution is ₦250,000 per unit per month. It supports shared facilities and routine upkeep. Minor repairs below ₦50,000 are handled by Classy Homes from unit contributions; major damage or repairs above ₦50,000 are the unit holder’s responsibility. Owners considering Airbnb or shortlet use can discuss after-sales support under separately agreed arrangements.',
         },
       ],
     },
@@ -525,14 +517,6 @@ a: 'The Certificate of Occupancy identifies Mr and Mrs Perry Agada as the title 
         {
           q: 'What is the completion and customisation arrangement?',
           a: 'The external works across the development are complete. Two units are fully completed internally. In the remaining four, the interior finishing has been intentionally left open so buyers can choose their preferred designs and colours. The agreed interior finishing is scheduled to be completed within three months of the purchase arrangement.',
-        },
-        {
-          q: 'Can I agree on finishing options before purchase?',
-a: 'For the four units with interior finishing left open, buyers can choose their preferred designs and colours. The agreed interior finishing is scheduled to be completed within three months of the purchase arrangement.',
-        },
-        {
-          q: 'Who handles maintenance after purchase?',
-a: 'The monthly contribution supports shared-facility upkeep, security, car wash, inverter electricity, refuse collection and external cleaning. Routine oversight includes shared-area upkeep, cleaning and waste coordination, routine maintenance requests and minor-repair coordination. Minor repairs below ₦50,000 are handled by Classy Homes from unit contributions; major damage or repairs above ₦50,000 are the unit holders’ responsibility.',
         },
       ],
     },
