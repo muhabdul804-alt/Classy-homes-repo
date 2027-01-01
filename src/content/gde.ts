@@ -112,6 +112,17 @@ export const GDE_CARDS: GdeCard[] = [
     ],
     cta: 'Explore the Property',
   },
+  {
+    copyId: 'CPD-013',
+    title: 'LOOKING TO LEASE A PROPERTY',
+    narrative: [
+      'You may be relocating to Port Harcourt, working nearby, looking for a home close to your workplace, or arranging accommodation for professional staff or a corporate team.',
+      'If buying is not the right step for you at the moment, leasing may be worth exploring. Consider whether the property suits your intended use and occupancy, whether the location and facilities work for your circumstances, and whether the total costs and proposed terms are appropriate.',
+      'De Rawlings is available for lease, subject to a suitable offer and agreed terms. Organisations may enquire about leasing all available units together for staff or corporate accommodation.',
+      'Explore the property and contact Classy Homes directly to discuss your intended use, preferred lease period and proposed offer.',
+    ],
+    cta: 'Explore De Rawlings Leasing',
+  },
 ];
 
 export const GDE_SKIP = {
