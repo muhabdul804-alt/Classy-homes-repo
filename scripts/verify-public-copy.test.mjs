@@ -174,7 +174,7 @@ test('Cross-page service CTAs open destination pages directly at the top', () =>
   assert.ok(services.includes('"/gde/de-rawlings"'));
   assert.ok(!services.includes('/gde/de-rawlings#'));
   assert.ok(property.includes('href="/services#property-letting"'));
-  assert.ok(!property.includes('/services#'));
+  assert.equal((property.match(/\/services#/g) || []).length, 1);
   assert.ok(app.includes('window.scrollTo({ top: 0, left: 0'));
 });
 
