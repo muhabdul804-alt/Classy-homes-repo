@@ -13,7 +13,7 @@ for(const viewport of [{width:390,height:844},{width:1280,height:800}]){
  await page.goto('http://127.0.0.1:4173/contact');
  const consent=page.getByRole('button',{name:'Accept optional'});if(await consent.isVisible().catch(()=>false))await consent.click();
  try{await page.locator('h1').waitFor({timeout:10000});}catch(e){console.error('Contact failed to render:',await page.locator('body').innerText(),errors);throw e;}
- await page.getByRole('link',{name:'Start Your Enquiry'}).click();
+ await page.getByRole('link',{name:'Start Your Enquiry'}).first().click();
  assert.equal(new URL(page.url()).pathname,'/contact/assessment');
  await page.goto('http://127.0.0.1:4173/contact');
  for(const el of await page.locator('a.btn-primary').all()){const contrast=await el.evaluate(e=>{const rgb=s=>s.match(/\d+/g).slice(0,3).map(Number);const lum=a=>a.map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((n,v,i)=>n+v*[.2126,.7152,.0722][i],0);const s=getComputedStyle(e),a=lum(rgb(s.color)),b=lum(rgb(s.backgroundColor));return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);});assert.ok(contrast>=4.5,`Primary Contact CTA contrast ${contrast}`);}
