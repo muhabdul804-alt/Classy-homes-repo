@@ -36,14 +36,17 @@ function AccordionItem({
   children,
   open,
   onToggle,
+  image,
 }: {
   headline: string;
   children: React.ReactNode;
   open: boolean;
   onToggle: () => void;
+  image?: string;
 }) {
   return (
-    <div className="bg-white border border-line rounded-sm">
+    <div className="bg-white border border-line rounded-sm overflow-hidden">
+      {image && <img src={image} alt="" aria-hidden="true" loading="lazy" className="h-44 w-full object-cover" />}
       <button type="button" aria-expanded={open} onClick={onToggle}
         className="w-full text-left px-5 py-4 font-semibold text-ink hover:bg-ivory/60 transition-colors">
         {headline}
@@ -87,6 +90,7 @@ function AccordionGroup({
         <AccordionItem
           key={item.title}
           headline={item.visibleHeadline}
+          image={groupKey === "features" ? `/media/features/${({ "Solar installation": "solar-installation", "Smart-home controls": "smart-home-controls", "Automated garage": "automated-garage", Kitchen: "kitchen", "Walk-in closets": "walk-in-closets", "Water treatment": "water-treatment", "Interior finishes": "interior-finishes", "Flexible living spaces": "flexible-living-spaces", "Furnishing options": "furnishing-options" } as Record<string, string>)[item.title]}.webp` : undefined}
           open={open.value === i}
           onToggle={() => {
             if (open.value === i) {
@@ -304,11 +308,12 @@ export default function PropertyPage() {
           </div>
           <div className="mt-8 max-w-4xl grid gap-4 sm:grid-cols-2">
             {AMENITIES.map((category) => (
-              <div key={category.category} className="border border-line rounded-sm p-4">
-                <p className="font-semibold text-ink">{category.category}</p>
+              <div key={category.category} className="border border-line rounded-sm overflow-hidden bg-white">
+                <img src={category.image} alt="" aria-hidden="true" loading="lazy" className="h-40 w-full object-cover" />
+                <div className="p-4"><p className="font-semibold text-ink">{category.category}</p>
                 <ul className="mt-2 list-disc pl-5 text-ink-soft text-[15px] space-y-0.5">
                   {category.items.map((item) => <li key={item}>{item}</li>)}
-                </ul>
+                </ul></div>
               </div>
             ))}
           </div>
