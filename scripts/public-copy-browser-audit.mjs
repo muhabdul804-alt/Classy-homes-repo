@@ -66,7 +66,7 @@ const report=[];
 try{
  for(const viewport of [{width:390,height:844},{width:1280,height:800}]){
   const page=await browser.newPage({viewport});
-  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push('console: '+m.text())});page.on('requestfailed',req=>{if(new URL(req.url()).origin===base)errors.push('request failed: '+req.url())});
   for(const [name,path,h1] of routes){
     await page.goto(base+path,{waitUntil:'domcontentloaded'});
     const main=page.locator('main');
@@ -149,6 +149,20 @@ try{
       assert.equal(await dialog.getByLabel(inspectionStage1.fields.fullName.label).inputValue(),'Audit Visitor');
       await page.keyboard.press('Escape');
     }
+    if(name==='buyer'){
+      assert.equal(await page.getByRole('dialog').count(),0,'Buyer assessment must not be inline');
+      await page.getByRole('button',{name:'Start Your Buyer Assessment',exact:true}).first().click();
+      await page.getByRole('dialog',{name:'Buyer Assessment'}).waitFor();
+      await page.keyboard.press('Escape');
+      await page.getByRole('dialog').waitFor({state:'detached'});
+    }
+    if(name==='seller'){
+      assert.equal(await page.getByRole('dialog').count(),0,'Seller assessment must not be inline');
+      await page.getByRole('button',{name:'Start Your Seller Assessment',exact:true}).first().click();
+      await page.getByRole('dialog',{name:'Seller Assessment'}).waitFor();
+      await page.keyboard.press('Escape');
+      await page.getByRole('dialog').waitFor({state:'detached'});
+    }
     if(name==='inspection-confirmation'){
       for(const p of thank.intro) await exact(main,p);
       for(const p of thank.nextSteps.paragraphs) await exact(main,p);
@@ -168,12 +182,16 @@ try{
         assert.match(policyText,/Version CH-PRIVACY-2027-01-v1\.0.*Effective 1 January 2027/s);
         assert.doesNotMatch(policyText,/Working draft|Subject to legal review before publication/i);
       } else {
-        assert.match(policyText,/Working draft.*Subject to legal review before publication/s);
+        assert.doesNotMatch(policyText,/Working draft|Subject to legal review before publication/i);
       }
-      await page.waitForFunction(()=>document.querySelector('meta[name="robots"]')?.content.includes('noindex'));
+      await page.waitForFunction(()=>document.querySelector('meta[name="robots"]')?.content==='index, follow');
       const expectedCount=name==='privacy'?13:13;
       assert.equal(await main.locator('section[id]').count(),expectedCount);
     }
+    const brokenImages=await main.locator('img').evaluateAll(es=>es.filter(e=>e.complete&&e.naturalWidth===0).map(e=>e.currentSrc||e.src));
+    assert.deepEqual(brokenImages,[],name+' broken images');
+    const inlineLinks=await main.locator('a[href]:not([class*="btn-"]):not(.btn)').evaluateAll(es=>es.map(e=>({text:e.textContent.trim(),decoration:getComputedStyle(e).textDecorationLine,color:getComputedStyle(e).color})));
+    for(const link of inlineLinks)assert.ok(link.decoration.includes('underline'),name+' text link is not underlined: '+link.text);
     assert.deepEqual(errors,[],name+' page errors');
     const text=await main.innerText();
     await writeFile(out+'/'+name+'-'+viewport.width+'.txt',text+'\n\n--- EXPANDED CORPUS ---\n'+corpus);
