@@ -105,7 +105,7 @@ The current page CTA is WhatsApp-first by owner direction. Website analytics rec
 
 - The De Rawlings overview gallery appears immediately below the Property Overview section.
 - Four media cards display at a time in a two-column layout at all viewport sizes.
-- The first four numbered items are videos; subsequent numbered items are property photographs.
+- The first five numbered items are videos; subsequent numbered items are property photographs.
 - Every gallery item has a fullscreen control and a short instruction.
 - The homepage and About page use Perry Agada's portrait instead of founder-video arrangements.
 - The homepage displays three Google review screenshots; the About page uses the separately selected review screenshot.
@@ -121,3 +121,8 @@ The approved property facts and copy above are the controlling owner-directed ba
 - The De Rawlings page progression and section consolidation are recorded in `docs/copy-review/CH-PUBLIC-JOURNEY-COPY-REVIEW-001_v1.0.md`. The page's copy tag remains a review implementation marker, not a claim of legal or operational approval.
 - Media correction: `public/overview-gallery #111.png` is used for the Smart Home Solar installation feature, not as gallery item 11. The URL-safe identical alias `public/overview-gallery-111.png` is used by the feature card because the original filename did not decode reliably in the rendered audit. The prior media note assigning this image to gallery item 11 is superseded.
 - The guided-tour video and responsive gallery implementation are recorded in the implementation ledger. External Google Drive playback remains subject to file sharing and player restrictions.
+
+
+## Pass 4 media clarification — 1 January 2027
+
+The first five supplied numbered gallery items are videos. Four cards must be visible simultaneously in a two-column grid at mobile and desktop widths. The file overview-gallery #111.png is the solar installation feature image and is not the missing Drive gallery item 11. Its URL-safe identical alias overview-gallery-111.png is used by the feature card. The gallery item 11 source remains outstanding and must not be replaced by the solar image.
