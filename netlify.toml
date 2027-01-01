@@ -5,3 +5,9 @@
 
 [functions]
   directory = "netlify/functions"
+
+# Public review previews must never submit forms or write production data.
+[context.deploy-preview.environment]
+  VITE_DEPLOY_PREVIEW_READ_ONLY = "true"
+  VITE_CONTACT_SUBMISSION_URL = ""
+  VITE_CONTACT_TURNSTILE_SITE_KEY = ""
