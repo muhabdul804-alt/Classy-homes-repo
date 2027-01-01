@@ -130,6 +130,7 @@ export function readAttribution(): Attribution {
 
 // Internal navigation is journey context, not a new acquisition touch.
 export function persistAttribution(): void {
+  if (import.meta.env.VITE_DEPLOY_PREVIEW_READ_ONLY === 'true') return;
   if (!readConsent().analytics) return;
   const attr = readAttribution();
   if (!localStorage.getItem('ch_first_touch')) {
@@ -172,6 +173,7 @@ function safeNavigationSource(value?: string): string | null {
 }
 
 export async function trackEvent(input: TrackEventInput): Promise<void> {
+  if (import.meta.env.VITE_DEPLOY_PREVIEW_READ_ONLY === 'true') return;
   const consent = readConsent();
   if (!consent.analytics) return;
   sequence += 1;
