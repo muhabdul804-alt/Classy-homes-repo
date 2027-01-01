@@ -7,11 +7,17 @@ test('De Rawlings leasing CTAs route directly to the dedicated Property Letting 
   const property=readFileSync('src/pages/PropertyPage.tsx','utf8');
   const tracking=readFileSync('src/lib/tracking.ts','utf8');
   const gde=readFileSync('src/pages/GdePage.tsx','utf8');
+  const gde=readFileSync('src/pages/GdePage.tsx','utf8');
   assert.ok(services.includes('/gde/de-rawlings#de-rawlings-leasing'));
   assert.ok(property.includes('id="de-rawlings-leasing"'));
   assert.ok(property.includes("whatsappHrefFor('Discuss Leasing De Rawlings')"));
   assert.ok(property.includes("trackContactHandoff('whatsapp', 'property_letting', 'de_rawlings_leasing')"));
   assert.ok(property.includes("situationId: 'property_letting', journeyType: 'de_rawlings_leasing'"));
   assert.ok(tracking.includes("'de_rawlings_leasing'"));
+  assert.ok(property.includes('View the property tour'));
+  assert.ok(property.includes('href="#property-tour"'));
+  assert.ok(property.includes('id="property-tour"'));
+  assert.ok(gde.includes('/media/de-rawlings/de-rawlings-tour.mp4'));
+  assert.ok(gde.includes('/media/de-rawlings/de-rawlings-tour-poster.webp'));
   assert.ok(!services.includes('/contact/assessment?service=property_letting&property=de_rawlings&origin=services'));
 });
