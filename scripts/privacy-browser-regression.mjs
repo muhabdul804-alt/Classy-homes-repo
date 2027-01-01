@@ -9,12 +9,12 @@ try {
   await page.getByRole('heading', { name: 'Your privacy choices' }).waitFor();
   await page.getByRole('link', { name: 'Privacy Policy' }).first().click();
   await page.getByRole('heading', { name: 'Privacy Policy' }).waitFor();
-  assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex, nofollow');
+  assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'index, follow');
   await page.reload({ waitUntil: 'networkidle' });
   await page.getByRole('heading', { name: 'Privacy Policy' }).waitFor();
   await page.goto(base + '/terms-of-use', { waitUntil: 'networkidle' });
   await page.getByRole('heading', { name: 'Terms of Use' }).waitFor();
-  assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex, nofollow');
+  assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'index, follow');
 
   await page.goto(base, { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Accept optional' }).click();
