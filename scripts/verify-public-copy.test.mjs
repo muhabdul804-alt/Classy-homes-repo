@@ -290,7 +290,7 @@ test('Homepage assurance and founder copy are concise and qualified', () => {
   const home = readFileSync('src/pages/HomePage.tsx','utf8');
   for (const copy of [
     'Confidence Should Come From a Process, Not Just a Promise.',
-    'the Classy Homes Transaction Assurance Framework is intended to make key stages easier to examine',
+    'the Classy Homes Transaction Assurance Framework provides a structured reference for examining important responsibilities and documentation',
     'Perry Agada founded Classy Homes as the real-estate arm of Classy Group',
     'That vision shapes the way Classy Homes approaches property decisions'
   ]) assert.ok(home.includes(copy), 'Missing Homepage copy: '+copy);
@@ -303,6 +303,8 @@ test('Contact office details and five focused FAQs are present', () => {
   assert.ok(contact.includes('Monday–Friday, 8:00 AM–5:30 PM.'));
   assert.equal((contact.match(/\{ question:/g)||[]).length,5);
   assert.ok(contact.includes('Can I visit the office?'));
+  assert.ok(contact.includes('Please contact us first to confirm availability and whether an appointment is needed.'));
+  assert.ok(!contact.includes('visit during normal office hours'));
   assert.ok(contact.includes("to={assessmentUrl('contact-channel-form')}"));
   assert.ok(!contact.includes('mailto:inspection@classygroups.com'));
   assert.ok(contact.includes('tel:'));
