@@ -282,7 +282,7 @@ export default function ServicesPage() {
   useEffect(() => { persistAttribution(); }, []);
   usePageMeta({ title: 'Classy Homes | Services', description: 'Explore our services to find the property solution that fits your situation—and a better way to approach what comes next.', path: '/services', exactTitle: true });
   const section = 'section-pad border-b border-line scroll-mt-32';
-  return <main className="min-h-screen bg-ivory" data-page-id="services" data-page-version="CH-SERVICES-PKG-001-v1.0+COPY-SERVICES-001-v0.3-APPROVED">
+  return <main className="min-h-screen bg-ivory" data-page-id="services" data-page-version="COPY-SERVICES-001-v0.4-REVIEW">
     <section className="section-pad border-b border-line relative isolate overflow-hidden text-white">
       <img src="/homepage%20hero%20fall%20back%20pic.jpeg" alt="" aria-hidden="true" className="absolute inset-0 z-0 h-full w-full object-cover"/><div className="absolute inset-0 z-10 bg-black/75" aria-hidden="true"/>
       <div className="container-content relative z-20 hero-copy">
