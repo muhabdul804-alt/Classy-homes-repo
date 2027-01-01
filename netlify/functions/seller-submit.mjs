@@ -22,7 +22,7 @@ export async function handler(event){
  const cfg=['SUPABASE_URL','SUPABASE_SERVICE_ROLE_KEY','TURNSTILE_SECRET_KEY','SELLER_RATE_LIMIT_URL','SELLER_RATE_LIMIT_TOKEN','SELLER_PRIVACY_VERSION'];if(cfg.some(k=>!process.env[k])||body.privacyVersion!==process.env.SELLER_PRIVACY_VERSION||!present(body.botToken))return json(503,{message:'Submission unavailable'});
  try{
  const ip=event.headers['x-nf-client-connection-ip'];if(!ip)return json(403,{message:'Forbidden'});
- const bucket=Math.floor(Date.now()/60000),rateKey=createHash('sha256').update(ip+':'+bucket).digest('hex');
+ const bucket=Math.floor(Date.now()/60000),rateKey=createHash('sha256').update('seller:'+ip+':'+bucket).digest('hex');
  const rate=await fetch(process.env.SELLER_RATE_LIMIT_URL+'/incr/'+rateKey,{headers:{Authorization:'Bearer '+process.env.SELLER_RATE_LIMIT_TOKEN}});const count=await rate.json();if(!rate.ok||typeof count.result!=='number')return json(503,{message:'Submission unavailable'});
  if(count.result===1){const expiry=await fetch(process.env.SELLER_RATE_LIMIT_URL+'/expire/'+rateKey+'/120',{headers:{Authorization:'Bearer '+process.env.SELLER_RATE_LIMIT_TOKEN}});if(!expiry.ok)return json(503,{message:'Submission unavailable'});}if(count.result>5)return json(429,{message:'Too many requests'});
  const verification=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({secret:process.env.TURNSTILE_SECRET_KEY,response:body.botToken,remoteip:ip})});const proof=await verification.json();if(!verification.ok||proof.success!==true||proof.hostname!==new URL(origin).hostname)return json(403,{message:'Verification failed'});
