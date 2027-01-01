@@ -13,7 +13,7 @@ test('tracking identifiers reject PII and malformed UUIDs', () => {
   assert.equal(api.isUuidV4('550e8400-e29b-41d4-a716-446655440000'),true);
   for (const value of ['person@example.com','+2348012345678','','not-a-uuid',null]) assert.equal(api.isUuidV4(value),false);
 });
-test('only approved GDE situations are accepted', () => {
+test('only approved GDE and Property Letting situations are accepted', () => {
   for(let i=1034;i<=1041;i++) assert.equal(api.isSituation('CH-COPY-'+i),true);
   for(const value of ['CH-COPY-1033','CH-COPY-1042','personal answer',{},'']) assert.equal(api.isSituation(value),false);
   assert.equal(api.isSituation(null),true);
@@ -60,7 +60,7 @@ test('client tracking keys are canonical UUIDs and migrate legacy storage', () =
     assert.equal(calls.length,1);
     for(const key of ['event_id','visitor_key','session_key','journey_key']) assert.equal(api.isUuidV4(calls[0][key]),true);
     assert.equal(api.isSituation(calls[0].situation_id,false),true);
-    assert.equal(calls[0].consent_state.version,'CH-PRIVACY-001-v1.0-draft');
+    assert.equal(calls[0].consent_state.version,'CH-PRIVACY-2027-01-v1.0');
     assert.equal(calls[0].consent_state.marketing,false);
     client.setConsent({analytics:true,marketing:false,decidedAt:'invalid'});
     assert.equal(client.getConsent().analytics,false);
