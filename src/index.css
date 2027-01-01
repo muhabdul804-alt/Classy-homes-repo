@@ -86,3 +86,14 @@ a:not(.btn):not([class*="btn-"]):focus-visible { outline: 2px solid currentColor
 /* Hero text links sit over dark photographic overlays, so use a high-contrast gold treatment there. */
 .hero-copy a:not(.btn):not([class*="btn-"]) { color: #f6d46b; }
 .hero-copy a:not(.btn):not([class*="btn-"]):hover { color: #ffe6a3; }
+
+
+/* Explicit, stable link and primary-action treatments across public pages. */
+.text-link { color: #1d4f91 !important; text-decoration: underline !important; text-decoration-thickness: 1px; text-underline-offset: 3px; font-weight: 600; }
+.text-link:hover { color: #123967 !important; text-decoration-thickness: 2px; }
+.text-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.hero-copy .text-link { color: #f6d46b !important; }
+.hero-copy .text-link:hover { color: #ffe6a3 !important; }
+.btn-primary { background-color: #C41E24 !important; color: #fff !important; border: 1px solid #C41E24; }
+.btn-primary:hover { background-color: #A8181E !important; border-color: #A8181E; }
+.btn-primary:focus-visible { outline: 2px solid #C41E24; outline-offset: 3px; }
