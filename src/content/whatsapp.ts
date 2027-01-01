@@ -3,14 +3,13 @@
 //
 // Contact routing (SRC-004 amendment, confirmed):
 // - Perry telephone: +234 803 600 5330 (verified, use for Speak to Perry / call CTAs).
-// - WhatsApp destination: the user's own number — NOT YET SUPPLIED. WhatsApp
-//   links must not be pointed at Perry's number. Until the number is supplied,
-//   WhatsApp destinations remain inactive (render label, no href).
+// - WhatsApp destination: the owner-confirmed Classy Homes WhatsApp number,
+//   already present in the site footer and confirmed for site-wide use.
 // - General property conversation (message 7) opens the Perry phone pathway.
 
 export const PERRY_PHONE = '+2348036005330';
 export const PERRY_PHONE_DISPLAY = '+234 803 600 5330';
-export const WHATSAPP_NUMBER: string | null = null; // pending from user — never invent
+export const WHATSAPP_NUMBER: string | null = '2347063141555'; // owner-confirmed site-wide destination
 
 export interface WhatsAppMessage {
   copyId: string;
