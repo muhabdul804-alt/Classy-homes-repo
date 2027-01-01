@@ -56,15 +56,10 @@ export default function ContactPage() {
               <a className="btn-ghost inline-block" href={`tel:${PERRY_PHONE}`}>Call {PERRY_PHONE_DISPLAY}</a>
             </article>
             <article className="border border-line bg-white p-6">
-              <h3 className="text-xl font-semibold">Email</h3>
-              <p className="my-3 text-ink-soft">Send your enquiry in writing.</p>
-              <a className="btn-ghost inline-block" href="mailto:inspection@classygroups.com">Email Classy Homes</a>
+              <h3 className="text-xl font-semibold">Enquiry Form</h3>
+              <p className="my-3 text-ink-soft">Share your requirements in a structured form so we can prepare for the conversation.</p>
+              <Link className="btn-ghost inline-block" to={assessmentUrl('contact-channel-form')}>Start Your Enquiry</Link>
             </article>
-          </div>
-          <div className="mt-8 border border-line bg-white p-6">
-            <h3 className="text-xl font-semibold">Prefer to use an enquiry form?</h3>
-            <p className="my-3 text-ink-soft">Answer a few questions so we can understand your requirements before the conversation.</p>
-            <Link className="btn-primary bg-brand-red-dark hover:bg-brand-red-dark focus-visible:ring-brand-red-dark" to={assessmentUrl('contact-channels-assessment')}>Start Your Enquiry</Link>
           </div>
         </div>
       </section>
