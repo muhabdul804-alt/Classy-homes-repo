@@ -1,62 +1,89 @@
 # Classy Homes media upload map
 
-Repository: muhabdul804-alt/Classy-homes-repo
-Branch: implementation/remaining-website-pages
+Repository: `muhabdul804-alt/Classy-homes-repo`  
+Working branch: `implementation/remaining-website-pages`
 
-Extract the supplied public-media archive at the repository root. Keep the directory structure intact. The new De Rawlings homepage card image is already included in the updated archive.
+Place files under `public/media/`. The paths below are the exact public paths referenced by the website. Do not upload a ZIP file into `public`; extract files into these folders.
 
-## Included in the updated archive
+## Existing site media
 
-- public/media/homepage/de-rawlings-property-card.webp — the supplied exterior photo, used by the De Rawlings featured card on the homepage.
-- The existing homepage, properties, buyer, seller, brand and De Rawlings tour assets.
+Upload the existing assets using these names:
 
-## De Rawlings development story clips
+- `brand/classy-homes-logo.webp`
+- `homepage/homepage-hero.mp4`
+- `homepage/homepage-hero-fallback.webp`
+- `homepage/de-rawlings-property-card.webp` — use the exterior photograph supplied in chat. The website reference is ready, but the actual photo has not yet been committed to this repository.
+- `properties/properties-hero.mp4`
+- `properties/properties-hero-fallback.webp`
+- `de-rawlings/de-rawlings-tour.mp4`
+- `de-rawlings/de-rawlings-tour-poster.webp`
+- `buyer/buyer-hero.webp`
+- `seller/seller-hero.webp`
 
-Upload three or four short MP4 clips using these exact names:
+## De Rawlings overview gallery
 
-- public/media/de-rawlings/development-story-01.mp4
-- public/media/de-rawlings/development-story-02.mp4
-- public/media/de-rawlings/development-story-03.mp4
-- public/media/de-rawlings/development-story-04.mp4
+The gallery is directly below the Property Overview section. It shows four media cards at a time in a fixed two-column grid, including on mobile. The first four items are videos; subsequent items are still photographs. Each card has its own controls and fullscreen action. The arrows below the grid move between groups of four.
 
-The page automatically detects which files exist and displays only available clips in a responsive gallery immediately before the Property Overview section. Use the numeric order to tell the story from early construction through completion. No single merged video is required.
+Use these exact names and preserve the number order:
 
-## Neighbourhood amenity card images
+- `de-rawlings/overview-gallery1.mp4`
+- `de-rawlings/overview-gallery2.mp4`
+- `de-rawlings/overview-gallery3.mp4`
+- `de-rawlings/overview-gallery4.mp4`
+- `de-rawlings/overview-gallery5.webp`
+- `de-rawlings/overview-gallery6.webp`
+- Continue with `overview-gallery7.webp`, `overview-gallery8.webp`, and so on.
 
-The Location & Neighbourhood section has image slots for these six category cards:
+The gallery's initial four video slots are implemented. When the numbered images are uploaded, the media manifest in `src/pages/PropertyPage.tsx` will be extended to include them in sequence. No video merging is required.
 
-- public/media/amenities/education.webp
-- public/media/amenities/healthcare.webp
-- public/media/amenities/shopping.webp
-- public/media/amenities/recreation.webp
-- public/media/amenities/hospitality.webp
-- public/media/amenities/connectivity.webp
+## Property feature photographs
 
-Use representative, properly licensed stock photography. These images illustrate amenity categories; they must not imply that a pictured business is one of the named local facilities. Keep each image landscape, ideally 16:9.
+These are optional images for the nine expandable feature cards. Use authentic De Rawlings photographs wherever possible:
 
-## Property feature card images
+- `features/solar-installation.webp`
+- `features/smart-home-controls.webp`
+- `features/automated-garage.webp`
+- `features/kitchen.webp`
+- `features/walk-in-closets.webp`
+- `features/water-treatment.webp`
+- `features/interior-finishes.webp`
+- `features/flexible-living-spaces.webp`
+- `features/furnishing-options.webp`
 
-The feature accordion supports the following optional landscape images:
+The feature cards already hide missing image files cleanly. Avoid using stock photographs in a way that could be mistaken for the actual De Rawlings installation or package contents.
 
-- public/media/features/solar-installation.webp
-- public/media/features/smart-home-controls.webp
-- public/media/features/automated-garage.webp
-- public/media/features/kitchen.webp
-- public/media/features/walk-in-closets.webp
-- public/media/features/water-treatment.webp
-- public/media/features/interior-finishes.webp
-- public/media/features/flexible-living-spaces.webp
-- public/media/features/furnishing-options.webp
+## Founder photograph
 
-Use authentic De Rawlings images where possible for actual property-specific installations. Do not use stock images in a way that could be mistaken for the actual installation or package contents. If a suitable authentic photo is not available, use a clearly illustrative stock image or leave that card without an image.
+Use the same portrait on the homepage founder section and About page:
 
-## Upload using GitHub Desktop
+- `founder/perry-agada.webp`
 
-1. Clone/open the repository in GitHub Desktop and switch to implementation/remaining-website-pages.
-2. Extract the updated archive at the repository root, preserving the public/media folders.
-3. Copy the additional development clips and image files into the exact paths above when ready.
-4. Review the changed/untracked files in GitHub Desktop. Confirm no unrelated files are included.
-5. Commit with a descriptive message, then Push origin.
-6. Confirm the files appear in GitHub under public/media and allow the branch CI checks to finish.
+The About page previously had no active founder-video component in the current implementation. The founder portrait is now the intended media treatment in both places.
 
-Do not upload the ZIP itself into public/. The archive is only a transfer package; the extracted files and folders belong in the repository.
+## Google review screenshots
+
+Use the supplied Google review screenshots:
+
+- `reviews/home-review-01.webp`
+- `reviews/home-review-02.webp`
+- `reviews/home-review-03.webp`
+- `reviews/about-review.webp`
+
+The first three are displayed in the homepage review carousel alongside the corresponding review text. The About page uses the separately selected `about-review.webp` screenshot.
+
+## Neighbourhood amenity images
+
+No upload is required for the six neighbourhood category cards. They are now populated from Unsplash-hosted stock photographs:
+- Education
+- Healthcare
+- Shopping
+- Recreation
+- Hospitality
+- Connectivity
+
+These are generic illustrative category images, not photographs or claims about the named nearby businesses. They can be replaced with locally relevant images later if desired.
+
+## Upload approach
+
+You can add the files together through GitHub Desktop or by uploading the extracted files to the repository's `public/media` folders. Preserve the exact filenames above. After the files are pushed, tell me that the upload is complete; I will reconcile the actual repository contents, extend the gallery manifest for every numbered image, verify each path and run the media/browser checks.
+
