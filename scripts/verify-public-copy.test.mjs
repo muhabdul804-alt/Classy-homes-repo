@@ -154,6 +154,7 @@ test('Cross-page service CTAs open destination pages directly at the top', () =>
   const home = readFileSync('src/pages/HomePage.tsx', 'utf8');
   const services = readFileSync('src/pages/ServicesPage.tsx', 'utf8');
   const property = readFileSync('src/pages/PropertyPage.tsx', 'utf8');
+  const app = readFileSync('src/App.tsx', 'utf8');
   assert.ok(home.includes('destinations={["/services","/services","/services","/services","/services"]}'));
   assert.ok(home.includes('to="/about" className="btn-ghost">Learn About Our Transaction Assurance Framework'));
   assert.ok(!home.includes('/services#'));
@@ -161,7 +162,7 @@ test('Cross-page service CTAs open destination pages directly at the top', () =>
   assert.ok(!services.includes('/gde/de-rawlings#'));
   assert.ok(property.includes('href="/services"'));
   assert.ok(!property.includes('/services#'));
-  assert.ok(home.includes('window.scrollTo({ top: 0, left: 0'));
+  assert.ok(app.includes('window.scrollTo({ top: 0, left: 0'));
 });
 
 test('Contact page retains approved section order and shared qualification route', () => {
