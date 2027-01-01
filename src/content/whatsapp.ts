@@ -46,7 +46,7 @@ export const WHATSAPP_MESSAGES: WhatsAppMessage[] = [
     copyId: 'CH-COPY-1057-05',
     context: 'Enquire About Referral Programme',
     message:
-      'Hello Classy Homes, I\u2019m interested in learning more about your referral programme for De Rawlings Smart Home.\nCould you please explain how the referral arrangement works and what the requirements are?',
+      'Hello Classy Homes, I\u2019d like to discuss a referral arrangement for De Rawlings. I may be able to introduce someone interested in purchasing, leasing or a shortlet arrangement. Please explain the 10% referral commission and the terms that would apply.',
   },
   {
     copyId: 'CH-COPY-1057-08',
