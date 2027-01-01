@@ -4,7 +4,7 @@ import test from 'node:test';
 import vm from 'node:vm';
 import ts from 'typescript';
 
-// Verbatim source fixtures: DOC-002 CH-COPY-1034–1041 and COPY-HOME-001 v1.2.
+// Source fixtures: DOC-002 CH-COPY-1034–1041, owner-directed CPD-013 leasing extension, and COPY-HOME-001 v1.2.
 const gdeExpected = [
   {
     "id": "CH-COPY-1034",
@@ -98,6 +98,17 @@ const gdeExpected = [
       "Explore the property at your own pace, examine the available information and contact Classy Homes if you have a question or a specific requirement."
     ],
     "cta": "Explore the Property"
+  ,
+  {
+    "id": "CPD-013",
+    "title": "LOOKING TO LEASE A PROPERTY",
+    "narrative": [
+      "You may be relocating to Port Harcourt, working nearby, looking for a home close to your workplace, or arranging accommodation for professional staff or a corporate team.",
+      "If buying is not the right step for you at the moment, leasing may be worth exploring. Consider whether the property suits your intended use and occupancy, whether the location and facilities work for your circumstances, and whether the total costs and proposed terms are appropriate.",
+      "De Rawlings is available for lease, subject to a suitable offer and agreed terms. Organisations may enquire about leasing all available units together for staff or corporate accommodation.",
+      "Explore the property and contact Classy Homes directly to discuss your intended use, preferred lease period and proposed offer."
+    ],
+    "cta": "Explore De Rawlings Leasing"
   }
 ];
 const homeExpected = [
@@ -410,13 +421,14 @@ test('Property media is assigned to the correct feature, hero and responsive gal
   const gde = readFileSync('src/pages/GdePage.tsx','utf8');
   const property = readFileSync('src/pages/PropertyPage.tsx','utf8');
   assert.ok(home.includes('<source src="/Property%20tour%20video.mp4" type="video/mp4" />'));
-  assert.ok(gde.includes('<source src="/Property%20tour%20video.mp4" type="video/mp4" />'));
+  assert.ok(!gde.includes('<source src="/Property%20tour%20video.mp4" type="video/mp4" />'));
   for (const page of [home, gde]) {
     assert.ok(page.includes('autoPlay muted loop playsInline preload="metadata"'));
     assert.ok(page.includes('poster="/property%20tour%20video%20thumbnail%20.png"'));
   }
   assert.ok(home.includes('src="/homepage%20hero%20fall%20back%20pic.jpeg"'));
   assert.ok(gde.includes('src="/property%20tour%20video%20thumbnail%20.png"'));
+  assert.ok(gde.includes('LOOKING TO LEASE A PROPERTY'));
   assert.ok(property.includes('src="/buyer%20page%20hero%20pic.jpeg"'));
   assert.ok(property.includes('"Solar installation": "/overview-gallery-111.png"'));
   assert.ok(!property.includes("src: '/overview-gallery-111.png', type: 'image', title: 'Property photograph · 11'"));
