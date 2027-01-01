@@ -7,7 +7,7 @@ const functional=new Set(['/contact/assessment','/contact/assessment/thank-you',
 const expected={
  '/':['Classy Homes | Real Estate Company in Port Harcourt','Discover Classy Homes, a real estate company in Port Harcourt offering property solutions for buying, selling, investment, development and management.'],
  '/about':['About Classy Homes | Our Story, Services & Property Experience','Discover Classy Homes, its real estate services, customer-first philosophy and approach to helping people find, develop, manage and invest in property.'],
- '/contact':['Contact Classy Homes | Office & Property Enquiries','Contact Classy Homes for property enquiries, service information or guidance on your next property decision. Find our Port Harcourt office details and start an enquiry.']
+ '/contact':['Contact Classy Homes | Office & Property Enquiries','Contact Classy Homes by enquiry form, WhatsApp or telephone. Find our Port Harcourt office details and discuss your property requirements.']
 };
 const browser=await chromium.launch();
 try{
