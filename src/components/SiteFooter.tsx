@@ -1,5 +1,6 @@
 import { trackContactHandoff } from '@/lib/tracking';
 import { Link } from 'react-router-dom';
+import { whatsappHref } from '@/content/whatsapp';
 
 export default function SiteFooter() {
   return <footer className="border-t border-line bg-white py-12" aria-label="Site footer">
@@ -23,7 +24,7 @@ export default function SiteFooter() {
         <div className="space-y-2 text-sm text-ink-soft">
           <p>inspection@classygroups.com</p>
           <p><a onClick={() => trackContactHandoff('phone')} href="tel:+2348036005330" className="hover:text-ink">+234 803 600 5330</a></p>
-          <p><a onClick={() => trackContactHandoff('whatsapp')} href="https://wa.me/2347063141555" target="_blank" rel="noreferrer" className="hover:text-ink">WhatsApp Classy Homes</a></p>
+          <p><a onClick={() => trackContactHandoff('whatsapp')} href={whatsappHref("Hello Classy Homes, I would like to make an enquiry.") ?? undefined} target="_blank" rel="noreferrer" className="hover:text-ink">WhatsApp Classy Homes</a></p>
           <p className="max-w-xs">No. 3 Omoku Close, Off Nembe Close, Rumuibekwe Housing Estate, Port Harcourt, Rivers State, Nigeria.</p>
         </div>
       </div>
