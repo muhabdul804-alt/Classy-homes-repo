@@ -180,7 +180,7 @@ function OverviewGallery() {
     query.addEventListener('change', update);
     return () => query.removeEventListener('change', update);
   }, []);
-  const pageSize = isPhone ? 2 : 4;
+  const pageSize = 4;
   const pageCount = Math.ceil(OVERVIEW_GALLERY_MEDIA.length / pageSize);
   const visible = OVERVIEW_GALLERY_MEDIA.slice(activePage * pageSize, activePage * pageSize + pageSize);
   useEffect(() => { setActivePage(0); }, [pageSize]);
@@ -191,8 +191,8 @@ function OverviewGallery() {
         <p className="eyebrow">PROPERTY MEDIA GALLERY</p>
         <h2 id="overview-gallery-heading" className="mt-3 text-2xl sm:text-3xl font-semibold text-ink">Watch the Property Development Journey.</h2>
         <p className="mt-3 max-w-3xl text-sm sm:text-base text-ink-soft">Follow the project from its early construction stages through to the finished development, then explore additional photographs of the property. Use the fullscreen control on any item to view it larger.</p>
-        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-4">{visible.map((item) => <OverviewGalleryCard key={item.src} item={item} />)}</div>
-        <p className="mt-2 text-xs text-ink-mute">Most gallery previews are embedded from Google Drive; the 11th property photograph is served directly from this site. Embedded playback still depends on the file's sharing permissions and Google's player restrictions.</p>
+        <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4">{visible.map((item) => <OverviewGalleryCard key={item.src} item={item} />)}</div>
+        <p className="mt-2 text-xs text-ink-mute">The first five gallery items are development videos; the remaining supplied items are property photographs. Embedded playback still depends on the file's sharing permissions and Google's player restrictions.</p>
         <div className="mt-5 flex items-center justify-between gap-4">
           <button type="button" className="btn-ghost" onClick={() => move(-1)} aria-label="Previous property media slide" disabled={pageCount < 2}>← Previous</button>
           <span className="text-xs text-ink-mute" aria-live="polite">Slide {activePage + 1} of {pageCount}</span>
@@ -503,17 +503,17 @@ export default function PropertyPage() {
           <div className="mt-5 max-w-3xl space-y-4 text-ink-soft leading-relaxed">
             <p>You may be relocating to Port Harcourt, working nearby, looking for a home close to your workplace, or arranging accommodation for professional staff or a corporate team. If buying is not the right step for you at the moment, leasing may be worth exploring.</p>
             <p>Finding a property is only part of the decision. You also need to know whether it suits your intended use and occupancy, whether the location and facilities work for your circumstances, and whether the total costs and proposed terms are appropriate. The proposed rent is important, but it should not be the only thing you consider.</p>
-            <p>A leasing arrangement is being considered, subject to suitability and agreed terms. Its four-bedroom duplexes may suit individuals, households, working professionals and executives looking for a place to stay in Port Harcourt. Organisations can also contact Classy Homes to discuss whether a multi-unit arrangement may be appropriate for staff or corporate accommodation.</p>
+            <p>De Rawlings is available for lease, subject to a suitable offer and agreed terms. Its four-bedroom duplexes may suit individuals, households, working professionals and executives looking for a place to stay in Port Harcourt. Organisations can also enquire about leasing all available units together for staff or corporate accommodation.</p>
             <p>Tell us how you intend to use the property, how many units or occupants you need accommodation for, your preferred lease period and the offer you have in mind. Classy Homes will review your situation and discuss the proposed terms with you directly.</p>
           </div>
           <div className="mt-7 flex flex-wrap gap-4">
             {whatsappHrefFor('Discuss Leasing De Rawlings') ? (
               <a className="btn-whatsapp" href={whatsappHrefFor('Discuss Leasing De Rawlings')} target="_blank" rel="noreferrer"
                 onClick={() => { trackContactHandoff('whatsapp', 'property_letting', 'de_rawlings_leasing'); trackEvent({ eventName: 'de_rawlings_leasing_offer_clicked', situationId: 'property_letting', journeyType: 'de_rawlings_leasing' }); }}>
-                Discuss a possible leasing arrangement
+                Contact us directly to make an offer
               </a>
-            ) : <button type="button" className="btn-whatsapp" disabled>Discuss a possible leasing arrangement</button>}
-            <a className="btn-outline-blue" href="/services" onClick={() => trackEvent({ eventName: 'de_rawlings_leasing_service_details_clicked', situationId: 'property_letting', journeyType: 'de_rawlings_leasing' })}>
+            ) : <button type="button" className="btn-whatsapp" disabled>Contact us directly to make an offer</button>}
+            <a className="btn-outline-blue" href="/services#property-letting" onClick={() => trackEvent({ eventName: 'de_rawlings_leasing_service_details_clicked', situationId: 'property_letting', journeyType: 'de_rawlings_leasing' })}>
               See how Classy Homes supports property leasers
             </a>
             <a className="btn-ghost" href="#property-tour" onClick={() => trackEvent({ eventName: 'de_rawlings_leasing_property_tour_clicked', situationId: 'property_letting', journeyType: 'de_rawlings_leasing' })}>
