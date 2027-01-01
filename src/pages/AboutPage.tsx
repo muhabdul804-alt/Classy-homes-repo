@@ -30,7 +30,7 @@ export default function AboutPage() {
   return <main className="min-h-screen bg-ivory" data-page-id="about" data-page-version="COPY-ABOUT-001-v1.1-REVIEW">
     {ABOUT.sections.map((section, index) => {
       const before = index === 0 ? section.slice(1, 3) : index === 2 ? section.slice(1, 4) : section.slice(1);
-      const after = index === 0 ? section.slice(3) : [];
+      const after = index === 0 ? section.slice(3) : index === 2 ? section.slice(4) : [];
       return <section key={sectionIds[index]} id={sectionIds[index]} className={`section-pad border-b border-line ${index % 2 ? 'bg-white' : ''}`}>
         <div className={index === 0 ? "container-content hero-copy" : "container-content"}>
           {index === 0 ? <h1 className="text-4xl sm:text-5xl mb-8">{section[0]}</h1> : <h2 className="mb-8 text-3xl sm:text-4xl font-semibold max-w-3xl">{section[0]}</h2>}
