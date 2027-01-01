@@ -43,8 +43,7 @@ export default function SiteHeader() {
         </button>
       </div>
 
-      {menuOpen && (
-        <nav id="mobile-primary-navigation" aria-label="Mobile primary navigation" className="border-t border-line bg-white px-5 py-4 md:hidden">
+      <nav id="mobile-primary-navigation" aria-label="Mobile primary navigation" hidden={!menuOpen} className="border-t border-line bg-white px-5 py-4 md:hidden">
           <div className="container-content flex flex-col items-stretch gap-1">
             {links.map((link) => (
               <Link key={link.to} to={link.to} onClick={closeMenu} className="rounded-sm px-3 py-3 font-semibold text-ink hover:bg-ivory focus-visible:outline-2 focus-visible:outline-offset-2">
@@ -55,8 +54,7 @@ export default function SiteHeader() {
               Tell Us What You Need
             </Link>
           </div>
-        </nav>
-      )}
+      </nav>
     </header>
   );
 }
