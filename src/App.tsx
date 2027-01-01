@@ -17,6 +17,7 @@ import ManagerWorkspace from '@/pages/admin/ManagerWorkspace';
 import NotFoundPage from '@/pages/NotFoundPage';
 import PrivacyPolicyPage from '@/pages/PrivacyPolicyPage';
 import TermsOfUsePage from '@/pages/TermsOfUsePage';
+import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
 import ConsentManager from '@/components/ConsentManager';
 
@@ -25,6 +26,7 @@ export default function App() {
   const publicRoute = !location.pathname.startsWith('/admin');
   return (
     <>
+    {publicRoute && <SiteHeader />}
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/about" element={<AboutPage />} />
