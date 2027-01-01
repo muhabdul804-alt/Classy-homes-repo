@@ -131,3 +131,14 @@ CI success is not source-conformance or deployment evidence. No row may be marke
 - Corrected De Rawlings leasing copy back to the approved conditional language; removed the unsupported statement that the property is available for lease from the Services page.
 - Added regression coverage for the eleven service-specific content blocks, page-level differentiators, process sequence and conditional leasing language. Latest head `71e81fc8a8c106bd7407649f8431c2e1ca0af584`: all nine workflows passed. Contact browser audit passed 28 route/viewport combinations.
 - The v0.3 extension is still a draft for owner review. The page implementation is a preview only. No production deployment, management adoption of CH-OPS-001, final evidence approval or final copy approval is implied.
+
+
+## Services v0.3 approval and identity-filter implementation — 1 January 2027
+
+- Owner approved COPY-SERVICES-001 v0.3. Complete v0.2 customer-facing baseline preserved in the new approved v0.3 source; v0.3 additions include service-specific approach, risks/checks, desired outcomes, page-level positioning, six-stage process, evidence register, WCD-002 identity filter and controlled operational/heading reconciliation.
+- New authoritative source: `docs/services/COPY-SERVICES-001_v0.3_APPROVED.md`. Earlier extension draft is retained as a historical review artifact and marked superseded by the approved source.
+- Implemented distinct Solution / Convenience / Experience copy for all eleven service blocks in `src/pages/ServicesPage.tsx`; each filter is service-specific and does not assert unverified delivery capacity.
+- Applied approved SEO/QA semantics: page title remains H1 and all eleven customer-situation headlines are H1; service-name eyebrow retained. Screen-reader/manual semantic verification remains open.
+- Buyer/Seller visible-link and action corrections: explicit `.text-link` class for text links; Seller page action buttons use shared `.btn-primary` / `.btn-ghost` treatments; CSS now enforces red primary actions and underlined/high-contrast links. Browser verification still required.
+- Perry's CH-OPS-001 adoption decision is not inferred. The 19 business questions remain open; paid discovery remains conditional and no pricing, expenditure authority, SLA, staffing or service coverage claim is approved.
+- Deployed Netlify SHA is not established. Branch remains separate from production; no merge or production deployment was performed by this pass.
