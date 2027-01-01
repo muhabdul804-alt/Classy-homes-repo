@@ -1,6 +1,6 @@
 // SEO metadata engine. All copy here is either taken verbatim from the
 // approved content files or is descriptive/neutral. No unverified property
-// facts are introduced. Canonical URLs use the approved production origin. Everything stays noindex until launch authorisation —
+// facts are introduced. Canonical URLs use the configured canonical origin.
 // the <meta name="robots"> directive in index.html plus per-route handling
 // here controls that.
 
@@ -49,7 +49,7 @@ export function usePageMeta(meta: PageMeta): void {
     const functional = ['/thank-you','/contact/assessment','/contact/assessment/thank-you','/services/buyer-page/thank-you','/privacy-policy','/terms-of-use','/404'].includes(meta.path);
     document.title = title;
     setMeta('name', 'description', meta.description);
-    setMeta('name', 'robots', meta.noindex && functional ? 'noindex, nofollow' : 'noindex');
+    setMeta('name', 'robots', functional ? 'noindex, nofollow' : 'index, follow');
     setCanonical(url);
 
     setMeta('property', 'og:title', title);
