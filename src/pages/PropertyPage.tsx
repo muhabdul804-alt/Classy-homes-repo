@@ -172,18 +172,9 @@ function OverviewGalleryCard({ item }: { item: typeof OVERVIEW_GALLERY_MEDIA[num
 
 function OverviewGallery() {
   const [activePage, setActivePage] = useState(0);
-  const [isPhone, setIsPhone] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches);
-  useEffect(() => {
-    const query = window.matchMedia('(max-width: 639px)');
-    const update = () => setIsPhone(query.matches);
-    update();
-    query.addEventListener('change', update);
-    return () => query.removeEventListener('change', update);
-  }, []);
   const pageSize = 4;
   const pageCount = Math.ceil(OVERVIEW_GALLERY_MEDIA.length / pageSize);
   const visible = OVERVIEW_GALLERY_MEDIA.slice(activePage * pageSize, activePage * pageSize + pageSize);
-  useEffect(() => { setActivePage(0); }, [pageSize]);
   const move = (delta: number) => setActivePage((current) => (current + delta + pageCount) % pageCount);
   return (
     <section id="overview-gallery" className="section-pad border-t border-line" aria-labelledby="overview-gallery-heading">
