@@ -89,3 +89,10 @@ The current page CTA is WhatsApp-first by owner direction. Website analytics rec
 - The homepage and About page use Perry Agada's portrait instead of founder-video arrangements.
 - The homepage displays three Google review screenshots; the About page uses the separately selected review screenshot.
 - Neighbourhood amenity category images are generic stock illustrations and must not imply that the pictured businesses are specific nearby facilities.
+
+
+## Media implementation update — owner direction 1 January 2027
+
+A later owner instruction supersedes the earlier Homepage/About media placement for the Homepage hero: `Property tour video.mp4` is now the Homepage and GDE hero background video, with the existing property-tour thumbnail as poster/fallback. The De Rawlings property page retains its guided-tour player. The owner-committed `public/overview-gallery #111.png` image is an exterior property photograph; the GitHub Desktop commit description (commit `d83a82e052a5cdb2bb108764772b81cd9ed44c92`) directs replacing the 11th overview-gallery file, so it is implemented there. It is not used as the solar-installation feature image because the image depicts the property exterior rather than solar equipment or panels.
+
+The owner also superseded the prior four-items-at-all-screen-sizes gallery rule: phone layout now presents two items per slide in a single-column/two-row arrangement; desktop retains four items per slide in two columns. This improves mobile player dimensions but does not override Google Drive sharing and embedding restrictions.
