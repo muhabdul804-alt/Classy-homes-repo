@@ -319,8 +319,10 @@ test('About page company-first and transaction-assurance CTAs match visitor inte
   const about = readFileSync('src/pages/AboutPage.tsx','utf8');
   const [copy] = loadTs('src/content/about.ts',['ABOUT']);
   assert.equal(copy.sections[0][0],'More than real estate. A better property experience.');
-  assert.ok(about.includes('data-cta-id="about_company_contact"'));
+  assert.ok(!about.includes('data-cta-id="about_company_contact"'));
   assert.ok(about.includes('to="/contact?origin=about&section=transaction-assurance&cta=discuss-property-requirements"'));
+  assert.ok(about.includes('to="/services">Explore Our Services</Link>'));
+  assert.ok(about.includes('to="/contact?origin=about&section=final&cta=speak-with-our-team">Contact Our Team</Link>'));
   assert.ok(about.includes("const sectionIds = ['about_company_overview', 'about_group', 'about_royal_treatment', 'about_transaction_assurance', 'about_future_vision', 'about_feeling_of_royalty', 'about_final_cta']"));
   assert.ok(!about.includes('about_risk_management'));
 });
