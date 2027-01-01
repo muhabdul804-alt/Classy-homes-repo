@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://classy-homes-repo.netlify.app/sitemap.xml
+Sitemap: https://classyhomes.classygroups.com/sitemap.xml
