@@ -412,6 +412,18 @@ test('Committed property media is used in the requested hero and gallery placeme
   assert.ok(!property.includes('four items per carousel slide, two columns at every viewport'));
 });
 
+test('Confirmation pages describe verified next steps without promising unactivated email delivery', () => {
+  const buyer = readFileSync('src/pages/BuyerThankYouPage.tsx','utf8');
+  const contact = readFileSync('src/pages/ContactAssessmentThankYouPage.tsx','utf8');
+  const notFound = readFileSync('src/pages/NotFoundPage.tsx','utf8');
+  assert.ok(buyer.includes('Our team will review your responses and contact you using the details you provided to confirm the next step.'));
+  assert.ok(!buyer.includes("We'll send you a confirmation email containing a link"));
+  assert.ok(buyer.includes('this page does not itself confirm a booking'));
+  assert.ok(contact.includes('contact us through WhatsApp or telephone using the options on our Contact page.'));
+  assert.ok(contact.includes('to="/contact"'));
+  assert.ok(notFound.includes('to="/" className="btn-primary mt-8">Return to Homepage'));
+});
+
 test('De Rawlings page follows the property-information journey and separates financial topics', () => {
   const page = readFileSync('src/pages/PropertyPage.tsx','utf8');
   const property = readFileSync('src/content/property.ts','utf8');
