@@ -2,6 +2,9 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+const require=createRequire(import.meta.url);
+const axeSource=require.resolve('axe-core/axe.min.js');
 import vm from 'node:vm';
 import ts from 'typescript';
 
@@ -203,6 +206,9 @@ try{
     for(const src of videoSources){if(src.startsWith('/')){const response=await page.request.head(base+src);assert.equal(response.status(),200,name+' video asset '+src);}}
     const inlineLinks=await main.locator('a[href]:not([class*="btn-"]):not(.btn)').evaluateAll(es=>es.map(e=>({text:e.textContent.trim(),decoration:getComputedStyle(e).textDecorationLine,color:getComputedStyle(e).color})));
     for(const link of inlineLinks)assert.ok(link.decoration.includes('underline'),name+' text link is not underlined: '+link.text);
+    await page.addScriptTag({path:axeSource});
+    const axe=await page.evaluate(async()=>window.axe.run({runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));
+    assert.deepEqual(axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),[],name+' accessibility violations');
     assert.deepEqual(errors,[],name+' page errors');
     const text=await main.innerText();
     await writeFile(out+'/'+name+'-'+viewport.width+'.txt',text+'\n\n--- EXPANDED CORPUS ---\n'+corpus);
