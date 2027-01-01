@@ -233,15 +233,15 @@ try{
     for(const src of [...videoSources,...mediaUrls,...posters]){if(src.startsWith('/')){const response=await page.request.head(base+src);assert.equal(response.status(),200,name+' local media asset '+src);}}
     const inlineLinks=await main.locator('a[href]:not([class*="btn-"]):not(.btn)').evaluateAll(es=>es.map(e=>({text:e.textContent.trim(),decoration:getComputedStyle(e).textDecorationLine,color:getComputedStyle(e).color})));
     for(const link of inlineLinks)assert.ok(link.decoration.includes('underline'),name+' text link is not underlined: '+link.text);
+    const text=await main.innerText();
+    await writeFile(out+'/'+name+'-'+viewport.width+'.txt',text+'\n\n--- EXPANDED CORPUS ---\n'+corpus);
+    await page.screenshot({path:out+'/'+name+'-'+viewport.width+'.png',fullPage:true});
     await page.addScriptTag({path:axeSource});
     const axe=await page.evaluate(async()=>window.axe.run({exclude:['.hero-copy']},{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}));
     const heroContrast=await main.locator('.hero-copy').evaluateAll(els=>els.filter(el=>getComputedStyle(el).color==='rgb(255, 255, 255)'&&!el.parentElement.querySelector('.bg-gradient-to-r')).map(el=>el.textContent.trim().slice(0,80)));
     assert.deepEqual(heroContrast,[],name+' white hero copy must have a dark overlay');
     assert.deepEqual(axe.violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})),[],name+' accessibility violations');
     assert.deepEqual(errors,[],name+' page errors');
-    const text=await main.innerText();
-    await writeFile(out+'/'+name+'-'+viewport.width+'.txt',text+'\n\n--- EXPANDED CORPUS ---\n'+corpus);
-    await page.screenshot({path:out+'/'+name+'-'+viewport.width+'.png',fullPage:true});
     report.push({name,path,viewport:viewport.width,headings:await main.locator('h1,h2').allTextContents(),links:links.length,details:await main.locator('details').count()});
   }
   await page.close();
