@@ -45,7 +45,7 @@ export default function HomePage() {
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
   useEffect(() => { persistAttribution(); }, []);
   usePageMeta({ title: 'Classy Homes | Real Estate Company in Port Harcourt', description: 'Discover Classy Homes, a real estate company in Port Harcourt offering property solutions for buying, selling, investment, development and management.', exactTitle: true, path: '/' });
-  return <main className="min-h-screen bg-ivory" data-page-id="homepage" data-page-version="COPY-HOME-001-v1.2">
+  return <main className="min-h-screen bg-ivory" data-page-id="homepage" data-page-version="COPY-HOME-001-v1.3-REVIEW">
     <section id="home_hero" className={`${section} relative isolate overflow-hidden`}>
       <img src="/homepage%20hero%20fall%20back%20pic.jpeg" alt="" aria-hidden="true" className="absolute inset-0 -z-30 h-full w-full object-cover" />
       <video autoPlay muted loop playsInline preload="metadata" poster="/property%20tour%20video%20thumbnail%20.png" aria-hidden="true" tabIndex={-1} className="absolute inset-0 -z-20 h-full w-full object-cover">
@@ -53,7 +53,7 @@ export default function HomePage() {
       </video>
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-black/85 via-black/75 to-black/45" aria-hidden="true" />
       <div className={`${wrap} relative z-10 text-white hero-copy`}>
-        <style>{`#home_hero .eyebrow,#home_hero .text-ink-soft{color:rgba(255,255,255,.88)} #home_hero .btn-ghost{color:white;background:transparent;border-color:rgba(255,255,255,.7)}`}</style>
+        <style>{`#home_hero .eyebrow,#home_hero .text-ink-soft{color:rgba(255,255,255,.88)}`}</style>
       <p className="eyebrow">A BETTER WAY TO EXPERIENCE REAL ESTATE</p>
       <h1 className="text-4xl sm:text-5xl mt-4 mb-8">Make Better Property Decisions. Enjoy a Better Property Experience.</h1>
       <div className="max-w-3xl space-y-4 text-ink-soft">
