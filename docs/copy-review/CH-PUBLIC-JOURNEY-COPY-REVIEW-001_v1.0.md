@@ -44,8 +44,9 @@ The thresholds are not interchangeable labels. Their language remains specific t
 - Moved the Group/founder context immediately after the company overview.
 - Merged the general experience philosophy into the Royal Treatment section; the six principles now have one canonical detailed explanation on About.
 - Removed the duplicate risk-management block and shortened the framework explanation.
-- Replaced the first-section Explore Properties CTA with Contact Our Team.
+- Removed the first-section CTA so the company overview can introduce the organisation and its services without prematurely switching to a transaction.
 - Changed the framework-section CTA to a relevant conversation with the team.
+- Simplified the final CTA to Explore Our Services and Contact Our Team, removing buyer/seller/property-specific actions from the company-story close.
 - Preserved the original home/lifestyle brand statement later in the page, where it now acts as an emotional brand close rather than the opening answer to a company-research visit.
 
 ### Services — /services
@@ -88,7 +89,7 @@ The thresholds are not interchangeable labels. Their language remains specific t
 
 **Implemented:**
 - Consolidated the repeated enquiry handoffs into one clear route.
-- Added direct WhatsApp and telephone actions plus a structured enquiry-form route. The form sender address is not presented as a public contact email.
+- Added direct WhatsApp and telephone actions plus a structured enquiry-form route. The internal form sender address is not presented as a public contact email.
 - Kept the assessment as the structured enquiry path.
 - Kept office address and visiting hours in one location.
 - Reduced the FAQ set to five questions that answer actual contact uncertainty.
