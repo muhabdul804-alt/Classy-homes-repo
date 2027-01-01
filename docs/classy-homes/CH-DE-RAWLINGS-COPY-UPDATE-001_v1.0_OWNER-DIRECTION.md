@@ -52,7 +52,7 @@ Headline: Looking for a place like this without buying?
 
 You may be relocating to Port Harcourt, working nearby, looking for a home close to your workplace, or arranging accommodation for professional staff or a corporate team. If buying is not the right step for you at the moment, leasing may be worth exploring.
 
-Finding a property is only part of the decision. You also need to know whether it suits your intended use and occupancy, whether the location and facilities work for your circumstances, and whether the total costs and proposed terms are appropriate. The advertised rent is important, but it should not be the only thing you consider.
+Finding a property is only part of the decision. You also need to know whether it suits your intended use and occupancy, whether the location and facilities work for your circumstances, and whether the total costs and proposed terms are appropriate. The proposed rent is important, but it should not be the only thing you consider.
 
 De Rawlings is available for lease, subject to a suitable offer and agreed terms. Its four-bedroom duplexes may suit individuals, households, working professionals and executives looking for a place to stay in Port Harcourt. Organisations can also enquire about leasing all available units together for staff or corporate accommodation.
 
