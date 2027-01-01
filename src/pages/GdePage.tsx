@@ -62,9 +62,9 @@ export default function GdePage() {
   return (
     <main className="min-h-screen bg-ivory">
       <div className="relative isolate overflow-hidden bg-ink text-white">
-        <img src="/media/de-rawlings/de-rawlings-tour-poster.webp" alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover" />
-        <video className="absolute inset-0 -z-10 h-full w-full object-cover" autoPlay muted loop playsInline preload="metadata" poster="/media/de-rawlings/de-rawlings-tour-poster.webp" aria-hidden="true" onError={(event) => { event.currentTarget.style.display = "none"; }}>
-          <source src="/media/de-rawlings/de-rawlings-tour.mp4" type="video/mp4" />
+        <img src="/property%20tour%20video%20thumbnail%20.png" alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+        <video className="absolute inset-0 -z-10 h-full w-full object-cover" autoPlay muted loop playsInline preload="metadata" poster="/property%20tour%20video%20thumbnail%20.png" aria-hidden="true" onError={(event) => { event.currentTarget.style.display = "none"; }}>
+          <source src="/Property%20tour%20video.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 -z-10 bg-black/60" aria-hidden="true" />
         <div className="container-content section-pad max-w-3xl relative z-10"><section aria-labelledby="gde-introduction-heading">
