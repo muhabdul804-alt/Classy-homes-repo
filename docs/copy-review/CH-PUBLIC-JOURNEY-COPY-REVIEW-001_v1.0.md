@@ -143,3 +143,93 @@ The thresholds are not interchangeable labels. Their language remains specific t
 ## 5. Version and approval status
 
 This document records an owner-authorised editorial review and implementation pass. The working branch contains the proposed copy and structure changes. It does not by itself approve every revised copy source for production. The Services v0.3 approved baseline remains intact; the v0.4 extension is a review draft. Other page revisions are tagged in source as review drafts where version metadata is present. Final publication authority remains subject to the owner's review and the relevant external/legal dependencies.
+
+
+## 5. Pass 2 — editorial reconciliation across public pages (1 January 2027)
+
+**Review method:** Each page was assessed against its visitor's arrival intent, the question sequence between sections, dominant idea, repeated explanation, CTA readiness, customer-language clarity and opportunities to shorten copy without dropping qualifications. Approved source packages and DOC-002/DOC-003 remain intact; this is an implementation-side owner-directed editorial revision, not an unrecorded rewrite of the governing source documents.
+
+### Homepage — / 
+**Visitor intent:** Identify what Classy Homes does, choose a relevant property/service journey, or explore the current featured opportunity.
+
+- The hero now has one clear brand proposition and three differentiated next steps: structured enquiry, De Rawlings discovery and WhatsApp.
+- Journey selection precedes featured property discovery; this is the correct broad-to-specific progression.
+- The former detailed Transaction Assurance explanation overlapped with the About framework and De Rawlings purchase-assurance detail. The Homepage now retains a short contextual reference and points to About for the full framework.
+- The suitability section and three-step process remain separate: one helps visitors self-select; the other explains what happens after contact. They are not merged.
+- Homepage FAQ wording was corrected to refer to De Rawlings and the current guided property experience rather than suggesting a general property-listings catalogue. The “how do I get started” answer was aligned with the current single featured property route.
+- The process CTA remains as a contextual mid-page action; hero and final CTAs serve different points in the visitor journey.
+
+### About — /about
+**Visitor intent:** Understand who Classy Homes is, what connects it to Classy Group, what customer treatment means, and how its transaction framework is intended to work.
+
+- The company overview remains first, followed by Group context, Royal Treatment, Transaction Assurance and future vision.
+- The separate “Your home should feel like it belongs to you” section repeated the Feeling of Royalty explanation already established in the Royal Treatment section. Its four paragraphs were moved into that section as the customer-facing application; the duplicate top-level section was removed.
+- The six principles remain presented together once. The Transaction Assurance section remains distinct because it explains a concrete transaction framework rather than the general customer philosophy.
+- Final service/contact CTAs remain after the brand explanation rather than interrupting the introduction.
+
+### Buyer — /services/buyer-page
+**Visitor intent:** Understand the buying decision, available route, support boundaries and how to start an assessment.
+
+- Decision criteria, active property opportunity, Classy Homes approach, buyer-fit explanation and six-stage process serve different questions and remain distinct.
+- The active-opportunities link uses /gde, consistent with the decision to defer /properties.
+- The Buyer Assessment remains the primary conversion and is presented as a popup; the final “Speak With Classy Homes” action remains a lower-commitment alternative.
+- A material contradiction was corrected in the FAQ: it previously promised a confirmation email containing a booking link, while the actual confirmation page and unactivated delivery configuration do not support that promise. It now says the team will review and contact the visitor using the details supplied; it does not imply a call or booking is already confirmed.
+- The FAQ still answers practical questions about costs, independent advice and distress buying; it does not replace the detailed six-stage process.
+
+### Seller — /services/seller-page
+**Visitor intent:** Understand whether the property and sale circumstances can be discussed, what the agency may support, and how to begin.
+
+- The five-stage selling approach, Seller Experience and Responsibilities/Decision Control sections are retained separately. The first explains sequence; the second describes intended treatment and transaction boundaries; the third helps the visitor assess fit. Their overlap is thematic, not duplicate purpose.
+- Distress property selling remains a distinct pathway because urgency changes the information and decisions that need attention.
+- The Seller Assessment is the primary action; WhatsApp/Contact is the lower-commitment route. Submission and service-capability qualifications remain.
+- No sale-speed, price, buyer, representation or legal outcome is promised.
+
+### Services — /services
+**Visitor intent:** Identify the relevant service and understand what it includes, what needs checking and what the next step may involve.
+
+- The service categories and eleven service blocks remain distinct; merging them would obscure materially different customer situations and qualification logic.
+- Service-specific suitability, approach, risks/checks and intended outcomes are retained within each service. The page-level three principles explain the common operating philosophy; the six-stage process explains sequence. They serve different jobs and are not merged.
+- The general enquiry CTA remains the primary next step; the De Rawlings leasing reference stays conditional and does not claim an active unconditional letting service.
+- Detailed service and assessment questions remain on their respective journeys rather than being expanded into a generic Services form.
+
+### Contact — /contact
+**Visitor intent:** Find a direct channel, locate the office, or submit a structured enquiry.
+
+- The page order (enquiry introduction → channels → office → next steps → FAQs) answers these needs in a practical order.
+- The office FAQ repeated the office-hours section. Its answer was shortened to retain the useful visit-first confirmation instruction without repeating the hours already displayed above.
+- WhatsApp, telephone and the structured enquiry assessment remain separate routes for different visitor preferences. The internal sender address is not exposed as a public email contact.
+- The three-step next-step explanation remains because it explains what follows an enquiry; the FAQs address specific concerns rather than duplicating the whole sequence.
+
+### GDE — /gde
+**Visitor intent:** Select the situation that best describes why the visitor is exploring De Rawlings, or skip the guide.
+
+- The introduction, situation cards and skip action remain a short optional decision aid. Each card has a distinct audience and concern, so the narratives are not collapsed into one generic pitch.
+- All cards lead to the same property destination by design; the selected situation is retained for journey context.
+- The GDE copy remains mapped to its DOC-002 Copy IDs and was not paraphrased in this pass.
+
+### De Rawlings — /gde/de-rawlings
+**Visitor intent:** Understand the actual property, its features/location/configurations, current availability, purchase arrangements, possible investment use and how to inspect it.
+
+- The approved property-information progression remains: hero/overview/gallery/features/location/configurations/availability/purchase packages/maintenance/conditional leasing/investment/buyer fit/transaction assurance/inspection/referral/FAQs/final conversion. Financial, maintenance and conditional leasing information remain separate because each answers a different decision.
+- The maintenance section no longer repeats the Airbnb/shortlet after-sales-support statement. That topic remains under the investment/support section, where it belongs.
+- The Transaction Assurance introduction no longer repeats the detailed risk-management and transaction-process explanations that immediately follow in its dedicated cards/process section. It now introduces the three-part framework; the detailed content remains in the relevant expandable explanations.
+- Availability, price/packages, maintenance and investment remain distinct. They are related but should not be merged: availability answers what may be purchased, packages answer what is included and paid for, maintenance answers ongoing costs/responsibilities, and investment explains possible owner-led use.
+- FAQs remain a quick-reference layer. They must not introduce a different price, availability, leasing or property specification from the body sections.
+- The primary action remains Book an Inspection; WhatsApp and other enquiry actions are supporting routes. Conditional leasing wording remains qualified.
+
+### Privacy Policy and Terms of Use — /privacy-policy, /terms-of-use
+**Visitor intent:** Understand information handling and website/property-enquiry terms.
+
+- The content was reviewed for consistency with current forms, human review, submission status and non-guaranteed outcomes.
+- No legal clauses were shortened or merged in this editorial pass. Any change to legal rights, lawful bases, retention, liability, jurisdiction or consumer language must be controlled through the legal-review process. Terms remain subject to Nigerian legal counsel review; Privacy statements must continue to match the actual production configuration.
+
+### Pass 2 changes implemented
+- Homepage current-property FAQ and getting-started answers aligned to De Rawlings and the /gde route.
+- Homepage Transaction Assurance copy reduced to a contextual reference, with the detailed framework left on About.
+- About's duplicate Feeling of Royalty section consolidated into the main Royal Treatment section without deleting its substantive paragraphs.
+- Buyer FAQ booking-email promise removed and aligned to the actual post-submission contact behaviour.
+- Contact office FAQ shortened to remove repeated office-hours wording.
+- De Rawlings maintenance and Transaction Assurance introductions shortened to remove repeated investment/support and transaction-detail explanations.
+- Static regression assertions updated to cover these changes.
+
+**Authority boundary:** This pass does not overwrite or silently revise the approved cumulative source packages or DOC-002. The source-code changes are owner-directed editorial implementation revisions and must be carried into the next controlled page-package revision/approval record. Legal copy was not altered. No unsupported operating claims were introduced.
