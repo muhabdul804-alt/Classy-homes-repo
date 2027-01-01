@@ -37,6 +37,7 @@ try{
  assert.equal(await page.getByRole('button',{name:'Submit Buyer Assessment'}).isDisabled(),true);
  await page.getByRole('button',{name:'Back'}).click();
  assert.equal(await page.getByLabel('Full name').inputValue(),'Test Buyer');
+ await page.getByRole('button',{name:'Close assessment'}).click();
  await page.getByRole('button',{name:'Start a Distress Property Buyer Assessment'}).click();
  assert.equal(await section.getAttribute('data-source-cta'),'distress');
  assert.equal(await page.getByLabel("What best describes the property purchase you're considering?").inputValue(),'distress');
