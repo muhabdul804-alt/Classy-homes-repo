@@ -203,7 +203,7 @@ test('About service cards navigate directly to the Services page top', () => {
 test('Homepage source FAQ answers retain approved wording', () => {
   const home = readFileSync('src/pages/HomePage.tsx','utf8');
   assert.ok(home.includes("Yes. You can explore De Rawlings through our guided property experience or contact our team to discuss what you're looking for."));
-  assert.ok(home.includes("You can begin by exploring De Rawlings, learning about our services or telling us what you need through our enquiry form."));
+  assert.ok(home.includes("You can begin by exploring De Rawlings, learning about our services or telling us what you need through our enquiry form. Our team will review your request and get back to you."));
   assert.ok(!home.includes("You can begin by exploring our available properties, learning about our services or telling us what you need through our enquiry form. Our team will review your request and get back to you."));
   assert.ok(!home.includes('property opportunities currently presented on our website'));
   assert.ok(!home.includes('property opportunities presented here, learning about our services'));
@@ -514,7 +514,7 @@ test('About page explains the customer experience and Transaction Assurance Fram
   assert.ok(!source.includes('id="about_risk_management"'));
   assert.ok(!source.includes('Risk Management Is Part of a Better Property Experience.'));
 });
-test('buyer paid discovery is distinguished from the initial assessment', () => {
+test('Buyer Discovery Call booking link is available after successful assessment', () => {\n  const confirmation = readFileSync('src/pages/BuyerThankYouPage.tsx','utf8');\n  assert.ok(confirmation.includes('https://calendly.com/classy_homes/property-buyer-discovery-call'));\n  assert.ok(confirmation.includes('Book Your Property Discovery Call'));\n  assert.ok(confirmation.includes("confirmed?<><h1"));\n});\ntest('buyer paid discovery is distinguished from the initial assessment', () => {
   const source = readFileSync('src/pages/BuyerPage.tsx', 'utf8');
   assert.match(source, /use the Property Discovery Call to clarify priorities/);
   assert.match(source, /applicable costs before you decide whether to proceed/);
