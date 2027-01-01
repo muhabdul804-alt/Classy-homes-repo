@@ -481,7 +481,7 @@ test('Services v0.4 editorial review preserves v0.3 baseline and all eleven serv
   assert.equal((services.match(/"identity":/g)||[]).length,11,'All eleven services must have distinct Solution/Convenience/Experience filters');
   assert.ok(services.includes('Object.entries(item.identity)'));
   assert.ok(services.includes('<h1 className="text-2xl sm:text-3xl font-semibold mt-3 mb-6">{item.q}</h1>'));
-  for (const phrase of ['HOW WE WORK','OUR PROCESS','We surface important questions','We carry out the agreed work']) assert.ok(services.includes(phrase),phrase);
+  for (const phrase of ['HOW WE WORK','OUR PROCESS','OUR APPROACH','We surface important questions','We carry out the agreed work']) assert.ok(services.includes(phrase),phrase);
   for (const phrase of ['Customer Experience','Risk-Aware Decisions','Transaction Experience','Expand discovery where justified','agreed scope and costs']) assert.ok(services.includes(phrase),phrase);
   assert.ok(services.includes('data-page-version="COPY-SERVICES-001-v0.4-REVIEW"'));
   assert.ok(copy.includes('Version:** v0.3 — APPROVED'));
@@ -514,7 +514,10 @@ test('About page explains the customer experience and Transaction Assurance Fram
   assert.ok(!source.includes('id="about_risk_management"'));
   assert.ok(!source.includes('Risk Management Is Part of a Better Property Experience.'));
 });
-test('Buyer Discovery Call booking link is available after successful assessment', () => {\n  const confirmation = readFileSync('src/pages/BuyerThankYouPage.tsx','utf8');\n  assert.ok(confirmation.includes('https://calendly.com/classy_homes/property-buyer-discovery-call'));\n  assert.ok(confirmation.includes('Book Your Property Discovery Call'));\n  assert.ok(confirmation.includes("confirmed?<><h1"));\n});\ntest('buyer paid discovery is distinguished from the initial assessment', () => {
+test('Buyer and Seller Discovery Call links are available after successful assessment', () => {\n  const confirmation = readFileSync('src/pages/BuyerThankYouPage.tsx','utf8');\n  assert.ok(confirmation.includes('https://calendly.com/classy_homes/property-buyer-discovery-call'));\n  assert.ok(confirmation.includes('Book Your Property Discovery Call'));
+  const seller = readFileSync('src/pages/SellerPage.tsx','utf8');
+  assert.ok(seller.includes('https://calendly.com/classy_homes/property-seller-discovery-call'));
+  assert.ok(seller.includes('Book Your Property Seller Discovery Call'));\n  assert.ok(confirmation.includes("confirmed?<><h1"));\n});\ntest('buyer paid discovery is distinguished from the initial assessment', () => {
   const source = readFileSync('src/pages/BuyerPage.tsx', 'utf8');
   assert.match(source, /use the Property Discovery Call to clarify priorities/);
   assert.match(source, /applicable costs before you decide whether to proceed/);
