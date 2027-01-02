@@ -343,32 +343,72 @@ test('About page company-first and transaction-assurance CTAs match visitor inte
   assert.equal((aboutCopy.match(/Your home should feel like it belongs to you\./g)||[]).length,1,'Feeling of Royalty application should appear once within the Royal Treatment section');
   assert.ok(!about.includes('about_risk_management'));
 });
-test('Seller copy combines overlapping decision and risk sections without overstating operating capability', () => {
+test('Seller page follows the reconciled Buyer-style progression and preserves the approved Seller journey', () => {
   const source = readFileSync('src/pages/SellerPage.tsx','utf8');
-  assert.equal((source.match(/THE CLASSY HOMES SELLER EXPERIENCE/g)||[]).length,1);
+  assert.equal((source.match(/WHY CLASSY HOMES\?/g)||[]).length,1);
   for (const copy of [
     'THE SELLING DECISION: WHAT TO CHECK BEFORE YOU COMMIT',
     'Finding a buyer is only the beginning. Before accepting an offer, understand what is being offered, who is involved and what the transaction will require.',
-    'Representation and authority — Who is acting for you',
-    'The intended Seller experience applies the Classy Homes Royal Treatment in practical terms:',
-    'Your circumstances and reasons for selling should be understood',
-    'Classy Homes’ proposed role is to support and coordinate the agreed process, not replace independent professional representation.'
-  ]) assert.ok(source.includes(copy),'Missing revised Seller copy: '+copy);
+    'Representation and authority',
+    'The intended approach is to bring relevant concerns into the decision, make unresolved matters visible',
+    'Classy Homes’ proposed role is to support and coordinate the agreed process, not replace independent professional representation.',
+    'What information should I prepare before discussing a sale?',
+    'What costs and obligations should I consider when selling?'
+  ]) assert.ok(source.includes(copy),'Missing reconciled Seller content: '+copy);
   assert.ok(!source.includes('The proposed Seller risk-management approach should pay attention to matters such as:'));
   assert.ok(!source.includes('A more considered Seller transaction process should account for:'));
-  const sequence=['THE SELLING DECISION: WHAT TO CHECK BEFORE YOU COMMIT','A MORE INFORMED APPROACH TO SELLING','THE CLASSY HOMES SELLER EXPERIENCE','IS THIS THE RIGHT WAY TO SELL?','CUSTOMER EXPERIENCES','id="distress"','<h2 className="text-3xl font-semibold">SELLER ASSESSMENT</h2>','FREQUENTLY ASKED QUESTIONS'];
+  assert.ok(!source.includes('Recognised — Your property, circumstances and reasons for selling are understood.'));
+  const sequence=[
+    'THE SELLING DECISION: WHAT TO CHECK BEFORE YOU COMMIT',
+    'WHY CLASSY HOMES?',
+    'IS THIS THE RIGHT SELLING APPROACH FOR YOU?',
+    'OUR SELLING PROCESS',
+    'THE EXPERIENCE SHOULD SPEAK FOR ITSELF',
+    'DISTRESS PROPERTY SELLING',
+    'SELLER ASSESSMENT',
+    'FREQUENTLY ASKED QUESTIONS',
+    'MAKE YOUR NEXT PROPERTY-SELLING DECISION WITH A CLEARER PLAN.'
+  ];
   let previous=-1;
-  for (const heading of sequence) { const position=source.indexOf(heading); assert.ok(position>previous,'Missing or out-of-order Seller section: '+heading); previous=position; }
+  for(const heading of sequence){const position=source.indexOf(heading);assert.ok(position>previous,'Missing or out-of-order Seller section: '+heading);previous=position;}
+  assert.ok(source.indexOf('DISTRESS PROPERTY SELLING')<source.indexOf('SELLER ASSESSMENT'),'Distress pathway must precede general Seller Assessment');
   assert.equal((source.match(/Start a Distress Property Seller Assessment/g)||[]).length,1,'Distress pathway should have one primary assessment CTA');
-});
-test('Seller review uses the same active answers as submission and resets on context change', () => {
-  const source = readFileSync('src/pages/SellerPage.tsx','utf8');
-  assert.ok(source.includes('const answers=activeAnswers();'));
-  assert.ok(source.includes('Object.entries(activeAnswers()).map(([k,v])=><div key={k}><dt>{answerLabels[k]||k}</dt><dd>{v}</dd></div>)'));
-  assert.ok(source.includes("'deadline','deadlineDate','constraint','constraintDetails'"));
-  assert.ok(source.includes("setContext(c);setStage(0);setReview(false);setError('');"));
+  assert.ok(source.includes('|| allReviews'),'Seller reviews CTA must have a shared fallback');
+  assert.ok(source.includes('href="#distress"'),'Near-top distress anchor must remain available');
 });
 
+test('Seller review uses the same active answers as submission and resets on context change', () => {
+  const source = readFileSync('src/pages/SellerPage.tsx','utf8');
+  assert.ok(source.includes('const answers = activeAnswers();'));
+  assert.ok(source.includes('Object.entries(activeAnswers()).map(([key, value])'));
+  assert.ok(source.includes("['deadline', 'deadlineDate', 'constraint', 'constraintDetails']"));
+  assert.ok(source.includes("setContext(option); setStage(0); setReview(false); setError('');"));
+  assert.ok(source.includes("if (review) setReview(false); else setStage(stage - 1);"));
+  assert.ok(source.includes('setAssessmentOpen(true)'));
+  assert.ok(source.includes('setData({ ...data, [name]: event.target.value })'));
+});
+
+test('Buyer, Seller and Contact CRM tabs use canonical lead records with separate status tracking', () => {
+  const admin = readFileSync('src/pages/admin/AdminControlCenter.tsx','utf8');
+  const manager = readFileSync('src/pages/admin/ManagerWorkspace.tsx','utf8');
+  const tab = readFileSync('src/pages/admin/QualificationCRMTab.tsx','utf8');
+  const migration = readFileSync('supabase/migrations/20270102120000_crm_canonical_assessment_leads.sql','utf8');
+  for (const source of ['buyer_assessment','seller_assessment','contact_assessment']) {
+    assert.ok(admin.includes('sourceType="' + source + '"'));
+    assert.ok(manager.includes('sourceType="' + source + '"'));
+  }
+  assert.ok(tab.includes("supabase.rpc('list_crm_qualification_leads'"));
+  assert.ok(tab.includes('Lead information'));
+  assert.ok(tab.includes('Business status &amp; transition tracking'));
+  assert.ok(tab.includes('rows.map((row) =>'));
+  assert.ok(tab.includes('business_status'));
+  assert.ok(migration.includes('unique (source_type, source_record_id)'));
+  assert.ok(migration.includes('enable row level security'));
+  assert.ok(migration.includes('crm_lead_status_history'));
+  assert.ok(migration.includes('sync_assessment_to_crm_lead'));
+  assert.ok(migration.includes("public.has_cap('lead.view')"));
+  assert.ok(!migration.includes('for delete'));
+});
 
 test('Homepage section sequence removes repeated blocks and keeps one clear route per section', () => {
   const source = readFileSync('src/pages/HomePage.tsx','utf8');
@@ -518,11 +558,13 @@ test('Buyer and Seller public-page links and action controls have explicit visib
   const seller = readFileSync('src/pages/SellerPage.tsx','utf8');
   const styles = readFileSync('src/index.css','utf8');
   assert.ok(buyer.includes('className="text-link" href="#distress-buying"'));
-  for (const phrase of ['className="btn-ghost" href="/contact"','className="text-link" href="#distress"','className="btn-primary px-6 py-3" onClick={()=>start(\'ordinary\',\'closing\')','className="btn-ghost px-6 py-3"']) assert.ok(seller.includes(phrase),phrase);
+  assert.ok(seller.includes('className="btn-ghost" to="/contact"'));
+  assert.ok(seller.includes('href="#distress"'));
+  assert.ok(seller.includes("onClick={() => start('ordinary', 'closing')}"));
+  assert.ok(seller.includes('className="btn-ghost inline-flex"'));
   assert.ok(styles.includes('.text-link { color: #1d4f91 !important; text-decoration: underline !important;'));
   assert.ok(styles.includes('.btn-primary { background-color: #C41E24 !important; color: #fff !important;'));
 });
-
 test('About page explains the customer experience and Transaction Assurance Framework once', () => {
   const source = readFileSync('src/pages/AboutPage.tsx','utf8');
   assert.ok(source.includes("ABOUT.principles.map"));
