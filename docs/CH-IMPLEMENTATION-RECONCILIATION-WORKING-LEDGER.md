@@ -252,3 +252,14 @@ The following implementation corrections were made on `release/pass4-integration
 - Manual keyboard and screen-reader acceptance remains outstanding.
 - Production email/provider configuration and actual notification delivery remain external activation gates.
 - PR #5 remains open and unmerged; production launch is not approved by this ledger.
+
+
+## Pass 4 — independent Buyer/Seller journey and media audit follow-through (2 January 2027)
+
+- Added `docs/copy-review/CH-BUYER-SELLER-JOURNEY-REVIEW-002_v1.0.md`, an independent target-market review of the Buyer and Seller journeys, and cross-referenced it from the existing public-page review.
+- Buyer: consolidated the three repeated decision/criteria/risk sections; removed repeated Royal Treatment and distress-assessment lists; shortened fit copy; preserved the eight-stage process and qualified additional discovery scope/costs and service capability.
+- Seller: consolidated the three repeated decision/representation/risk sections; removed repeated Royal Treatment and transaction-risk explanations; shortened suitability copy; moved distress selling ahead of the general Seller Assessment and removed the duplicate distress CTA section.
+- About remains the detailed canonical location for the six Royal Treatment principles and Transaction Assurance Framework. Buyer and Seller now apply these ideas in audience-specific language.
+- The owner-directed media implementation is as recorded in the CH-DEC-001 media amendment: the solar image is the Solar installation feature asset; Homepage and GDE use the guided property-tour video; De Rawlings uses the Buyer hero image; mobile gallery uses two items per slide and desktop four.
+- Updated public-copy tests to verify the eight-stage Buyer process, Buyer/Seller section ordering, the current hero/media assignments and the responsive gallery. Updated the rendered audit to treat Chromium ERR_ABORTED requests during route navigation as cancellation noise; the current page's image decoding and local media HTTP checks remain mandatory.
+- PR #10 contains the Buyer/Seller implementation and review artifacts. It remains open pending full CI and the existing pre-publication deploy-preview review gate.
