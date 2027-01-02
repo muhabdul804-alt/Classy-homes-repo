@@ -97,12 +97,13 @@ function AdminDashboard() {
             </button>
           </div>
         </div>
-        <nav className="container-content pb-3 flex flex-wrap gap-2">
+        <nav aria-label="Workspace sections" className="container-content pb-3 flex flex-wrap gap-2">
           {navItems.map((n) => (
             <button
               key={n.id}
               type="button"
-              className={`text-[14px] px-3 py-1.5 rounded-sm border ${
+              aria-pressed={panel === n.id}
+              className={`focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue text-[14px] px-3 py-1.5 rounded-sm border ${
                 panel === n.id ? 'bg-brand-blue text-white border-brand-blue' : 'bg-white text-ink border-line hover:bg-ivory'
               }`}
               onClick={() => setPanel(n.id)}
