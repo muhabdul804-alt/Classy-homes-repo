@@ -240,7 +240,7 @@ test('Buyer FAQ retains approved submission paragraphs as separate paragraphs', 
   const buyer = source.indexOf('<Section title="BUYER ASSESSMENT">');
   const active = source.indexOf('<Section title="ACTIVE PROPERTY OPPORTUNITIES">');
   const faq = source.indexOf('<Section title="FREQUENTLY ASKED QUESTIONS">');
-  assert.ok(active >= 0 && active < buyer && buyer < faq);
+  assert.ok(buyer >= 0 && buyer < active && active < faq);
 });
 
 test('Cross-page FAQ and landmark reconciliation remains intact', () => {
@@ -320,13 +320,13 @@ test('Contact office details and five focused FAQs are present', () => {
   assert.ok(!contact.includes('mailto:inspection@classygroups.com'));
   assert.ok(contact.includes('tel:'));
 });
-test('Buyer process is concise and follows a six-stage progression', () => {
+test('Buyer process preserves the eight-stage approved progression with distinct handoffs', () => {
   const buyer = readFileSync('src/pages/BuyerPage.tsx','utf8');
   const start = buyer.indexOf('const process=');
   const end = buyer.indexOf('const faq=',start);
   const process = vm.runInNewContext(buyer.slice(start+'const process='.length,end).trim().replace(/;$/, ''));
-  assert.equal(process.length,6);
-  assert.deepEqual(Array.from(process,x=>x[0]),['Tell us what you\'re looking for','Review your requirements together','Explore relevant opportunities','Agree on a suitable direction','Put the agreed support into action','Complete the transaction and handover']);
+  assert.equal(process.length,8);
+  assert.deepEqual(Array.from(process,x=>x[0]),['Tell us what you\'re looking for','We review your assessment','Your Property Discovery Call','We explore the available opportunities','A recommended way forward','Agree on the engagement','We put the agreed support into action','Completion and beyond']);
   assert.ok(buyer.includes("a.split('\\n\\n').map(p=><p key={p}>{p}</p>)"));
 });
 test('About page company-first and transaction-assurance CTAs match visitor intent', () => {
@@ -347,11 +347,12 @@ test('Seller copy combines overlapping decision and risk sections without overst
   const source = readFileSync('src/pages/SellerPage.tsx','utf8');
   assert.equal((source.match(/THE CLASSY HOMES SELLER EXPERIENCE/g)||[]).length,1);
   for (const copy of [
-    'THE PROPERTY-SELLING DECISION',
-    'A suitable sale is about more than finding a buyer or receiving an attractive offer.',
-    'The intended Seller experience adapts the Classy Homes Royal Treatment around six principles:',
-    'A property sale should also allow for appropriate independent professional advice',
-    'Classy Homes supports the agreed process; it does not replace independent professional representation.'
+    'THE SELLING DECISION: WHAT TO CHECK BEFORE YOU COMMIT',
+    'Finding a buyer is only the beginning. Before accepting an offer, understand what is being offered, who is involved and what the transaction will require.',
+    'Representation and authority — Who is acting for you',
+    'The intended Seller experience applies the Classy Homes Royal Treatment in practical terms:',
+    'Your circumstances and reasons for selling should be understood',
+    'Classy Homes’ proposed role is to support and coordinate the agreed process, not replace independent professional representation.'
   ]) assert.ok(source.includes(copy),'Missing revised Seller copy: '+copy);
   assert.ok(!source.includes('The proposed Seller risk-management approach should pay attention to matters such as:'));
   assert.ok(!source.includes('A more considered Seller transaction process should account for:'));
@@ -394,10 +395,10 @@ test('Cross-page suitability filters remain visible after Homepage consolidation
   const home = readFileSync('src/pages/HomePage.tsx','utf8');
   const property = readFileSync('src/content/property.ts','utf8');
   const filter = property.slice(property.indexOf('export const BUYER_IDENTITY'),property.indexOf('export const OVERVIEW'));
-  for (const term of ['Solution','Convenience','Experience']) {
-    assert.ok(home.includes(term), 'Homepage missing '+term);
-    assert.ok(filter.includes(term), 'Property suitability filter missing '+term);
+  for (const term of ['understanding what you are trying to achieve','making relevant information and uncertainties clear','respecting your decisions']) {
+    assert.ok(home.includes(term), 'Homepage missing customer-facing expression of '+term);
   }
+  for (const term of ['Solution','Convenience','Experience']) assert.ok(filter.includes(term), 'Property suitability filter missing '+term);
   assert.ok(home.indexOf('id="home_why"') < home.indexOf('id="home_suitability"'));
   assert.ok(home.indexOf('id="home_suitability"') < home.indexOf('id="home_process"'));
   assert.ok(home.includes('Transaction Assurance Framework'));
@@ -421,10 +422,10 @@ test('Property media is assigned to the correct feature, hero and responsive gal
   const gde = readFileSync('src/pages/GdePage.tsx','utf8');
   const property = readFileSync('src/pages/PropertyPage.tsx','utf8');
   assert.ok(home.includes('<source src="/Property%20tour%20video.mp4" type="video/mp4" />'));
-  assert.ok(!gde.includes('<source src="/Property%20tour%20video.mp4" type="video/mp4" />'));
+  assert.ok(gde.includes('<source src="/Property%20tour%20video.mp4" type="video/mp4" />'));
   assert.ok(home.includes('autoPlay muted loop playsInline preload="metadata"'));
   assert.ok(home.includes('poster="/property%20tour%20video%20thumbnail%20.png"'));
-  assert.ok(!gde.includes('<video'));
+  assert.ok(gde.includes('<video') && gde.includes('autoPlay muted loop playsInline preload="metadata"'));
   assert.ok(gde.includes('src="/property%20tour%20video%20thumbnail%20.png"'));
   assert.ok(home.includes('src="/homepage%20hero%20fall%20back%20pic.jpeg"'));
   assert.ok(gde.includes('src="/property%20tour%20video%20thumbnail%20.png"'));
@@ -513,7 +514,7 @@ test('Buyer and Seller public-page links and action controls have explicit visib
   const seller = readFileSync('src/pages/SellerPage.tsx','utf8');
   const styles = readFileSync('src/index.css','utf8');
   assert.ok(buyer.includes('className="text-link" href="#distress-buying"'));
-  for (const phrase of ['className="text-link" href="/contact"','className="text-link" href="#distress"','className="btn-primary px-6 py-3" onClick={()=>start(\'ordinary\',\'closing\')','className="btn-ghost px-6 py-3"']) assert.ok(seller.includes(phrase),phrase);
+  for (const phrase of ['className="btn-ghost" href="/contact"','className="text-link" href="#distress"','className="btn-primary px-6 py-3" onClick={()=>start(\'ordinary\',\'closing\')','className="btn-ghost px-6 py-3"']) assert.ok(seller.includes(phrase),phrase);
   assert.ok(styles.includes('.text-link { color: #1d4f91 !important; text-decoration: underline !important;'));
   assert.ok(styles.includes('.btn-primary { background-color: #C41E24 !important; color: #fff !important;'));
 });
