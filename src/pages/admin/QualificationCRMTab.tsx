@@ -125,7 +125,7 @@ export default function QualificationCRMTab({ sourceType, title }: { sourceType:
         <div>
           <h3 id={`${sourceType}-lead-status`} className="text-xl font-semibold text-ink">Business status &amp; transition tracking</h3>
           <p className="text-sm text-ink-mute">
-            Business progression is separate from the assessment review flag. Each lead has its own row;
+            Business progression is separate from the assessment review or source-intake state. Each lead has its own row;
             status changes will be enabled against this qualification type’s approved transition matrix.
           </p>
         </div>
@@ -135,7 +135,7 @@ export default function QualificationCRMTab({ sourceType, title }: { sourceType:
               <tr>
                 <th className="px-3 py-3">Lead reference</th>
                 <th className="px-3 py-3">Business status</th>
-                <th className="px-3 py-3">Qualification review</th>
+                <th className="px-3 py-3">{sourceType === 'contact_assessment' ? 'Source intake status' : 'Qualification review'}</th>
                 <th className="px-3 py-3">Last business update</th>
                 <th className="px-3 py-3">Transition availability</th>
               </tr>
@@ -165,8 +165,8 @@ export default function QualificationCRMTab({ sourceType, title }: { sourceType:
           </table>
         </div>
         <p className="text-xs text-ink-mute">
-          The current database stores status history separately and does not invent a shared Buyer, Seller or Contact lifecycle.
-          Transition controls remain unavailable until each source-specific status model is defined and approved.
+          The current database stores business-status history separately and does not invent a shared Buyer, Seller or Contact lifecycle.
+          Contact intake state is shown from its source record. Transition controls remain unavailable until each source-specific business-status model is defined and approved.
         </p>
       </section>
     </section>
