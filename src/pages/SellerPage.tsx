@@ -379,7 +379,7 @@ export default function SellerPage() {
                     {select('role', 'Your relationship to the property', roles, true)}
                     {data.role === 'Other' && field('roleOther', 'Please explain (optional)')}
                     {field('location', 'Property location (area/city)', true)}
-                    {select('propertyType', 'Property type', ['House', 'Apartment', 'Land', 'Commercial property', 'Mixed-use property', 'Other / not sure'])}
+                    {field('propertyType', 'Property type')}
                     <div className="sm:col-span-2">{field('description', 'Property description or what you know about the property', true)}</div>
                     {field('condition', 'Current condition')}
                     {field('occupancy', 'Occupancy/availability, if relevant')}
