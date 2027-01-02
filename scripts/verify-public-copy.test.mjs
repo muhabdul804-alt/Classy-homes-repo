@@ -345,7 +345,7 @@ test('About page company-first and transaction-assurance CTAs match visitor inte
 });
 test('Seller page follows the reconciled Buyer-style progression and preserves the approved Seller journey', () => {
   const source = readFileSync('src/pages/SellerPage.tsx','utf8');
-  assert.equal((source.match(/WHY CLASSY HOMES\\?/g)||[]).length,1);
+  assert.equal((source.match(/WHY CLASSY HOMES\?/g)||[]).length,1);
   for (const copy of [
     'THE SELLING DECISION: WHAT TO CHECK BEFORE YOU COMMIT',
     'Finding a buyer is only the beginning. Before accepting an offer, understand what is being offered, who is involved and what the transaction will require.',
