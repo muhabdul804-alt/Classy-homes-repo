@@ -4,8 +4,7 @@ import { supabase, useAuth } from '@/lib/auth';
 import RequireStaff from './RequireStaff';
 import { useLeadRows, useContactRows, useInspectionRows } from '@/lib/crm';
 import { useCapabilities, checkCap } from '@/lib/capabilities';
-import BuyerAssessmentQueue from './BuyerAssessmentQueue';
-import SellerAssessmentQueue from './SellerAssessmentQueue';
+import QualificationCRMTab from './QualificationCRMTab';
 import LeadStatusControl, { StatusBadge } from './LeadStatusControl';
 import LeadQualificationDetails from './LeadQualificationDetails';
 import LeadFollowups from './LeadFollowups';
@@ -23,7 +22,7 @@ import { usePageMeta } from '@/lib/seo';
 // email sending, full Campaign Intelligence) are not rendered as fake
 // dashboards — they appear in "Not yet operational" with the honest reason.
 
-type Panel = 'overview' | 'leads' | 'contacts' | 'inspections' | 'users' | 'health' | 'growth' | 'opportunities' | 'buyer-assessments' | 'seller-assessments';
+type Panel = 'overview' | 'leads' | 'contacts' | 'inspections' | 'users' | 'health' | 'growth' | 'opportunities' | 'buyer-assessments' | 'seller-assessments' | 'contact-assessments';
 
 function AdminDashboard() {
   const { session, signOut } = useAuth();
@@ -70,9 +69,10 @@ function AdminDashboard() {
   const navItems: Array<{ id: Panel; label: string }> = [
     { id: 'overview', label: 'Overview' },
     { id: 'leads', label: 'Leads & Enquiries' },
-    { id: 'buyer-assessments', label: 'Buyer Assessments' },
-    { id: 'seller-assessments', label: 'Seller Assessments' },
-    { id: 'contacts', label: 'Contacts' },
+    { id: 'buyer-assessments', label: 'Buyer CRM' },
+    { id: 'seller-assessments', label: 'Seller CRM' },
+    { id: 'contact-assessments', label: 'Contact CRM' },
+    { id: 'contacts', label: 'Contacts Directory' },
     { id: 'opportunities', label: 'Opportunities' },
     { id: 'inspections', label: 'Inspections' },
     ...(caps['attribution.view'] === true ? [{ id: 'growth' as Panel, label: 'Growth Intelligence' }] : []),
@@ -142,8 +142,9 @@ function AdminDashboard() {
           </div>
         )}
 
-        {panel === 'buyer-assessments' && <BuyerAssessmentQueue />}
-          {panel === 'seller-assessments' && <SellerAssessmentQueue />}
+        {panel === 'buyer-assessments' && <QualificationCRMTab sourceType="buyer_assessment" title="Buyer" />}
+        {panel === 'seller-assessments' && <QualificationCRMTab sourceType="seller_assessment" title="Seller" />}
+        {panel === 'contact-assessments' && <QualificationCRMTab sourceType="contact_assessment" title="Contact" />}
         {panel === 'opportunities' && <OpportunityWorkflow contacts={contacts ?? []} leads={leads ?? []} />}
         {panel === 'growth' && caps['attribution.view'] === true && <GrowthIntelligence leads={leads ?? []} />}
         {panel === 'leads' && (
