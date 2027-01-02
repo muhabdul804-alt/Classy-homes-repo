@@ -12,6 +12,7 @@ const contactFaqs = [
 ];
 
 export default function ContactPage() {
+  const navigate = useNavigate();
   const [params] = useSearchParams();
   const upstream = params.get('origin');
   const origin = upstream === 'about' || upstream === 'home' || upstream === 'homepage' || upstream === 'services' ? upstream : 'contact';
