@@ -142,7 +142,7 @@ const OVERVIEW_GALLERY_MEDIA = [
 function OverviewGalleryCard({ item }: { item: typeof OVERVIEW_GALLERY_MEDIA[number] }) {
   return (
     <figure className="min-w-0 overflow-hidden rounded-sm border border-line bg-white">
-      <div className="bg-black">
+      <div className="mt-8 w-full max-w-4xl overflow-hidden rounded-lg bg-ink">
         {item.type === 'embed' ? (
           <iframe
             src={item.src}
