@@ -6,7 +6,9 @@ export default function SiteFooter() {
   return <footer className="border-t border-line bg-white py-12" aria-label="Site footer">
     <div className="container-content grid gap-8 md:grid-cols-3">
       <div className="space-y-3">
-        <p className="font-serif text-2xl font-semibold">Classy Homes</p>
+        <Link to="/" aria-label="Classy Homes home" className="inline-flex w-fit items-center rounded-sm border border-black bg-white p-1.5 shadow-sm">
+          <img src="/Classy%20homes%20logo.jpeg" alt="Classy Homes" className="h-14 w-auto max-w-[220px] object-contain" />
+        </Link>
         <p className="max-w-sm text-sm leading-relaxed text-ink-soft">A better property experience, built around you.</p>
         <p className="text-sm text-ink-soft">A Classy Group Company.</p>
       </div>

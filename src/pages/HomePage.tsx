@@ -21,7 +21,7 @@ const faqs = [
   ["Can I approach Classy Homes about a property investment opportunity?", "Yes. You can contact our team to discuss your investment interests and explore relevant opportunities. Individual opportunities should be assessed carefully before making a decision."],
   ["Where is Classy Homes located?", "Classy Homes is based in Port Harcourt, Rivers State. You can find our confirmed office location and contact details on this page."],
   ["How do I get started?", "You can begin by exploring De Rawlings, learning about our services or telling us what you need through our enquiry form. Our team will review your request and get back to you."],
-  ["Who is Classy Homes suitable for?", "Our approach is for people who value a property solution that fits their needs, clear guidance and a better experience throughout the decision. If you already know what you want or are still working it out, tell us what matters to you so we can identify the relevant next step."],
+  ["Who is Classy Homes suitable for?", "Our approach is for people who want property support that fits their needs, clear guidance and thoughtful handling throughout the decision. If you already know what you want or are still working it out, tell us what matters to you so we can identify the relevant next step."],
   ["Can I get help if I have more than one property need?", "Yes. Explain the needs that overlap, such as buying, letting, developing or managing a property. The team can consider them together and discuss which service or next step is relevant."],
   ["Does Classy Homes guarantee the outcome of a property decision?", "No. Property decisions involve uncertainty and depend on the specific circumstances. The aim is to help you understand your options, relevant risks and the scope of any agreed support before deciding how to proceed."],
 ] as const;
@@ -73,15 +73,15 @@ export default function HomePage() {
       <div className="mt-8 grid gap-6 md:grid-cols-2">
         <article className={card}>
           <h3 className="text-xl font-semibold">You may be a Classy Homes person if…</h3>
-          <p className="mt-3 text-ink-soft"><strong>Solution —</strong> You value a property solution that begins with understanding your objectives, examining what a suitable outcome means for you and helping you make a better-informed decision.</p>
-          <p className="mt-3 text-ink-soft"><strong>Convenience —</strong> You appreciate having the agreed work and relevant responsibilities coordinated, so you can focus on other priorities without having to manage every detail yourself.</p>
-          <p className="mt-3 text-ink-soft"><strong>Experience —</strong> You value clear communication, considered guidance, respect for your decisions and a customer and transaction experience where relevant concerns, responsibilities and checks are made visible.</p>
+          <p className="mt-3 text-ink-soft">You want a property decision that starts with your objectives, examines what a suitable outcome means for you and helps you compare options with better information.</p>
+          <p className="mt-3 text-ink-soft">You would rather have the agreed work and responsibilities coordinated, so you can focus on your priorities without managing every detail yourself.</p>
+          <p className="mt-3 text-ink-soft">You expect clear communication, considered guidance and respect for your decisions, with relevant concerns, responsibilities and checks made visible.</p>
         </article>
         <article className={card}>
           <h3 className="text-xl font-semibold">Our approach may not be right for you if…</h3>
-          <p className="mt-3 text-ink-soft"><strong>Solution —</strong> You prefer to make property decisions primarily through immediate price, appearance or availability and do not want wider suitability and transaction considerations examined.</p>
-          <p className="mt-3 text-ink-soft"><strong>Convenience —</strong> You prefer to manage every part of the process independently and do not value having an agency coordinate the agreed work or provide support.</p>
-          <p className="mt-3 text-ink-soft"><strong>Experience —</strong> You prioritise minimal interaction, the lowest immediate cost or speed over communication, guidance and a more considered transaction experience.</p>
+          <p className="mt-3 text-ink-soft">Our approach may be less suitable if you prefer to decide primarily on immediate price, appearance or availability without examining wider suitability and transaction considerations.</p>
+          <p className="mt-3 text-ink-soft">It may also be less suitable if you prefer to manage every part of the process independently and do not want an agency to coordinate agreed work or provide support.</p>
+          <p className="mt-3 text-ink-soft">You may prefer another approach if minimal interaction, the lowest immediate cost or speed matters more to you than communication, guidance and considered transaction handling.</p>
           <p className="mt-3 text-ink-soft">Neither preference makes someone a better or worse customer. The important thing is choosing an approach that genuinely fits what you want.</p>
         </article>
       </div>

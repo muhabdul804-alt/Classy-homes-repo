@@ -1,4 +1,4 @@
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { usePageMeta } from '@/lib/seo';
 import { PERRY_PHONE, PERRY_PHONE_DISPLAY, whatsappHref } from '@/content/whatsapp';
 
@@ -33,9 +33,10 @@ export default function ContactPage() {
           <p className="eyebrow text-ink-soft">CONTACT CLASSY HOMES</p>
           <h1 id="contact-introduction-heading" className="text-4xl sm:text-5xl my-6">Tell Us What You Need.</h1>
           <p className="text-ink-soft max-w-3xl mb-8">Whether you are buying, selling, investing, developing or managing property, start by telling us what you are trying to achieve. We will review your enquiry and discuss an appropriate next step.</p>
-          <div className="flex flex-wrap gap-4">
+          <div className="flex flex-wrap items-center gap-3">
             <Link className="btn-primary bg-brand-red-dark hover:bg-brand-red-dark focus-visible:ring-brand-red-dark" to={assessmentUrl('hero-start-your-enquiry')}>Start Your Enquiry</Link>
             <Link className="btn-ghost" to="/services">Explore Our Services</Link>
+            <button type="button" className="btn-ghost" onClick={() => navigate(-1)}>Return to Previous Page</button>
           </div>
         </div>
       </section>
