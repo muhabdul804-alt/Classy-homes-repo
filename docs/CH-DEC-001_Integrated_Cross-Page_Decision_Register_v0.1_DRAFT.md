@@ -1038,3 +1038,16 @@ This addendum corrects stale consolidation statements above. Historical entries 
 6. **Privacy and legal publication.** The Privacy Policy is intended to be indexable and must not carry a page-level noindex directive. The public Terms page must not expose the internal notification sender address or a public-facing note that the page is awaiting counsel. Legal review remains a separate professional review consideration, not a blocker to preparing the internal review-ready page.
 7. **Production and release boundaries.** The production Supabase project exists as recorded in the latest production evidence; do not repeat the older “not yet created” state. Confirmed recipient identity, configured secrets and successful delivery are separate facts. Media assets present in the release branch must not be described as uncommitted. PR #5 must remain unmerged until a deploy preview tied to its exact head can be reviewed and the owner separately authorises public release. Manual keyboard and screen-reader acceptance remains outstanding.
 8. **Package control.** Services v1.2 remains the historical integrity-correction baseline; it predates approved COPY-SERVICES-001 v0.3. A controlled Services v1.3 cumulative package is required to incorporate v0.3 while preserving v1.2 and the v0.4 review draft. About v2.0's stale QA heading is a document-control correction, not evidence that its package is missing. CH-OPS-001 is a proposed review document despite its misleading filename and must be corrected through controlled versioning; the user's two funding models are the core proposal, with shared funding only an optional future variant.
+
+
+## Owner-directed media amendment — 2 January 2027
+
+This amendment records the owner's explicit media direction and supersedes the conflicting earlier statements in the Media decisions section above, including the statements that the owner-committed overview-gallery #111 image belongs in gallery item 11, that the solar feature replacement remains outstanding, that GDE uses only the static thumbnail as its hero, and that the gallery shows four cards at mobile widths.
+
+- **Solar feature:** the owner-committed `overview-gallery #111.png` is used for the De Rawlings Smart Home Solar installation feature. The identical URL-safe public alias `overview-gallery-111.png` is the rendered source. It is not gallery item 11.
+- **Homepage and GDE hero:** both use the guided property-tour video `/Property%20tour%20video.mp4` with the property-tour thumbnail poster. Both retain muted, inline autoplay/loop presentation and a fallback visual.
+- **De Rawlings hero:** uses the Buyer page hero image `/buyer%20page%20hero%20pic.jpeg`.
+- **Property gallery:** mobile displays two videos/items per slide in one column (two rows); desktop retains four items per slide in two columns.
+- **Verification boundary:** source and CI browser checks verify the current route's local media assets, poster availability and image decoding. Google Drive iframe playback still requires external sharing and physical-device verification; no playback claim is made from source inspection alone.
+
+Current implementation is recorded in `src/pages/HomePage.tsx`, `src/pages/GdePage.tsx`, `src/pages/PropertyPage.tsx` and `scripts/verify-public-copy.test.mjs`.

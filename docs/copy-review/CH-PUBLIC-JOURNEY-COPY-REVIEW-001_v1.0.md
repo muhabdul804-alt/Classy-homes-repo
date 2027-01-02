@@ -266,3 +266,10 @@ This document records an owner-authorised editorial review and implementation pa
 - The audit confirms local image decoding and local media source/poster availability. It does not certify playback of Google Drive embeds; those remain dependent on external file permissions, Google's player behaviour and visitor network.
 - Manual screen-reader verification remains a human QA step. Keyboard and popup interaction checks are included in the browser regressions, but they do not replace a manual screen-reader pass.
 - Email notification delivery still requires the external Resend credentials, worker secret, sender/recipient settings and production activation. The Buyer/Seller booking URLs are now correctly wired in the code.
+
+
+## Pass 4 — independent Buyer/Seller journey analysis (2 January 2027)
+
+The additional target-market review and the structural changes that followed are recorded in **CH-BUYER-SELLER-JOURNEY-REVIEW-002 v1.0**. This pass specifically reassesses the restored Buyer and Seller structures from local family/professional, relocating/diaspora/investor, ordinary seller, existing-offer seller and time-constrained seller perspectives. It consolidates repeated decision/risk sections, removes repeated Royal Treatment lists from Buyer and Seller in favour of the canonical About explanation, reduces duplicated distress-pathway content, tightens customer language and preserves conditional capability boundaries.
+
+The new review is an editorial implementation proposal. It does not replace DOC-002, DOC-003 or the approved Buyer/Seller page packages. The corresponding implementation and regression changes are in the controlled Buyer/Seller journey PR.
