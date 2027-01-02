@@ -1,7 +1,7 @@
 name: Static verification
 on:
   push:
-    branches: [audit/initial-journey-corrections]
+    branches: [audit/initial-journey-corrections, implementation/remaining-website-pages]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -16,6 +16,17 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Verify approved public copy
+        run: |
+          set -o pipefail
+          node --test scripts/verify-public-copy.test.mjs scripts/verify-tracking-validation.test.mjs scripts/verify-leasing-routing.test.mjs scripts/verify-seo-policy.test.mjs tests/backend-reconciliation.test.mjs 2>&1 | tee public-copy-test.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: static-verification-test-log
+          path: public-copy-test.log
+          if-no-files-found: warn
+          retention-days: 14
       - run: npm run typecheck
       - run: npm run lint
         if: always()

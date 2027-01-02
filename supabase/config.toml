@@ -1,7 +1,13 @@
 project_id = "classy-homes"
 
 [functions.submit-lead]
-verify_jwt = false
+verify_jwt = true
 
 [functions.track-event]
+verify_jwt = false
+
+[functions.contact-assessment]
+verify_jwt = false
+
+[functions.contact-notifications]
 verify_jwt = false

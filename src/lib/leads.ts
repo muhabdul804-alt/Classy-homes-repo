@@ -1,6 +1,6 @@
 import { useState, useCallback, useRef } from 'react';
 import { supabase } from './auth';
-import { getJourneyKey, getOrCreateVisitorKey } from './tracking';
+import { getConsent, getJourneyKey } from './tracking';
 
 export interface LeadSubmission {
   fullName: string;
@@ -15,6 +15,7 @@ export interface LeadSubmission {
   fundingPosition: string | null;
   priceComfort: string | null;
   decisionRole: string | null;
+  leaseRequirements: string | null;
   preferredDate: string | null;
   preferredTime: string | null;
   attendeeCount: number | null;
@@ -36,6 +37,7 @@ export function useLeadSubmission() {
 
   const submit = useCallback(
     async (lead: LeadSubmission): Promise<LeadSubmissionResult> => {
+      if (import.meta.env.VITE_DEPLOY_PREVIEW_READ_ONLY === 'true') return { ok: false, error: 'Review preview — submissions are disabled.' };
       if (inFlight.current) return { ok: false, error: 'Submission is already in progress' };
       inFlight.current = true;
       setSubmitting(true);
@@ -44,11 +46,11 @@ export function useLeadSubmission() {
         attempt.current = { payload, key: crypto.randomUUID() };
       }
       try {
+        const trackingContext = getConsent().analytics ? { journey_key: getJourneyKey() } : {};
         const { data, error } = await supabase.functions.invoke('submit-lead', {
           body: {
             ...lead,
-            journey_key: getJourneyKey(),
-            visitor_key: getOrCreateVisitorKey(),
+            ...trackingContext,
             dedupe_key: attempt.current.key,
           },
         });

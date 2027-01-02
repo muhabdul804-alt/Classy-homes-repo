@@ -21,6 +21,7 @@ const EMPTY: FormState = {
   fundingPosition: null,
   priceComfort: null,
   decisionRole: null,
+  leaseRequirements: null,
   preferredDate: null,
   preferredTime: null,
   attendeeCount: null,
@@ -28,6 +29,7 @@ const EMPTY: FormState = {
 };
 
 type Phase = 'intro' | 'stage' | 'submitting' | 'done' | 'error';
+const previewReadOnly = import.meta.env.VITE_DEPLOY_PREVIEW_READ_ONLY === 'true';
 
 export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const [phase, setPhase] = useState<Phase>('intro');
@@ -60,6 +62,7 @@ export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; 
   const validPhone = (v: string) => /^[+0-9][0-9\s\-()]{6,}$/.test(v);
 
   const continueStage = async () => {
+    if (previewReadOnly && stage === 5) return;
     if (submitting) return;
     setError(null);
     if (stage === 1) {
@@ -84,10 +87,14 @@ export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; 
       return;
     }
     if (stage === 4) {
-      if (!require(form.purchaseTimeframe !== null, FORM_NAV.validation.selectOption)) return;
-      if (!require(form.fundingPosition !== null, FORM_NAV.validation.selectOption)) return;
-      if (!require(form.priceComfort !== null, FORM_NAV.validation.selectOption)) return;
-      if (!require(form.decisionRole !== null, FORM_NAV.validation.selectOption)) return;
+      if (form.lookingFor === 'Looking to Lease a Property') {
+        if (!require((form.leaseRequirements ?? '').trim().length >= 10, FORM_NAV.validation.requiredField)) return;
+      } else {
+        if (!require(form.purchaseTimeframe !== null, FORM_NAV.validation.selectOption)) return;
+        if (!require(form.fundingPosition !== null, FORM_NAV.validation.selectOption)) return;
+        if (!require(form.priceComfort !== null, FORM_NAV.validation.selectOption)) return;
+        if (!require(form.decisionRole !== null, FORM_NAV.validation.selectOption)) return;
+      }
       setStage(5);
       trackEvent({ eventName: 'inspection_step_completed', situationId: 'stage-4' });
       return;
@@ -134,6 +141,7 @@ export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; 
     <div className="fixed inset-0 z-50 bg-ink/50 flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true">
       <div ref={scrollRef} className="bg-white w-full sm:max-w-xl rounded-t-sm sm:rounded-sm max-h-[92vh] overflow-y-auto">
         <div className="p-6">
+          {previewReadOnly && <p role="status" className="mb-4 rounded-sm border border-line bg-ivory p-3 text-sm text-ink">Review preview — submissions are disabled. You can inspect the form, but no enquiry will be sent.</p>}
           <button type="button" aria-label="Close inspection request" className="float-right text-ink" onClick={onClose}>×</button>
           {phase === 'intro' && (
             <>
@@ -208,7 +216,7 @@ export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; 
                   <p className="mt-2 text-ink-soft">{STAGE_3.supportingText}</p>
                   <p className="mt-4 field-label">{STAGE_3.selectLabel}</p>
                   <div className="grid gap-2">
-                    {STAGE_3.options.map((opt) => (
+                    {(form.lookingFor === 'Looking to Lease a Property' ? STAGE_3.leasingOptions : STAGE_3.options).map((opt) => (
                       <label key={opt} className="flex items-center gap-2 text-[15px] text-ink">
                         <input type="radio" name="propertyPreference" checked={form.propertyPreference === opt}
                           onChange={() => set('propertyPreference', opt)} />
@@ -217,9 +225,10 @@ export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; 
                     ))}
                   </div>
                   <label className="block mt-4">
-                    <span className="field-label">{STAGE_3.additionalQuestion.label}</span>
-                    <textarea className="field-input" placeholder={STAGE_3.additionalQuestion.placeholder}
-                      value={form.inspectionInterest ?? ''} onChange={(e) => set('inspectionInterest', e.target.value)} />
+                    <span className="field-label">{(form.lookingFor === 'Looking to Lease a Property' ? STAGE_3.leasingAdditionalQuestion : STAGE_3.additionalQuestion).label}</span>
+                    <textarea className="field-input" placeholder={(form.lookingFor === 'Looking to Lease a Property' ? STAGE_3.leasingAdditionalQuestion : STAGE_3.additionalQuestion).placeholder}
+                      value={form.lookingFor === 'Looking to Lease a Property' ? (form.leaseRequirements ?? '') : (form.inspectionInterest ?? '')}
+                      onChange={(e) => form.lookingFor === 'Looking to Lease a Property' ? set('leaseRequirements', e.target.value) : set('inspectionInterest', e.target.value)} />
                   </label>
                 </>
               )}
@@ -229,7 +238,9 @@ export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; 
                   <h2 className="text-2xl font-semibold text-ink">{STAGE_4.heading}</h2>
                   <p className="mt-2 text-ink-soft">{STAGE_4.supportingText}</p>
                   <div className="mt-5 grid gap-5">
-                    {STAGE_4.questions.map((q, qi) => (
+                    {form.lookingFor === 'Looking to Lease a Property' ? (
+                      <p className="text-sm text-ink-soft">Your leasing requirements will be reviewed with the Classy Homes team. Purchase funding and price questions do not apply to this enquiry.</p>
+                    ) : STAGE_4.questions.map((q, qi) => (
                       <div key={q.label}>
                         <p className="field-label">{`${qi + 1}. ${q.label}`}</p>
                         <div className="grid gap-2">
@@ -260,6 +271,7 @@ export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; 
                 <>
                   <h2 className="text-2xl font-semibold text-ink">{STAGE_5.heading}</h2>
                   <p className="mt-2 text-ink-soft">{STAGE_5.supportingText}</p>
+                  {previewReadOnly && <p role="status" className="mt-3 rounded-sm border border-line bg-ivory p-3 text-sm text-ink">Review preview — submissions are disabled. You can review the form, but no enquiry will be sent.</p>}
                   <div className="mt-5 grid gap-4">
                     <label>
                       <span className="field-label">{STAGE_5.fields.preferredDate.label}</span>
@@ -287,7 +299,7 @@ export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; 
                       { stage: 1, label: STAGE_1.heading, values: [form.fullName, form.phone, form.email, form.preferredContactMethod] },
                       { stage: 2, label: STAGE_2.heading, values: [form.lookingFor, form.lookingForOther] },
                       { stage: 3, label: STAGE_3.heading, values: [form.propertyPreference, form.inspectionInterest] },
-                      { stage: 4, label: STAGE_4.heading, values: [form.purchaseTimeframe, form.fundingPosition, form.priceComfort, form.decisionRole] },
+                      { stage: 4, label: STAGE_4.heading, values: [form.purchaseTimeframe, form.fundingPosition, form.priceComfort, form.decisionRole, form.leaseRequirements] },
                     ].map(item => (
                       <div key={item.stage} className="rounded-sm border border-line p-4">
                         <div className="flex items-center justify-between gap-3"><h3 className="font-semibold text-ink">{item.label}</h3><button type="button" className="btn-ghost" onClick={() => { trackEvent({ eventName: 'inspection_step_revisited', situationId: `stage-${item.stage}` }); setStage(item.stage); }}>Edit</button></div>
@@ -307,8 +319,8 @@ export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; 
                     {FORM_NAV.back}
                   </button>
                 )}
-                <button type="button" className="btn-primary flex-1" disabled={submitting} onClick={continueStage}>
-                  {stage === 5 ? FORM_NAV.submit : FORM_NAV.continue}
+                <button type="button" className="btn-primary flex-1" disabled={submitting || (previewReadOnly && stage === 5)} onClick={continueStage}>
+                  {previewReadOnly && stage === 5 ? 'Review preview — submissions disabled' : stage === 5 ? FORM_NAV.submit : FORM_NAV.continue}
                 </button>
               </div>
             </>
@@ -340,7 +352,7 @@ export default function InspectionModal({ isOpen, onClose }: { isOpen: boolean; 
 function ThankYouRedirect({ reference }: { reference: string }) {
   useEffect(() => {
     if (!reference) return;
-    window.location.assign(`/gde/de-rawlings/thank-you?ref=${encodeURIComponent(reference)}`);
+    window.location.assign(`/thank-you?ref=${encodeURIComponent(reference)}`);
   }, [reference]);
   return null;
 }

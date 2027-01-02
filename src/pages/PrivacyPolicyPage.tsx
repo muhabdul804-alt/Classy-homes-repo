@@ -15,14 +15,13 @@ export default function PrivacyPolicyPage() {
     title: 'Privacy Policy',
     description: 'How Classy Homes collects, uses, stores, shares and protects personal information when you use our website or contact us.',
     path: '/privacy-policy',
-    noindex: true,
   });
   return <main className="min-h-screen bg-ivory">
     <section className="section-pad">
       <div className="container-content max-w-4xl">
         <p className="eyebrow">LEGAL INFORMATION</p>
         <h1 className="mt-3 text-4xl font-semibold">Privacy Policy</h1>
-        <p className="mt-4 text-sm text-ink-mute">Version 1.0 · Effective 1 January 2027 · Last updated {updated}</p>
+        <p className="mt-4 text-sm text-ink-mute">Version {version} · Effective 1 January 2027 · Last updated {updated}</p>
         <div className="mt-10 space-y-8 leading-relaxed text-ink-soft">
           <PolicySection id="privacy-section-1" title="1. Who we are and what this policy covers">
             <p>This Privacy Policy explains how Classy Homes (“Classy Homes”, “we”, “us” or “our”) collects, uses, stores, shares and protects personal information when you visit our website, make an enquiry, complete an assessment, request a property inspection, use our services or communicate with our team.</p>
@@ -107,7 +106,7 @@ export default function PrivacyPolicyPage() {
               <li>Object to direct marketing and ask us to stop using your information for that purpose.</li>
               <li>Lodge a complaint with the Nigeria Data Protection Commission.</li>
             </ul>
-            <p>To make a privacy request, email <a className="underline text-ink" href="mailto:inspection@classygroups.com">inspection@classygroups.com</a> or contact us through our <a className="underline text-ink" href="/contact">Contact page</a>. We may need to verify your identity or authority before acting on a request. We will respond within the period required by applicable law and explain if a legal exception affects the request.</p>
+            <p>To make a privacy request, contact us through our <a className="underline text-ink" href="/contact">Contact page</a>. We may need to verify your identity or authority before acting on a request. We will respond within the period required by applicable law and explain if a legal exception affects the request.</p>
             <p>You may also contact the <a className="underline text-ink" href="https://ndpc.gov.ng/" target="_blank" rel="noreferrer">Nigeria Data Protection Commission</a> if you wish to raise a complaint about the processing of your personal information.</p>
           </PolicySection>
           <PolicySection id="privacy-section-11" title="11. Children">
@@ -118,7 +117,7 @@ export default function PrivacyPolicyPage() {
           </PolicySection>
           <PolicySection id="privacy-section-13" title="13. Contact Classy Homes">
             <p>Classy Homes<br/>No. 3 Omoku Close, Off Nembe Close, Rumuibekwe Housing Estate, Port Harcourt, Rivers State, Nigeria.</p>
-            <p>Email: <a className="underline text-ink" href="mailto:inspection@classygroups.com">inspection@classygroups.com</a><br/>Telephone: <a className="underline text-ink" href="tel:+2348036005330">+234 803 600 5330</a></p>
+            <p>Telephone: <a className="underline text-ink" href="tel:+2348036005330">+234 803 600 5330</a><br/>Privacy requests: use the <a className="underline text-ink" href="/contact">Contact page</a>.</p>
             <p>Privacy contact: Perry Agada is the initial responsible Classy Homes representative for receiving and coordinating privacy requests.</p>
           </PolicySection>
         </div>

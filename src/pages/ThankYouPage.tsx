@@ -14,7 +14,7 @@ export default function ThankYouPage() {
   usePageMeta({
     title: THANK_YOU.heading,
     description: THANK_YOU.intro[0] ?? '',
-    path: '/gde/de-rawlings/thank-you',
+    path: '/thank-you',
     noindex: true,
   });
   const reference = params.get('ref') ?? '';
@@ -61,15 +61,15 @@ export default function ThankYouPage() {
           </p>
         )}
 
-        <section className="mt-10">
-          <h2 className="text-2xl font-semibold text-ink">{THANK_YOU.nextSteps.heading}</h2>
+        <section id="inspection-next-steps" aria-labelledby="inspection-next-steps-heading" className="mt-10">
+          <h2 id="inspection-next-steps-heading" className="text-2xl font-semibold text-ink">{THANK_YOU.nextSteps.heading}</h2>
           {THANK_YOU.nextSteps.paragraphs.map((p, i) => (
             <p key={i} className="mt-3 text-ink-soft leading-relaxed">{p}</p>
           ))}
         </section>
 
-        <section className="mt-10 border border-line rounded-sm bg-white p-6">
-          <h2 className="text-2xl font-semibold text-ink">{THANK_YOU.preferences.heading}</h2>
+        <section id="inspection-preferences" aria-labelledby="inspection-preferences-heading" className="mt-10 border border-line rounded-sm bg-white p-6">
+          <h2 id="inspection-preferences-heading" className="text-2xl font-semibold text-ink">{THANK_YOU.preferences.heading}</h2>
           <dl className="mt-4 grid gap-2 text-[15px]">
             <div className="flex gap-2">
               <dt className="font-semibold text-ink">{THANK_YOU.preferences.preferredDateLabel}</dt>
@@ -87,8 +87,8 @@ export default function ThankYouPage() {
           <p className="mt-4 text-[13px] text-ink-mute">{THANK_YOU.preferences.note}</p>
         </section>
 
-        <section className="mt-10">
-          <h2 className="text-2xl font-semibold text-ink">{THANK_YOU.assistance.heading}</h2>
+        <section id="inspection-assistance" aria-labelledby="inspection-assistance-heading" className="mt-10">
+          <h2 id="inspection-assistance-heading" className="text-2xl font-semibold text-ink">{THANK_YOU.assistance.heading}</h2>
           <p className="mt-3 text-ink-soft">{THANK_YOU.assistance.text}</p>
           <div className="mt-4 grid gap-3">
             {followUpHref ? (

@@ -3,14 +3,13 @@
 //
 // Contact routing (SRC-004 amendment, confirmed):
 // - Perry telephone: +234 803 600 5330 (verified, use for Speak to Perry / call CTAs).
-// - WhatsApp destination: the user's own number — NOT YET SUPPLIED. WhatsApp
-//   links must not be pointed at Perry's number. Until the number is supplied,
-//   WhatsApp destinations remain inactive (render label, no href).
+// - WhatsApp destination: the owner-confirmed Classy Homes WhatsApp number,
+//   already present in the site footer and confirmed for site-wide use.
 // - General property conversation (message 7) opens the Perry phone pathway.
 
 export const PERRY_PHONE = '+2348036005330';
 export const PERRY_PHONE_DISPLAY = '+234 803 600 5330';
-export const WHATSAPP_NUMBER: string | null = null; // pending from user — never invent
+export const WHATSAPP_NUMBER: string | null = '2347063141555'; // owner-confirmed site-wide destination
 
 export interface WhatsAppMessage {
   copyId: string;
@@ -47,7 +46,13 @@ export const WHATSAPP_MESSAGES: WhatsAppMessage[] = [
     copyId: 'CH-COPY-1057-05',
     context: 'Enquire About Referral Programme',
     message:
-      'Hello Classy Homes, I\u2019m interested in learning more about your referral programme for De Rawlings Smart Home.\nCould you please explain how the referral arrangement works and what the requirements are?',
+      'Hello Classy Homes, I\u2019d like to discuss a referral arrangement for De Rawlings. I may be able to introduce someone interested in purchasing, leasing or a shortlet arrangement. Please explain the 10% referral commission and the terms that would apply.',
+  },
+  {
+    copyId: 'CH-COPY-1057-08',
+    context: 'Discuss Leasing De Rawlings',
+    message:
+      'Hello Classy Homes, I’m interested in leasing De Rawlings Smart Home rather than purchasing. I’d like to discuss my intended use, the number of units or occupants, my preferred lease period and the offer I have in mind. Please let me know how we can discuss the arrangements.',
   },
   {
     copyId: 'CH-COPY-1057-06',

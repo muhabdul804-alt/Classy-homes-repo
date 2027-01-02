@@ -4,6 +4,7 @@
 // the locked GDE taxonomy plus the approved property-page taxonomy, upserts
 // the visitor and journey, and records attribution touches (first/last).
 import { createClient } from 'npm:@supabase/supabase-js@2.57.4';
+import { isSequence, isSituation, isTimestamp, isTrackingConsent, isUuidV4, safeAttributionText } from './validation.ts';
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -38,6 +39,8 @@ const PROPERTY_EVENTS = new Set([
   'investment_pathway_enquiry_clicked',
   'general_enquiry_clicked',
   'referral_enquiry_clicked',
+  'de_rawlings_leasing_offer_clicked',
+  'de_rawlings_leasing_service_details_clicked',
   'inspection_modal_opened',
   'inspection_step_completed',
   'inspection_step_revisited',
@@ -73,6 +76,15 @@ function sanitize(obj: unknown): unknown {
   return obj;
 }
 
+function safeNavigationSource(value: unknown): string | null {
+  if (typeof value !== 'string' || !value) return null;
+  try {
+    const url = new URL(value, 'https://classyhomes.classygroups.com');
+    if (!['http:', 'https:'].includes(url.protocol)) return null;
+    return url.origin === 'https://classyhomes.classygroups.com' ? url.pathname : url.origin;
+  } catch { return null; }
+}
+
 function nonEmpty(v: unknown): v is string {
   return typeof v === 'string' && v.length > 0 && v.length <= 256;
 }
@@ -90,8 +102,9 @@ interface EventBody {
   previous_situation_id?: string | null;
   interaction_sequence?: number;
   navigation_source?: string | null;
-  consent_state?: { analytics?: boolean };
+  consent_state?: { analytics?: boolean; marketing?: boolean; version?: string; decidedAt?: string };
   attribution?: Record<string, unknown>;
+  first_attribution?: Record<string, unknown>;
 }
 
 Deno.serve(async (req: Request) => {
@@ -109,16 +122,33 @@ Deno.serve(async (req: Request) => {
     if (!GDE_EVENTS.has(eventName) && !PROPERTY_EVENTS.has(eventName)) {
       return json({ error: 'Unknown event' }, 400);
     }
-    if (!nonEmpty(body.visitor_key) || !nonEmpty(body.journey_key)) {
-      return json({ error: 'Missing identifiers' }, 400);
+    if (!isUuidV4(body.event_id)) {
+      return json({ error: 'Invalid event identifier' }, 400);
     }
+    if (!isUuidV4(body.visitor_key) || !isUuidV4(body.session_key) || !isUuidV4(body.journey_key)) {
+      return json({ error: 'Invalid tracking identifiers' }, 400);
+    }
+    if ((body.journey_type != null && (typeof body.journey_type !== 'string' || !['de_rawlings_buyer', 'de_rawlings_leasing'].includes(body.journey_type))) ||
+        (body.property != null && body.property !== 'DE-RAWLINGS') ||
+        !isSituation(body.situation_id, GDE_EVENTS.has(eventName)) ||
+        !isSituation(body.previous_situation_id, GDE_EVENTS.has(eventName)) ||
+        !isSequence(body.interaction_sequence) ||
+        (body.occurred_at != null && !isTimestamp(body.occurred_at))) {
+      return json({ error: 'Invalid tracking context' }, 400);
+    }
+
+    if (body.consent_state?.analytics !== true) {
+      return json({ error: 'Analytics consent required' }, 403);
+    }
+    if (!isTrackingConsent(body.consent_state)) {
+      return json({ error: 'Invalid consent record' }, 400);
+    }
+    const consent = body.consent_state;
 
     const supabase = createClient(
       Deno.env.get('SUPABASE_URL') ?? '',
       Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? ''
     );
-
-    const consent = body.consent_state?.analytics === true;
 
     // Visitor upsert by stable key.
     const { data: visitor, error: visitorErr } = await supabase
@@ -135,7 +165,31 @@ Deno.serve(async (req: Request) => {
       .maybeSingle();
     if (visitorErr || !visitor) {
       console.error('visitor upsert failed:', visitorErr?.message);
-      return json({ error: 'Tracking unavailable', detail: visitorErr?.message ?? 'no row returned' }, 500);
+      return json({ error: 'Tracking unavailable', detail: 'visitor record unavailable' }, 500);
+    }
+
+    const { error: consentErr } = await supabase.from('consent_records').upsert(
+      [
+        {
+          visitor_id: visitor.id,
+          consent_type: 'analytics',
+          consent_state: 'granted',
+          policy_version: consent.version,
+          decision_at: consent.decidedAt,
+        },
+        {
+          visitor_id: visitor.id,
+          consent_type: 'marketing',
+          consent_state: consent.marketing ? 'granted' : 'denied',
+          policy_version: consent.version,
+          decision_at: consent.decidedAt,
+        },
+      ],
+      { onConflict: 'visitor_id,consent_type,decision_at', ignoreDuplicates: true }
+    );
+    if (consentErr) {
+      console.error('consent record upsert failed:', consentErr.message);
+      return json({ error: 'Tracking unavailable', detail: 'consent record unavailable' }, 500);
     }
 
     // Journey upsert by stable key.
@@ -146,7 +200,7 @@ Deno.serve(async (req: Request) => {
       .maybeSingle();
 
     if (!journey) {
-      const { data: created, error: jErr } = await supabase
+      let { data: created, error: jErr } = await supabase
         .from('journeys')
         .insert({
           visitor_id: visitor.id,
@@ -156,9 +210,14 @@ Deno.serve(async (req: Request) => {
         })
         .select('id')
         .maybeSingle();
+      if (jErr?.code === '23505') {
+        const retry = await supabase.from('journeys').select('id').eq('journey_key', body.journey_key).maybeSingle();
+        created = retry.data;
+        jErr = retry.error;
+      }
       if (jErr || !created) {
         console.error('journey insert failed:', jErr?.message);
-        return json({ error: 'Tracking unavailable', detail: jErr?.message ?? 'no row returned' }, 500);
+        return json({ error: 'Tracking unavailable', detail: 'journey record unavailable' }, 500);
       }
       journey = created;
     } else {
@@ -171,32 +230,32 @@ Deno.serve(async (req: Request) => {
     // First-touch / last-touch attribution (only when consent granted).
     if (consent && body.attribution && typeof body.attribution === 'object') {
       const attr = sanitize(body.attribution) as Record<string, unknown>;
-      const touch = {
-        utm_source: typeof attr.utm_source === 'string' ? attr.utm_source : null,
-        utm_medium: typeof attr.utm_medium === 'string' ? attr.utm_medium : null,
-        utm_campaign: typeof attr.utm_campaign === 'string' ? attr.utm_campaign : null,
-        utm_content: typeof attr.utm_content === 'string' ? attr.utm_content : null,
-        utm_term: typeof attr.utm_term === 'string' ? attr.utm_term : null,
-        referrer: typeof attr.referrer === 'string' ? attr.referrer : null,
-        landing_path: typeof attr.landing_page === 'string' ? attr.landing_page : null,
-      };
-      const { data: existingTouch } = await supabase
-        .from('attribution_touches')
-        .select('id, touch_type')
-        .eq('journey_id', journey.id)
-        .order('captured_at', { ascending: true });
-      const hasFirst = (existingTouch ?? []).some((t) => t.touch_type === 'first');
-      const last = (existingTouch ?? []).filter((t) => t.touch_type === 'last').at(-1);
-      if (!hasFirst) {
-        await supabase.from('attribution_touches').insert({ journey_id: journey.id, touch_type: 'first', ...touch });
+      const toTouch = (attr: Record<string, unknown>) => ({
+        utm_source: safeAttributionText(attr.utm_source),
+        utm_medium: safeAttributionText(attr.utm_medium),
+        utm_campaign: safeAttributionText(attr.utm_campaign),
+        utm_content: safeAttributionText(attr.utm_content),
+        utm_term: safeAttributionText(attr.utm_term),
+        referrer: safeNavigationSource(attr.referrer),
+        landing_path: typeof attr.landing_page === 'string' ? safeNavigationSource(attr.landing_page) : null,
+      });
+      const touch = toTouch(attr);
+      const firstTouch = toTouch(sanitize(body.first_attribution ?? body.attribution) as Record<string, unknown>);
+      const { error: firstErr } = await supabase.from('attribution_touches').upsert(
+        { journey_id: journey.id, touch_type: 'first', ...firstTouch },
+        { onConflict: 'journey_id,touch_type', ignoreDuplicates: true }
+      );
+      if (firstErr) {
+        console.error('first touch upsert failed:', firstErr.message);
+        return json({ error: 'Tracking unavailable' }, 500);
       }
-      if (!last) {
-        await supabase.from('attribution_touches').insert({ journey_id: journey.id, touch_type: 'last', ...touch });
-      } else {
-        await supabase
-          .from('attribution_touches')
-          .update({ ...touch, captured_at: new Date().toISOString() })
-          .eq('id', last.id);
+      const { error: lastErr } = await supabase.from('attribution_touches').upsert(
+        { journey_id: journey.id, touch_type: 'last', ...touch, captured_at: new Date().toISOString() },
+        { onConflict: 'journey_id,touch_type' }
+      );
+      if (lastErr) {
+        console.error('last touch upsert failed:', lastErr.message);
+        return json({ error: 'Tracking unavailable' }, 500);
       }
     }
 
@@ -210,8 +269,11 @@ Deno.serve(async (req: Request) => {
       previous_situation_id: body.previous_situation_id ?? null,
       interaction_sequence:
         typeof body.interaction_sequence === 'number' ? body.interaction_sequence : null,
-      navigation_source: body.navigation_source ?? null,
+      navigation_source: safeNavigationSource(body.navigation_source),
       consent_granted: consent,
+      consent_policy_version: consent.version,
+      consent_decided_at: consent.decidedAt,
+      marketing_consent: consent.marketing,
     });
 
     const { error: eventErr } = await supabase.from('tracking_events').insert({
@@ -219,16 +281,17 @@ Deno.serve(async (req: Request) => {
       visitor_id: visitor.id,
       journey_id: journey.id,
       event_data: eventData,
-      occurred_at: typeof body.occurred_at === 'string' ? body.occurred_at : new Date().toISOString(),
+      occurred_at: isTimestamp(body.occurred_at) ? body.occurred_at : new Date().toISOString(),
     });
+    if (eventErr?.code === '23505') return json({ ok: true, duplicate: true }, 200);
     if (eventErr) {
       console.error('event insert failed:', eventErr.message);
-      return json({ error: 'Tracking unavailable', detail: eventErr.message }, 500);
+      return json({ error: 'Tracking unavailable', detail: 'event record unavailable' }, 500);
     }
 
     return json({ ok: true }, 200);
   } catch (e) {
     console.error('track-event error:', e instanceof Error ? e.message : 'unknown');
-    return json({ error: 'Unexpected error', detail: e instanceof Error ? e.message : 'unknown' }, 500);
+    return json({ error: 'Unexpected error', detail: 'tracking request could not be processed' }, 500);
   }
 });

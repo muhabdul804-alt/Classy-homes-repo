@@ -6,7 +6,7 @@ export const MODAL_INTRO = {
   heading: 'Arrange a Visit to De Rawlings',
   paragraphs: [
     'Interested in experiencing De Rawlings Smart Home in person?',
-    'Tell us a little about what you\u2019re looking for and your preferred inspection arrangements. This will help the Classy Homes team understand your requirements and prepare for your visit.',
+    'Tell us a little about what you\'re looking for and your preferred inspection arrangements. This will help the Classy Homes team understand your requirements and prepare for your visit.',
     'The form takes you through five short stages.',
     'Please note: Submitting this request does not confirm an inspection appointment. Our team will contact you to review your preferred arrangements and confirm an available time.',
   ],
@@ -32,7 +32,7 @@ export const STAGE_1 = {
 export const STAGE_2 = {
   copyId: 'CH-COPY-1045',
   heading: 'What Brings You to De Rawlings?',
-  supportingText: 'Understanding what you\u2019re looking for helps us make your inspection more relevant.',
+  supportingText: 'Understanding what you\'re looking for helps us make your inspection more relevant.',
   selectLabel: 'Select one:',
   options: [
     'A Home for My Family',
@@ -41,6 +41,7 @@ export const STAGE_2 = {
     'A Holiday or Second Home',
     'An Investment Property',
     'Corporate or Executive Accommodation',
+    'Looking to Lease a Property',
     "I'm Still Exploring",
     'Something Else',
   ],
@@ -54,7 +55,7 @@ export const STAGE_2 = {
 export const STAGE_3 = {
   copyId: 'CH-COPY-1046',
   heading: 'Which Property Option Interests You?',
-  supportingText: 'Let us know which arrangement you\u2019d like to explore.',
+  supportingText: 'Let us know which arrangement you\'d like to explore.',
   selectLabel: 'Select one:',
   options: [
     'Fully Fitted — \u20A6300 Million',
@@ -62,6 +63,15 @@ export const STAGE_3 = {
     'Either Option',
     "I'd Like to Discuss the Options",
   ],
+  leasingOptions: [
+    'I am interested in leasing one unit.',
+    'My organisation is interested in leasing multiple units.',
+    'I would like to discuss the available leasing arrangements.',
+  ],
+  leasingAdditionalQuestion: {
+    label: 'What would you like the team to know about your leasing requirements?',
+    placeholder: 'Tell us your intended use, occupancy needs, preferred lease period and proposed offer.',
+  },
   additionalQuestion: {
     label: 'What would you particularly like to inspect or understand about the property?',
     placeholder: "Tell us about any features, spaces or details you'd like the team to pay attention to.",
