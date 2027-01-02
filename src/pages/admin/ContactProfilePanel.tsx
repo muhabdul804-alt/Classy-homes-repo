@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { supabase } from '@/lib/auth';
+import QualificationLeadActivity from './QualificationLeadActivity';
 
 type ContactProfilePanelProps = {
   contact: {
@@ -38,6 +39,7 @@ type InspectionLead = {
 type Interaction = {
   id: string;
   lead_id: string | null;
+  crm_lead_id: string | null;
   interaction_type: string;
   summary: string;
   created_at: string;
@@ -46,6 +48,7 @@ type Interaction = {
 type FollowUp = {
   id: string;
   lead_id: string | null;
+  crm_lead_id: string | null;
   task: string;
   due_date: string | null;
   status: string;
@@ -80,10 +83,10 @@ export default function ContactProfilePanel({ contact, onClose }: ContactProfile
         .select('id,reference,source,status,development_code,created_at')
         .eq('contact_id', contact.id).order('created_at', { ascending: false }),
       supabase.from('interactions')
-        .select('id,lead_id,interaction_type,summary,created_at')
+        .select('id,lead_id,crm_lead_id,interaction_type,summary,created_at')
         .eq('contact_id', contact.id).order('created_at', { ascending: false }).limit(100),
       supabase.from('follow_up_tasks')
-        .select('id,lead_id,task,due_date,status,created_at')
+        .select('id,lead_id,crm_lead_id,task,due_date,status,created_at')
         .eq('contact_id', contact.id).order('created_at', { ascending: false }).limit(100),
       supabase.from('crm_lead_contact_association_history')
         .select('id,crm_lead_id,previous_contact_id,action,reason,created_at')
@@ -108,8 +111,9 @@ export default function ContactProfilePanel({ contact, onClose }: ContactProfile
 
   useEffect(() => { void load(); }, [load]);
 
-  const leadReference = (leadId: string | null) =>
-    leadId ? inspectionLeads.find((lead) => lead.id === leadId)?.reference ?? 'De Rawlings lead' : 'Contact-level activity';
+  const leadReference = (leadId: string | null, crmLeadId: string | null) =>
+    crmLeadId ? qualificationLeads.find((lead) => lead.id === crmLeadId)?.reference ?? 'Qualification lead'
+      : leadId ? inspectionLeads.find((lead) => lead.id === leadId)?.reference ?? 'De Rawlings lead' : 'Contact-level activity';
   const fmt = (value: string | null) => value ? new Date(value).toLocaleString() : 'Not scheduled';
 
   return (
@@ -156,6 +160,7 @@ export default function ContactProfilePanel({ contact, onClose }: ContactProfile
                       {lead.lead_subtype || 'No subtype'} · {lead.business_status || 'Business status not assigned'} · {fmt(lead.created_at)}
                     </p>
                     <p className="mt-1 break-all text-[11px] text-ink-mute">Source assessment: {lead.source_record_id}</p>
+                    <QualificationLeadActivity contactId={contact.id} crmLeadId={lead.id} onDone={() => void load()} />
                   </li>
                 ))}
               </ul>
@@ -194,7 +199,7 @@ export default function ContactProfilePanel({ contact, onClose }: ContactProfile
                   <li key={item.id} className="border-l-2 border-brand-blue/30 pl-3 text-sm">
                     <p className="font-medium text-ink">{item.interaction_type.toUpperCase()} · {fmt(item.created_at)}</p>
                     <p className="mt-1 text-ink-soft">{item.summary}</p>
-                    <p className="mt-1 text-xs text-ink-mute">Linked to: {leadReference(item.lead_id)}</p>
+                    <p className="mt-1 text-xs text-ink-mute">Linked to: {leadReference(item.lead_id, item.crm_lead_id)}</p>
                   </li>
                 ))}
               </ul>
@@ -215,7 +220,7 @@ export default function ContactProfilePanel({ contact, onClose }: ContactProfile
                       <span className="rounded-sm bg-ivory px-2 py-1 text-xs">{task.status}</span>
                     </div>
                     <p className="mt-1 text-xs text-ink-mute">Due: {task.due_date || 'Not scheduled'} · {fmt(task.created_at)}</p>
-                    <p className="mt-1 text-xs text-ink-mute">Linked to: {leadReference(task.lead_id)}</p>
+                    <p className="mt-1 text-xs text-ink-mute">Linked to: {leadReference(task.lead_id, task.crm_lead_id)}</p>
                   </li>
                 ))}
               </ul>

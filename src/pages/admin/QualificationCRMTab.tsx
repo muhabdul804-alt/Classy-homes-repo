@@ -80,17 +80,7 @@ export default function QualificationCRMTab({ sourceType, title }: { sourceType:
     await load();
   };
 
-  const fmt = (value: string | null |               <label className="grid gap-1 text-xs">
-                <span className="font-medium text-ink">Preferred contact method (optional)</span>
-                <select className="field-input" value={preferred} onChange={(e) => setPreferred(e.target.value)}>
-                  <option value="">Not specified</option><option value="whatsapp">WhatsApp</option><option value="phone">Phone</option><option value="email">Email</option>
-                </select>
-              </label>
-              <p className="text-[11px] text-ink-mute">Review the submitted assessment first. Contact details entered here are saved to the shared Contacts directory; the original assessment remains unchanged.</p>
-              <label className="flex items-start gap-2 text-[11px] text-ink-mute">
-                <input type="checkbox" className="mt-0.5" checked={confirmNoMatch} onChange={(e) => setConfirmNoMatch(e.target.checked)} />
-                I searched the Contacts directory and reviewed the results. This is not an existing contact.
-              </label>) => value ? new Date(value).toLocaleString() : '—';
+  const fmt = (value: string | null | undefined) => value ? new Date(value).toLocaleString() : '—';
   const empty = rows.length === 0 && !loading && !error;
 
   return (
@@ -348,7 +338,17 @@ function ContactAssociationPanel({ row, onSaved }: { row: LeadRow; onSaved: () =
               <label className="grid gap-1 text-xs"><span className="font-medium text-ink">Full name</span><input className="field-input" value={fullName} onChange={(e) => setFullName(e.target.value)} required /></label>
               <label className="grid gap-1 text-xs"><span className="font-medium text-ink">Email (optional)</span><input className="field-input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
               <label className="grid gap-1 text-xs"><span className="font-medium text-ink">Phone (optional)</span><input className="field-input" value={phone} onChange={(e) => setPhone(e.target.value)} /></label>
-undefined
+              <label className="grid gap-1 text-xs">
+                <span className="font-medium text-ink">Preferred contact method (optional)</span>
+                <select className="field-input" value={preferred} onChange={(e) => setPreferred(e.target.value)}>
+                  <option value="">Not specified</option><option value="whatsapp">WhatsApp</option><option value="phone">Phone</option><option value="email">Email</option>
+                </select>
+              </label>
+              <p className="text-[11px] text-ink-mute">Review the submitted assessment first. Contact details entered here are saved to the shared Contacts directory; the original assessment remains unchanged.</p>
+              <label className="flex items-start gap-2 text-[11px] text-ink-mute">
+                <input type="checkbox" className="mt-0.5" checked={confirmNoMatch} onChange={(e) => setConfirmNoMatch(e.target.checked)} />
+                I searched the Contacts directory and reviewed the results. This is not an existing contact.
+              </label>
             </div>
           )}
           <label className="grid gap-1 text-xs">

@@ -223,6 +223,7 @@ export async function registerManualLead(input: {
 export async function recordInteraction(input: {
   contactId: string;
   leadId: string | null;
+  crmLeadId?: string | null;
   interactionType: string;
   summary: string;
 }): Promise<string | null> {
@@ -231,6 +232,7 @@ export async function recordInteraction(input: {
   const { error } = await supabase.from('interactions').insert({
     contact_id: input.contactId,
     lead_id: input.leadId,
+    crm_lead_id: input.crmLeadId ?? null,
     interaction_type: input.interactionType,
     summary: input.summary,
     recorded_by: userId,
