@@ -2,6 +2,7 @@ import {useState, useRef, useEffect, type FormEvent} from 'react';
 import { useAccessibleDialog } from '@/hooks/useAccessibleDialog';
 import {usePageMeta} from '@/lib/seo';
 import {sellerAcquisition,sellerEvent} from '@/lib/seller-tracking';
+import {trackContactHandoff} from '@/lib/tracking';
 import BuyerVerification from '@/components/BuyerVerification';
 const privacyVersion=import.meta.env.VITE_SELLER_PRIVACY_VERSION as string|undefined;
 const privacyUrl=(import.meta.env.VITE_SELLER_PRIVACY_URL as string|undefined)||'https://classyhomes.classygroups.com/privacy-policy';
