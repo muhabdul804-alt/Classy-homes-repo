@@ -128,7 +128,7 @@ export default function GrowthIntelligence({ leads }: { leads: LeadRow[] }) {
         {error && <p role="alert" className="field-error">{error}</p>}
         {!events && !error && <p>Loading recorded events…</p>}
         {events && <>
-          <p className="text-sm text-ink-soft">Raw event counts from the latest {events.length} events. These are not unique people, submissions or offline conversions.</p>
+          <p className="text-sm text-ink-soft">Raw event counts from the latest {events.length} events. These are not unique visitors, persisted submissions or business conversions. They are not unique people or offline conversions.</p>
           <div className="overflow-x-auto rounded border border-line bg-white">
             <table className="w-full text-left text-sm">
               <thead><tr className="border-b border-line"><th scope="col" className="p-3">Journey stage</th><th scope="col" className="p-3">Recorded events</th><th scope="col" className="p-3">Event names observed</th></tr></thead>
