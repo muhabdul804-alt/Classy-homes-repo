@@ -266,7 +266,7 @@ function ManagerContacts() {
                 </tr>
               ))}
               {contacts && contacts.length === 0 && (
-                <tr><td className="px-4 py-4 text-ink-soft" colSpan={4}>No contacts yet.</td></tr>
+                <tr><td className="px-4 py-4 text-ink-soft" colSpan={5}>No contacts yet.</td></tr>
               )}
             </tbody>
           </table>
