@@ -16,8 +16,8 @@ export default function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-white/95 backdrop-blur">
       <div className="container-content flex min-h-20 items-center justify-between gap-4">
-        <Link to="/" aria-label="Classy Homes home" onClick={closeMenu} className="shrink-0">
-          <img src="/Classy%20homes%20logo.jpeg" alt="Classy Homes" className="h-12 w-auto object-contain" />
+        <Link to="/" aria-label="Classy Homes home" onClick={closeMenu} className="inline-flex shrink-0 items-center border border-black bg-white">
+          <img src="/Classy%20homes%20logo.jpeg" alt="Classy Homes" className="block h-12 w-auto object-contain" />
         </Link>
 
         <nav aria-label="Primary navigation" className="hidden items-center gap-6 lg:flex">
