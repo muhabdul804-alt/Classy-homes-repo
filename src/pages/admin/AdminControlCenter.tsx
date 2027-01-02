@@ -5,6 +5,7 @@ import RequireStaff from './RequireStaff';
 import { useLeadRows, useContactRows, useInspectionRows } from '@/lib/crm';
 import { useCapabilities, checkCap } from '@/lib/capabilities';
 import QualificationCRMTab from './QualificationCRMTab';
+import ContactProfilePanel from './ContactProfilePanel';
 import LeadStatusControl, { StatusBadge } from './LeadStatusControl';
 import LeadQualificationDetails from './LeadQualificationDetails';
 import LeadFollowups from './LeadFollowups';
@@ -28,6 +29,7 @@ function AdminDashboard() {
   const { session, signOut } = useAuth();
   const navigate = useNavigate();
   const [panel, setPanel] = useState<Panel>('overview');
+  const [profileContactId, setProfileContactId] = useState<string | null>(null);
   const [counts, setCounts] = useState<Record<string, number | null>>({});
   const { leads, error: leadErr, reload: reloadLeads } = useLeadRows();
   const { contacts, error: contactErr, reload: reloadContacts } = useContactRows();
@@ -194,6 +196,7 @@ function AdminDashboard() {
                     <th className="px-4 py-3">Email</th>
                     <th className="px-4 py-3">Preferred channel</th>
                     <th className="px-4 py-3">Added</th>
+                    <th className="px-4 py-3">Profile</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -204,6 +207,7 @@ function AdminDashboard() {
                       <td className="px-4 py-3">{c.email ?? '—'}</td>
                       <td className="px-4 py-3">{c.preferred_contact_method ?? '—'}</td>
                       <td className="px-4 py-3">{new Date(c.created_at).toLocaleDateString()}</td>
+                      <td className="px-4 py-3"><button type="button" className="text-brand-blue underline" onClick={() => setProfileContactId(profileContactId === c.id ? null : c.id)}>{profileContactId === c.id ? "Close profile" : "Open profile"}</button></td>
                     </tr>
                   ))}
                 </tbody>
@@ -212,6 +216,9 @@ function AdminDashboard() {
                 <p className="px-4 py-4 text-ink-soft">No contacts yet.</p>
               )}
             </div>
+            {profileContactId && contacts?.find((contact) => contact.id === profileContactId) && (
+              <ContactProfilePanel contact={contacts.find((contact) => contact.id === profileContactId)!} onClose={() => setProfileContactId(null)} />
+            )}
             {caps['contact.merge'] === true && <ContactResolution contacts={contacts ?? []} onDone={reloadContacts} />}
             {caps['contact.merge'] === true && (
               <p className="mt-3 text-[13px] text-ink-mute">
