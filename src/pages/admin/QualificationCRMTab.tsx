@@ -80,7 +80,17 @@ export default function QualificationCRMTab({ sourceType, title }: { sourceType:
     await load();
   };
 
-  const fmt = (value: string | null | undefined) => value ? new Date(value).toLocaleString() : '—';
+  const fmt = (value: string | null |               <label className="grid gap-1 text-xs">
+                <span className="font-medium text-ink">Preferred contact method (optional)</span>
+                <select className="field-input" value={preferred} onChange={(e) => setPreferred(e.target.value)}>
+                  <option value="">Not specified</option><option value="whatsapp">WhatsApp</option><option value="phone">Phone</option><option value="email">Email</option>
+                </select>
+              </label>
+              <p className="text-[11px] text-ink-mute">Review the submitted assessment first. Contact details entered here are saved to the shared Contacts directory; the original assessment remains unchanged.</p>
+              <label className="flex items-start gap-2 text-[11px] text-ink-mute">
+                <input type="checkbox" className="mt-0.5" checked={confirmNoMatch} onChange={(e) => setConfirmNoMatch(e.target.checked)} />
+                I searched the Contacts directory and reviewed the results. This is not an existing contact.
+              </label>) => value ? new Date(value).toLocaleString() : '—';
   const empty = rows.length === 0 && !loading && !error;
 
   return (
@@ -316,7 +326,7 @@ function ContactAssociationPanel({ row, onSaved }: { row: LeadRow; onSaved: () =
             <div className="space-y-2">
               <label className="grid gap-1 text-xs">
                 <span className="font-medium text-ink">Search name, email or phone</span>
-                <input className="field-input" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Enter at least two characters" />
+                <input className="field-input" value={search} onChange={(e) => { setSearch(e.target.value); setHasSearched(false); setConfirmNoMatch(false); setMatches([]); }} placeholder="Enter at least two characters" />
               </label>
               <button type="button" className="btn-ghost text-xs" onClick={() => void findContacts()}>Search contacts</button>
               {matches.length > 0 && (
