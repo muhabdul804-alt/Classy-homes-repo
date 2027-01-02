@@ -59,12 +59,13 @@ QA Supabase project inspected read-only on 2 January 2027.
 Observed event storage:
 - `public.tracking_events`: `id`, `event_name`, `visitor_id`, `journey_id`, `event_data` JSONB, `occurred_at`, `received_at`.
 - `public.journeys`: `id`, `visitor_id`, `journey_key`, `started_at`, `last_activity_at`, `entry_path`, `gde_entry`.
-- Sample event metadata includes event ID, consent flag, interaction sequence, journey type, navigation source, property and situation identifiers. The sample does not establish a complete platform campaign/ad/creative/motivation registry or full multi-touch attribution model.
+- `public.attribution_touches`: `id`, `journey_id`, `touch_type`, UTM source/medium/campaign/content/term, referrer, landing path and capture timestamp. QA read-only count at this pass: 8 touch rows, 6 visitors, 0 consent_records rows.
+- Sample event metadata includes event ID, consent flag, interaction sequence, journey type, navigation source, property and situation identifiers. The sample does not establish a complete platform campaign/ad/creative/motivation registry or full multi-touch attribution model. The UTM touch table does provide source/medium/campaign/content/term values that can be reported as recorded attribution labels; it does not prove platform spend, ad delivery, creative identity or tested motivation.
 - `public.crm_lead_records` stores Buyer/Seller/Contact canonical qualification identity and source context separately from De Rawlings `public.leads`.
 - `public.opportunities` and `public.opportunity_stage_history` are separate from the De Rawlings eight-status lead lifecycle.
 - `public.follow_up_tasks` supports both De Rawlings `lead_id` and qualification `crm_lead_id`, mutually exclusive under PR #15.
 
-Existing Growth Intelligence code had headings for all five levels, but the implementation did not expose an individual journey timeline and clearly marked platform/creative data unavailable. The follow-on UI change adds a journey selector and chronological event display using the existing `tracking_events.journey_id` and event timestamp. It keeps platform metrics and creative attribution explicitly unavailable rather than fabricating them. Funnel display is a raw-event count view and is not a unique-person conversion calculation.
+Existing Growth Intelligence code had headings for all five levels, but the implementation did not expose an individual journey timeline and clearly marked platform/creative data unavailable. The follow-on UI change adds a journey selector and chronological event display using the existing `tracking_events.journey_id` and event timestamp. It also reads `attribution_touches` to display UTM source/medium/campaign touch counts and UTM content labels, while clearly stating that these are internal attribution records—not platform metrics or verified creative/motivation results. Funnel display is a raw-event count view and is not a unique-person conversion calculation.
 
 ## 5. CRM operational workflow reconciliation
 
