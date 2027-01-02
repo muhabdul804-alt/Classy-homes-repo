@@ -51,6 +51,8 @@ const faqs = [
   ['Can Classy Homes guarantee that it will sell my property or achieve a particular price?', 'No. The outcome depends on the property, market, buyer, terms and other factors. The role is to support the agreed work without promising an outcome that cannot be guaranteed.'],
   ['Can Classy Homes help if I need to sell urgently?', 'You can use the distress Seller pathway to explain your timing and circumstances. No particular sale speed, price or buyer can be guaranteed.'],
   ['Does Classy Homes provide legal services or guarantee that the transaction is risk-free?', 'No property process can guarantee the absence of risk. Legal advice and representation should come from an appropriately qualified independent professional.'],
+  ['What information should I prepare before discussing a sale?', 'Share what you know about the property, your authority to sell, its condition, current marketing or buyer interest, timing and any concerns. You can identify what is still unclear so those gaps can be discussed rather than assumed.'],
+  ['What costs and obligations should I consider when selling?', 'Look beyond the proposed sale price. Depending on the property and agreed arrangements, consider professional advice, documentation, outstanding obligations, repairs, transaction responsibilities and any agreed service fees. Clarify who is responsible for each item before committing.'],
 ];
 
 function Section({ title, id, children }: { title: string; id?: string; children: ReactNode }) {
