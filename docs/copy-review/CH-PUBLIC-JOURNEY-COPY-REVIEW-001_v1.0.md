@@ -273,3 +273,11 @@ This document records an owner-authorised editorial review and implementation pa
 The additional target-market review and the structural changes that followed are recorded in **CH-BUYER-SELLER-JOURNEY-REVIEW-002 v1.0**. This pass specifically reassesses the restored Buyer and Seller structures from local family/professional, relocating/diaspora/investor, ordinary seller, existing-offer seller and time-constrained seller perspectives. It consolidates repeated decision/risk sections, removes repeated Royal Treatment lists from Buyer and Seller in favour of the canonical About explanation, reduces duplicated distress-pathway content, tightens customer language and preserves conditional capability boundaries.
 
 The new review is an editorial implementation proposal. It does not replace DOC-002, DOC-003 or the approved Buyer/Seller page packages. The corresponding implementation and regression changes are in the controlled Buyer/Seller journey PR.
+
+
+## 2 January 2027 — Post-merge audit status correction
+
+- PR #10 is merged into `main` at `5feda9cfd1916436eb1ad1468f88e0e673bc164d`; the Buyer/Seller journey review artifact and implementation are now part of the main baseline.
+- The current review document is an editorial/structural audit, not a complete paragraph-by-paragraph reconciliation of every public page against every controlling standalone package and DOC-002 Copy ID. Its earlier Pass 2 and Buyer/Seller findings remain useful implementation evidence but must not be presented as a completed full source-copy audit.
+- A controlled final copy pass must compare the current rendered/source implementation against the applicable approved package and exact DOC-002 Copy IDs, including section order, every paragraph, CTA labels/destinations, approved additions and publication boundaries. It must retain the difference between approved source copy and later editorial review proposals.
+- No further public-copy text was changed in this addendum; it corrects audit status only.
