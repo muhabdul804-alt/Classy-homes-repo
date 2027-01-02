@@ -1051,3 +1051,25 @@ This amendment records the owner's explicit media direction and supersedes the c
 - **Verification boundary:** source and CI browser checks verify the current route's local media assets, poster availability and image decoding. Google Drive iframe playback still requires external sharing and physical-device verification; no playback claim is made from source inspection alone.
 
 Current implementation is recorded in `src/pages/HomePage.tsx`, `src/pages/GdePage.tsx`, `src/pages/PropertyPage.tsx` and `scripts/verify-public-copy.test.mjs`.
+
+
+## 2 January 2027 — Controlled reconciliation addendum (post-PR #10 merge)
+
+**Implementation baseline:** PR #10 is merged and closed. Merge commit on `main`: `5feda9cfd1916436eb1ad1468f88e0e673bc164d`. This supersedes earlier references in this document to PR #10 being open/unmerged. The merge does not itself approve this register or any editorial copy proposal.
+
+### Current cross-page route and journey disposition
+- Preserve the owner's current canonical GDE journey: `/gde` → `/gde/de-rawlings` → `/thank-you`; `/properties` remains deferred. This is the later owner-directed website journey, and must not be confused with the earlier first-release route set in DOC-004's original historical scope.
+- Buyer and Seller are present as later owner-directed public journeys and are implemented on the merged main baseline. Their assessment receipts remain distinct from a confirmed booking, transaction, or completed sale.
+- The Buyer and Seller Calendly URLs are source-wired after successful assessment states. External booking-page availability is not certified by repository inspection.
+- About remains the detailed canonical location for Royal Treatment and Transaction Assurance; Buyer and Seller use audience-specific applications.
+
+### CRM conversion distinction — evidence-based, not yet implemented as canonical lead linkage
+Read-only inspection of the QA Supabase project on 2 January 2027 confirms:
+- `public.leads` is a De Rawlings inspection lifecycle table. Its current `source` constraint permits only `Website inspection request` and `Manual registration`; its eight statuses are the approved inspection lifecycle.
+- Buyer submissions persist in `public.buyer_assessments`; Seller submissions persist in `public.seller_assessments`; Contact submissions persist in `public.contact_assessment_submissions`. Each has its own idempotency/receipt handling and notification/review records.
+- The inspected assessment tables do not currently expose a `lead_id` foreign key to `public.leads`. Therefore assessment receipt creation is not proof of canonical CRM lead creation.
+- Do not widen the De Rawlings inspection source/status model or auto-merge contacts by email/phone. The approved identity rules require verified identity evidence for contact merges; each source submission must retain its own provenance.
+- The appropriate implementation must preserve the distinct inspection lifecycle while providing a separately typed, auditable CRM intake/lead association for Buyer, Seller and Contact. Its exact lifecycle/status relationship and the atomic submission-to-intake contract require a controlled technical design and migration, with RLS and idempotency tests, before any of these submissions is labelled a canonical CRM lead.
+
+### Status
+This is an evidence addendum, not a final approval or claim of CRM conversion closure. The register remains a working consolidation until the complete WCD/CPD and page-package source reconciliation and explicit owner approval are recorded.
