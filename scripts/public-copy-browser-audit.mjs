@@ -28,7 +28,7 @@ const routes = [
   ['about','/about',about.sections[0][0]],
   ['services','/services','Looking for the right property solution?'],
   ['buyer','/services/buyer-page','A BETTER WAY TO BUY PROPERTY'],
-  ['seller','/services/seller-page','Make the decision with more clarity, less uncertainty and the right support.'],
+  ['seller','/services/seller-page','Selling property? Make the decision with more clarity, less uncertainty and the right support.'],
   ['contact','/contact','Tell Us What You Need.'],
   ['contact-assessment','/contact/assessment',null],
   ['gde','/gde',gdeIntro.headline],
