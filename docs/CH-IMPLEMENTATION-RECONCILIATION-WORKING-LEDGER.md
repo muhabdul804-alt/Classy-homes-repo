@@ -263,3 +263,13 @@ The following implementation corrections were made on `release/pass4-integration
 - The owner-directed media implementation is as recorded in the CH-DEC-001 media amendment: the solar image is the Solar installation feature asset; Homepage and GDE use the guided property-tour video; De Rawlings uses the Buyer hero image; mobile gallery uses two items per slide and desktop four.
 - Updated public-copy tests to verify the eight-stage Buyer process, Buyer/Seller section ordering, the current hero/media assignments and the responsive gallery. Updated the rendered audit to treat Chromium ERR_ABORTED requests during route navigation as cancellation noise; the current page's image decoding and local media HTTP checks remain mandatory.
 - PR #10 contains the Buyer/Seller implementation and review artifacts. It remains open pending full CI and the existing pre-publication deploy-preview review gate.
+
+
+## 2 January 2027 — Post-merge verification and CRM conversion findings
+
+- PR #10 was merged and closed on 2 January 2027. Merge commit: `5feda9cfd1916436eb1ad1468f88e0e673bc164d`. The earlier Pass 5 statement that it remained open/unmerged is historical and superseded.
+- The main-branch production build workflow `53281388509` completed successfully against the exact merge commit. It passed TypeScript typecheck, Vite production build and static Netlify artifact packaging. This is build evidence, not a live deployment.
+- Read-only QA schema inspection (project `kcxpovmwipgbhfczphsj`) confirmed the current separation: Buyer `buyer_assessments`, Seller `seller_assessments`, Contact `contact_assessment_submissions`, and De Rawlings inspection lifecycle `leads`. The latter's source check only permits Website inspection request and Manual registration, and its statuses are the eight De Rawlings inspection statuses.
+- No `lead_id` relationship was found on the Buyer, Seller or Contact submission tables. Receipt/assessment creation must not be described as canonical CRM lead creation. Do not force these journeys into the De Rawlings inspection status model.
+- Buyer, Seller and Contact submissions need a distinct typed CRM intake association with atomic idempotent creation, provenance, consent handling, and verified identity rules. A schema/RPC implementation and regression suite have not yet been applied; the current QA inspection is read-only. This item remains open rather than being represented as implemented.
+- External deployment, production functions/secrets, live form persistence, notification delivery, Calendly event availability, Google Drive playback and manual screen-reader verification remain separate checks.
