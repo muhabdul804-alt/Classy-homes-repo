@@ -69,7 +69,10 @@ const report=[];
 try{
  for(const viewport of [{width:390,height:844},{width:1280,height:800}]){
   const page=await browser.newPage({viewport});
-  const errors=[];const externalFailures=[];const externalConsoleWarnings=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'){if(m.text().includes('Failed to load resource: net::ERR_NAME_NOT_RESOLVED')||m.text().includes('Permissions policy violation: unload is not allowed in this document.'))externalConsoleWarnings.push(m.text());else errors.push('console: '+m.text())}});page.on('response',response=>{if(response.status()>=500)errors.push('HTTP '+response.status()+': '+response.url())});page.on('requestfailed',req=>{const reason=req.failure()?.errorText||'request failed';if(new URL(req.url()).origin===base){if(!(req.resourceType()==='media'&&reason.includes('ERR_ABORTED')))errors.push('request failed: '+req.url()+' — '+reason);}else externalFailures.push(req.url()+' — '+reason)});
+  const errors=[];const externalFailures=[];const externalConsoleWarnings=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'){if(m.text().includes('Failed to load resource: net::ERR_NAME_NOT_RESOLVED')||m.text().includes('Permissions policy violation: unload is not allowed in this document.'))externalConsoleWarnings.push(m.text());else errors.push('console: '+m.text())}});page.on('response',response=>{if(response.status()>=500)errors.push('HTTP '+response.status()+': '+response.url())});page.on('requestfailed',req=>{const reason=req.failure()?.errorText||'request failed';if(new URL(req.url()).origin===base){// Chromium reports requests cancelled by an in-page route transition as ERR_ABORTED.
+      // Treat cancellation as navigation noise; the current route's images/media are independently
+      // verified below through decode() and explicit HTTP HEAD checks.
+      if(!reason.includes('ERR_ABORTED'))errors.push('request failed: '+req.url()+' — '+reason);}else externalFailures.push(req.url()+' — '+reason)});
   for(const [name,path,h1] of routes){
     await page.goto(base+path,{waitUntil:'domcontentloaded'});
     const main=page.locator('main');
