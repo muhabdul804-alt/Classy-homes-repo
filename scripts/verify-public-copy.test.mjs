@@ -356,7 +356,7 @@ test('Seller copy combines overlapping decision and risk sections without overst
   ]) assert.ok(source.includes(copy),'Missing revised Seller copy: '+copy);
   assert.ok(!source.includes('The proposed Seller risk-management approach should pay attention to matters such as:'));
   assert.ok(!source.includes('A more considered Seller transaction process should account for:'));
-  const sequence=['THE SELLING DECISION: WHAT TO CHECK BEFORE YOU COMMIT','A MORE INFORMED APPROACH TO SELLING','THE CLASSY HOMES SELLER EXPERIENCE','IS THIS THE RIGHT WAY TO SELL?','CUSTOMER EXPERIENCES','DISTRESS PROPERTY SELLING','SELLER ASSESSMENT','FREQUENTLY ASKED QUESTIONS'];
+  const sequence=['THE SELLING DECISION: WHAT TO CHECK BEFORE YOU COMMIT','A MORE INFORMED APPROACH TO SELLING','THE CLASSY HOMES SELLER EXPERIENCE','IS THIS THE RIGHT WAY TO SELL?','CUSTOMER EXPERIENCES','id="distress"','<h2 className="text-3xl font-semibold">SELLER ASSESSMENT</h2>','FREQUENTLY ASKED QUESTIONS'];
   let previous=-1;
   for (const heading of sequence) { const position=source.indexOf(heading); assert.ok(position>previous,'Missing or out-of-order Seller section: '+heading); previous=position; }
   assert.equal((source.match(/Start a Distress Property Seller Assessment/g)||[]).length,1,'Distress pathway should have one primary assessment CTA');
