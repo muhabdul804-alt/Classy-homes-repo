@@ -20,7 +20,7 @@ export default function SiteHeader() {
           <img src="/Classy%20homes%20logo.jpeg" alt="Classy Homes" className="h-12 w-auto object-contain" />
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-6 lg:flex">
           {links.map((link) => (
             <Link key={link.to} to={link.to} className="text-sm font-semibold text-ink-soft transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-4">
               {link.label}
@@ -33,7 +33,7 @@ export default function SiteHeader() {
 
         <button
           type="button"
-          className="inline-flex min-h-11 min-w-11 items-center justify-center border border-line px-3 text-sm font-semibold text-ink md:hidden"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center border border-line px-3 text-sm font-semibold text-ink lg:hidden"
           aria-expanded={menuOpen}
           aria-controls="mobile-primary-navigation"
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
@@ -43,7 +43,7 @@ export default function SiteHeader() {
         </button>
       </div>
 
-      <nav id="mobile-primary-navigation" aria-label="Mobile primary navigation" hidden={!menuOpen} className="border-t border-line bg-white px-5 py-4 md:hidden">
+      <nav id="mobile-primary-navigation" aria-label="Mobile primary navigation" hidden={!menuOpen} className="border-t border-line bg-white px-5 py-4 lg:hidden">
           <div className="container-content flex flex-col items-stretch gap-1">
             {links.map((link) => (
               <Link key={link.to} to={link.to} onClick={closeMenu} className="rounded-sm px-3 py-3 font-semibold text-ink hover:bg-ivory focus-visible:outline-2 focus-visible:outline-offset-2">

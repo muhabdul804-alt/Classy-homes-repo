@@ -140,18 +140,11 @@ const OVERVIEW_GALLERY_MEDIA = [
 ] as const;
 
 function OverviewGalleryCard({ item }: { item: typeof OVERVIEW_GALLERY_MEDIA[number] }) {
-  const frameRef = useRef<HTMLIFrameElement>(null);
-  const imageRef = useRef<HTMLImageElement>(null);
-  const enterFullscreen = async () => {
-    const target = item.type === 'embed' ? frameRef.current : imageRef.current;
-    try { await target?.requestFullscreen?.(); } catch { /* The media remains available inline if fullscreen is restricted. */ }
-  };
   return (
     <figure className="min-w-0 overflow-hidden rounded-sm border border-line bg-white">
-      <div className="relative bg-black">
+      <div className="bg-black">
         {item.type === 'embed' ? (
           <iframe
-            ref={frameRef}
             src={item.src}
             title={item.title}
             loading="lazy"
@@ -161,9 +154,8 @@ function OverviewGalleryCard({ item }: { item: typeof OVERVIEW_GALLERY_MEDIA[num
             className="aspect-video w-full border-0"
           />
         ) : (
-          <img ref={imageRef} src={item.src} alt={item.title} loading="lazy" className="aspect-video w-full object-cover" />
+          <img src={item.src} alt={item.title} loading="lazy" className="aspect-video w-full object-cover" />
         )}
-        <button type="button" onClick={enterFullscreen} className="absolute bottom-2 right-2 rounded bg-black/75 px-2 py-1 text-xs font-medium text-white hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-white" aria-label={'View ' + item.title + ' fullscreen'}>⛶ Fullscreen</button>
       </div>
       <figcaption className="px-3 py-2 text-xs font-medium text-ink">{item.title}</figcaption>
     </figure>
@@ -172,7 +164,16 @@ function OverviewGalleryCard({ item }: { item: typeof OVERVIEW_GALLERY_MEDIA[num
 
 function OverviewGallery() {
   const [activePage, setActivePage] = useState(0);
-  const pageSize = 4;
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia('(max-width: 639px)');
+    const update = () => setIsMobile(query.matches);
+    update();
+    query.addEventListener('change', update);
+    return () => query.removeEventListener('change', update);
+  }, []);
+  const pageSize = isMobile ? 2 : 4;
+  useEffect(() => setActivePage(0), [pageSize]);
   const pageCount = Math.ceil(OVERVIEW_GALLERY_MEDIA.length / pageSize);
   const visible = OVERVIEW_GALLERY_MEDIA.slice(activePage * pageSize, activePage * pageSize + pageSize);
   const move = (delta: number) => setActivePage((current) => (current + delta + pageCount) % pageCount);
@@ -181,9 +182,8 @@ function OverviewGallery() {
       <div className="container-content">
         <p className="eyebrow">PROPERTY MEDIA GALLERY</p>
         <h2 id="overview-gallery-heading" className="mt-3 text-2xl sm:text-3xl font-semibold text-ink">Watch the Property Development Journey.</h2>
-        <p className="mt-3 max-w-3xl text-sm sm:text-base text-ink-soft">Follow the project from its early construction stages through to the finished development, then explore additional photographs of the property. Use the fullscreen control on any item to view it larger.</p>
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:gap-4">{visible.map((item) => <OverviewGalleryCard key={item.src} item={item} />)}</div>
-        <p className="mt-2 text-xs text-ink-mute">The first five gallery items are development videos; the remaining supplied items are property photographs. Embedded playback still depends on the file's sharing permissions and Google's player restrictions.</p>
+        <p className="mt-3 max-w-3xl text-sm sm:text-base text-ink-soft">Follow the development from its early construction stages through to the finished property. The videos and photographs can be explored directly in the gallery below.</p>
+        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-4">{visible.map((item) => <OverviewGalleryCard key={item.src} item={item} />)}</div>
         <div className="mt-5 flex items-center justify-between gap-4">
           <button type="button" className="btn-ghost" onClick={() => move(-1)} aria-label="Previous property media slide" disabled={pageCount < 2}>← Previous</button>
           <span className="text-xs text-ink-mute" aria-live="polite">Slide {activePage + 1} of {pageCount}</span>
