@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { useAccessibleDialog } from '@/hooks/useAccessibleDialog';
 import { usePageMeta } from '@/lib/seo';
@@ -53,7 +53,7 @@ const faqs = [
   ['Does Classy Homes provide legal services or guarantee that the transaction is risk-free?', 'No property process can guarantee the absence of risk. Legal advice and representation should come from an appropriately qualified independent professional.'],
 ];
 
-function Section({ title, id, children }: { title: string; id?: string; children: React.ReactNode }) {
+function Section({ title, id, children }: { title: string; id?: string; children: ReactNode }) {
   const sectionId = id ?? title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/g, '');
   return (
     <section id={sectionId} aria-labelledby={sectionId + '-heading'} className="section-pad scroll-mt-8">
