@@ -4,8 +4,7 @@ import { useAuth } from '@/lib/auth';
 import RequireStaff from './RequireStaff';
 import { useLeadRows, useInspectionRows } from '@/lib/crm';
 import { checkCap } from '@/lib/capabilities';
-import BuyerAssessmentQueue from './BuyerAssessmentQueue';
-import SellerAssessmentQueue from './SellerAssessmentQueue';
+import QualificationCRMTab from './QualificationCRMTab';
 import LeadStatusControl, { StatusBadge } from './LeadStatusControl';
 import LeadQualificationDetails from './LeadQualificationDetails';
 import LeadFollowups from './LeadFollowups';
@@ -19,7 +18,7 @@ import { usePageMeta } from '@/lib/seo';
 // hidden, not disabled. Every capability is re-checked server-side; this UI
 // simply mirrors what the database will enforce.
 
-type Panel = 'overview' | 'contacts' | 'leads' | 'inspections' | 'activity' | 'buyer-assessments' | 'seller-assessments';
+type Panel = 'overview' | 'contacts' | 'leads' | 'inspections' | 'activity' | 'buyer-assessments' | 'seller-assessments' | 'contact-assessments';
 
 function ManagerDashboard() {
   const { session, signOut } = useAuth();
@@ -48,8 +47,9 @@ function ManagerDashboard() {
     { id: 'overview', label: 'Overview' },
     { id: 'contacts', label: 'Contacts' },
     { id: 'leads', label: 'Leads & Enquiries' },
-    { id: 'buyer-assessments', label: 'Buyer Assessments' },
-    { id: 'seller-assessments', label: 'Seller Assessments' },
+    { id: 'buyer-assessments', label: 'Buyer CRM' },
+    { id: 'seller-assessments', label: 'Seller CRM' },
+    { id: 'contact-assessments', label: 'Contact CRM' },
     { id: 'inspections', label: 'Inspection Records' },
     { id: 'activity', label: 'Activity History' },
   ];
@@ -109,8 +109,9 @@ function ManagerDashboard() {
           </section>
         )}
 
-        {panel === 'buyer-assessments' && <BuyerAssessmentQueue />}
-          {panel === 'seller-assessments' && <SellerAssessmentQueue />}
+        {panel === 'buyer-assessments' && <QualificationCRMTab sourceType="buyer_assessment" title="Buyer" />}
+        {panel === 'seller-assessments' && <QualificationCRMTab sourceType="seller_assessment" title="Seller" />}
+        {panel === 'contact-assessments' && <QualificationCRMTab sourceType="contact_assessment" title="Contact" />}
         {panel === 'contacts' && <ManagerContacts />}
 
         {panel === 'leads' && (
