@@ -140,18 +140,11 @@ const OVERVIEW_GALLERY_MEDIA = [
 ] as const;
 
 function OverviewGalleryCard({ item }: { item: typeof OVERVIEW_GALLERY_MEDIA[number] }) {
-  const frameRef = useRef<HTMLIFrameElement>(null);
-  const imageRef = useRef<HTMLImageElement>(null);
-  const enterFullscreen = async () => {
-    const target = item.type === 'embed' ? frameRef.current : imageRef.current;
-    try { await target?.requestFullscreen?.(); } catch { /* The media remains available inline if fullscreen is restricted. */ }
-  };
   return (
     <figure className="min-w-0 overflow-hidden rounded-sm border border-line bg-white">
-      <div className="relative bg-black">
+      <div className="bg-black">
         {item.type === 'embed' ? (
           <iframe
-            ref={frameRef}
             src={item.src}
             title={item.title}
             loading="lazy"
@@ -161,9 +154,8 @@ function OverviewGalleryCard({ item }: { item: typeof OVERVIEW_GALLERY_MEDIA[num
             className="aspect-video w-full border-0"
           />
         ) : (
-          <img ref={imageRef} src={item.src} alt={item.title} loading="lazy" className="aspect-video w-full object-cover" />
+          <img src={item.src} alt={item.title} loading="lazy" className="aspect-video w-full object-cover" />
         )}
-        <button type="button" onClick={enterFullscreen} className="absolute bottom-2 right-2 rounded bg-black/75 px-2 py-1 text-xs font-medium text-white hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-white" aria-label={'View ' + item.title + ' fullscreen'}>⛶ Fullscreen</button>
       </div>
       <figcaption className="px-3 py-2 text-xs font-medium text-ink">{item.title}</figcaption>
     </figure>
@@ -181,6 +173,7 @@ function OverviewGallery() {
     return () => query.removeEventListener('change', update);
   }, []);
   const pageSize = isMobile ? 2 : 4;
+  useEffect(() => setActivePage(0), [pageSize]);
   const pageCount = Math.ceil(OVERVIEW_GALLERY_MEDIA.length / pageSize);
   const visible = OVERVIEW_GALLERY_MEDIA.slice(activePage * pageSize, activePage * pageSize + pageSize);
   const move = (delta: number) => setActivePage((current) => (current + delta + pageCount) % pageCount);
