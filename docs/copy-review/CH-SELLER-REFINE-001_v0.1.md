@@ -1,7 +1,7 @@
 # CH-SELLER-REFINE-001 — Seller page reconciliation and refinement record
 
 **Version:** 0.1  
-**Status:** Implementation record — pending rendered QA  
+**Status:** Implementation record — automated CI and Seller rendered regression passed; manual/live QA remains open  
 **Date:** 2 January 2027  
 **Scope:** `/services/seller-page`  
 **Related sources:** Seller Source Document Package v1.1 (approved documentary master); PAGE-SELLER-001 v1.0; COPY-SELLER-001 v0.3; CONV-SELLER-001 v0.3; UX-SELLER-001 v0.3; COPY-SELLER-CHANGE-001 v0.3; Buyer package v1.0/v1.1 and current Buyer implementation.
@@ -96,4 +96,4 @@ The Seller assessment destination, privacy configuration, Turnstile configuratio
 - WhatsApp, phone and Seller booking handoffs.
 - Manual accessibility review, including screen-reader behaviour.
 
-**Current status:** Source reconciliation and code refinement committed to the implementation branch. Rendered QA and CI are pending. No deployment or ZIP was produced.
+**Current status:** Source reconciliation and code refinement are committed. Seller regression, static verification, website quality (typecheck/build), Contact and Buyer browser regressions, Buyer submission endpoint tests, database migration verification and SEO rendered verification all passed on PR #12 head `1086482f30ec7d0c7fb5cc9111d972eaf4b09904`. Manual keyboard/screen-reader QA and live-environment checks remain open. No deployment or release ZIP was produced.
