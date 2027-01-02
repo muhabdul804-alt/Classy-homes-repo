@@ -3,6 +3,7 @@ import { supabase } from '@/lib/auth';
 import type { LeadRow } from '@/lib/crm';
 
 const notificationCount = (value: number | null) => value === null ? 'N/A' : value.toLocaleString();
+type AttributionTouch = { id: string; journey_id: string; touch_type: string; utm_source: string | null; utm_medium: string | null; utm_campaign: string | null; utm_content: string | null; utm_term: string | null; captured_at: string };
 type EventRow = {
   id: string;
   event_name: string;
@@ -29,6 +30,7 @@ const funnelGroups = [
 ];
 export default function GrowthIntelligence({ leads }: { leads: LeadRow[] }) {
   const [events, setEvents] = useState<EventRow[] | null>(null);
+  const [touches, setTouches] = useState<AttributionTouch[] | null>(null);
   const [submissions, setSubmissions] = useState<SubmissionSummary[] | null>(null);
   const [selectedLead, setSelectedLead] = useState('');
   const [selectedJourney, setSelectedJourney] = useState('');
@@ -45,6 +47,17 @@ export default function GrowthIntelligence({ leads }: { leads: LeadRow[] }) {
       if (!active) return;
       if (result.error) setError('Tracking records could not be loaded.');
       else setEvents((result.data ?? []) as EventRow[]);
+    })();
+    return () => { active = false; };
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+    void (async () => {
+      const result = await supabase.from('attribution_touches').select('id,journey_id,touch_type,utm_source,utm_medium,utm_campaign,utm_content,utm_term,captured_at').order('captured_at', { ascending: false }).limit(2000);
+      if (!active) return;
+      if (result.error) setError('Attribution touch records could not be loaded.');
+      else setTouches((result.data ?? []) as AttributionTouch[]);
     })();
     return () => { active = false; };
   }, []);
@@ -97,6 +110,25 @@ export default function GrowthIntelligence({ leads }: { leads: LeadRow[] }) {
     .slice().sort((a, b) => a.occurred_at.localeCompare(b.occurred_at)) ?? [], [events, selectedJourney]);
   const uniqueVisitors = new Set(events?.map((event) => event.visitor_id).filter(Boolean)).size;
   const uniqueJourneys = journeys.length;
+  const campaignRows = useMemo(() => {
+    const grouped = new Map<string, { source: string; medium: string; campaign: string; touches: number; journeyIds: Set<string> }>();
+    touches?.forEach((touch) => {
+      const source = touch.utm_source ?? 'Unattributed';
+      const medium = touch.utm_medium ?? 'Unspecified';
+      const campaign = touch.utm_campaign ?? 'Unspecified';
+      const key = [source, medium, campaign].join('|');
+      const row = grouped.get(key) ?? { source, medium, campaign, touches: 0, journeyIds: new Set<string>() };
+      row.touches += 1;
+      row.journeyIds.add(touch.journey_id);
+      grouped.set(key, row);
+    });
+    return [...grouped.values()].map(({ journeyIds, ...row }) => ({ ...row, journeys: journeyIds.size }));
+  }, [touches]);
+  const creativeRows = useMemo(() => {
+    const grouped = new Map<string, number>();
+    touches?.forEach((touch) => { if (touch.utm_content) grouped.set(touch.utm_content, (grouped.get(touch.utm_content) ?? 0) + 1); });
+    return [...grouped.entries()].sort((a, b) => b[1] - a[1]);
+  }, [touches]);
 
   return (
     <section className="grid gap-6" aria-labelledby="growth-intelligence-heading">
@@ -115,12 +147,17 @@ export default function GrowthIntelligence({ leads }: { leads: LeadRow[] }) {
         <h3 id="campaign-performance-heading" className="text-lg font-semibold">1. Campaign Performance</h3>
         <p className="text-sm text-ink-soft">Internal lead-source counts only. Advertising platform spend, impressions, reach, clicks, CTR, CPC and CPM are not connected and are not estimated.</p>
         {sources.length ? <ul className="grid gap-2 sm:grid-cols-2">{sources.map(([name, count]) => <li className="rounded border border-line bg-white p-3" key={name}>{name}: {count}</li>)}</ul> : <p className="text-sm text-ink-mute">No De Rawlings lead-source records in the current loaded sample.</p>}
+        <h4 className="font-semibold">Recorded UTM attribution touches</h4>
+        <p className="text-xs text-ink-mute">Internal attribution records only; not platform spend or ad-delivery reporting.</p>
+        {touches && <div className="overflow-x-auto rounded border border-line bg-white"><table className="w-full text-left text-sm"><thead><tr><th scope="col" className="p-2">Source</th><th scope="col" className="p-2">Medium</th><th scope="col" className="p-2">Campaign</th><th scope="col" className="p-2">Touches</th><th scope="col" className="p-2">Journeys</th></tr></thead><tbody>{campaignRows.map((row) => <tr className="border-t border-line" key={row.source + row.medium + row.campaign}><td className="p-2">{row.source}</td><td className="p-2">{row.medium}</td><td className="p-2">{row.campaign}</td><td className="p-2">{row.touches}</td><td className="p-2">{row.journeys}</td></tr>)}</tbody></table></div>}
+        {!touches && <p className="text-sm text-ink-mute">Loading attribution touches…</p>}
       </section>
 
       <section className="grid gap-3" aria-labelledby="creative-performance-heading">
         <h3 id="creative-performance-heading" className="text-lg font-semibold">2. Motivation and Creative Performance</h3>
-        <p className="text-sm text-ink-soft">Campaign/ad-set/ad/creative/motivation joins are not available in the current connected reporting model. Advertising motivation must remain distinct from a visitor’s self-declared GDE situation; no inference is made between them.</p>
-        <p className="text-xs text-ink-mute">This level is architecturally retained but not yet operationally reportable.</p>
+        <p className="text-sm text-ink-soft">Recorded UTM content values are attribution labels only; they are not assumed to be verified creative IDs or advertising motivations. Advertising motivation remains distinct from the visitor’s self-declared GDE situation.</p>
+        {touches && <ul className="grid gap-2 sm:grid-cols-2">{creativeRows.map(([content, count]) => <li className="rounded border border-line bg-white p-3" key={content}><span className="font-medium">{content}</span><span className="ml-2 text-ink-mute">{count} touches</span></li>)}</ul>}
+        <p className="text-xs text-ink-mute">Platform spend, creative registry, ad-set/ad joins and motivation taxonomy are not connected. This view does not claim to measure creative effectiveness.</p>
       </section>
 
       <section className="grid gap-3" aria-labelledby="funnel-progression-heading">
