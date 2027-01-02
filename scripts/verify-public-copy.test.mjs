@@ -388,6 +388,28 @@ test('Seller review uses the same active answers as submission and resets on con
   assert.ok(source.includes('setData({ ...data, [name]: event.target.value })'));
 });
 
+test('Buyer, Seller and Contact CRM tabs use canonical lead records with separate status tracking', () => {
+  const admin = readFileSync('src/pages/admin/AdminControlCenter.tsx','utf8');
+  const manager = readFileSync('src/pages/admin/ManagerWorkspace.tsx','utf8');
+  const tab = readFileSync('src/pages/admin/QualificationCRMTab.tsx','utf8');
+  const migration = readFileSync('supabase/migrations/20270102120000_crm_canonical_assessment_leads.sql','utf8');
+  for (const source of ['buyer_assessment','seller_assessment','contact_assessment']) {
+    assert.ok(admin.includes('sourceType="' + source + '"'));
+    assert.ok(manager.includes('sourceType="' + source + '"'));
+  }
+  assert.ok(tab.includes("supabase.rpc('list_crm_qualification_leads'"));
+  assert.ok(tab.includes('Lead information'));
+  assert.ok(tab.includes('Business status &amp; transition tracking'));
+  assert.ok(tab.includes('rows.map((row) =>'));
+  assert.ok(tab.includes('business_status'));
+  assert.ok(migration.includes('unique (source_type, source_record_id)'));
+  assert.ok(migration.includes('enable row level security'));
+  assert.ok(migration.includes('crm_lead_status_history'));
+  assert.ok(migration.includes('sync_assessment_to_crm_lead'));
+  assert.ok(migration.includes("public.has_cap('lead.view')"));
+  assert.ok(!migration.includes('for delete'));
+});
+
 test('Homepage section sequence removes repeated blocks and keeps one clear route per section', () => {
   const source = readFileSync('src/pages/HomePage.tsx','utf8');
   const ids = ['home_hero','home_journeys','home_properties','home_why','home_suitability','home_process','home_reviews','home_founder','home_location','home_faq','home_final'];
