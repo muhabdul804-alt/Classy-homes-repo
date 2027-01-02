@@ -5,6 +5,7 @@ import RequireStaff from './RequireStaff';
 import { useLeadRows, useInspectionRows } from '@/lib/crm';
 import { checkCap } from '@/lib/capabilities';
 import QualificationCRMTab from './QualificationCRMTab';
+import ContactProfilePanel from './ContactProfilePanel';
 import LeadStatusControl, { StatusBadge } from './LeadStatusControl';
 import LeadQualificationDetails from './LeadQualificationDetails';
 import LeadFollowups from './LeadFollowups';
@@ -204,15 +205,16 @@ function SummaryCard({ label, value }: { label: string; value: number }) {
 
 function ManagerContacts() {
   const [mode, setMode] = useState<'list' | 'add'>('list');
-  const [contacts, setContacts] = useState<Array<{ id: string; full_name: string; phone: string | null; email: string | null; created_at: string }> | null>(null);
+  const [contacts, setContacts] = useState<Array<{ id: string; full_name: string; phone: string | null; email: string | null; preferred_contact_method: string | null; created_at: string }> | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [canCreate, setCanCreate] = useState<boolean | null>(null);
+  const [profileContactId, setProfileContactId] = useState<string | null>(null);
 
   const load = async () => {
     const { supabase } = await import('@/lib/auth');
     const { data, error: e } = await supabase
       .from('contacts')
-      .select('id, full_name, phone, email, created_at')
+      .select('id, full_name, phone, email, preferred_contact_method, created_at')
       .order('created_at', { ascending: false })
       .limit(100);
     if (e) setErr('Could not load contacts.');
@@ -250,6 +252,7 @@ function ManagerContacts() {
                 <th className="px-4 py-3">Phone</th>
                 <th className="px-4 py-3">Email</th>
                 <th className="px-4 py-3">Added</th>
+                <th className="px-4 py-3">Profile</th>
               </tr>
             </thead>
             <tbody>
@@ -259,14 +262,18 @@ function ManagerContacts() {
                   <td className="px-4 py-3 tabular-nums">{c.phone ?? '—'}</td>
                   <td className="px-4 py-3">{c.email ?? '—'}</td>
                   <td className="px-4 py-3">{new Date(c.created_at).toLocaleDateString()}</td>
+                <td className="px-4 py-3"><button type="button" className="text-brand-blue underline" onClick={() => setProfileContactId(profileContactId === c.id ? null : c.id)}>{profileContactId === c.id ? "Close profile" : "Open profile"}</button></td>
                 </tr>
               ))}
               {contacts && contacts.length === 0 && (
-                <tr><td className="px-4 py-4 text-ink-soft" colSpan={4}>No contacts yet.</td></tr>
+                <tr><td className="px-4 py-4 text-ink-soft" colSpan={5}>No contacts yet.</td></tr>
               )}
             </tbody>
           </table>
         </div>
+      )}
+      {profileContactId && contacts?.find((contact) => contact.id === profileContactId) && (
+        <ContactProfilePanel contact={contacts.find((contact) => contact.id === profileContactId)!} onClose={() => setProfileContactId(null)} />
       )}
     </section>
   );
