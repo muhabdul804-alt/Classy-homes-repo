@@ -434,8 +434,8 @@ test('Property media is assigned to the correct feature, hero and responsive gal
   assert.ok(property.includes('src="/buyer%20page%20hero%20pic.jpeg"'));
   assert.ok(property.includes('"Solar installation": "/overview-gallery-111.png"'));
   assert.ok(!property.includes("src: '/overview-gallery-111.png', type: 'image', title: 'Property photograph · 11'"));
-  assert.ok(property.includes('const pageSize = 4;'));
-  assert.ok(property.includes('grid-cols-2 gap-3 sm:gap-4'));
+  assert.ok(property.includes('const pageSize = isMobile ? 2 : 4;'));
+  assert.ok(property.includes('grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-4'));
   assert.ok(property.includes('loading="lazy"'));
   assert.ok(property.includes('aspect-video w-full'));
   assert.ok(property.includes("item.type === 'embed' ?"));
@@ -539,7 +539,7 @@ test('Buyer and Seller Discovery Call links are available after successful asses
 });
 test('buyer paid discovery is distinguished from the initial assessment', () => {
   const source = readFileSync('src/pages/BuyerPage.tsx', 'utf8');
-  assert.match(source, /use the Property Discovery Call to clarify priorities/);
+  assert.match(source, /Use the Property Discovery Call to clarify priorities/);
   assert.match(source, /applicable costs before you decide whether to proceed/);
 });
 
