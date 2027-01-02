@@ -296,7 +296,7 @@ export default function ServicesPage() {
       <div className="space-y-8">{c.services.map(i=>{const item=services[i];return <article key={item.name} className="border border-line p-6">
         <p className="eyebrow">{item.name}</p><h1 className="text-2xl sm:text-3xl font-semibold mt-3 mb-6">{item.q}</h1>
         <div className="grid gap-6 lg:grid-cols-2"><p className="text-ink-soft">{item.body}</p><div><p className="font-semibold mb-3">Considerations:</p><ul className="list-disc pl-5 space-y-2 text-ink-soft">{item.bullets.map(b=><li key={b}>{b}</li>)}</ul></div></div>
-        <div className="mt-6 grid gap-4 md:grid-cols-3" aria-label={`Service-specific identity: ${item.name}`}>{Object.entries(item.identity).map(([key,value])=><div key={key} className="border border-line bg-white p-4"><p className="eyebrow">{key}</p><p className="mt-2 text-sm text-ink-soft">{value}</p></div>)}</div>
+        <div className="mt-6 grid gap-4 md:grid-cols-3" aria-label={`Service-specific identity: ${item.name}`}>{Object.entries(item.identity).map(([key,value])=><div key={key} className="border border-line bg-white p-4"><p className="eyebrow">{({solution:'The outcome to work towards',convenience:'A more manageable process',experience:'How we work with you'} as Record<string,string>)[key] ?? key}</p><p className="mt-2 text-sm text-ink-soft">{value}</p></div>)}</div>
         <div className="mt-7 border-t border-line pt-6">
           <p className="eyebrow">OUR APPROACH</p>
           <h4 className="text-xl font-semibold mt-2">A more considered approach to {item.name.toLowerCase()}.</h4>
