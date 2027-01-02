@@ -1,4 +1,4 @@
-name: Build downloadable Classy Homes frontend
+name: Build downloadable Classy Homes frontend # package current main revision
 on:
   workflow_dispatch:
   push:
