@@ -313,7 +313,7 @@ export default function SellerPage() {
         <button type="button" className="btn-primary" onClick={() => start('distress', 'distress')}>Start a Distress Property Seller Assessment</button>
       </Section>
 
-      <Section title="SELLER ASSESSMENT">
+      <Section title="SELLER ASSESSMENT" id="seller-assessment-invitation">
         <p>Tell us about the property you are considering selling.</p>
         <p>Whether you are planning a sale, already have an interested buyer or offer, or need to sell within a particular timeframe, the Seller Assessment helps us understand your situation before discussing a direction.</p>
         <p>You do not need to have every detail figured out before getting started. Share what you know, what you are trying to achieve and any constraints that matter to you.</p>
