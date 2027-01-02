@@ -363,7 +363,7 @@ function ContactAssociationPanel({ row, onSaved }: { row: LeadRow; onSaved: () =
           <ul className="mt-2 space-y-1">
             {history.map((event) => (
               <li key={event.id} className="border-l border-line pl-2">
-                {new Date(event.created_at).toLocaleString()} · {event.action.replaceAll('_', ' ')} · staff {event.changed_by.slice(0, 8)}
+                {new Date(event.created_at).toLocaleString()} · {event.action.replace(/_/g, ' ')} · staff {event.changed_by.slice(0, 8)}
                 {event.reason ? <span className="block">{event.reason}</span> : null}
               </li>
             ))}
