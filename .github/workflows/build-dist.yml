@@ -7,6 +7,7 @@ on:
       - "src/**"
       - "public/**"
       - "index.html"
+      - ".env.production.example"
       - "package.json"
       - "package-lock.json"
       - "vite.config.ts"
@@ -29,8 +30,19 @@ jobs:
         run: npm ci
       - name: Type-check
         run: npm run typecheck
+      - name: Configure public Supabase browser environment
+        run: cp .env.production.example .env.production
       - name: Build production frontend
         run: npm run build
+      - name: Package Netlify Drop upload
+        run: zip -r classy-homes-dist.zip dist
+      - name: Upload Netlify Drop ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: classy-homes-dist-zip
+          path: classy-homes-dist.zip
+          if-no-files-found: error
+          retention-days: 14
       - name: Upload Vite production output
         uses: actions/upload-artifact@v4
         with:
