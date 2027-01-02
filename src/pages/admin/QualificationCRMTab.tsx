@@ -202,6 +202,8 @@ function ContactAssociationPanel({ row, onSaved }: { row: LeadRow; onSaved: () =
   const [current, setCurrent] = useState<ContactSummary | null>(null);
   const [search, setSearch] = useState('');
   const [matches, setMatches] = useState<ContactMatch[]>([]);
+  const [hasSearched, setHasSearched] = useState(false);
+  const [confirmNoMatch, setConfirmNoMatch] = useState(false);
   const [selectedId, setSelectedId] = useState('');
   const [mode, setMode] = useState<'existing' | 'create'>('existing');
   const [fullName, setFullName] = useState(row.contact_name ?? '');
@@ -235,6 +237,8 @@ function ContactAssociationPanel({ row, onSaved }: { row: LeadRow; onSaved: () =
   const findContacts = async () => {
     setError('');
     setNotice('');
+    setHasSearched(false);
+    setConfirmNoMatch(false);
     if (search.trim().length < 2) {
       setError('Enter at least two characters to search the Contacts directory.');
       return;
@@ -246,6 +250,7 @@ function ContactAssociationPanel({ row, onSaved }: { row: LeadRow; onSaved: () =
       return;
     }
     setMatches((data ?? []) as ContactMatch[]);
+    setHasSearched(true);
     if (!data?.length) setNotice('No matching active contact was found. You can create a contact after checking the submitted details.');
   };
 
@@ -333,12 +338,7 @@ function ContactAssociationPanel({ row, onSaved }: { row: LeadRow; onSaved: () =
               <label className="grid gap-1 text-xs"><span className="font-medium text-ink">Full name</span><input className="field-input" value={fullName} onChange={(e) => setFullName(e.target.value)} required /></label>
               <label className="grid gap-1 text-xs"><span className="font-medium text-ink">Email (optional)</span><input className="field-input" type="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
               <label className="grid gap-1 text-xs"><span className="font-medium text-ink">Phone (optional)</span><input className="field-input" value={phone} onChange={(e) => setPhone(e.target.value)} /></label>
-              <label className="grid gap-1 text-xs"><span className="font-medium text-ink">Preferred contact method (optional)</span>
-                <select className="field-input" value={preferred} onChange={(e) => setPreferred(e.target.value)}>
-                  <option value="">Not specified</option><option value="whatsapp">WhatsApp</option><option value="phone">Phone</option><option value="email">Email</option>
-                </select>
-              </label>
-              <p className="text-[11px] text-ink-mute">Review the submitted assessment first. Contact details entered here are saved to the shared Contacts directory; the original assessment remains unchanged.</p>
+undefined
             </div>
           )}
           <label className="grid gap-1 text-xs">
@@ -348,7 +348,7 @@ function ContactAssociationPanel({ row, onSaved }: { row: LeadRow; onSaved: () =
           <button
             type="button"
             className="btn-primary text-xs disabled:opacity-50"
-            disabled={busy || (mode === 'existing' ? !selectedId : !fullName.trim())}
+            disabled={busy || (mode === 'existing' ? !selectedId : (!fullName.trim() || !hasSearched || !confirmNoMatch))}
             onClick={() => void save()}
           >
             {busy ? 'Saving…' : mode === 'create' ? 'Create contact & associate' : 'Associate selected contact'}
